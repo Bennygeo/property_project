@@ -30,13 +30,13 @@ import { LocationService } from '../../../../core/services/location.service';
             type="button" 
             class="header-district-pill" 
             (click)="locationService.openDistrictModal()" 
-            [title]="'Location: ' + locationService.selectedDistrict() + ', Tamil Nadu. Click to switch district.'">
+            [title]="'Location: ' + locationService.selectedDistrictLabel() + ', Tamil Nadu. Click to switch district.'">
             <span class="material-symbols-outlined loc-pin-icon" [class.detecting]="locationService.isDetecting()">
               {{ locationService.isDetecting() ? 'progress_activity' : 'location_on' }}
             </span>
             <div class="loc-text-col">
               <span class="loc-state-label">Tamil Nadu</span>
-              <span class="loc-district-name">{{ locationService.selectedDistrict() }}</span>
+              <span class="loc-district-name">{{ locationService.selectedDistrictLabel() }}</span>
             </div>
             <span class="material-symbols-outlined loc-caret">expand_more</span>
           </button>
@@ -135,7 +135,7 @@ import { LocationService } from '../../../../core/services/location.service';
             type="button" 
             class="mobile-menu-btn" 
             [class.is-active]="isMobileMenuOpen()"
-            (click)="toggleMobileMenu(); $event.stopPropagation()"
+            (click)="toggleMobileMenu($event)"
             aria-label="Toggle navigation menu">
             <span class="material-symbols-outlined">{{ isMobileMenuOpen() ? 'close' : 'menu' }}</span>
           </button>
@@ -145,19 +145,56 @@ import { LocationService } from '../../../../core/services/location.service';
 
     <!-- Mobile Navigation Drawer (mounted outside header to prevent backdrop-filter trap) -->
     @if (isMobileMenuOpen()) {
-      <div class="mobile-drawer-backdrop" (click)="closeMobileMenu()">
+      <div class="mobile-drawer-backdrop" (click)="onBackdropClick($event)">
         <div class="mobile-drawer-panel" (click)="$event.stopPropagation()">
-            <!-- Drawer Header -->
+            <!-- Drawer Header (Profile Card Style on --brand-teal) -->
             <div class="drawer-header">
               @if (authService.isLoggedIn()) {
                 <div class="drawer-header-user">
-                  <div class="drawer-user-avatar">
-                    <span class="material-symbols-outlined">{{ getUserGenderIcon() }}</span>
+                  <div class="drawer-user-avatar" (click)="router.navigate(['/profile']); closeMobileMenu()">
+                    <!-- Illustrated Vector Profile Portrait Avatar -->
+                    <svg class="avatar-portrait-svg" viewBox="0 0 48 48" fill="none">
+                      <circle cx="24" cy="24" r="23" fill="#134e5e" stroke="#34d399" stroke-width="2"/>
+                      <circle cx="24" cy="24" r="20" fill="rgba(52, 211, 153, 0.14)"/>
+                      <!-- Shoulders / Suit -->
+                      <path d="M10 42C11.5 34.5 17 31 24 31C31 31 36.5 34.5 38 42" fill="#0f2937"/>
+                      <!-- Collar Accent -->
+                      <path d="M20 31L24 36L28 31" fill="#34d399"/>
+                      <!-- Neck -->
+                      <rect x="21.5" y="25" width="5" height="7" rx="2.5" fill="#f3c6a5"/>
+                      <!-- Face -->
+                      <path d="M16.5 18.5C16.5 14.35 19.85 11 24 11C28.15 11 31.5 14.35 31.5 18.5V21C31.5 25.14 28.14 28.5 24 28.5C19.86 28.5 16.5 25.14 16.5 21V18.5Z" fill="#fad2b8"/>
+                      <!-- Hair -->
+                      <path d="M16 19C16 13.5 19.2 10 24.2 10C28.8 10 32 13 32 18.5C30.8 15.8 28.5 14.5 24.5 14.5C20.2 14.5 17.8 16.2 16 19Z" fill="#1e293b"/>
+                    </svg>
                   </div>
-                  <span class="drawer-header-user-name">{{ authService.currentUser()?.name }}</span>
+                  <div class="drawer-user-meta">
+                    <span class="drawer-header-user-name">{{ authService.currentUser()?.name }}</span>
+                    @if (authService.currentUser()?.phone) {
+                      <span class="drawer-header-user-phone">{{ authService.currentUser()?.phone }}</span>
+                    }
+                    <a routerLink="/profile" class="drawer-my-account-pill" (click)="closeMobileMenu()">
+                      <svg class="verified-shield-svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2ZM10.5 15.5L7 12L8.4 10.6L10.5 12.7L15.6 7.6L17 9L10.5 15.5Z"/>
+                      </svg>
+                      <span>My Account</span>
+                    </a>
+                  </div>
                 </div>
               } @else {
-                <span class="drawer-header-title">Navigation</span>
+                <div class="drawer-header-user">
+                  <div class="drawer-user-avatar" (click)="authService.openOtpModal(); closeMobileMenu()">
+                    <svg class="avatar-portrait-svg" viewBox="0 0 48 48" fill="none">
+                      <circle cx="24" cy="24" r="23" fill="#134e5e" stroke="rgba(255,255,255,0.25)" stroke-width="1.8"/>
+                      <circle cx="24" cy="18" r="6.5" fill="rgba(255,255,255,0.75)"/>
+                      <path d="M11 40C12.8 33 17.8 29.5 24 29.5C30.2 29.5 35.2 33 37 40" fill="rgba(255,255,255,0.55)"/>
+                    </svg>
+                  </div>
+                  <div class="drawer-user-meta">
+                    <span class="drawer-header-user-name">Guest Visitor</span>
+                    <span class="drawer-header-user-phone">Find a Plot Registry</span>
+                  </div>
+                </div>
               }
               <button type="button" class="drawer-close-btn" (click)="closeMobileMenu()" aria-label="Close menu">
                 <span class="material-symbols-outlined">close</span>
@@ -180,12 +217,14 @@ import { LocationService } from '../../../../core/services/location.service';
                   class="drawer-district-card" 
                   (click)="locationService.openDistrictModal(); closeMobileMenu()">
                   <div class="drawer-district-left">
-                    <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 21 12 21C12 21 19 14.25 19 9C19 5.13 15.87 2 12 2Z"/>
-                      <circle cx="12" cy="9" r="2.5" fill="rgba(213, 179, 87, 0.25)"/>
-                    </svg>
+                    <span class="nav-icon-tile">
+                      <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 21 12 21C12 21 19 14.25 19 9C19 5.13 15.87 2 12 2Z"/>
+                        <circle cx="12" cy="9" r="2.5" fill="rgba(255, 255, 255, 0.25)"/>
+                      </svg>
+                    </span>
                     <div class="drawer-district-text">
-                      <span class="drawer-dist-name">{{ locationService.selectedDistrict() }}</span>
+                      <span class="drawer-dist-name">{{ locationService.selectedDistrictLabel() }}</span>
                       <span class="drawer-dist-sub">Serving 38 districts • Tap to switch</span>
                     </div>
                   </div>
@@ -195,108 +234,103 @@ import { LocationService } from '../../../../core/services/location.service';
 
               <!-- Main Navigation Links in Drawer -->
               <div class="drawer-section">
-                <span class="drawer-section-title">Explore Registry</span>
                 <nav class="drawer-nav">
-                  <a class="drawer-nav-item" routerLink="/" (click)="closeMobileMenu()">
-                    <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M3 10.5L12 3L21 10.5V20C21 20.55 20.55 21 20 21H4C3.45 21 3 20.55 3 20V10.5Z"/>
-                      <path d="M9 21V13H15V21"/>
-                    </svg>
-                    <span>Home Registry</span>
-                  </a>
-                  <a class="drawer-nav-item" routerLink="/search" (click)="closeMobileMenu()">
-                    <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="11" cy="11" r="7.5"/>
-                      <line x1="21" y1="21" x2="16.5" y2="16.5"/>
-                      <path d="M8.5 11.5L10.5 13.5L14 9.5"/>
-                    </svg>
-                    <span>Search Verified Registry</span>
-                  </a>
-                  <a class="drawer-nav-item" (click)="setTab('buy'); closeMobileMenu()">
-                    <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="4" y="2.5" width="16" height="19" rx="1.5"/>
-                      <line x1="8" y1="6.5" x2="8" y2="6.51"/>
-                      <line x1="16" y1="6.5" x2="16" y2="6.51"/>
-                      <line x1="8" y1="10.5" x2="8" y2="10.51"/>
-                      <line x1="16" y1="10.5" x2="16" y2="10.51"/>
-                      <line x1="8" y1="14.5" x2="8" y2="14.51"/>
-                      <line x1="16" y1="14.5" x2="16" y2="14.51"/>
-                      <path d="M10 21.5V17.5H14V21.5"/>
-                    </svg>
-                    <span>Buy Apartments &amp; Flats</span>
-                  </a>
                   <a class="drawer-nav-item" routerLink="/search" [queryParams]="{ type: 'Gated CMDA Plots' }" (click)="closeMobileMenu()">
-                    <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <polygon points="3,6 15,3 21,9 9,13"/>
-                      <polygon points="3,6 9,13 9,20 3,13"/>
-                      <polygon points="9,13 21,9 21,16 9,20"/>
-                      <line x1="9" y1="5" x2="9" y2="13" stroke-dasharray="1.5 1.5"/>
-                    </svg>
-                    <span>Plots &amp; Land (CMDA)</span>
+                    <span class="nav-icon-tile">
+                      <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="3,6 15,3 21,9 9,13"/>
+                        <polygon points="3,6 9,13 9,20 3,13"/>
+                        <polygon points="9,13 21,9 21,16 9,20"/>
+                        <line x1="9" y1="5" x2="9" y2="13" stroke-dasharray="1.5 1.5"/>
+                      </svg>
+                    </span>
+                    <span class="nav-item-label">Plots &amp; Land</span>
+                    <span class="material-symbols-outlined nav-item-chevron">chevron_right</span>
                   </a>
                   <a class="drawer-nav-item" routerLink="/search" [queryParams]="{ type: 'Commercial Spaces' }" (click)="closeMobileMenu()">
-                    <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M4 21V4C4 3.45 4.45 3 5 3H19C19.55 3 20 3.45 20 4V21"/>
-                      <line x1="2" y1="21" x2="22" y2="21"/>
-                      <line x1="8" y1="7" x2="16" y2="7"/>
-                      <line x1="8" y1="11" x2="16" y2="11"/>
-                      <line x1="8" y1="15" x2="16" y2="15"/>
-                      <rect x="10" y="18" width="4" height="3"/>
-                    </svg>
-                    <span>Commercial Spaces</span>
+                    <span class="nav-icon-tile">
+                      <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 21V4C4 3.45 4.45 3 5 3H19C19.55 3 20 3.45 20 4V21"/>
+                        <line x1="2" y1="21" x2="22" y2="21"/>
+                        <line x1="8" y1="7" x2="16" y2="7"/>
+                        <line x1="8" y1="11" x2="16" y2="11"/>
+                        <line x1="8" y1="15" x2="16" y2="15"/>
+                        <rect x="10" y="18" width="4" height="3"/>
+                      </svg>
+                    </span>
+                    <span class="nav-item-label">Commercial Spaces</span>
+                    <span class="material-symbols-outlined nav-item-chevron">chevron_right</span>
                   </a>
                   <a class="drawer-nav-item" routerLink="/developers" (click)="closeMobileMenu()">
-                    <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M3 21H21"/>
-                      <path d="M5 21V7L13 3V21"/>
-                      <path d="M13 10L19 7V21"/>
-                      <circle cx="18" cy="11" r="2.8" fill="rgba(213, 179, 87, 0.2)"/>
-                      <path d="M16.8 11L17.7 11.9L19.3 10.1"/>
-                    </svg>
-                    <span>Verified Developers</span>
+                    <span class="nav-icon-tile">
+                      <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21H21"/>
+                        <path d="M5 21V7L13 3V21"/>
+                        <path d="M13 10L19 7V21"/>
+                        <circle cx="18" cy="11" r="2.8" fill="rgba(255, 255, 255, 0.15)"/>
+                        <path d="M16.8 11L17.7 11.9L19.3 10.1"/>
+                      </svg>
+                    </span>
+                    <span class="nav-item-label"> Developers</span>
+                    <span class="material-symbols-outlined nav-item-chevron">chevron_right</span>
                   </a>
                   <a class="drawer-nav-item" routerLink="/subscriptions" (click)="closeMobileMenu()">
-                    <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="8" cy="8" r="5"/>
-                      <circle cx="8" cy="8" r="1.5" fill="#d5b357"/>
-                      <path d="M12 11L20 19M16.5 15.5L18.5 17.5M18 14L20 16"/>
-                    </svg>
-                    <span>Membership &amp; Plans</span>
+                    <span class="nav-icon-tile">
+                      <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="8" cy="8" r="5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="M12 11L20 19M16.5 15.5L18.5 17.5M18 14L20 16"/>
+                      </svg>
+                    </span>
+                    <span class="nav-item-label">Membership &amp; Plans</span>
+                    <span class="material-symbols-outlined nav-item-chevron">chevron_right</span>
                   </a>
                   <a class="drawer-nav-item" [routerLink]="['/profile']" [queryParams]="{ tab: 'favourites' }" (click)="onShortlistNavClick($event); closeMobileMenu()">
-                    <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/>
-                    </svg>
-                    <span>Saved Shortlists</span>
+                    <span class="nav-icon-tile">
+                      <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/>
+                      </svg>
+                    </span>
+                    <span class="nav-item-label">Shortlists</span>
                     <span class="pts-badge">{{ propertyService.shortlistCount() }}</span>
+                    <span class="material-symbols-outlined nav-item-chevron">chevron_right</span>
                   </a>
                   @if (authService.isLoggedIn()) {
                     @if (authService.isDeveloper()) {
                       <a class="drawer-nav-item" routerLink="/developer" (click)="closeMobileMenu()">
-                        <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="3" y="3" width="18" height="18" rx="2"/>
-                          <path d="M7 17L12 7L17 17"/>
-                          <line x1="9" y1="13" x2="15" y2="13"/>
-                        </svg>
-                        <span>Developer Workspace</span>
+                        <span class="nav-icon-tile">
+                          <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M7 17L12 7L17 17"/>
+                            <line x1="9" y1="13" x2="15" y2="13"/>
+                          </svg>
+                        </span>
+                        <span class="nav-item-label">Developer Workspace</span>
+                        <span class="material-symbols-outlined nav-item-chevron">chevron_right</span>
                       </a>
                     }
                     <a class="drawer-nav-item" routerLink="/profile" (click)="closeMobileMenu()">
-                      <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-                        <rect x="14" y="3" width="7" height="4.5" rx="1.5"/>
-                        <rect x="14" y="11" width="7" height="10" rx="1.5"/>
-                        <rect x="3" y="13.5" width="7" height="7.5" rx="1.5"/>
-                      </svg>
-                      <span>My Dashboard</span>
+                      <span class="nav-icon-tile">
+                        <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                          <rect x="14" y="3" width="7" height="4.5" rx="1.5"/>
+                          <rect x="14" y="11" width="7" height="10" rx="1.5"/>
+                          <rect x="3" y="13.5" width="7" height="7.5" rx="1.5"/>
+                        </svg>
+                      </span>
+                      <span class="nav-item-label">My Dashboard</span>
+                      <span class="material-symbols-outlined nav-item-chevron">chevron_right</span>
                     </a>
                     @if (authService.isAdmin()) {
                       <a class="drawer-nav-item" routerLink="/admin" (click)="closeMobileMenu()">
-                        <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="#d5b357" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M12 2L4 5V11C4 16.5 7.4 21.6 12 23C16.6 21.6 20 16.5 20 11V5L12 2Z"/>
-                          <path d="M8.5 11.5L11 14L15.5 9.5"/>
-                        </svg>
-                        <span>Compliance Portal</span>
+                        <span class="nav-icon-tile">
+                          <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L4 5V11C4 16.5 7.4 21.6 12 23C16.6 21.6 20 16.5 20 11V5L12 2Z"/>
+                            <path d="M8.5 11.5L11 14L15.5 9.5"/>
+                          </svg>
+                        </span>
+                        <span class="nav-item-label">Compliance Portal</span>
+                        <span class="material-symbols-outlined nav-item-chevron">chevron_right</span>
                       </a>
                     }
                   }
@@ -461,17 +495,18 @@ import { LocationService } from '../../../../core/services/location.service';
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 8px;
-      border:none;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      border: none;
       cursor: pointer;
       text-align: left;
       box-sizing: border-box;
+      transition: all 0.15s ease;
 
       &:hover {
-        background: rgba(213, 179, 87, 0.08);
-        border-color: rgba(213, 179, 87, 0.45);
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.18);
       }
 
       .drawer-district-left {
@@ -994,7 +1029,8 @@ import { LocationService } from '../../../../core/services/location.service';
       animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 100000;
       overflow: hidden;
-      border-radius: 0 !important;
+      border-radius: 22px 0 0 22px !important;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.45);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -1009,75 +1045,115 @@ import { LocationService } from '../../../../core/services/location.service';
       to { transform: translateX(0); }
     }
     .drawer-header {
-      padding: 0.875rem 1.25rem;
+      padding: 1.25rem 1.15rem 1.15rem;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 0.75rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(16, 185, 129, 0.1) 100%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
       flex-shrink: 0;
     }
     .drawer-header-user {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.85rem;
+      min-width: 0;
+      flex: 1;
+    }
+    .drawer-user-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
       min-width: 0;
       flex: 1;
     }
     .drawer-header-user-name {
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 700;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      max-width: 100%;
     }
-    .drawer-header-title {
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+    .drawer-header-user-phone {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(203, 213, 225, 0.85);
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+    .drawer-my-account-pill {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px 3px 7px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: all 0.15s ease;
+    }
+    .drawer-my-account-pill:hover {
+      background: rgba(16, 185, 129, 0.28);
       color: #ffffff;
-      -webkit-font-smoothing: antialiased;
+    }
+    .verified-shield-svg {
+      width: 13px;
+      height: 13px;
+      color: #34d399;
+      flex-shrink: 0;
     }
     .drawer-user-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: rgba(213, 179, 87, 0.15);
-      border: 1px solid rgba(213, 179, 87, 0.35);
-      color: #d5b357;
-      font-weight: 600;
-      font-size: 13px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-
-      .material-symbols-outlined {
-        font-size: 20px;
-        color: #d5b357;
-      }
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .drawer-user-avatar:hover {
+      transform: scale(1.04);
+    }
+    .avatar-portrait-svg {
+      width: 54px;
+      height: 54px;
+      display: block;
     }
     .drawer-close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.08);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.1);
       color: #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
       transition: all 0.15s;
+
+      .material-symbols-outlined {
+        font-size: 18px;
+      }
     }
     .drawer-close-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       border-color: rgba(255, 255, 255, 0.3);
       color: #ffffff;
     }
@@ -1140,18 +1216,18 @@ import { LocationService } from '../../../../core/services/location.service';
     .drawer-nav {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.375rem;
       font-family: var(--font-sans);
     }
     .drawer-nav-item {
       font-family: var(--font-sans);
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.625rem 0.75rem;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
+      gap: 0.85rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 400;
       color: #e2e8f0;
       letter-spacing: 0.01em;
       text-decoration: none;
@@ -1163,38 +1239,66 @@ import { LocationService } from '../../../../core/services/location.service';
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
     }
-    .nav-flaticon {
-      width: 24px;
-      height: 24px;
+    .nav-icon-tile {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      opacity: 0.5;
+      transition: all 0.2s ease;
+    }
+    .drawer-nav-item:hover .nav-icon-tile,
+    .drawer-district-card:hover .nav-icon-tile {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .nav-item-label {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-flaticon {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      opacity: 0.82;
       display: inline-block;
       vertical-align: middle;
-      stroke: #bfbfbf;
+      color: #cbd5e1;
+      stroke: currentColor;
       transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .drawer-nav-item:hover .nav-flaticon,
     .drawer-district-card:hover .nav-flaticon {
-      transform: scale(1.12);
-      stroke: #fef08a;
-    }
-    .drawer-nav-item span.material-symbols-outlined {
-      font-size: 18px;
-      color: #94a3b8;
-      transition: color 0.15s ease;
-    }
-    .drawer-nav-item:hover span.material-symbols-outlined {
+      transform: scale(1.08);
+      opacity: 1;
       color: #ffffff;
     }
-    .pts-badge {
+    .nav-item-chevron {
+      font-size: 18px !important;
+      color: rgba(148, 163, 184, 0.55) !important;
       margin-left: auto;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .drawer-nav-item:hover .nav-item-chevron {
+      color: #ffffff !important;
+      transform: translateX(2px);
+    }
+    .pts-badge {
       font-size: 10px;
       font-weight: 600;
       padding: 2px 7px;
       border-radius: 9999px;
-      background: rgba(213, 179, 87, 0.12);
-      color: #d5b357;
-      border: 1px solid rgba(213, 179, 87, 0.3);
+      background: rgba(52, 211, 153, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.3);
       font-family: ui-monospace, monospace;
     }
     .drawer-signout-row {
@@ -1318,6 +1422,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   readonly isMobileMenuOpen = signal<boolean>(false);
   readonly isScrolled = signal<boolean>(false);
   private readonly boundScrollHandler = () => this.checkScroll();
+  private drawerOpenedAt = 0;
 
   ngOnInit(): void {
     this.checkScroll();
@@ -1326,11 +1431,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
         window.addEventListener('scroll', this.boundScrollHandler, { passive: true });
       });
     }
-    this.router.events.subscribe(() => {
-      if (this.isMobileMenuOpen()) {
-        this.closeMobileMenu();
-      }
-    });
   }
 
   ngOnDestroy(): void {
@@ -1350,12 +1450,26 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
-  toggleMobileMenu(): void {
+  toggleMobileMenu(event?: Event): void {
+    event?.preventDefault();
+    event?.stopPropagation();
     this.isMobileMenuOpen.update(v => {
       const next = !v;
+      if (next) {
+        this.drawerOpenedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      }
       this.setBodyScroll(!next);
       return next;
     });
+  }
+
+  onBackdropClick(event: MouseEvent): void {
+    // Only close on an intentional human click directly on the backdrop,
+    // ignoring synthetic/ghost clicks immediately following the hamburger tap.
+    if (event.target !== event.currentTarget) return;
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (now - this.drawerOpenedAt < 300) return;
+    this.closeMobileMenu();
   }
 
   closeMobileMenu(): void {

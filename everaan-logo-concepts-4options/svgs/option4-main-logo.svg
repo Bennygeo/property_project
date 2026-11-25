@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 100" fill="none">
+  <!-- Option 4 Main Logo: Bespoke Wordmark EVERAAN. with Sweeping Silk-Thread Arc -->
+  <g fill="currentColor">
+    <!-- E -->
+    <path d="M 18 24 L 56 24 L 56 32 L 27.5 32 L 27.5 45 L 51 45 L 51 53 L 27.5 53 L 27.5 66 L 56 66 L 56 74 L 18 74 Z"/>
+    <!-- V -->
+    <path d="M 66 24 L 76.5 24 L 91 63 L 105.5 24 L 116 24 L 96.2 74 L 85.8 74 Z"/>
+    <!-- E -->
+    <path d="M 126 24 L 164 24 L 164 32 L 135.5 32 L 135.5 45 L 159 45 L 159 53 L 135.5 53 L 135.5 66 L 164 66 L 164 74 L 126 74 Z"/>
+    <!-- R -->
+    <path d="M 176 24 L 204 24 C 215.5 24, 221 30.2, 221 39.5 C 221 47, 216.8 52, 209.5 53.8 L 222.5 74 L 211.5 74 L 199.8 55 L 185.5 55 L 185.5 74 L 176 74 Z M 185.5 32 L 185.5 47 L 202.8 47 C 208.5 47, 211.5 44.2, 211.5 39.5 C 211.5 34.8, 208.5 32, 202.8 32 Z"/>
+    <!-- Crossbar-less A #1 -->
+    <path d="M 254 24 L 264 24 L 284 74 L 273.5 74 L 259 35.5 L 244.5 74 L 234 74 Z"/>
+    <!-- Crossbar-less A #2 -->
+    <path d="M 314 24 L 324 24 L 344 74 L 333.5 74 L 319 35.5 L 304.5 74 L 294 74 Z"/>
+    <!-- N -->
+    <path d="M 358 24 L 367.5 24 L 398 61.5 L 398 24 L 407.5 24 L 407.5 74 L 398 74 L 367.5 36.5 L 367.5 74 L 358 74 Z"/>
+    <!-- Zari Bead Period -->
+    <circle cx="430" cy="68" r="6"/>
+  </g>
+  <!-- Sweeping Silk-Thread Arc linking the twin AA -->
+  <path d="M 244 65 Q 289 33, 334 65" stroke="currentColor" stroke-width="7.2" stroke-linecap="round" fill="none"/>
+</svg>

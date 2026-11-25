@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Everaan — Aari Works Instagram Post (1080&times;1350)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@400;500;600&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --maroon: #5B0825;
+      --maroon-deep: #2B0412;
+      --gold: #C89A3E;
+      --gold-light: #DFBE74;
+      --ivory: #FCF9F5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #1A020A;
+      font-family: 'Noto Sans Tamil', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.layer-transparent {
+      background: transparent !important;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: var(--maroon-deep);
+    }
+
+    body.layer-transparent .canvas {
+      background: transparent !important;
+    }
+
+    /* Layer 1: Full-bleed Aari Photography */
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      z-index: 1;
+    }
+
+    /* Layer 2: Editorial Gradient + Gold Frame + Copy */
+    .scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        to top,
+        rgba(38, 3, 15, 0.96) 0%,
+        rgba(56, 6, 23, 0.88) 25%,
+        rgba(56, 6, 23, 0.44) 47%,
+        rgba(38, 3, 15, 0.05) 68%,
+        rgba(38, 3, 15, 0.25) 100%
+      );
+    }
+
+    .gold-frame {
+      position: absolute;
+      inset: 34px;
+      border: 1.5px solid rgba(223, 190, 116, 0.56);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .stitch-corners {
+      position: absolute;
+      inset: 22px;
+      width: calc(100% - 44px);
+      height: calc(100% - 44px);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Layer 3: Top Center Ivory Brand Badge + Logo */
+    .top-badge-wrap {
+      position: absolute;
+      top: 34px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .top-badge {
+      background: rgba(252, 249, 245, 0.97);
+      border: 1.5px solid var(--gold-light);
+      border-top: none;
+      border-radius: 0 0 22px 22px;
+      padding: 18px 46px 16px;
+      box-shadow: 0 14px 36px rgba(18, 2, 8, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo {
+      width: 245px;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    /* Bottom Editorial Typography */
+    .editorial-bottom {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      bottom: 62px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+    }
+
+    .headline {
+      font-family: 'Noto Sans Tamil', 'Cormorant Garamond', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ivory);
+      letter-spacing: -0.01em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .headline em {
+      font-style: normal;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .subline {
+      font-size: 17px;
+      font-weight: 500;
+      color: rgba(252, 249, 245, 0.88);
+      letter-spacing: 0.02em;
+    }
+
+    .stitch-rule {
+      width: 340px;
+      height: 12px;
+    }
+
+    .services-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: rgba(252, 249, 245, 0.96);
+    }
+
+    .diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--gold-light);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .footer-strip {
+      margin-top: 4px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(223, 190, 116, 0.34);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--gold-light);
+    }
+
+    .dot {
+      opacity: 0.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <img class="hero-photo" src="aari-hero.jpg" alt="Handcrafted Bridal Aari Embroidery" />
+
+    <div class="scrim"></div>
+    <div class="gold-frame"></div>
+    <svg class="stitch-corners" viewBox="0 0 1036 1306" fill="none">
+      <path d="M 2 34 L 2 2 L 34 2" stroke="#DFBE74" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M 1002 2 L 1034 2 L 1034 34" stroke="#DFBE74" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M 2 1272 L 2 1304 L 34 1304" stroke="#DFBE74" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M 1002 1304 L 1034 1304 L 1034 1272" stroke="#DFBE74" stroke-width="2" stroke-dasharray="6 5"/>
+    </svg>
+
+    <div class="top-badge-wrap">
+      <div class="top-badge">
+        <img class="brand-logo" src="everaan-logo.png" alt="Everaan Embroidery &amp; Stitches" />
+      </div>
+    </div>
+
+    <div class="editorial-bottom">
+      <div class="eyebrow">நம்ம மார்த்தாண்டம்</div>
+      <h1 class="headline">கல்யாணமோ, பண்டிகையோ &mdash;<br/>பார்த்தவுடனே எல்லாரும் <em>&ldquo;எங்க தச்சது?&rdquo;</em>-னு கேக்குற மாதிரி<br/><em>அழகான ஆரி ஒர்க்ஸ் &#10024;</em></h1>
+      <div class="subline">நீட்டான ஃபினிஷிங் &middot; உங்க பட்ஜெட்டுக்கு ஏத்த மாதிரி</div>
+      <svg class="stitch-rule" viewBox="0 0 340 12" fill="none">
+        <line x1="0" y1="6" x2="148" y2="6" stroke="#DFBE74" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+        <polygon points="170,1 175,6 170,11 165,6" fill="#DFBE74"/>
+        <line x1="192" y1="6" x2="340" y2="6" stroke="#DFBE74" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+      </svg>
+      <div class="services-strip">
+        <span>பிரைடல் பிளவுஸ்</span>
+        <span class="diamond"></span>
+        <span>சாரீஸ் &amp; குர்த்திஸ்</span>
+        <span class="diamond"></span>
+        <span>கஸ்டம் ஆரி டிசைன்</span>
+      </div>
+      <div class="footer-strip">
+        <span>+91 9498400967</span>
+        <span class="dot">&bull;</span>
+        <span>மார்த்தாண்டம்</span>
+        <span class="dot">&bull;</span>
+        <span>www.everaan.in</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const bg = params.get('bg');
+      const hero = document.querySelector('.hero-photo');
+      const scrim = document.querySelector('.scrim');
+
+      if (bg === '1') {
+        hero.src = 'aari-bg-1-bridal.jpg';
+        hero.style.objectPosition = 'center 30%';
+      } else if (bg === '2') {
+        hero.src = 'aari-bg-2-artisan.jpg';
+        hero.style.objectPosition = 'center 38%';
+      } else if (bg === '3') {
+        hero.src = 'aari-bg-3-emerald.jpg';
+        hero.style.objectPosition = 'center 42%';
+        scrim.style.background = 'linear-gradient(to top, rgba(6, 28, 20, 0.96) 0%, rgba(9, 40, 29, 0.88) 25%, rgba(9, 40, 29, 0.44) 47%, rgba(6, 28, 20, 0.05) 68%, rgba(6, 28, 20, 0.25) 100%)';
+      }
+
+      const layer = params.get('layer') || 'all';
+      if (layer === 'all') return;
+
+      const hide = (sel) => document.querySelectorAll(sel).forEach(el => { el.style.visibility = 'hidden'; });
+      if (layer === 'bg') {
+        hide('.scrim, .gold-frame, .stitch-corners, .top-badge-wrap, .editorial-bottom');
+      } else if (layer === 'overlay') {
+        document.body.classList.add('layer-transparent');
+        hide('.hero-photo, .top-badge-wrap');
+      } else if (layer === 'logo') {
+        document.body.classList.add('layer-transparent');
+        hide('.hero-photo, .scrim, .gold-frame, .stitch-corners, .editorial-bottom');
+      }
+    })();
+  </script>
+</body>
+</html>

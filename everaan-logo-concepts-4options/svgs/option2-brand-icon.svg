@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Option 2 Brand Icon: Stacked Modular Satin-Stitch Chevrons -->
+  <g fill="currentColor">
+    <!-- Top chevron -->
+    <polygon points="50,12 82,30 82,42 50,24 18,42 18,30"/>
+    <!-- Middle chevron (with asymmetrical stitch split) -->
+    <polygon points="50,36 82,54 82,66 53,49.5 53,37.7"/>
+    <polygon points="47,37.7 47,49.5 18,66 18,54"/>
+    <!-- Bottom chevron -->
+    <polygon points="50,60 82,78 82,90 50,72 18,90 18,78"/>
+  </g>
+</svg>

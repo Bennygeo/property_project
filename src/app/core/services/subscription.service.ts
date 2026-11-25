@@ -778,7 +778,7 @@ export class SubscriptionService {
           );
         },
         prefill: {
-          name: user?.name || 'Verified Investor',
+          name: user?.name || 'Investor',
           email: user?.email || 'investor@findaplot.in',
           contact: user?.phone || '+91 94441 00000'
         },

@@ -10,10 +10,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/settings.php';
+require_once __DIR__ . '/../../helpers/media.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
 use Mannidam\Helpers\Settings;
+use Mannidam\Helpers\Media;
 
 Response::initCors();
 
@@ -469,17 +471,8 @@ $formatProjectRow = function(array $r): array {
         ? $r['cover_image']
         : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
 
-    // Parse gallery
-    $gallery = [];
-    if (!empty($r['gallery'])) {
-        $dec = json_decode((string)$r['gallery'], true);
-        if (is_array($dec)) {
-            $gallery = $dec;
-        } elseif (is_string($r['gallery']) && str_starts_with($r['gallery'], 'http')) {
-            $gallery = [$r['gallery']];
-        }
-    }
-    $freePhotos = !empty($gallery) ? $gallery : [$mainImg];
+    // Parse gallery and guarantee at least 4 photos
+    $freePhotos = Media::resolveGallery($r['gallery'] ?? '', $mainImg, 4);
 
     // Premium Media (walkthrough videos and drone)
     $premiumMedia = [];
@@ -680,6 +673,7 @@ $formatProjectRow = function(array $r): array {
         'highlights'             => $highlights,
         'mediaPoints'            => 4,
         'freePhotos'             => $freePhotos,
+        'totalPhotoCount'        => count($freePhotos),
         'premiumMedia'           => $premiumMedia,
         'googleMapsLink'         => $r['interactive_map'] ?: ($lat && $lon ? "https://www.google.com/maps?q={$lat},{$lon}" : null),
         'latitude'               => $lat,

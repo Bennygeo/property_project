@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 110" fill="none">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,800&amp;display=swap');
+  </style>
+  <!-- Option 2 Main Logo: Warm Soft Lowercase Fraunces + Running-Stitch Loop & Button -->
+  <text x="198" y="70" text-anchor="middle" font-family="'Fraunces', Georgia, serif" font-size="68" font-weight="800" letter-spacing="-1.5" style="font-variation-settings:'SOFT' 100,'WONK' 1;" fill="currentColor">everaan</text>
+  <!-- Whimsical dashed running-stitch thread curling from 'n' -->
+  <path d="M 332 66 C 355 66, 372 44, 360 35 C 348 26, 338 47, 358 64 C 371 75, 390 73, 404 65" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="5.5 4.5" fill="none"/>
+  <!-- 4-hole stitched couture button period -->
+  <path fill-rule="evenodd" fill="currentColor" d="M 418 54 A 10 10 0 1 0 418.1 54 Z M 414.5 59.5 A 1.6 1.6 0 1 1 414.6 59.5 Z M 421.5 59.5 A 1.6 1.6 0 1 1 421.6 59.5 Z M 414.5 66.5 A 1.6 1.6 0 1 1 414.6 66.5 Z M 421.5 66.5 A 1.6 1.6 0 1 1 421.6 66.5 Z"/>
+</svg>

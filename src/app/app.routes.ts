@@ -11,23 +11,23 @@ export const routes: Routes = [
     path: 'search',
     loadComponent: () => import('./features/search/pages/search-page/search-page.component').then(m => m.SearchPageComponent),
     data: { preload: true },
-    title: 'Search Properties, Plots & Apartments — Find a Plot Verified Registry'
+    title: 'Search Properties, Plots & Apartments — Find a Plot Registry'
   },
   {
     path: 'property/:id',
     loadComponent: () => import('./features/property-details/pages/property-details-page/property-details-page.component').then(m => m.PropertyDetailsPageComponent),
     data: { preload: true },
-    title: 'Property Details — Find a Plot Verified Registry'
+    title: 'Property Details — Find a Plot Registry'
   },
   {
     path: 'builder/:name',
     loadComponent: () => import('./features/builder/pages/builder-showcase-page/builder-showcase-page.component').then(m => m.BuilderShowcasePageComponent),
-    title: 'Developer Profile & Verified Projects — Find a Plot'
+    title: 'Developer Profile & Projects — Find a Plot'
   },
   {
     path: 'developers',
     loadComponent: () => import('./features/builder/pages/developers-page/developers-page.component').then(m => m.DevelopersPageComponent),
-    title: 'Verified Developers & Builders — Find a Plot'
+    title: 'Developers & Builders — Find a Plot'
   },
   {
     path: 'developer',
@@ -52,7 +52,7 @@ export const routes: Routes = [
   {
     path: 'profile',
     loadComponent: () => import('./features/profile/pages/user-profile-page/user-profile-page.component').then(m => m.UserProfilePageComponent),
-    title: 'Investor Dashboard & Profile — Find a Plot Verified Registry'
+    title: 'Investor Dashboard & Profile — Find a Plot Registry'
   },
   {
     path: 'subscriptions',
@@ -143,7 +143,7 @@ export const routes: Routes = [
     path: 'post-property',
     loadComponent: () => import('./features/properties/pages/post-property-page/post-property-page.component').then(m => m.PostPropertyPageComponent),
     canDeactivate: [postPropertyLeaveGuard],
-    title: 'Post Property — Verified Direct Registry — Find a Plot'
+    title: 'Post Property — Direct Registry — Find a Plot'
   },
   {
     path: 'ai',

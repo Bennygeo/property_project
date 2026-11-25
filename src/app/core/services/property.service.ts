@@ -183,13 +183,53 @@ export function getPhoneStoragePrefix(phone?: string | null): string {
   return clean.length >= 10 ? clean.slice(-10) : clean;
 }
 
+const DEFAULT_PROPERTY_GALLERY = [
+  'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80'
+];
+
+function ensureMinFourPhotos(
+  photos: any,
+  mainImg: string,
+  pool: string[] = DEFAULT_PROPERTY_GALLERY,
+  startIdx: number = 0
+): string[] {
+  const result: string[] = [];
+  const list = Array.isArray(photos) ? photos : [];
+  for (const item of list) {
+    if (typeof item === 'string' && (item.startsWith('http') || item.startsWith('/'))) {
+      const clean = sanitizeMediaUrl(item, mainImg);
+      if (!result.includes(clean)) {
+        result.push(clean);
+      }
+    }
+  }
+  if (result.length === 0 && typeof mainImg === 'string' && (mainImg.startsWith('http') || mainImg.startsWith('/'))) {
+    result.push(sanitizeMediaUrl(mainImg, DEFAULT_PROPERTY_GALLERY[0]));
+  }
+  for (let i = 0; i < pool.length && result.length < 4; i++) {
+    const candidate = pool[(startIdx + i) % pool.length];
+    if (!result.includes(candidate)) {
+      result.push(candidate);
+    }
+  }
+  let idx = 0;
+  while (result.length < 4 && pool.length > 0) {
+    result.push(pool[(startIdx + idx) % pool.length]);
+    idx++;
+  }
+  return result;
+}
+
 function formatShortlistApiToProperty(raw: any): Property {
   const pId = String(raw.id || raw.propertyId || '').trim();
   const rawPrice = raw.price || '0';
   const img = raw.imageUrl || raw.main_image_url || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
   return {
     id: pId,
-    title: raw.title || 'Verified Plotted Development',
+    title: raw.title || 'Plotted Development',
     propertyType: (raw.propertyType || raw.property_type || 'Gated CMDA Plots') as PropertyType,
     locality: raw.locality || raw.locality_name || 'Kanyakumari',
     city: raw.city || raw.city_name || 'Kanyakumari',
@@ -205,13 +245,14 @@ function formatShortlistApiToProperty(raw: any): Property {
       rera: raw.rera || 'TNRERA Approved',
       brokerage: '0% Brokerage',
       points: 4,
-      specialTag: raw.specialTag || 'Cadastral Verified'
+      specialTag: raw.specialTag || 'Cadastral Audited'
     },
     highlights: raw.highlights || ['DTCP / CMDA Approved', 'Clear Title', 'Immediate Registration'],
     mediaPoints: 4,
     isMediaUnlocked: false,
     isShortlisted: true,
-    freePhotos: [img],
+    freePhotos: ensureMinFourPhotos(raw.freePhotos, img),
+    totalPhotoCount: Math.max(4, Number(raw.totalPhotoCount) || 0),
     premiumMedia: raw.premiumMedia || [],
     whatsappUrl: `https://wa.me/919486140936?text=${encodeURIComponent('Hi Find a Plot, I am inquiring about ' + (raw.title || pId))}`
   };
@@ -1128,9 +1169,10 @@ export class PropertyService {
             const resolvedImg = (p.imageUrl && typeof p.imageUrl === 'string' && (p.imageUrl.startsWith('http') || p.imageUrl.startsWith('/')))
               ? sanitizeMediaUrl(p.imageUrl, fallbackMain)
               : fallbackMain;
-            const resolvedPhotos = (Array.isArray(p.freePhotos) && p.freePhotos.length > 0 && (p.freePhotos[0]?.startsWith('http') || p.freePhotos[0]?.startsWith('/')))
-              ? p.freePhotos.map((u: string) => sanitizeMediaUrl(u, fallbackMain))
-              : [resolvedImg, mockImages[(globalIdx + 1) % mockImages.length], mockImages[(globalIdx + 2) % mockImages.length]];
+            const resolvedPhotos = p.isViewRestricted
+              ? [resolvedImg]
+              : ensureMinFourPhotos(p.freePhotos, resolvedImg, mockImages, globalIdx);
+            const resolvedTotalPhotos = Math.max(4, Number(p.totalPhotoCount) || 0, resolvedPhotos.length);
 
             const resolvedLat = (typeof p.latitude === 'number' && !isNaN(p.latitude)) ? p.latitude : gpsRes.coordinates?.latitude;
             const resolvedLng = (typeof p.longitude === 'number' && !isNaN(p.longitude)) ? p.longitude : gpsRes.coordinates?.longitude;
@@ -1158,6 +1200,7 @@ export class PropertyService {
               isShortlisted: this.isShortlisted(p.id),
               imageUrl: resolvedImg,
               freePhotos: resolvedPhotos,
+              totalPhotoCount: resolvedTotalPhotos,
               isGpsValid: isGpsValid,
               gpsErrorReason: isGpsValid ? undefined : gpsRes.reason,
               gpsFormatted: gpsRes.formattedText,
@@ -1224,9 +1267,10 @@ export class PropertyService {
             const resolvedImg = (p.imageUrl && typeof p.imageUrl === 'string' && p.imageUrl.startsWith('http'))
               ? p.imageUrl
               : fallbackMain;
-            const resolvedPhotos = (Array.isArray(p.freePhotos) && p.freePhotos.length > 0 && p.freePhotos[0]?.startsWith('http'))
-              ? p.freePhotos
-              : [resolvedImg, mockImages[(idx + 1) % mockImages.length], mockImages[(idx + 2) % mockImages.length]];
+            const resolvedPhotos = p.isViewRestricted
+              ? [resolvedImg]
+              : ensureMinFourPhotos(p.freePhotos, resolvedImg, mockImages, idx);
+            const resolvedTotalPhotos = Math.max(4, Number(p.totalPhotoCount) || 0, resolvedPhotos.length);
 
             const resolvedLat = (typeof p.latitude === 'number' && !isNaN(p.latitude)) ? p.latitude : gpsRes.coordinates?.latitude;
             const resolvedLng = (typeof p.longitude === 'number' && !isNaN(p.longitude)) ? p.longitude : gpsRes.coordinates?.longitude;
@@ -1254,6 +1298,7 @@ export class PropertyService {
               isShortlisted: this.isShortlisted(p.id),
               imageUrl: resolvedImg,
               freePhotos: resolvedPhotos,
+              totalPhotoCount: resolvedTotalPhotos,
               isGpsValid: isGpsValid,
               gpsErrorReason: isGpsValid ? undefined : gpsRes.reason,
               gpsFormatted: gpsRes.formattedText,
@@ -1953,6 +1998,11 @@ export class PropertyService {
       tap(res => {
         if (res && res.success) {
           this._properties.set([]);
+          this.totalApiProperties.set(0);
+          this.suggestedProperties.set([]);
+          this.shortlistedProperties.set([]);
+          this.shortlistedPropertyIds.set(new Set());
+          this.activeModalProperty.set(null);
         }
       })
     );

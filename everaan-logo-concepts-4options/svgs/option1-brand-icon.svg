@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Option 1 Brand Icon: Clever E + Embroidery Thread Spool Monogram -->
+  <g fill="currentColor">
+    <!-- Top spool flange / upper arm of E -->
+    <path d="M 16 14 L 84 14 L 84 26 L 34 26 L 34 38 L 20 38 L 20 26 L 16 26 Z"/>
+    <!-- Vertical spool spine -->
+    <rect x="20" y="38" width="14" height="24"/>
+    <!-- Bottom spool flange / lower arm of E -->
+    <path d="M 20 62 L 34 62 L 34 74 L 84 74 L 84 86 L 16 86 L 16 74 L 20 74 Z"/>
+    <!-- Diagonal wrapped thread-band forming center bar of E -->
+    <polygon points="38,44 80,35 80,49 38,58"/>
+  </g>
+</svg>

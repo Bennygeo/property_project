@@ -14,10 +14,10 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       <!-- Section Header -->
       <div class="section-header-row">
         <div class="header-left">
-          <h2 class="section-title">Featured Verified Properties</h2>
+          <h2 class="section-title">Featured Properties</h2>
           <div class="header-spectrum-rule" aria-hidden="true"></div>
           <p class="section-subtitle">
-            Audited legal titles, genuine owner contacts, and verified site dimensions in {{ locationService.selectedDistrict() }}.
+            Audited legal titles, genuine owner contacts, and verified site dimensions {{ locationService.selectedDistrict() ? ('in ' + locationService.selectedDistrict()) : 'across All Districts & Regions' }}.
           </p>
         </div>
         <div class="header-right">
@@ -94,11 +94,11 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
         <div class="search-insist-banner">
           <div class="insist-left">
             <div class="insist-badge">
-              <span>Top 8 Highlights in {{ locationService.selectedDistrict() }}</span>
+              <span>Top 8 Highlights {{ locationService.selectedDistrict() ? ('in ' + locationService.selectedDistrict()) : 'Across All Districts & Regions' }}</span>
             </div>
             <h3 class="insist-title">Looking for specific localities, budgets, or plot directions?</h3>
             <p class="insist-desc">
-              The Home page displays a curated sample of 8 featured properties in {{ locationService.selectedDistrict() }}. Head to our comprehensive Search Engine to filter by price/sq.ft, DTCP/RERA sanctions, direction, and live satellite coordinates.
+              The Home page displays a curated sample of 8 featured properties {{ locationService.selectedDistrict() ? ('in ' + locationService.selectedDistrict()) : 'across All Districts & Regions' }}. Head to our comprehensive Search Engine to filter by price/sq.ft, DTCP/RERA sanctions, direction, and live satellite coordinates.
             </p>
           </div>
           <div class="insist-right">
@@ -128,7 +128,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
           <div class="empty-icon-wrap">
             <span class="material-symbols-outlined empty-icon">domain_disabled</span>
           </div>
-          <h3 class="empty-title">No properties match your filter in {{ locationService.selectedDistrict() }}</h3>
+          <h3 class="empty-title">No properties match your filter {{ locationService.selectedDistrict() ? ('in ' + locationService.selectedDistrict()) : 'across All Districts & Regions' }}</h3>
           <p class="empty-desc">
             Try adjusting your asset class filter or explore all verified plots across Tamil Nadu.
           </p>

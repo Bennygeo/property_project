@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Option 3 Brand Element: Diagonal Thread-Slash & Corner Facet -->
+  <polygon fill="currentColor" points="16,16 84,16 84,54 54,84 16,84"/>
+  <polygon fill="var(--accent, #D62828)" points="60,84 84,60 84,84"/>
+</svg>

@@ -34,6 +34,874 @@
   </div>
   }
 
+  <!-- DESKTOP-ONLY CREATIVE SPLIT HERO + VERTICAL STORY GALLERY (1024px+) -->
+  <section class="desktop-story-hero" [class.is-guest-blurred]="isBlockedForGuest()">
+    <div class="dsh-ambient-bg" aria-hidden="true">
+      <img [src]="displayedPhotoUrl()" alt="" class="dsh-ambient-img">
+      <div class="dsh-ambient-overlay"></div>
+      <div class="dsh-grid-pattern"></div>
+    </div>
+
+    <div class="max-w-content dsh-container">
+      <!-- LEFT EDITORIAL COLUMN -->
+      <div class="dsh-left-col">
+        <div class="dsh-top-meta">
+          <button type="button" class="dsh-back-pill" (click)="goBack()" title="Go back">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Back</span>
+          </button>
+          <span class="dsh-type-pill">{{ prop.propertyType }}</span>
+          <span class="dsh-maint-pill">
+            {{ prop.masterDetails?.developerMaintenanceYears ? (prop.masterDetails?.developerMaintenanceYears +
+            (prop.masterDetails?.developerMaintenanceYears === 1 ? ' Year Free Maintenance' : ' Years Free
+            Maintenance')) : 'Free Maintenance Included' }}
+          </span>
+        </div>
+
+        <h1 class="dsh-title">{{ prop.projectName || prop.project_name || prop.masterDetails?.projectName || prop.title
+          }}</h1>
+
+        <div class="creative-spectrum-bar dsh-spectrum" title="Cadastral &amp; Statutory Diligence Spectrum">
+          <div class="csb-track">
+            <span class="csb-seg csb-red"></span>
+            <span class="csb-seg csb-yellow"></span>
+            <span class="csb-seg csb-green"></span>
+            <span class="csb-seg csb-cyan"></span>
+            <span class="csb-seg csb-silver"></span>
+            <span class="csb-seg csb-slate"></span>
+          </div>
+        </div>
+
+        @if (getDeveloperDisplayName(prop); as devName) {
+        @if ((prop.developerProjectsCount || 0) > 1) {
+        <a [routerLink]="['/builder', devName]" class="dsh-dev-pill" title="Explore developer portfolio">
+          <span class="material-symbols-outlined">corporate_fare</span>
+          <span class="dsh-dev-by">By</span>
+          <strong>{{ devName }}</strong>
+          <span class="dsh-dev-arrow">
+            <span>Developer Portfolio</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </span>
+        </a>
+        } @else {
+        <div class="dsh-dev-pill is-static">
+          <span class="material-symbols-outlined">corporate_fare</span>
+          <span class="dsh-dev-by">By</span>
+          <strong>{{ devName }}</strong>
+        </div>
+        }
+        }
+
+        <div class="dsh-loc-line">
+          <span class="dsh-loc-chip">
+            <span class="material-symbols-outlined">location_on</span>
+            <span>{{ prop.locality }}, {{ prop.city }}</span>
+          </span>
+          <span class="dsh-dot">•</span>
+          <span>{{ prop.facingOrView }}</span>
+          <span class="dsh-dot">•</span>
+          <span>RERA Registered</span>
+        </div>
+
+        <!-- ARCHITECTURAL GLASS BENTO CARD -->
+        <div class="dsh-bento-card">
+          <div class="dsh-bento-price-row">
+            <div class="dsh-price-group">
+              <span class="dsh-price-main">{{ formatPriceIndian(prop.price) }}</span>
+              <span class="dsh-price-rate">{{ prop.pricePerSqFt }}</span>
+            </div>
+            <span class="dsh-status-chip">
+              <span class="material-symbols-outlined">layers</span>
+              <span>{{ prop.totalPlots && prop.totalPlots > 0 ? (prop.totalPlots + ' Plots') : (prop.projectStatus ||
+                'Ready to Register') }}</span>
+            </span>
+          </div>
+
+          <div class="dsh-bento-specs">
+            <div class="dsh-spec-cell">
+              <span class="dsh-spec-label">Approval</span>
+              <strong class="dsh-spec-val">{{ cleanInfraText(prop.approvalAuthority, 'RERA Registered') }}</strong>
+            </div>
+            <div class="dsh-spec-cell">
+              <span class="dsh-spec-label">Plot Sizes</span>
+              <strong class="dsh-spec-val">{{ prop.sqft }}</strong>
+            </div>
+            <div class="dsh-spec-cell">
+              <span class="dsh-spec-label">Road Width</span>
+              <strong class="dsh-spec-val">{{ cleanInfraText(prop.roadWidth || prop.masterDetails?.roadWidth, '40 Ft
+                Blacktop') }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRIMARY & UTILITY ACTION DECK -->
+        <div class="dsh-actions-row">
+          @if (isViewRestricted()) {
+          <a routerLink="/subscriptions" class="dsh-cta-primary">
+            <span class="material-symbols-outlined">workspace_premium</span>
+            <span>Upgrade Plan</span>
+          </a>
+          } @else {
+          <button type="button" class="dsh-cta-primary" (click)="openSiteVisitModal()">
+            <span class="material-symbols-outlined">event_available</span>
+            <span>Schedule Site Visit</span>
+          </button>
+          }
+
+          <button type="button" class="dsh-cta-glass" [class.is-active]="propertyService.isShortlisted(prop.id)"
+            (click)="propertyService.toggleShortlist(prop.id)" title="Shortlist property">
+            <span class="material-symbols-outlined">{{ propertyService.isShortlisted(prop.id) ? 'favorite' :
+              'favorite_border' }}</span>
+            <span>{{ propertyService.isShortlisted(prop.id) ? 'Shortlisted' : 'Shortlist' }}</span>
+          </button>
+
+          <button type="button" class="dsh-cta-glass" [class.is-active]="compareService.isInCompare(prop.id)"
+            (click)="compareService.toggleCompare(prop)" title="Compare property">
+            <span class="material-symbols-outlined">compare_arrows</span>
+            <span>{{ compareService.isInCompare(prop.id) ? 'In Compare' : 'Compare' }}</span>
+          </button>
+
+          <button type="button" class="dsh-cta-icon" (click)="shareProperty()" aria-label="Share property"
+            title="Share">
+            <span class="material-symbols-outlined">share</span>
+          </button>
+        </div>
+
+        <!-- INLINE MEDIA MODE PILL SWITCHER -->
+        <div class="dsh-media-switcher">
+          <button type="button" class="dsh-mode-btn" [class.active]="activeMediaTab() === 'photos'"
+            (click)="setMediaTab('photos')">
+            <span class="material-symbols-outlined">photo_library</span>
+            <span>Story Gallery ({{ totalPhotoCount() }})</span>
+          </button>
+          @if (mobileYoutubeEmbedUrl()) {
+          <button type="button" class="dsh-mode-btn" [class.active]="activeMediaTab() === 'walkthrough'"
+            (click)="setMediaTab('walkthrough')">
+            <span class="material-symbols-outlined">smart_display</span>
+            <span>Video Tour</span>
+          </button>
+          }
+          @if (getDroneVideo()) {
+          <button type="button" class="dsh-mode-btn" [class.active]="activeMediaTab() === 'drone'"
+            (click)="setMediaTab('drone')">
+            <span class="material-symbols-outlined">{{ prop.isMediaUnlocked ? 'flight' : 'lock' }}</span>
+            <span>Drone View</span>
+            @if (!prop.isMediaUnlocked) {
+            <span class="dsh-pts">{{ prop.mediaPoints }} Pts</span>
+            }
+          </button>
+          }
+        </div>
+      </div>
+
+      <!-- RIGHT VERTICAL INSTAGRAM-STORY GALLERY SHOWCASE -->
+      <div class="dsh-right-col">
+        @if (activeMediaTab() === 'photos') {
+        <div class="dsh-stage-wrap" (mouseenter)="isStoryHovered.set(true)" (mouseleave)="isStoryHovered.set(false)">
+          @if (!isPhotoUpgradePromptOpen() && (isViewRestricted() ? totalPhotoCount() > 1 : prop.freePhotos.length > 1))
+          {
+          <button type="button" class="dsh-nav-arrow dsh-nav-prev" (click)="prevPhoto()" aria-label="Previous photo">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          }
+
+          <div class="dsh-deck-area">
+            <!-- 3D Peek Card of Next Slide -->
+            @if (!isViewRestricted() && prop.freePhotos.length > 1) {
+            <div class="dsh-peek-card" aria-hidden="true">
+              <img [src]="nextPhotoUrl()" alt="" (error)="onImgError($event)">
+            </div>
+            }
+
+            <!-- Main Vertical Story Card with Instagram Status Slider Transition -->
+            <div class="dsh-story-card" (mouseleave)="onStoryMouseUp()">
+              <div class="story-slider-viewport">
+                <div class="story-slider-track" [style.transform]="'translateX(' + (-currentPhotoIdx() * 100) + '%)'">
+                  @if (isViewRestricted()) {
+                  <div class="story-slide-item">
+                    <img [src]="displayedPhotoUrl()" [alt]="prop.title"
+                      [class.photo-upgrade-blurred]="isPhotoUpgradePromptOpen()" (error)="onImgError($event)"
+                      class="story-slide-img" (click)="openFullscreen()" title="Click to view fullscreen">
+                  </div>
+                  } @else {
+                  @for (photo of (prop.freePhotos.length ? prop.freePhotos : [displayedPhotoUrl()]); track $index) {
+                  <div class="story-slide-item">
+                    <img [src]="photo" [alt]="prop.title + ' Photo ' + ($index + 1)" (error)="onImgError($event)"
+                      class="story-slide-img" (click)="openFullscreen()" title="Click to view fullscreen"
+                      loading="lazy">
+                  </div>
+                  }
+                  }
+                </div>
+              </div>
+
+              <!-- Instagram Story Left/Right Tap Navigation Zones -->
+              @if (!isPhotoUpgradePromptOpen()) {
+              <div class="story-tap-zone tap-left" (click)="onStoryCardTap($event, 'prev')"
+                (mousedown)="onStoryMouseDown()" (mouseup)="onStoryMouseUp()" aria-label="Previous story photo"></div>
+              <div class="story-tap-zone tap-right" (click)="onStoryCardTap($event, 'next')"
+                (mousedown)="onStoryMouseDown()" (mouseup)="onStoryMouseUp()" aria-label="Next story photo"></div>
+              }
+
+              @if (!isPhotoUpgradePromptOpen()) {
+              <div class="story-top-scrim" aria-hidden="true"></div>
+              <div class="story-bottom-scrim" aria-hidden="true"></div>
+
+              <!-- Segmented Instagram Status Progress Bar -->
+              <div class="story-progress-bar" role="tablist" aria-label="Property photo stories">
+                @for (segIdx of storySegmentIndices(); track segIdx) {
+                <button type="button" class="story-seg-track" [class.is-locked]="isViewRestricted() && segIdx > 0"
+                  (click)="onStorySegmentClick(segIdx, $event)" [attr.aria-label]="'View photo ' + (segIdx + 1)">
+                  <span class="story-seg-rail">
+                    @if (isViewRestricted()) {
+                    <span class="story-seg-fill" [class.is-completed]="segIdx === 0"></span>
+                    } @else if (segIdx < currentPhotoIdx()) { <span class="story-seg-fill is-completed"></span>
+                  } @else if (segIdx === currentPhotoIdx()) {
+                  <span class="story-seg-fill is-active" [class.is-paused]="isStoryEffectivelyPaused()"
+                    (animationend)="onStorySegmentEnd(segIdx)"></span>
+                  } @else {
+                  <span class="story-seg-fill"></span>
+                  }
+                  </span>
+                </button>
+                }
+              </div>
+
+              <!-- Top Story Header (Counter + Pause + Fullscreen) -->
+              <div class="dsh-story-header">
+                <span class="dsh-story-counter">{{ isViewRestricted() ? 1 : (currentPhotoIdx() + 1) }} / {{
+                  totalPhotoCount() }}</span>
+                <div class="dsh-story-header-btns">
+                  @if (!isViewRestricted() && storySegmentIndices().length > 1) {
+                  <button type="button" class="story-ctrl-btn" (click)="toggleStoryPause($event)"
+                    [attr.aria-label]="isStoryPaused() ? 'Play gallery' : 'Pause gallery'"
+                    [title]="isStoryPaused() ? 'Play' : 'Pause'">
+                    <span class="material-symbols-outlined">{{ isStoryPaused() ? 'play_arrow' : 'pause' }}</span>
+                  </button>
+                  }
+                  <button type="button" class="story-ctrl-btn" (click)="$event.stopPropagation(); openFullscreen()"
+                    aria-label="Fullscreen gallery" title="View fullscreen">
+                    <span class="material-symbols-outlined">open_in_full</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bottom Frosted Highlight Caption Dock -->
+              <div class="dsh-story-footer">
+                <div class="dsh-story-caption">
+                  <strong>{{ currentStoryCaption().headline }}</strong>
+                  <span>{{ currentStoryCaption().subline }}</span>
+                </div>
+                <button type="button" class="dsh-view-all-btn" (click)="$event.stopPropagation(); openFullscreen()">
+                  <span class="material-symbols-outlined">photo_library</span>
+                  <span>All</span>
+                </button>
+              </div>
+              }
+
+              <!-- Restricted Photo Upgrade Overlay -->
+              @if (isViewRestricted() && isPhotoUpgradePromptOpen()) {
+              <div class="hanu-photo-upgrade-overlay">
+                <span class="material-symbols-outlined photo-upgrade-lock-icon">lock</span>
+                <h3>Upgrade to View Additional Photos</h3>
+                <p>Only 1 preview photo is available now — upgrade your plan to view all {{ totalPhotoCount() }} photos.
+                </p>
+                <div class="photo-upgrade-actions">
+                  <a routerLink="/subscriptions" class="btn-photo-upgrade-cta">Upgrade Plan</a>
+                  <button type="button" class="btn-photo-back-preview" (click)="closePhotoUpgradePrompt()">Back to Photo
+                    1</button>
+                </div>
+              </div>
+              }
+            </div>
+          </div>
+
+          @if (!isPhotoUpgradePromptOpen() && (isViewRestricted() ? totalPhotoCount() > 1 : prop.freePhotos.length > 1))
+          {
+          <button type="button" class="dsh-nav-arrow dsh-nav-next" (click)="nextPhoto()" aria-label="Next photo">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+          }
+        </div>
+        } @else if (activeMediaTab() === 'walkthrough') {
+        <div class="dsh-video-card">
+          @if (mobileYoutubeEmbedUrl(); as ytUrl) {
+          @if (!isMobileVideoPlaying()) {
+          <div class="med-video-poster" (click)="startMobileVideo()" role="button" tabindex="0"
+            (keydown.enter)="startMobileVideo()" aria-label="Play site video tour">
+            <img [src]="mobileYoutubePosterUrl()" [alt]="prop.title + ' Video Tour'"
+              (error)="$any($event.target).src = displayedPhotoUrl()" loading="lazy">
+            <div class="med-video-scrim" aria-hidden="true"></div>
+            <span class="med-video-pill">
+              <span class="med-video-dot" aria-hidden="true"></span>
+              <span>SITE TOUR</span>
+            </span>
+            <button type="button" class="med-play-btn" aria-label="Play video">
+              <span class="material-symbols-outlined">play_arrow</span>
+            </button>
+            <span class="med-video-badge">
+              <span class="material-symbols-outlined">smart_display</span>
+              <span>Watch Tour</span>
+            </span>
+          </div>
+          } @else {
+          <iframe class="med-yt-iframe" [src]="ytUrl" [title]="prop.title + ' Video Tour'" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+          }
+          } @else if (prop.isMediaUnlocked && getWalkthroughVideo(); as video) {
+          <app-secure-video-player [videoUrl]="video.url" [posterUrl]="video.thumbnailUrl" [title]="video.title"
+            [propertyRef]="'REF #' + prop.id" [cloudflareStreamId]="video.cloudflareStreamId || ''">
+          </app-secure-video-player>
+          } @else {
+          <div class="hanu-locked-media">
+            <img [src]="prop.imageUrl" alt="Locked video preview" class="hanu-locked-bg">
+            <div class="hanu-lock-overlay">
+              <span class="material-symbols-outlined lock-icon-big">lock</span>
+              <h3>4K Ultra-HD Walkthrough</h3>
+              <p>Unlock high-definition virtual tour of layout roads and surroundings.</p>
+              <div class="lock-btn-group">
+                <button type="button" class="btn-unlock-pts" (click)="unlockMedia()">
+                  <span class="material-symbols-outlined">smart_display</span>
+                  <span>Unlock 4K Tour ({{ prop.mediaPoints }} Points)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+        } @else if (activeMediaTab() === 'drone') {
+        <div class="dsh-video-card">
+          @if (prop.isMediaUnlocked && getDroneVideo(); as drone) {
+          <app-secure-video-player [videoUrl]="drone.url" [posterUrl]="drone.thumbnailUrl" [title]="drone.title"
+            [propertyRef]="'REF #' + prop.id" [cloudflareStreamId]="drone.cloudflareStreamId || ''">
+          </app-secure-video-player>
+          } @else {
+          <div class="hanu-locked-media">
+            <img [src]="prop.imageUrl" alt="Locked drone preview" class="hanu-locked-bg">
+            <div class="hanu-lock-overlay">
+              <span class="material-symbols-outlined lock-icon-big">flight</span>
+              <h3>360° Drone Aerial Survey</h3>
+              <p>High-altitude scan showing boundaries, approach roads, and surroundings.</p>
+              <div class="lock-btn-group">
+                <button type="button" class="btn-unlock-pts" (click)="unlockMedia()">
+                  <span class="material-symbols-outlined">flight_takeoff</span>
+                  <span>Unlock Drone Survey ({{ prop.mediaPoints }} Points)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE-ONLY QUIET-LUXURY EDITORIAL DOSSIER (<= 1023px) -->
+  <article class="mobile-editorial-dossier" [class.is-guest-blurred]="isBlockedForGuest()">
+    <!-- 1. INSTAGRAM STATUS HERO GALLERY (NO CIRCLE THEME) -->
+    <section class="med-hero-stage">
+      <div class="med-story-card" (touchstart)="onPhotoTouchStart($event)" (touchend)="onPhotoTouchEnd($event)"
+        (touchcancel)="isStoryHoldPaused.set(false)" (mouseleave)="onStoryMouseUp()">
+        <div class="story-slider-viewport">
+          <div class="story-slider-track" [style.transform]="'translateX(' + (-currentPhotoIdx() * 100) + '%)'">
+            @if (isViewRestricted()) {
+            <div class="story-slide-item">
+              <img [src]="displayedPhotoUrl()" [alt]="prop.title"
+                [class.photo-upgrade-blurred]="isPhotoUpgradePromptOpen()" (error)="onImgError($event)"
+                class="story-slide-img" (click)="openFullscreen()" loading="lazy" decoding="async">
+            </div>
+            } @else {
+            @for (photo of (prop.freePhotos.length ? prop.freePhotos : [displayedPhotoUrl()]); track $index) {
+            <div class="story-slide-item">
+              <img [src]="photo" [alt]="prop.title + ' Photo ' + ($index + 1)" (error)="onImgError($event)"
+                class="story-slide-img" (click)="openFullscreen()" loading="lazy" decoding="async">
+            </div>
+            }
+            }
+          </div>
+        </div>
+
+        <!-- Instagram Story Left/Right Tap Navigation Zones -->
+        @if (!isPhotoUpgradePromptOpen()) {
+        <div class="story-tap-zone tap-left" (click)="onStoryCardTap($event, 'prev')" aria-label="Previous story photo">
+        </div>
+        <div class="story-tap-zone tap-right" (click)="onStoryCardTap($event, 'next')" aria-label="Next story photo">
+        </div>
+        }
+
+        @if (!isPhotoUpgradePromptOpen()) {
+        <div class="story-top-scrim" aria-hidden="true"></div>
+        <div class="story-bottom-scrim" aria-hidden="true"></div>
+
+        <!-- Instagram Status Segmented Progress Bar -->
+        <div class="story-progress-bar" role="tablist" aria-label="Property photo stories">
+          @for (segIdx of storySegmentIndices(); track segIdx) {
+          <button type="button" class="story-seg-track" [class.is-locked]="isViewRestricted() && segIdx > 0"
+            (click)="onStorySegmentClick(segIdx, $event)" [attr.aria-label]="'View photo ' + (segIdx + 1)">
+            <span class="story-seg-rail">
+              @if (isViewRestricted()) {
+              <span class="story-seg-fill" [class.is-completed]="segIdx === 0"></span>
+              } @else if (segIdx < currentPhotoIdx()) { <span class="story-seg-fill is-completed"></span>
+            } @else if (segIdx === currentPhotoIdx()) {
+            <span class="story-seg-fill is-active" [class.is-paused]="isStoryEffectivelyPaused()"
+              (animationend)="onStorySegmentEnd(segIdx)"></span>
+            } @else {
+            <span class="story-seg-fill"></span>
+            }
+            </span>
+          </button>
+          }
+        </div>
+
+        <!-- Top Story Bar Controls -->
+        <div class="med-story-top-bar">
+          <button type="button" class="med-story-back" (click)="goBack()" aria-label="Back">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+
+          <div class="med-story-actions">
+            @if (!isViewRestricted() && storySegmentIndices().length > 1) {
+            <button type="button" class="story-ctrl-btn" (click)="toggleStoryPause($event)"
+              [attr.aria-label]="isStoryPaused() ? 'Play gallery' : 'Pause gallery'">
+              <span class="material-symbols-outlined">{{ isStoryPaused() ? 'play_arrow' : 'pause' }}</span>
+            </button>
+            }
+            <button type="button" class="story-ctrl-btn" [class.is-liked]="propertyService.isShortlisted(prop.id)"
+              (click)="$event.stopPropagation(); propertyService.toggleShortlist(prop.id)" aria-label="Shortlist">
+              <span class="material-symbols-outlined">{{ propertyService.isShortlisted(prop.id) ? 'favorite' :
+                'favorite_border' }}</span>
+            </button>
+            <button type="button" class="story-ctrl-btn" (click)="$event.stopPropagation(); shareProperty()"
+              aria-label="Share">
+              <span class="material-symbols-outlined">share</span>
+            </button>
+            <button type="button" class="story-ctrl-btn" (click)="$event.stopPropagation(); openFullscreen()"
+              aria-label="Fullscreen">
+              <span class="material-symbols-outlined">open_in_full</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Frosted Counter + Slide Highlight -->
+        <div class="med-story-bottom-bar">
+          <div class="med-story-caption">
+            <strong>{{ currentStoryCaption().headline }}</strong>
+            <span>{{ currentStoryCaption().subline }}</span>
+          </div>
+          <span class="med-story-counter">{{ (isViewRestricted() ? 1 : currentPhotoIdx() + 1) | number:'2.0-0' }} / {{
+            totalPhotoCount() | number:'2.0-0' }}</span>
+        </div>
+        }
+
+        @if (isViewRestricted() && isPhotoUpgradePromptOpen()) {
+        <div class="hanu-photo-upgrade-overlay">
+          <span class="material-symbols-outlined photo-upgrade-lock-icon">lock</span>
+          <h3>Upgrade to View Additional Photos</h3>
+          <p>Only 1 preview photo is available now — upgrade your plan to view all {{ totalPhotoCount() }} photos.</p>
+          <div class="photo-upgrade-actions">
+            <a routerLink="/subscriptions" class="btn-photo-upgrade-cta">Upgrade Plan</a>
+            <button type="button" class="btn-photo-back-preview" (click)="closePhotoUpgradePrompt()">Back to Photo
+              1</button>
+          </div>
+        </div>
+        }
+      </div>
+
+      <!-- 2. SITE IMAGES ROUNDED-SQUARE PILL CAROUSEL -->
+      <div class="med-thumb-pill">
+        <button type="button" class="med-pill-arrow" (click)="prevPhoto()" aria-label="Previous photo">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+
+        <div class="med-thumb-list">
+          @if (!isViewRestricted()) {
+          @for (photo of prop.freePhotos; track $index) {
+          <button type="button" class="med-thumb-item" [class.active]="$index === currentPhotoIdx()"
+            (click)="selectPhoto($index)">
+            <img [src]="photo" [alt]="'Site image ' + ($index + 1)" (error)="onImgError($event)" loading="lazy">
+          </button>
+          }
+          } @else {
+          <button type="button" class="med-thumb-item" [class.active]="!isPhotoUpgradePromptOpen()"
+            (click)="selectPhoto(0)">
+            <img [src]="displayedPhotoUrl()" alt="Preview image" (error)="onImgError($event)" loading="lazy">
+          </button>
+          @for (slotIdx of lockedPhotoSlots(); track slotIdx) {
+          <button type="button" class="med-thumb-item is-locked" (click)="openPhotoUpgradePrompt()">
+            <img [src]="displayedPhotoUrl()" alt="Locked image" (error)="onImgError($event)" loading="lazy">
+            <span class="med-thumb-lock"><span class="material-symbols-outlined">lock</span></span>
+          </button>
+          }
+          }
+        </div>
+
+        <button type="button" class="med-pill-arrow" (click)="nextPhoto()" aria-label="Next photo">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. STATIC KEY METRICS BAR -->
+    <section class="med-metrics-bar">
+      <div class="med-metric-col">
+        <strong class="med-metric-val">{{ mobilePriceShort() }}</strong>
+        <span class="med-metric-lbl">STARTING PRICE</span>
+      </div>
+      <div class="med-metric-col">
+        <strong class="med-metric-val">{{ mobileRateShort() }}</strong>
+        <span class="med-metric-lbl">PER SQ.FT</span>
+      </div>
+      <div class="med-metric-col">
+        <strong class="med-metric-val">{{ mobilePlotRangeShort() }}</strong>
+        <span class="med-metric-lbl">SQ.FT RANGE</span>
+      </div>
+    </section>
+
+    <!-- 4. WHAT IT IS — EDITORIAL LEDGER -->
+    <section class="med-section">
+      <div class="med-split-ledger">
+        <div class="med-split-left">
+          <span class="med-eyebrow">WHAT IT IS</span>
+          <h1 class="med-heading">{{ prop.projectName || prop.project_name || prop.masterDetails?.projectName ||
+            prop.title }}</h1>
+
+          <p class="med-summary-copy">
+            {{ mobileSiteSummary() }}
+          </p>
+        </div>
+
+        <div class="med-split-right">
+          <div class="med-ledger">
+            <div class="med-ledger-row">
+              <span class="med-ledger-key">District</span>
+              <span class="med-ledger-val">{{ prop.district || prop.city }}</span>
+            </div>
+            <div class="med-ledger-row">
+              <span class="med-ledger-key">Locality</span>
+              <span class="med-ledger-val">{{ prop.locality }}, {{ prop.city }}</span>
+            </div>
+            @if (getDeveloperDisplayName(prop); as devName) {
+            <div class="med-ledger-row">
+              <span class="med-ledger-key">Developer</span>
+              @if ((prop.developerProjectsCount || 0) > 1) {
+              <a [routerLink]="['/builder', devName]" class="med-ledger-link">{{ devName }}</a>
+              } @else {
+              <span class="med-ledger-val">{{ devName }}</span>
+              }
+            </div>
+            }
+            <div class="med-ledger-row">
+              <span class="med-ledger-key">RERA</span>
+              <span class="med-rera-pill">RERA Registered</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TOUR — YOUTUBE VIDEO -->
+    @if (mobileYoutubeEmbedUrl(); as ytUrl) {
+    <section class="med-section">
+      <div class="med-split-tour">
+        <div class="med-split-left">
+          <span class="med-eyebrow">TOUR</span>
+          <h2 class="med-heading">Experience the Plot Before the Viewing</h2>
+        </div>
+
+        <div class="med-split-right">
+          <div class="med-video-card">
+            @if (!isMobileVideoPlaying()) {
+            <div class="med-video-poster" (click)="startMobileVideo()" role="button" tabindex="0"
+              (keydown.enter)="startMobileVideo()" aria-label="Play site video tour">
+              <img [src]="mobileYoutubePosterUrl()" [alt]="prop.title + ' Video Tour'"
+                (error)="$any($event.target).src = displayedPhotoUrl()" loading="lazy">
+              <div class="med-video-scrim" aria-hidden="true"></div>
+              <span class="med-video-pill">
+                <span class="med-video-dot" aria-hidden="true"></span>
+                <span>SITE TOUR</span>
+              </span>
+              <button type="button" class="med-play-btn" aria-label="Play video">
+                <span class="material-symbols-outlined">play_arrow</span>
+              </button>
+              <span class="med-video-badge">
+                <span class="material-symbols-outlined">smart_display</span>
+                <span>Watch Tour</span>
+              </span>
+            </div>
+            } @else {
+            <iframe class="med-yt-iframe" [src]="ytUrl" [title]="prop.title + ' Video Tour'" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+    }
+
+    <!-- 6. AMENITIES | FACILITIES | FEATURES -->
+    <section class="med-section">
+      <div class="med-tabs-row" role="tablist">
+        <button type="button" class="med-tab-btn" [class.active]="mobileFeatureTab() === 'amenities'"
+          (click)="mobileFeatureTab.set('amenities')">Amenities</button>
+        <span class="med-tab-sep">|</span>
+        <button type="button" class="med-tab-btn" [class.active]="mobileFeatureTab() === 'facilities'"
+          (click)="mobileFeatureTab.set('facilities')">Facilities</button>
+        <span class="med-tab-sep">|</span>
+        <button type="button" class="med-tab-btn" [class.active]="mobileFeatureTab() === 'features'"
+          (click)="mobileFeatureTab.set('features')">Features</button>
+      </div>
+
+      <div class="med-features-grid">
+        @for (item of mobileFeatureItems(); track item.label) {
+        <div class="med-feature-cell" [title]="item.label">
+          <svg class="med-flat-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            @switch (item.icon) {
+            @case ('road') {
+            <path d="M12 6L4 42H44L36 6H12Z" fill="#86EFAC" />
+            <path d="M16 6L8 42H40L32 6H16Z" fill="#334155" />
+            <rect x="22.5" y="9" width="3" height="6" rx="1.5" fill="#FFFFFF" />
+            <rect x="22.5" y="20" width="3" height="7" rx="1.5" fill="#FFFFFF" />
+            <rect x="22.5" y="32" width="3" height="7" rx="1.5" fill="#FFFFFF" />
+            }
+            @case ('eb') {
+            <rect x="15" y="6" width="18" height="7" rx="2" fill="#5E8F72" />
+            <rect x="10" y="12" width="28" height="28" rx="5" fill="#0F3B4A" />
+            <rect x="14" y="16" width="20" height="20" rx="3" fill="#165265" />
+            <path d="M26 17L19 27H24.5L22 35L29 25H23.5L26 17Z" fill="#FBBF24" />
+            <circle cx="33" cy="18" r="2" fill="#86EFAC" />
+            }
+            @case ('trees') {
+            <ellipse cx="24" cy="40" rx="18" ry="4" fill="#BBF7D0" />
+            <rect x="14" y="26" width="3.5" height="13" rx="1.5" fill="#92400E" />
+            <rect x="30.5" y="28" width="3" height="11" rx="1.5" fill="#92400E" />
+            <circle cx="15.75" cy="19" r="9.5" fill="#2E7D5B" />
+            <circle cx="19" cy="16" r="5" fill="#5E8F72" opacity="0.5" />
+            <circle cx="32" cy="21.5" r="8" fill="#5E8F72" />
+            <circle cx="34" cy="19" r="4" fill="#86EFAC" opacity="0.45" />
+            }
+            @case ('shield') {
+            <path d="M24 5L9 11.5V22.5C9 32.2 15.4 40.9 24 43.5C32.6 40.9 39 32.2 39 22.5V11.5L24 5Z" fill="#0F3B4A" />
+            <path d="M24 5V43.5C32.6 40.9 39 32.2 39 22.5V11.5L24 5Z" fill="#165265" />
+            <path d="M17.5 24.5L22 29L31.5 19.5" stroke="#86EFAC" stroke-width="3.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+            }
+            @case ('water') {
+            <path d="M24 6C24 6 11 20.5 11 29.5C11 36.7 16.8 42.5 24 42.5C31.2 42.5 37 36.7 37 29.5C37 20.5 24 6 24 6Z"
+              fill="#0EA5E9" />
+            <path d="M17.5 29.5C17.5 33.4 20.4 36.5 24 36.5" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round" />
+            }
+            @case ('drainage') {
+            <rect x="6" y="11" width="36" height="26" rx="4" fill="#CBD5E1" />
+            <rect x="9" y="15" width="30" height="18" rx="2" fill="#475569" />
+            <path d="M9 24C13 21.5 17 26.5 21 24C25 21.5 29 26.5 33 24C35.5 22.5 37.5 23 39 24V33H9V24Z"
+              fill="#38BDF8" />
+            <rect x="15" y="15" width="2.5" height="8" rx="1" fill="#94A3B8" />
+            <rect x="23" y="15" width="2.5" height="8" rx="1" fill="#94A3B8" />
+            <rect x="31" y="15" width="2.5" height="8" rx="1" fill="#94A3B8" />
+            }
+            @case ('light') {
+            <rect x="22.5" y="4" width="3" height="4" rx="1.5" fill="#F59E0B" />
+            <rect x="10.5" y="9.5" width="3" height="4.5" rx="1.5" transform="rotate(-45 10.5 9.5)" fill="#F59E0B" />
+            <rect x="35" y="11.5" width="3" height="4.5" rx="1.5" transform="rotate(45 35 11.5)" fill="#F59E0B" />
+            <path
+              d="M24 11C17.9 11 13 15.9 13 22C13 26.1 15.2 29.6 18.5 31.5V34.5H29.5V31.5C32.8 29.6 35 26.1 35 22C35 15.9 30.1 11 24 11Z"
+              fill="#FBBF24" />
+            <circle cx="24" cy="21" r="5" fill="#FEF3C7" />
+            <rect x="18" y="34" width="12" height="4.5" rx="2" fill="#334155" />
+            <rect x="20" y="39.5" width="8" height="3.5" rx="1.75" fill="#64748B" />
+            }
+            @case ('plots') {
+            <rect x="6" y="6" width="36" height="36" rx="5" fill="#F1F5F9" />
+            <rect x="9" y="9" width="13.5" height="13.5" rx="2.5" fill="#0F3B4A" />
+            <rect x="25.5" y="9" width="13.5" height="13.5" rx="2.5" fill="#5E8F72" />
+            <rect x="9" y="25.5" width="13.5" height="13.5" rx="2.5" fill="#5E8F72" />
+            <rect x="25.5" y="25.5" width="13.5" height="13.5" rx="2.5" fill="#86EFAC" />
+            }
+            @case ('patta') {
+            <path d="M11 6H29L37 14V42H11V6Z" fill="#E2E8F0" />
+            <path d="M29 6V14H37L29 6Z" fill="#94A3B8" />
+            <rect x="15" y="18" width="14" height="3" rx="1.5" fill="#0F3B4A" />
+            <rect x="15" y="24" width="18" height="2.5" rx="1.25" fill="#64748B" />
+            <rect x="15" y="29" width="12" height="2.5" rx="1.25" fill="#64748B" />
+            <circle cx="31" cy="34" r="5.5" fill="#F59E0B" />
+            <circle cx="31" cy="34" r="2.5" fill="#FEF3C7" />
+            }
+            @case ('approval') {
+            <path d="M18 28L14 43L21 39.5L24 43V28H18Z" fill="#5E8F72" />
+            <path d="M30 28L34 43L27 39.5L24 43V28H30Z" fill="#3B7A5E" />
+            <circle cx="24" cy="19" r="12" fill="#0F3B4A" />
+            <circle cx="24" cy="19" r="8" fill="#FBBF24" />
+            <path d="M20.5 19.5L23 22L28 16.5" stroke="#0F3B4A" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+            }
+            @case ('sro') {
+            <rect x="8" y="35" width="32" height="6" rx="2" fill="#CBD5E1" />
+            <rect x="11" y="29" width="26" height="6" rx="2" fill="#0F3B4A" />
+            <path d="M20 18H28L26.5 29H21.5L20 18Z" fill="#165265" />
+            <circle cx="24" cy="13" r="6" fill="#F59E0B" />
+            }
+            @case ('flood') {
+            <path d="M24 5L11 10.5V19C11 26.8 16.5 33.4 24 35.5C31.5 33.4 37 26.8 37 19V10.5L24 5Z" fill="#10B981" />
+            <path d="M19 20L22.5 23.5L29.5 16.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M5 35C9 32.5 13 32.5 17 35C21 37.5 25 37.5 29 35C33 32.5 37 32.5 43 35V42H5V35Z" fill="#38BDF8" />
+            <path d="M5 39.5C9 37.5 13 37.5 17 39.5C21 41.5 25 41.5 29 39.5C33 37.5 37 37.5 43 39.5V43H5V39.5Z"
+              fill="#0284C7" />
+            }
+            @case ('waterlog') {
+            <rect x="7" y="30" width="34" height="6" rx="3" fill="#475569" />
+            <rect x="12" y="38" width="24" height="4" rx="2" fill="#94A3B8" />
+            <path d="M24 7V21M24 21L17 14.5M24 21L31 14.5" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <circle cx="35" cy="27" r="6" fill="#10B981" />
+            <path d="M32.5 27L34.2 28.7L37.8 25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            }
+            @case ('soil') {
+            <rect x="7" y="22" width="34" height="7" rx="2" fill="#D97706" />
+            <rect x="7" y="29" width="34" height="7" rx="2" fill="#B45309" />
+            <rect x="7" y="36" width="34" height="6" rx="2" fill="#78350F" />
+            <rect x="22.5" y="13" width="3" height="9" rx="1.5" fill="#22C55E" />
+            <path d="M24 16C24 11 17 9 15 12C17 15 21 16 24 16Z" fill="#22C55E" />
+            <path d="M24 14C24 9 31 7 33 10C31 13 27 14 24 14Z" fill="#4ADE80" />
+            }
+            @case ('facing') {
+            <circle cx="24" cy="24" r="18" fill="#0F3B4A" />
+            <circle cx="24" cy="24" r="13.5" fill="#F1F5F9" />
+            <path d="M24 12L28.5 24H19.5L24 12Z" fill="#EF4444" />
+            <path d="M24 36L28.5 24H19.5L24 36Z" fill="#64748B" />
+            <circle cx="24" cy="24" r="2.5" fill="#0F3B4A" />
+            }
+            @case ('corner') {
+            <rect x="6" y="6" width="36" height="36" rx="5" fill="#E2E8F0" />
+            <path d="M6 16C6 10.5 10.5 6 16 6H42V15H16C15.4 15 15 15.4 15 16V42H6V16Z" fill="#334155" />
+            <rect x="19" y="19" width="20" height="20" rx="3" fill="#5E8F72" />
+            <rect x="23" y="23" width="12" height="12" rx="2" fill="#86EFAC" />
+            }
+            @case ('area') {
+            <rect x="7" y="9" width="34" height="30" rx="4" fill="#CCFBF1" />
+            <rect x="11" y="13" width="26" height="22" rx="2" fill="#0F3B4A" />
+            <path d="M16 18H22M16 18V24M32 30H26M32 30V24" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"
+              stroke-linejoin="round" />
+            }
+            @case ('bank') {
+            <path d="M24 6L6 15H42L24 6Z" fill="#0F3B4A" />
+            <circle cx="24" cy="11.5" r="2" fill="#FBBF24" />
+            <rect x="11" y="17" width="4.5" height="17" rx="1" fill="#CBD5E1" />
+            <rect x="21.75" y="17" width="4.5" height="17" rx="1" fill="#CBD5E1" />
+            <rect x="32.5" y="17" width="4.5" height="17" rx="1" fill="#CBD5E1" />
+            <rect x="7" y="34" width="34" height="4" rx="1.5" fill="#165265" />
+            <rect x="5" y="38" width="38" height="4" rx="1.5" fill="#0F3B4A" />
+            }
+            @default {
+            <rect x="7" y="10" width="34" height="31" rx="5" fill="#E2E8F0" />
+            <path d="M7 15C7 12.2 9.2 10 12 10H36C38.8 10 41 12.2 41 15V19H7V15Z" fill="#0F3B4A" />
+            <rect x="15" y="6" width="3.5" height="7" rx="1.75" fill="#5E8F72" />
+            <rect x="29.5" y="6" width="3.5" height="7" rx="1.75" fill="#5E8F72" />
+            <circle cx="24" cy="30" r="7" fill="#10B981" />
+            <path d="M20.8 30.2L23 32.4L27.5 27.8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+            }
+            }
+          </svg>
+          <span class="med-feature-label">{{ item.label }}</span>
+        </div>
+        }
+      </div>
+    </section>
+
+    <!-- 7. AROUND THE SITE — CONNECTIVITY -->
+    <section class="med-section">
+      <span class="med-eyebrow">AROUND THE SITE — CONNECTIVITY</span>
+
+      <div class="med-tabs-row is-left" role="tablist">
+        <button type="button" class="med-tab-btn" [class.active]="mobileConnectivityTab() === 'school'"
+          (click)="mobileConnectivityTab.set('school'); selectedLandmarkIdx.set(0)">School</button>
+        <button type="button" class="med-tab-btn" [class.active]="mobileConnectivityTab() === 'hospitals'"
+          (click)="mobileConnectivityTab.set('hospitals'); selectedLandmarkIdx.set(0)">Hospitals</button>
+        <button type="button" class="med-tab-btn" [class.active]="mobileConnectivityTab() === 'entertainment'"
+          (click)="mobileConnectivityTab.set('entertainment'); selectedLandmarkIdx.set(0)">Entertainment</button>
+      </div>
+
+      <div class="med-split-connectivity">
+        <div class="med-connectivity-stack">
+          @for (lm of mobileConnectivityItems(); track lm.name; let i = $index) {
+          <button type="button" class="med-landmark-card" [class.active]="selectedLandmarkIdx() === i"
+            (click)="selectedLandmarkIdx.set(i)">
+            <div class="med-lm-left">
+              <strong class="med-lm-name">{{ lm.name }}</strong>
+              <span class="med-lm-sub">{{ lm.subtitle }}</span>
+            </div>
+            <span class="med-lm-dist">{{ lm.distance }}</span>
+          </button>
+          }
+        </div>
+
+        <div class="med-gmap-card">
+          <div class="med-gmap-header">
+            <span class="med-gmap-tag">G-MAP</span>
+            @if (!isViewRestricted()) {
+            <a [href]="getMobileMapsUrl(prop)" target="_blank" rel="noopener" class="med-gmap-link">
+              <span>Open Directions</span>
+              <span class="material-symbols-outlined">open_in_new</span>
+            </a>
+            } @else {
+            <a routerLink="/subscriptions" class="med-gmap-link">Upgrade for Exact Pin</a>
+            }
+          </div>
+          <div class="med-gmap-canvas" [class.has-embed]="!isViewRestricted()">
+            @if (!isViewRestricted()) {
+            <iframe class="med-gmap-iframe" [src]="mobileGoogleMapEmbedUrl()" [title]="prop.title + ' Location Map'"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            } @else {
+            <span class="material-symbols-outlined med-gmap-pin">location_on</span>
+            <span class="med-gmap-loc">{{ prop.locality }}, {{ prop.city }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PRESENTED BY FIND A PLOT & INTERESTED CONCIERGE FOOTER -->
+    <section class="med-footer-section">
+      <div class="med-footer-inner">
+        <div class="med-brand-sig">
+          <span class="med-eyebrow">PRESENTED BY FIND A PLOT</span>
+          <strong class="med-sig-title">The People Who Know This Site</strong>
+        </div>
+
+        <div class="med-interested-block">
+          <div class="med-interested-left">
+            <span class="med-eyebrow">INTERESTED</span>
+            <h2 class="med-heading">One Conversation Gets You In.</h2>
+          </div>
+
+          <div class="med-cta-grid">
+            <a [href]="prop.whatsappUrl || 'https://wa.me/919486140936'" target="_blank" rel="noopener"
+              class="med-btn-wa">
+              <span>Contact WhatsApp</span>
+            </a>
+            <a href="tel:+919486140936" class="med-btn-call">
+              <span>Call Back</span>
+            </a>
+            @if (isViewRestricted()) {
+            <a routerLink="/subscriptions" class="med-btn-visit">
+              <span>Upgrade Plan</span>
+            </a>
+            } @else {
+            <button type="button" class="med-btn-visit" (click)="openSiteVisitModal()">
+              <span>Site Visit</span>
+            </button>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
   <!-- UNLOCKED: CLEAN, STRONG HANU REDDY REALTY STYLE DETAIL SHOWCASE -->
   <div class="max-w-content hanu-property-page" [class.is-guest-blurred]="isBlockedForGuest()">
 
@@ -94,10 +962,6 @@
             <strong class="builder-name-text">{{ (prop.developerName && prop.developerName !== 'NULL' ?
               prop.developerName : (prop.masterDetails?.developer && prop.masterDetails?.developer !== 'NULL' ?
               prop.masterDetails?.developer : prop.developer?.name)) }}</strong>
-            <span class="builder-badge-verified">
-              <span class="material-symbols-outlined" style="font-size: 13px;">verified</span>
-              Verified Developer
-            </span>
             <span class="builder-view-action">
               <span>View Developer Page</span>
               <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward</span>
@@ -110,10 +974,6 @@
             <span class="builder-name-text">{{ (prop.developerName && prop.developerName !== 'NULL' ? prop.developerName
               : (prop.masterDetails?.developer && prop.masterDetails?.developer !== 'NULL' ?
               prop.masterDetails?.developer : prop.developer?.name)) }}</span>
-            <span class="builder-badge-verified">
-              <span class="material-symbols-outlined" style="font-size: 13px;">verified</span>
-              Verified Developer
-            </span>
           </div>
           }
           }
@@ -233,13 +1093,55 @@
 
           <!-- VIEWPORTS -->
           <div class="hanu-stage-viewport">
-            <!-- 1. PHOTOS STAGE -->
+            <!-- 1. PHOTOS STAGE (Instagram Stories / Status-style Gallery) -->
             @if (activeMediaTab() === 'photos') {
-            <div class="hanu-photo-frame">
+            <div class="hanu-photo-frame" (mouseenter)="isStoryHovered.set(true)"
+              (mouseleave)="isStoryHovered.set(false)" (touchstart)="onPhotoTouchStart($event)"
+              (touchend)="onPhotoTouchEnd($event)" (touchcancel)="isStoryHoldPaused.set(false)">
               <img [src]="displayedPhotoUrl()" [alt]="prop.title"
                 [class.photo-upgrade-blurred]="isViewRestricted() && isPhotoUpgradePromptOpen()"
                 (error)="onImgError($event)" (click)="openFullscreen()" class="hanu-main-img" loading="lazy"
                 decoding="async" title="Click to view fullscreen">
+
+              @if (!isPhotoUpgradePromptOpen()) {
+              <div class="story-top-scrim" aria-hidden="true"></div>
+              <div class="story-bottom-scrim" aria-hidden="true"></div>
+
+              <!-- Instagram Status Segmented Progress Bar -->
+              <div class="story-progress-bar" role="tablist" aria-label="Property photo stories">
+                @for (segIdx of storySegmentIndices(); track segIdx) {
+                <button type="button" class="story-seg-track" [class.is-locked]="isViewRestricted() && segIdx > 0"
+                  (click)="onStorySegmentClick(segIdx, $event)" [attr.aria-label]="'View photo ' + (segIdx + 1)">
+                  <span class="story-seg-rail">
+                    @if (isViewRestricted()) {
+                    <span class="story-seg-fill" [class.is-completed]="segIdx === 0"></span>
+                    } @else if (segIdx < currentPhotoIdx()) { <span class="story-seg-fill is-completed"></span>
+                  } @else if (segIdx === currentPhotoIdx()) {
+                  <span class="story-seg-fill is-active" [class.is-paused]="isStoryEffectivelyPaused()"
+                    (animationend)="onStorySegmentEnd(segIdx)"></span>
+                  } @else {
+                  <span class="story-seg-fill"></span>
+                  }
+                  </span>
+                </button>
+                }
+              </div>
+
+              <!-- Top-Right Story Controls (Play/Pause & Fullscreen) -->
+              <div class="story-top-controls">
+                @if (!isViewRestricted() && storySegmentIndices().length > 1) {
+                <button type="button" class="story-ctrl-btn" (click)="toggleStoryPause($event)"
+                  [attr.aria-label]="isStoryPaused() ? 'Play gallery' : 'Pause gallery'"
+                  [title]="isStoryPaused() ? 'Play' : 'Pause'">
+                  <span class="material-symbols-outlined">{{ isStoryPaused() ? 'play_arrow' : 'pause' }}</span>
+                </button>
+                }
+                <button type="button" class="story-ctrl-btn" (click)="$event.stopPropagation(); openFullscreen()"
+                  aria-label="Fullscreen gallery" title="View fullscreen">
+                  <span class="material-symbols-outlined">open_in_full</span>
+                </button>
+              </div>
+              }
 
               <!-- In-Frame Upgrade Prompt Overlay when clicking locked photo controls -->
               @if (isViewRestricted() && isPhotoUpgradePromptOpen()) {
@@ -266,21 +1168,28 @@
               <!-- Arrows -->
               @if (!isPhotoUpgradePromptOpen() && (isViewRestricted() ? totalPhotoCount() > 1 : prop.freePhotos.length >
               1)) {
-              <button type="button" class="hanu-arrow arrow-prev" (click)="prevPhoto()" aria-label="Previous">
+              <button type="button" class="hanu-arrow arrow-prev" (click)="$event.stopPropagation(); prevPhoto()"
+                aria-label="Previous">
                 <span class="material-symbols-outlined">chevron_left</span>
               </button>
-              <button type="button" class="hanu-arrow arrow-next" (click)="nextPhoto()" aria-label="Next">
+              <button type="button" class="hanu-arrow arrow-next" (click)="$event.stopPropagation(); nextPhoto()"
+                aria-label="Next">
                 <span class="material-symbols-outlined">chevron_right</span>
               </button>
               }
 
               @if (!isPhotoUpgradePromptOpen()) {
               <div class="hanu-photo-meta">
-                <span class="hanu-photo-counter">{{ isViewRestricted() ? 1 : (currentPhotoIdx() + 1) }} / {{
-                  totalPhotoCount() }}</span>
+                <span class="hanu-photo-counter">
+                  <span class="material-symbols-outlined">photo_camera</span>
+                  <span>{{ isViewRestricted() ? 1 : (currentPhotoIdx() + 1) }} / {{ totalPhotoCount() }}</span>
+                  <span class="story-meta-dot">•</span>
+                  <span>{{ currentPhotoLabel() }}</span>
+                </span>
 
-                <button type="button" class="hanu-btn-fs" (click)="openFullscreen()">
-                  <span class="material-symbols-outlined">fullscreen</span>
+                <button type="button" class="hanu-btn-fs" (click)="$event.stopPropagation(); openFullscreen()">
+                  <span class="material-symbols-outlined">photo_library</span>
+                  <span>View All ({{ totalPhotoCount() }})</span>
                 </button>
               </div>
               }
@@ -790,7 +1699,7 @@
                       prop.masterDetails?.developer || prop.developer?.name }}</span>
                     }
                     } @else {
-                    <span class="spec-value font-semibold text-slate-900">Verified Cadastral Promoter</span>
+                    <span class="spec-value font-semibold text-slate-900">Registered Promoter</span>
                     }
                   </div>
                 </div>
@@ -806,7 +1715,7 @@
                   </div>
                   <div class="legal-clearance-badge">
                     <span class="material-symbols-outlined">verified_user</span>
-                    <span>Statutory Clearances Verified</span>
+                    <span>Statutory Clearances</span>
                   </div>
                 </div>
 
@@ -847,7 +1756,7 @@
                     <span class="spec-label">Clear Title &amp; Legal History</span>
                     <span class="spec-value text-emerald font-bold">
                       {{ prop.masterDetails?.clearTitleAvailable === 'Yes' ? '30-Year Nil Encumbrance Title (Direct
-                      Freehold)' : 'Verified Nil Title Deed' }}
+                      Freehold)' : 'Nil Encumbrance Title Deed' }}
                     </span>
                   </div>
 
@@ -1258,10 +2167,10 @@
               <span class="developer-type-pill">BUILDER / DEVELOPER</span>
               <h3 class="developer-title">{{ (prop.developerName && prop.developerName !== 'NULL' ? prop.developerName :
                 (prop.masterDetails?.developer && prop.masterDetails?.developer !== 'NULL' ?
-                prop.masterDetails?.developer : (prop.developer?.name || 'Verified Promoter'))) }}</h3>
+                prop.masterDetails?.developer : (prop.developer?.name || 'Authorized Promoter'))) }}</h3>
               <div class="developer-verification">
                 <span class="material-symbols-outlined">verified</span>
-                <span>TNRERA &amp; Cadastral Verified</span>
+                <span>TNRERA &amp; Cadastral Registered</span>
               </div>
             </div>
           </div>
@@ -1303,7 +2212,7 @@
         <!-- SIMILAR PROPERTIES IN SAME CORRIDOR -->
         @if (similarProperties().length > 0) {
         <div class="hanu-similar-card">
-          <h4 class="similar-heading">Similar Verified Properties</h4>
+          <h4 class="similar-heading">Similar Properties</h4>
           <div class="similar-list">
             @for (sim of similarProperties(); track sim.id) {
             <a [routerLink]="['/property', sim.id]" class="similar-item-link">

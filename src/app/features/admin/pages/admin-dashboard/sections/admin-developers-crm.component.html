@@ -1158,7 +1158,7 @@
               <h3 class="dropzone-title">Drag &amp; Drop Property Master Excel File Here</h3>
               <p class="dropzone-sub">
                 Supports <strong>.xlsx, .xls, and .csv</strong> spreadsheets mapped directly to <strong>projects</strong>
-                &amp; <strong>project_details</strong> SQL database tables (78 Canonical Master Fields).
+                &amp; <strong>project_details</strong> SQL database tables (73 Canonical Master Fields).
               </p>
 
               <button type="button" class="btn-browse-file" (click)="excelFileInput.click()">
@@ -1274,12 +1274,12 @@
                       <span class="cell-sub">{{ row.city }} ({{ row.pincode }})</span>
                     </td>
                     <td>
-                      <strong>{{ row.plotSizeSqft | number }} sq.ft</strong>
-                      <span class="cell-sub">{{ row.totalLayoutArea || 'Approved Layout' }} • {{ row.totalPlots || 24 }} Plots</span>
+                      <strong>{{ row.plotRange || (row.minPlotSize + ' - ' + row.maxPlotSize) }} sq.ft</strong>
+                      <span class="cell-sub">{{ row.totalLayoutArea || 'Approved Layout' }} • {{ row.availablePlots || row.totalPlots || 24 }} Available Plots</span>
                     </td>
                     <td>
                       <strong class="text-price">₹ {{ (row.priceFrom || row.totalPrice) | number }}</strong>
-                      <span class="cell-sub">₹ {{ (row.sqftRate || row.pricePerSqft) | number }}/sq.ft</span>
+                      <span class="cell-sub">{{ row.priceStartsFrom && (row.priceStartsFrom + '').match('[a-zA-Z]') ? row.priceStartsFrom + ' • ' : '' }}₹ {{ (row.sqftRate || row.pricePerSqft) | number }}/sq.ft</span>
                     </td>
                     <td>
                       <div>{{ row.facing }}</div>

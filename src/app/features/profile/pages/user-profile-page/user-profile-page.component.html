@@ -29,7 +29,7 @@
 
         <div class="user-meta-info">
           <div class="user-name-line">
-            <h1 class="user-heading">{{ authService.currentUser()?.name || 'Verified User' }}</h1>
+            <h1 class="user-heading">{{ authService.currentUser()?.name || 'Member' }}</h1>
           </div>
           <div class="user-contact-pills">
             <span class="contact-pill">
@@ -463,7 +463,7 @@
               for instant side-by-side comparison.</p>
             <a routerLink="/" class="btn-primary-action">
               <span class="material-symbols-outlined">search</span>
-              <span>Explore Verified Properties</span>
+              <span>Explore Properties</span>
             </a>
           </div>
           }
@@ -707,7 +707,7 @@
               </div>
               <div class="hud-action-right">
                 <span class="hud-user-label">
-                  Signed in as <strong>{{ authService.currentUser()?.name || 'Verified Investor' }}</strong>
+                  Signed in as <strong>{{ authService.currentUser()?.name || 'Investor' }}</strong>
                   <span class="user-role-tag">({{ authService.currentUser()?.role || 'User' }})</span>
                 </span>
               </div>
@@ -1359,7 +1359,7 @@
               the entire title registration workflow here.</p>
             <a routerLink="/search" class="btn-primary-action">
               <span class="material-symbols-outlined">explore</span>
-              <span>Find Verified Ready Plots</span>
+              <span>Find Ready Plots</span>
             </a>
           </div>
           }
@@ -1388,7 +1388,7 @@
               </div>
               <div class="brochure-info">
                 <h4 class="brochure-title">{{ b.propertyTitle }}</h4>
-                <p class="brochure-meta">Verified Master Plan &amp; RERA Dossier • Downloaded on {{ b.createdAt }}</p>
+                <p class="brochure-meta">Master Plan &amp; RERA Dossier • Downloaded on {{ b.createdAt }}</p>
               </div>
               <a [routerLink]="['/property', b.propertyId]" class="btn-download-again" title="Open Dossier">
                 <span class="material-symbols-outlined">visibility</span>
@@ -1483,7 +1483,7 @@
                 <span class="material-symbols-outlined">villa</span>
               </div>
               <div class="pref-text">
-                <h4 class="pref-title">New Verified Listings</h4>
+                <h4 class="pref-title">New Listings</h4>
                 <p class="pref-desc">First priority alert when a new property matching your budget bracket is listed.
                 </p>
               </div>

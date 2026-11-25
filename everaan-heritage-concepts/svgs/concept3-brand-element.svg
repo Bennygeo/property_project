@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Concept 3 Brand Element (Refined): Airy Negative-Space Lotus + Sculpted Stitch Arc -->
+  <g transform="translate(50, 18) scale(1.12)">
+    <path d="M 0 36 C -11 23, -11 9, 0 0 C 11 9, 11 23, 0 36 Z" stroke="var(--accent, #C8A152)" stroke-width="1.9" stroke-linejoin="round" fill="none"/>
+    <path d="M 0 31 C -5.5 22, -5.5 13, 0 6.5 C 5.5 13, 5.5 22, 0 31 Z" fill="var(--primary, #63102B)"/>
+    <path d="M -5 38 C -20 35, -31 25, -33 12 C -20 13, -9 23, -5 38 Z" stroke="var(--accent, #C8A152)" stroke-width="1.9" stroke-linejoin="round" fill="none"/>
+    <path d="M -9 34 C -18 31, -24.5 25, -26 17.5 C -18.5 18.5, -12 25, -9 34 Z" fill="var(--primary, #63102B)"/>
+    <path d="M 5 38 C 20 35, 31 25, 33 12 C 20 13, 9 23, 5 38 Z" stroke="var(--accent, #C8A152)" stroke-width="1.9" stroke-linejoin="round" fill="none"/>
+    <path d="M 9 34 C 18 31, 24.5 25, 26 17.5 C 18.5 18.5, 12 25, 9 34 Z" fill="var(--primary, #63102B)"/>
+    <polygon points="-40,25 -36.5,22.5 -33,25 -36.5,27.5" fill="var(--accent, #C8A152)"/>
+    <polygon points="33,25 36.5,22.5 40,25 36.5,27.5" fill="var(--accent, #C8A152)"/>
+  </g>
+  <path d="M 18 72 Q 25 76, 33 78" stroke="var(--accent, #C8A152)" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="50,75 54,79 50,83 46,79" fill="var(--primary, #63102B)"/>
+  <path d="M 67 78 Q 75 76, 82 72" stroke="var(--accent, #C8A152)" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

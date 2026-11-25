@@ -466,7 +466,7 @@ export class BuilderShowcasePageComponent implements OnInit {
         this.builderDossier.set({
           name: name,
           rawName: name,
-          reraNumber: 'TNRERA Verified',
+          reraNumber: 'TNRERA Registered',
           logoUrl: null,
           totalProperties: 0,
           totalProjects: 0,
@@ -590,7 +590,7 @@ export class BuilderShowcasePageComponent implements OnInit {
   shareBuilderProfile(): void {
     if (navigator.share) {
       navigator.share({
-        title: `${this.builderDossier()?.name || this.builderName()} — Verified Developer`,
+        title: `${this.builderDossier()?.name || this.builderName()} — Developer`,
         text: `Explore verified plotted layouts by ${this.builderDossier()?.name || this.builderName()} on Find a Plot`,
         url: window.location.href
       }).catch(() => { });

@@ -284,7 +284,7 @@ export class AuthService {
     this.visitorPurposeService.checkOnLogin(demoUser, false);
     this.notificationService.show({
       type: 'success',
-      title: 'Verified Access Granted',
+      title: 'Access Granted',
       message: 'Logged in as Arun Kumar. Unlimited property dossiers unlocked.',
       icon: 'verified'
     });
@@ -596,7 +596,7 @@ export class AuthService {
     const current = this.currentUser();
     const updated: User = {
       id: current?.id || (role === 'developer' ? 105 : 1),
-      name: role === 'developer' ? 'Experion Project Director' : (current?.name || 'Verified Investor'),
+      name: role === 'developer' ? 'Experion Project Director' : (current?.name || 'Investor'),
       email: role === 'developer' ? 'developer@experion.com' : (current?.email || 'user@findaplot.in'),
       phone: current?.phone || '+91 94861 40936',
       role,

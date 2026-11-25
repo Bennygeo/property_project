@@ -42,8 +42,10 @@ function isPlaceholderBuilder(string $cleanName): bool {
 
 try {
     $db = (new Database())->getConnection();
+    $includeEmpty = !empty($_GET['includeEmpty']);
+    $havingClause = $includeEmpty ? '' : 'HAVING projectCount > 0';
 
-    // 1. Fetch all developers from `developers` table with project counts (including 0-project developers)
+    // 1. Fetch developers from `developers` table with active project counts
     $devQuery = $db->query("
         SELECT
             d.id AS developer_id,
@@ -71,6 +73,7 @@ try {
             AND (p.status = 'published' OR p.status IS NULL)
         WHERE NULLIF(TRIM(d.name), '') IS NOT NULL
         GROUP BY d.id
+        {$havingClause}
         ORDER BY projectCount DESC, d.name ASC
     ");
     $devRows = $devQuery->fetchAll(PDO::FETCH_ASSOC);
@@ -105,7 +108,7 @@ try {
             'name'                  => $cleanName,
             'rawName'               => $cleanName,
             'slug'                  => $slug,
-            'reraNumber'            => !empty($r['rera_number']) ? $r['rera_number'] : 'TNRERA Verified',
+            'reraNumber'            => !empty($r['rera_number']) ? $r['rera_number'] : 'TNRERA Registered',
             'propertyCount'         => (int)$r['propertyCount'],
             'projectCount'          => (int)$r['projectCount'],
             'upcomingProjectsCount' => $upcomingCount,
@@ -160,7 +163,7 @@ try {
             'name'                  => $cleanName,
             'rawName'               => $cleanName,
             'slug'                  => $slug,
-            'reraNumber'            => 'TNRERA Verified',
+            'reraNumber'            => 'TNRERA Registered',
             'propertyCount'         => (int)$r['propertyCount'],
             'projectCount'          => (int)$r['projectCount'],
             'upcomingProjectsCount' => 0,

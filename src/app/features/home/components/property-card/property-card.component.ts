@@ -54,7 +54,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
 
 
-          @if (property.badges.specialTag && !property.badges.specialTag.toLowerCase().includes('cadastral')) {
+          @if (property.badges.specialTag && !property.badges.specialTag.toLowerCase().includes('cadastral') && !property.badges.specialTag.toLowerCase().includes('verified')) {
             <span class="badge-verified">
               <span>{{ property.badges.specialTag }}</span>
             </span>

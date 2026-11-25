@@ -10,10 +10,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/settings.php';
+require_once __DIR__ . '/../../helpers/media.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
 use Mannidam\Helpers\Settings;
+use Mannidam\Helpers\Media;
 
 Response::initCors();
 
@@ -82,6 +84,7 @@ $stmt = $db->query("
         pd.road_width,
         pd.approval_authority,
         pd.total_layout_area,
+        pd.gallery,
         d.name AS dev_name
     FROM projects p
     LEFT JOIN project_details pd ON p.project_id = pd.project_id
@@ -137,6 +140,7 @@ foreach ($rows as $r) {
 
     $waNum = !empty($r['whatsapp_number']) ? preg_replace('/[^\d]/', '', (string)$r['whatsapp_number']) : Settings::getWhatsAppFullNumber();
     $waUrl = 'https://wa.me/' . $waNum . '?text=' . urlencode("Hi Find a Plot, I am interested in {$r['project_name']} (REF: {$pId})");
+    $freePhotos = Media::resolveGallery($r['gallery'] ?? '', $mainImg, 4);
 
     $spotlight[] = [
         'id'            => $pId,
@@ -169,7 +173,8 @@ foreach ($rows as $r) {
         ],
         'highlights'    => $highlights,
         'mediaPoints'   => 4,
-        'freePhotos'    => [$mainImg],
+        'freePhotos'    => $freePhotos,
+        'totalPhotoCount' => count($freePhotos),
         'premiumMedia'  => [],
         'whatsappUrl'   => $waUrl
     ];

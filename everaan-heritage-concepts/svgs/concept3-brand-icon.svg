@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Charm:wght@700&amp;display=swap');
+    </style>
+  </defs>
+  <!-- Concept 3 Brand Icon (Refined): Calligraphic E Monogram + Airy Lotus + Woven Needle & Sculpted Stitches -->
+  <g transform="translate(49, 4) scale(0.62)">
+    <path d="M 0 36 C -11 23, -11 9, 0 0 C 11 9, 11 23, 0 36 Z" stroke="var(--accent, #C8A152)" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+    <path d="M 0 31 C -5.5 22, -5.5 13, 0 6.5 C 5.5 13, 5.5 22, 0 31 Z" fill="var(--primary, #63102B)"/>
+    <path d="M -5 38 C -20 35, -31 25, -33 12 C -20 13, -9 23, -5 38 Z" stroke="var(--accent, #C8A152)" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+    <path d="M -9 34 C -18 31, -24.5 25, -26 17.5 C -18.5 18.5, -12 25, -9 34 Z" fill="var(--primary, #63102B)"/>
+    <path d="M 5 38 C 20 35, 31 25, 33 12 C 20 13, 9 23, 5 38 Z" stroke="var(--accent, #C8A152)" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+    <path d="M 9 34 C 18 31, 24.5 25, 26 17.5 C 18.5 18.5, 12 25, 9 34 Z" fill="var(--primary, #63102B)"/>
+  </g>
+  <text x="46" y="77" text-anchor="middle" font-family="'Charm', Georgia, serif" font-size="53" font-weight="700" fill="var(--primary, #63102B)">E</text>
+  <path d="M 80 34 C 92 48, 87 73, 67 82" stroke="var(--accent, #C8A152)" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+  <path d="M 61 84 Q 54 86, 47 86" stroke="var(--accent, #C8A152)" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M 39 85 Q 32 83.5, 26 81" stroke="var(--accent, #C8A152)" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M 19 77 Q 15 74, 12 70" stroke="var(--accent, #C8A152)" stroke-width="1.5" stroke-linecap="round"/>
+  <path fill-rule="evenodd" fill="var(--accent, #C8A152)" d="M 83 28 C 85.2 29.4, 85.6 32.4, 83.8 35.5 L 59 76 L 54 80 L 56.5 74 L 78 31.8 C 79.8 28.8, 81.2 27, 83 28 Z M 81.4 31 C 80.6 30.6, 79.4 31.8, 78.6 33.4 C 77.8 35, 77.8 36.4, 78.6 36.8 C 79.4 37.2, 80.6 36, 81.4 34.4 C 82.2 32.8, 82.2 31.4, 81.4 31 Z"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Option 4 Brand Element: Overlapping Geometric Satin-Stitch Weave -->
+  <path d="M 14 70 C 32 38, 56 30, 86 24" stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <path d="M 18 34 C 44 48, 62 60, 82 78" stroke="var(--accent, #D92B6B)" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <polygon fill="var(--accent, #D92B6B)" points="50,39 58,47 50,55 42,47"/>
+</svg>

@@ -7,7 +7,7 @@
  * 3. developers (Auto-creates and links missing developers)
  * 4. properties (Mirrored for legacy compatibility)
  *
- * Fully supports all 78 fields matching the projects and project_details database tables.
+ * Fully supports all 73 fields matching the projects and project_details database tables.
  */
 
 declare(strict_types=1);
@@ -15,10 +15,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/settings.php';
+require_once __DIR__ . '/../../helpers/media.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
 use Mannidam\Helpers\Settings;
+use Mannidam\Helpers\Media;
 
 Response::initCors();
 
@@ -36,11 +38,14 @@ $db = (new Database())->getConnection();
 $action = $input['action'] ?? 'import';
 $clearExisting = !empty($input['clearExisting']);
 
-// Check if legacy properties table exists
+// Check if legacy properties BASE TABLE exists (ignore MySQL VIEWs)
 $hasPropertiesTable = false;
 try {
-    $tblCheck = $db->query("SHOW TABLES LIKE 'properties'");
-    $hasPropertiesTable = ($tblCheck && $tblCheck->rowCount() > 0);
+    $tblCheck = $db->query("SHOW FULL TABLES LIKE 'properties'");
+    if ($tblCheck) {
+        $tblRow = $tblCheck->fetch(PDO::FETCH_NUM);
+        $hasPropertiesTable = ($tblRow && isset($tblRow[1]) && strtoupper((string)$tblRow[1]) === 'BASE TABLE');
+    }
 } catch (\Throwable $e) {
     $hasPropertiesTable = false;
 }
@@ -51,23 +56,41 @@ if ($action === 'clear_all' || $clearExisting) {
         $db->exec("SET FOREIGN_KEY_CHECKS = 0;");
         $db->exec("DELETE FROM `project_details`;");
         $db->exec("DELETE FROM `projects`;");
+        $db->exec("DELETE FROM `developers`;");
         if ($hasPropertiesTable) {
             $db->exec("DELETE FROM `properties`;");
         }
-        $db->exec("SET FOREIGN_KEY_CHECKS = 1;");
-
-        if ($action === 'clear_all') {
-            Response::success([
-                'cleared' => true,
-                'message' => 'All projects, project_details, and property records have been cleared successfully from the database.'
-            ], 'Database projects cleared successfully');
-            exit;
+        $dependentTables = [
+            'user_project_views',
+            'guest_device_views',
+            'user_shortlists',
+            'user_property_comparisons',
+            'user_view_history'
+        ];
+        foreach ($dependentTables as $depTbl) {
+            try {
+                $db->exec("DELETE FROM `{$depTbl}`;");
+            } catch (\Throwable $ignore) {
+                // Non-blocking if optional table does not exist
+            }
         }
     } catch (\Throwable $e) {
         if ($action === 'clear_all') {
             Response::error('Failed to clear projects: ' . $e->getMessage(), 500);
             exit;
         }
+    } finally {
+        try {
+            $db->exec("SET FOREIGN_KEY_CHECKS = 1;");
+        } catch (\Throwable $ignore) {}
+    }
+
+    if ($action === 'clear_all') {
+        Response::success([
+            'cleared' => true,
+            'message' => 'All projects, project_details, developers, and related property-details records have been cleared successfully from the database.'
+        ], 'Database projects cleared successfully');
+        exit;
     }
 }
 
@@ -75,6 +98,39 @@ if ($action === 'clear_all' || $clearExisting) {
 $rows = $input['properties'] ?? [];
 if (empty($rows) || !is_array($rows)) {
     Response::error('No property rows provided for import', 400);
+}
+
+// Helper: Parse Indian currency strings ("36.72 Lakhs", "1.25 Cr", "85 K", "₹ 36,72,000")
+function parseIndianPrice($val): float {
+    if ($val === null || $val === '') return 0.0;
+    if (is_numeric($val)) return (float)$val;
+    $raw = trim((string)$val);
+    if (preg_match('/([0-9]+(?:[.,][0-9]+)*)\s*(cr(?:ore)?s?|l(?:akh|ac)?s?|k|thousand)?/i', $raw, $m)) {
+        $num = (float)str_replace(',', '', $m[1]);
+        if ($num <= 0) return 0.0;
+        $unit = strtolower($m[2] ?? '');
+        if (str_starts_with($unit, 'cr')) return round($num * 10000000);
+        if (str_starts_with($unit, 'l')) return round($num * 100000);
+        if (str_starts_with($unit, 'k') || str_starts_with($unit, 'thousand')) return round($num * 1000);
+        return round($num);
+    }
+    return 0.0;
+}
+
+// Helper: Parse Plot Range strings ("612 - 2400", "818 - 3200")
+function parsePlotRange($val): array {
+    if ($val === null || $val === '') return ['min' => 0, 'max' => 0, 'label' => ''];
+    $raw = trim((string)$val);
+    if (preg_match_all('/\d+(?:\.\d+)?/', $raw, $matches) && !empty($matches[0])) {
+        $nums = array_values(array_filter(array_map(fn($n) => (int)round((float)$n), $matches[0]), fn($n) => $n > 0));
+        if (!empty($nums)) {
+            $min = min($nums);
+            $max = max($nums);
+            $label = ($min === $max) ? "{$min} sq.ft" : "{$min} - {$max} sq.ft";
+            return ['min' => $min, 'max' => $max, 'label' => $label];
+        }
+    }
+    return ['min' => 0, 'max' => 0, 'label' => $raw];
 }
 
 // Helper: Slugify string
@@ -183,13 +239,22 @@ try {
             $rawLandType = trim((string)($item['landType'] ?? $item['land_type'] ?? $item['Land Type'] ?? $item['landUse'] ?? 'Residential'));
 
             // --- 2. Pricing & Sizing (projects) ---
-            $rawPriceFrom = (float)($item['priceFrom'] ?? $item['price_from'] ?? $item['Price From (₹)'] ?? $item['totalPrice'] ?? $item['Total Price (₹)'] ?? 0);
-            $rawPriceTo = (float)($item['priceTo'] ?? $item['price_to'] ?? $item['Price To (₹)'] ?? 0);
+            $rawPriceFrom = parseIndianPrice($item['priceStartsFrom'] ?? $item['price_starts_from'] ?? $item['Price Starts from'] ?? $item['priceFrom'] ?? $item['price_from'] ?? $item['Price From (₹)'] ?? $item['totalPrice'] ?? $item['Total Price (₹)'] ?? 0);
+            $rawPriceTo = parseIndianPrice($item['priceTo'] ?? $item['price_to'] ?? $item['Price To (₹)'] ?? 0);
             $rawSqftRate = (float)($item['sqftRate'] ?? $item['sqft_rate'] ?? $item['pricePerSqft'] ?? $item['Price per sq.ft (₹)'] ?? 0);
-            $rawMinPlotSize = (int)($item['minPlotSize'] ?? $item['min_plot_size'] ?? $item['Min Plot Size (sq.ft)'] ?? $item['plotSizeSqft'] ?? 0);
-            $rawMaxPlotSize = (int)($item['maxPlotSize'] ?? $item['max_plot_size'] ?? $item['Max Plot Size (sq.ft)'] ?? 0);
+
+            $rawPlotRangeInput = $item['plotRange'] ?? $item['plot_range'] ?? $item['Plot Range'] ?? $item['availablePlotSizes'] ?? $item['available_plot_sizes'] ?? $item['Available Plot Sizes'] ?? '';
+            $parsedRange = parsePlotRange($rawPlotRangeInput);
+            $rawMinPlotSize = $parsedRange['min'] > 0 ? $parsedRange['min'] : (int)($item['minPlotSize'] ?? $item['min_plot_size'] ?? $item['Min Plot Size (sq.ft)'] ?? $item['plotSizeSqft'] ?? 0);
+            $rawMaxPlotSize = $parsedRange['max'] > 0 ? $parsedRange['max'] : (int)($item['maxPlotSize'] ?? $item['max_plot_size'] ?? $item['Max Plot Size (sq.ft)'] ?? 0);
 
             // Price & Size Fallbacks
+            if ($rawMinPlotSize <= 0) {
+                $rawMinPlotSize = 1200;
+            }
+            if ($rawMaxPlotSize <= 0) {
+                $rawMaxPlotSize = (int)round($rawMinPlotSize * 1.5);
+            }
             if ($rawPriceFrom <= 0 && $rawMinPlotSize > 0 && $rawSqftRate > 0) {
                 $rawPriceFrom = round($rawMinPlotSize * $rawSqftRate);
             }
@@ -197,16 +262,9 @@ try {
                 $rawSqftRate = round($rawPriceFrom / $rawMinPlotSize);
             }
             if ($rawPriceTo <= 0 && $rawPriceFrom > 0) {
-                $rawPriceTo = round($rawPriceFrom * 1.45);
-            }
-            if ($rawMaxPlotSize <= 0 && $rawMinPlotSize > 0) {
-                $rawMaxPlotSize = (int)round($rawMinPlotSize * 1.5);
-            }
-            if ($rawMinPlotSize <= 0) {
-                $rawMinPlotSize = 1200;
-            }
-            if ($rawMaxPlotSize <= 0) {
-                $rawMaxPlotSize = 2400;
+                $rawPriceTo = ($rawSqftRate > 0 && $rawMaxPlotSize > 0)
+                    ? round($rawMaxPlotSize * $rawSqftRate)
+                    : round($rawPriceFrom * 1.45);
             }
 
             // --- 3. Project Stage, Status & Legal (projects) ---
@@ -250,7 +308,9 @@ try {
                 $rawCoverImage = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
             }
             $rawInteractiveMap = trim((string)($item['interactiveMap'] ?? $item['interactive_map'] ?? $item['Interactive Map URL'] ?? 'assets/secura-masterplan-3d.html'));
-            $rawTotalUnits = trim((string)($item['totalUnits'] ?? $item['total_units'] ?? $item['Total Units'] ?? ''));
+            $rawAvailablePlots = (int)($item['availablePlots'] ?? $item['available_plots'] ?? $item['Available Plots'] ?? $item['totalPlots'] ?? $item['total_plots'] ?? $item['Total Plots'] ?? 0);
+            $rawTotalPlots = $rawAvailablePlots > 0 ? $rawAvailablePlots : 24;
+            $rawTotalUnits = trim((string)($item['totalUnits'] ?? $item['total_units'] ?? $item['Total Units'] ?? ($rawTotalPlots . ' Plots')));
             $rawUnitsSold = trim((string)($item['unitsSold'] ?? $item['units_sold'] ?? $item['Units Sold'] ?? ''));
             $rawSubmittedBy = trim((string)($item['submittedBy'] ?? $item['submitted_by'] ?? $item['Submitted By'] ?? $rawDeveloper));
             $rawReviewedBy = trim((string)($item['reviewedBy'] ?? $item['reviewed_by'] ?? $item['Reviewed By'] ?? 'Registry Officer'));
@@ -260,8 +320,9 @@ try {
 
             // --- 4. Layout Specifications & Infrastructure (project_details) ---
             $rawTotalLayoutArea = trim((string)($item['totalLayoutArea'] ?? $item['total_layout_area'] ?? $item['Total Layout Area'] ?? 'Approved Layout'));
-            $rawTotalPlots = (int)($item['totalPlots'] ?? $item['total_plots'] ?? $item['Total Plots'] ?? 24);
-            $rawAvailablePlotSizes = trim((string)($item['availablePlotSizes'] ?? $item['available_plot_sizes'] ?? $item['Available Plot Sizes'] ?? ''));
+            $rawAvailablePlotSizes = !empty($parsedRange['label'])
+                ? $parsedRange['label']
+                : trim((string)($item['availablePlotSizes'] ?? $item['available_plot_sizes'] ?? $item['Available Plot Sizes'] ?? ''));
             if (empty($rawAvailablePlotSizes) && $rawMinPlotSize > 0) {
                 $rawAvailablePlotSizes = $rawMinPlotSize . ($rawMaxPlotSize > $rawMinPlotSize ? " - {$rawMaxPlotSize} sq.ft" : " sq.ft");
             }
@@ -307,8 +368,9 @@ try {
             $rawInfrastructureProjects = trim((string)($item['infrastructureProjects'] ?? $item['infrastructure_projects'] ?? $item['Infrastructure Projects'] ?? ''));
 
             $rawGallery = trim((string)($item['gallery'] ?? $item['galleryUrls'] ?? $item['Gallery Image URLs'] ?? ''));
-            $rawVideos = trim((string)($item['videos'] ?? $item['videoUrls'] ?? $item['Video URLs'] ?? ''));
-            $rawDroneVideos = trim((string)($item['droneVideos'] ?? $item['drone_videos'] ?? $item['droneVideoUrls'] ?? $item['Drone Video URLs'] ?? ''));
+            $rawGallery = Media::ensureGalleryString($rawGallery, $rawCoverImage, 4);
+            $rawVideos = trim((string)($item['videos'] ?? $item['videoUrls'] ?? $item['videoUrl'] ?? $item['video_url'] ?? $item['video'] ?? $item['Video URLs'] ?? $item['Video URL'] ?? $item['Video'] ?? $item['youtubeUrl'] ?? $item['youtube_url'] ?? $item['YouTube URL'] ?? ''));
+            $rawDroneVideos = trim((string)($item['droneVideos'] ?? $item['drone_videos'] ?? $item['droneVideoUrls'] ?? $item['droneVideoUrl'] ?? $item['drone_video_url'] ?? $item['Drone Video URLs'] ?? $item['Drone Video URL'] ?? $item['Drone Video'] ?? ''));
             $rawLayoutPdf = trim((string)($item['layoutPdf'] ?? $item['layout_pdf'] ?? $item['Layout PDF URL'] ?? ''));
             $rawBrochure = trim((string)($item['brochure'] ?? $item['Brochure PDF URL'] ?? ''));
 

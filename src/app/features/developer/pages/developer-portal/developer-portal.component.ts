@@ -207,7 +207,7 @@ export class DeveloperPortalComponent implements OnInit {
     publishedProjects: 0,
     upcomingProjects: 0,
     totalInquiries: 0,
-    complianceScore: '100% TNRERA Verified'
+    complianceScore: '100% TNRERA Compliant'
   });
 
   // Edit / Customization Form State

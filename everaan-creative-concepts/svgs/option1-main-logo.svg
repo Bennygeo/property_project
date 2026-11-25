@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 110" fill="none">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Montserrat:wght@500&amp;display=swap');
+  </style>
+  <!-- Option 1 Main Logo: Couture Editorial Serif + Threaded Aari Needle -->
+  <text x="236" y="64" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="68" font-weight="600" letter-spacing="3.5" fill="currentColor"><tspan font-style="italic">E</tspan>veraan</text>
+  <!-- Fine Aari needle piercing the italic E -->
+  <g fill="currentColor">
+    <path fill-rule="evenodd" d="M 86 15 C 88.5 13, 91.5 14, 93.5 16.5 C 95 18.5, 95 21, 93.5 23 L 122 61 L 126 68 L 119 63 L 90.5 25.5 C 88 26.5, 85.5 25.5, 84 23.5 C 82 21, 83.5 17, 86 15 Z M 88 18 C 87 18.8, 86.8 20.5, 87.8 21.8 C 88.8 23, 90.5 23.2, 91.5 22.4 C 92.5 21.6, 92.6 19.8, 91.6 18.6 C 90.6 17.4, 89 17.2, 88 18 Z"/>
+    <polygon points="348,80 353,83.5 348,87 343,83.5"/>
+  </g>
+  <!-- Continuous silk thread from needle eye looping under the wordmark -->
+  <path d="M 89 21 C 64 42, 68 74, 122 81 Q 236 90, 341 83.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <text x="236" y="102" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="9" font-weight="500" letter-spacing="5" fill="currentColor" opacity="0.82">AARI &amp; EMBROIDERY</text>
+</svg>

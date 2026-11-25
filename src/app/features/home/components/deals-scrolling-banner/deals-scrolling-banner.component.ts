@@ -84,7 +84,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
                 </p>
                 <div class="banner-cta-row">
                   <a routerLink="/search" [queryParams]="{ type: 'Gated CMDA Plots' }" (click)="$event.stopPropagation()" class="btn-banner-action">
-                    <span>Explore Verified Deals</span>
+                    <span>Explore Deals</span>
                     <span class="material-symbols-outlined cta-arrow">arrow_forward</span>
                   </a>
                 </div>

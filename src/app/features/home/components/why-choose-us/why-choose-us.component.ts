@@ -26,7 +26,7 @@ import { RouterModule } from '@angular/router';
       <div class="why-columns">
         <div class="why-col">
           <span class="material-symbols-outlined why-icon" aria-hidden="true">verified_user</span>
-          <h3 class="why-col-title">Legal &amp; Site Verified</h3>
+          <h3 class="why-col-title">Legal &amp; Site Audited</h3>
           <p class="why-col-desc">
             RERA/DTCP approvals, Patta &amp; 30-yr EC audited alongside road access, drainage &amp; soil checks.
           </p>

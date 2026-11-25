@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Concept 3 Brand Element: Satin-Stitch Wing Facet & Diamond Grid -->
+  <g fill="currentColor">
+    <polygon points="10,18 46,32 46,39 14,25"/>
+    <polygon points="15,31 46,43 46,50 19,38"/>
+    <polygon points="21,44 46,54 46,61 25,51"/>
+    <polygon points="90,18 54,32 54,39 86,25"/>
+    <polygon points="85,31 54,43 54,50 81,38"/>
+    <polygon points="79,44 54,54 54,61 75,51"/>
+    <polygon points="50,65 62,77 50,89 38,77"/>
+  </g>
+</svg>

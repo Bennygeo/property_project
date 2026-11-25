@@ -29,19 +29,37 @@
 
 .premier-header-left {
   max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .premier-title {
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.15;
   color: #0f172a;
-  margin: 0 0 0.375rem 0;
+  margin: 0;
   letter-spacing: -0.025em;
 }
 
+/* Architectural Spectrum Rule (Motif B) - Matching Recently Added Sites */
+.header-spectrum-rule {
+  height: 3.5px;
+  width: 140px;
+  border-radius: 2px;
+  margin: 0;
+  background: linear-gradient(90deg,
+      #dc3522 0%, #dc3522 16.66%,
+      #f59e0b 16.66%, #f59e0b 33.33%,
+      #84cc16 33.33%, #84cc16 50%,
+      #0ea5e9 50%, #0ea5e9 66.66%,
+      #94a3b8 66.66%, #94a3b8 83.33%,
+      #334155 83.33%, #334155 100%);
+}
+
 .premier-subtitle {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   line-height: 1.45;
   color: #64748b;
   margin: 0;

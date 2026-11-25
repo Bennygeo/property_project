@@ -121,18 +121,22 @@ try {
         $counts['Chennai'] = (int)($db->query("SELECT COUNT(*) FROM projects WHERE (city = 'Chennai' OR district = 'Chennai') AND (status = 'published' OR status IS NULL)")->fetchColumn() ?: 0);
     }
 
-    // Build 1. Top 10 Main Hubs
+    // Build 1. Top 10 Main Hubs (only include hubs with > 0 properties)
     $mainHubs = [];
     foreach ($mainTenOrder as $hub) {
+        $hubCount = (int)($counts[$hub] ?? 0);
+        if ($hubCount <= 0) {
+            continue;
+        }
         $mainHubs[] = [
             'name'          => $hub,
-            'propertyCount' => $counts[$hub] ?? 0,
+            'propertyCount' => $hubCount,
             'isMainHub'     => true,
             'region'        => 'Major Hub'
         ];
     }
 
-    // Build 2. Regional Groups for remaining districts
+    // Build 2. Regional Groups for remaining districts (only include districts with > 0 properties)
     $regionalGroups = [
         'Western Region (Kongu)'   => [],
         'Southern Region'          => [],
@@ -141,6 +145,9 @@ try {
     ];
 
     foreach ($counts as $district => $cnt) {
+        if ($cnt <= 0) {
+            continue;
+        }
         if (isset($mainTenSet[$district])) {
             continue; // Skip main 10 hubs
         }
@@ -173,7 +180,10 @@ try {
         }
     }
 
-    $allDistricts = array_merge($mainHubs, ...array_values(array_column($formattedGroups, 'districts')));
+    $regionalFlat = !empty($formattedGroups)
+        ? array_merge(...array_values(array_column($formattedGroups, 'districts')))
+        : [];
+    $allDistricts = array_merge($mainHubs, $regionalFlat);
 
     echo json_encode([
         'success'        => true,

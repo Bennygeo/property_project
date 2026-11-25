@@ -57,7 +57,7 @@ export class SecureVideoPlayerComponent implements OnInit, OnDestroy {
   readonly viewerWatermarkLabel = computed<string>(() => {
     const user = this.authService.currentUser() as User | null;
     if (user) {
-      const phoneClean = user.phone ? user.phone.slice(-4).padStart(user.phone.length, '•') : 'VERIFIED';
+      const phoneClean = user.phone ? user.phone.slice(-4).padStart(user.phone.length, '•') : 'MEMBER';
       return `${user.name} • ${phoneClean} • UID #${user.id}`;
     }
     return `SECURE GUEST • SESS-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;

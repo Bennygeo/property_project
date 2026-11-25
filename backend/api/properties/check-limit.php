@@ -11,10 +11,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/settings.php';
+require_once __DIR__ . '/../../helpers/media.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
 use Mannidam\Helpers\Settings;
+use Mannidam\Helpers\Media;
 
 Response::initCors();
 
@@ -111,8 +113,7 @@ $basicCover = ($rawCover !== '' && (str_starts_with($rawCover, 'http') || str_st
     ? $rawCover
     : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
 
-$galleryUrls = parseGalleryUrls($projectRow['gallery'] ?? '');
-$allPhotos = !empty($galleryUrls) ? $galleryUrls : [$basicCover];
+$allPhotos = Media::resolveGallery($projectRow['gallery'] ?? '', $basicCover, 4);
 $firstPhoto = $allPhotos[0] ?? $basicCover;
 $totalPhotoCount = count($allPhotos);
 

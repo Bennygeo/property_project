@@ -88,7 +88,7 @@ export class UserBehaviorService {
   public readonly displayIdentifier = computed<string>(() => {
     const user = this.currentUser();
     if (user) {
-      return user.phone ? user.phone.trim() : (user.name || 'Verified User');
+      return user.phone ? user.phone.trim() : (user.name || 'Member');
     }
     const phone = this.activeUserPhone();
     return phone && phone !== 'Guest Visitor' ? phone : 'Guest Visitor';

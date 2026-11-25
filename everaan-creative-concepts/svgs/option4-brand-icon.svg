@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@800&amp;display=swap');
+  </style>
+  <!-- Option 4 Brand Icon: Sculptural Syne 'E' Interwoven with Satin-Stitch Ribbon -->
+  <text x="48" y="72" text-anchor="middle" font-family="'Syne', sans-serif" font-size="72" font-weight="800" fill="currentColor">E</text>
+  <path d="M 14 78 C 34 50, 56 38, 86 24" stroke="var(--accent, #D92B6B)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+  <polygon fill="var(--accent, #D92B6B)" points="84,14 92,22 84,30 76,22"/>
+</svg>

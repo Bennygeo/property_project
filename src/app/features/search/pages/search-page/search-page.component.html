@@ -40,7 +40,7 @@
           <span>Home</span>
         </a>
         <span class="crumb-sep">/</span>
-        <span class="crumb-current">Verified Cadastral Registry Search</span>
+        <span class="crumb-current">Cadastral Registry Search</span>
       </nav>
 
       <!-- Main Omnibox Search Field with Target District Prefix Dropdown -->
@@ -112,7 +112,7 @@
                 } @else if (rawSearchInput().trim().length === 0) {
                 <span>Popular &amp; Trending Searches</span>
                 } @else {
-                <span>Verified Places &amp; Locations</span>
+                <span>Places &amp; Locations</span>
                 }
               </span>
               <div style="display:flex;align-items:center;gap:8px;">
@@ -178,7 +178,7 @@
             <div class="district-group-section hubs-section">
               <div class="group-header group-header-hubs">
                 <span class="group-title">
-                  <span class="group-emoji">🌟</span> 10 Major Real Estate Hubs
+                  <span class="group-emoji">🌟</span> Major Real Estate Hubs
                 </span>
                 <span class="group-badge">High Demand Market Areas</span>
               </div>
@@ -213,7 +213,7 @@
               <div class="clusters-header-row">
                 <div class="clusters-header-title">
                   <span class="material-symbols-outlined clusters-header-icon">map</span>
-                  <span>All 38 Districts by Geographical Region</span>
+                  <span>Districts by Geographical Region</span>
                 </div>
                 <span class="clusters-header-badge">{{ filteredRegionalGroups().length }} Regional Zones</span>
               </div>
@@ -442,7 +442,7 @@
           <div class="filter-group">
             <label class="filter-group-label">
               <span class="material-symbols-outlined label-icon">verified</span>
-              <span>Verified Title &amp; SRO</span>
+              <span>Clear Title &amp; SRO</span>
             </label>
             <div class="toggle-list">
               <label class="toggle-item" (click)="toggleCmda()">
@@ -465,7 +465,7 @@
                 </div>
                 <div class="toggle-text">
                   <span class="toggle-title">Direct Owner</span>
-                  <span class="toggle-sub">Verified direct owner listings</span>
+                  <span class="toggle-sub">Direct owner listings</span>
                 </div>
               </label>
             </div>
@@ -1127,7 +1127,7 @@
         <div class="ad-card-header">
           <div class="ad-badge-group">
             <span class="ad-tag">SPONSORED</span>
-            <span class="ad-label">Verified Launch</span>
+            <span class="ad-label">New Launch</span>
           </div>
           <div class="ad-header-actions">
             <button type="button" class="btn-ad-icon" (click)="toggleAdPosition()"
@@ -1265,7 +1265,7 @@
         <select class="nb-district-select" [value]="selectedDistrict()"
           (change)="onMobileDedicatedDistrictChange($event)" aria-label="Select District">
           <option value="" [selected]="!selectedDistrict()">All Districts &amp; Regions</option>
-          @for (dist of locationService.districts; track dist.id) {
+          @for (dist of locationService.activeDistricts(); track dist.id) {
           <option [value]="dist.name" [selected]="dist.name === selectedDistrict()">
             {{ dist.name }}
           </option>
@@ -1315,13 +1315,13 @@
           @if (isMobileSuggestDropdownOpen()) {
           <div class="nb-suggest-dropdown">
             @if (mobileSearchType() === 'developer') {
-            <div class="nb-suggest-group-header">Verified Builders &amp; Developers</div>
+            <div class="nb-suggest-group-header">Builders &amp; Developers</div>
             @for (b of getMobileDeveloperSuggestions(); track b.name) {
             <div class="nb-suggest-row" (click)="selectMobileBuilderFilter(b.name)">
               <span class="material-symbols-outlined nb-s-icon">apartment</span>
               <div class="nb-s-texts">
                 <span class="nb-s-title">{{ b.name }}</span>
-                <span class="nb-s-sub">Verified Developer • {{ b.propertyCount || 0 }} Projects</span>
+                <span class="nb-s-sub">Developer • {{ b.propertyCount || 0 }} Projects</span>
               </div>
               <span class="nb-s-tag">Select</span>
             </div>
@@ -1367,11 +1367,10 @@
         </div>
         }
 
-        <!-- Verified Builder Projects Checkbox with Badge -->
+        <!-- Builder Projects Checkbox -->
         <label class="nb-checkbox-row nb-mt-12">
           <input type="checkbox" class="nb-checkbox" [checked]="cmdaOnly()" (change)="toggleCmda()" />
-          <span class="nb-checkbox-text">New Verified Builder Layouts</span>
-          <span class="nb-offer-badge">Verified</span>
+          <span class="nb-checkbox-text">New Builder Layouts</span>
         </label>
       </div>
 

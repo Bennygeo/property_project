@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 100" fill="none">
+  <!-- Option 3 Main Logo: Bold Container Icon + Heavy Geometric EVERAAN with Accent Cut -->
+  <g transform="translate(8, 9) scale(0.82)">
+    <path fill="currentColor" fill-rule="evenodd" d="M 16 14 L 84 14 L 84 62 L 62 84 L 16 84 Z M 30 28 L 30 70 L 62 70 L 62 61 L 41 61 L 41 53 L 58 53 L 58 45 L 41 45 L 41 37 L 66 37 L 66 28 Z"/>
+    <polygon fill="var(--accent, #D62828)" points="68,84 84,68 84,84"/>
+  </g>
+  <g fill="currentColor">
+    <path d="M 104 28 L 138 28 L 138 36.5 L 114 36.5 L 114 45.5 L 134 45.5 L 134 54 L 114 54 L 114 63.5 L 138 63.5 L 138 72 L 104 72 Z"/>
+    <path d="M 145 28 L 155.5 28 L 166 59 L 176.5 28 L 187 28 L 171 72 L 161 72 Z"/>
+    <path d="M 193 28 L 227 28 L 227 36.5 L 203 36.5 L 203 45.5 L 223 45.5 L 223 54 L 203 54 L 203 63.5 L 227 63.5 L 227 72 L 193 72 Z"/>
+    <path d="M 236 28 L 260 28 C 270 28, 275 33.5, 275 41.5 C 275 47.8, 271.2 52.2, 265 54 L 276 72 L 265 72 L 255.2 55.2 L 245.5 55.2 L 245.5 72 L 236 72 Z M 245.5 36.5 L 245.5 47.5 L 259 47.5 C 263.5 47.5, 265.5 45.2, 265.5 42 C 265.5 38.8, 263.5 36.5, 259 36.5 Z"/>
+    <path d="M 297 28 L 307 28 L 324 72 L 313.8 72 L 310.2 61.5 L 293.8 61.5 L 290.2 72 L 280 72 Z M 296.5 53.5 L 307.5 53.5 L 302 38 Z"/>
+    <path d="M 342 28 L 352 28 L 369 72 L 358.8 72 L 355.2 61.5 L 338.8 61.5 L 335.2 72 L 325 72 Z M 341.5 53.5 L 352.5 53.5 L 347 38 Z"/>
+    <path d="M 377 28 L 386.5 28 L 408 58 L 408 28 L 417.5 28 L 417.5 52 L 399 72 L 386.5 42 L 386.5 72 L 377 72 Z"/>
+  </g>
+  <polygon fill="var(--accent, #D62828)" points="402,72 417.5,56 417.5,72"/>
+</svg>

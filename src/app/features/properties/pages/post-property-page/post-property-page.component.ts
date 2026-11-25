@@ -1652,7 +1652,7 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
 
         const user = this.authService.currentUser();
         const userId = user?.id || 1;
-        const userName = user?.name || 'Verified User';
+        const userName = user?.name || 'Member';
 
         // Ensure appropriate badge for non-residential properties without bedrooms
         let finalBhkBadge = this.form.bhkBadge;

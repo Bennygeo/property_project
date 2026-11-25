@@ -1,5 +1,6 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, inject, signal, computed, effect, HostListener, NgZone } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { formatPriceIndian } from '../../../../core/utils/price-helper';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -68,6 +69,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
+  private readonly sanitizer = inject(DomSanitizer);
   readonly propertyService = inject(PropertyService);
   readonly walletService = inject(WalletService);
   readonly subscriptionService = inject(SubscriptionService);
@@ -145,11 +147,285 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
   readonly currentPhotoIdx = signal<number>(0);
   readonly isFullscreenOpen = signal<boolean>(false);
   readonly isPhotoUpgradePromptOpen = signal<boolean>(false);
+  readonly isStoryPaused = signal<boolean>(false);
+  readonly isStoryHovered = signal<boolean>(false);
+  readonly isStoryHoldPaused = signal<boolean>(false);
+  private touchStartX = 0;
+  private touchStartY = 0;
+  private lastStoryAdvanceAt = 0;
 
   readonly totalPhotoCount = computed<number>(() => {
     const p = this.property();
     if (!p) return 0;
     return Math.max(p.totalPhotoCount || 0, p.freePhotos?.length || 0, p.imageUrl ? 1 : 0);
+  });
+
+  readonly storySegmentIndices = computed<number[]>(() => {
+    const count = this.isViewRestricted()
+      ? this.totalPhotoCount()
+      : (this.property()?.freePhotos?.length || this.totalPhotoCount());
+    return Array.from({ length: Math.max(1, count) }, (_, i) => i);
+  });
+
+  readonly isStoryEffectivelyPaused = computed<boolean>(() => {
+    return (
+      this.isStoryPaused() ||
+      this.isStoryHovered() ||
+      this.isStoryHoldPaused() ||
+      this.isFullscreenOpen() ||
+      this.isViewRestricted() ||
+      this.activeMediaTab() !== 'photos' ||
+      this.storySegmentIndices().length <= 1
+    );
+  });
+
+  readonly currentPhotoLabel = computed<string>(() => {
+    const labels = ['Cover View', 'Site Overview', 'Layout & Enclave', 'Surroundings', 'Amenities', 'Approach Road'];
+    return labels[this.currentPhotoIdx() % labels.length];
+  });
+
+  readonly nextPhotoUrl = computed<string>(() => {
+    const p = this.property();
+    if (!p) return '';
+    if (this.isViewRestricted() || !p.freePhotos?.length) {
+      return p.freePhotos?.[0] || p.imageUrl;
+    }
+    const nextIdx = (this.currentPhotoIdx() + 1) % p.freePhotos.length;
+    return p.freePhotos[nextIdx] || p.imageUrl;
+  });
+
+  readonly currentStoryCaption = computed<{ headline: string; subline: string }>(() => {
+    const p = this.property();
+    if (!p) return { headline: 'Approved Layout', subline: 'Clear Freehold Patta' };
+    const idx = this.isViewRestricted() ? 0 : (this.currentPhotoIdx() % 4);
+    if (idx === 0) {
+      const plotsText = p.totalPlots && p.totalPlots > 0
+        ? `${p.totalPlots} Plots Available`
+        : (p.projectStatus || 'Ready to Register');
+      return {
+        headline: plotsText,
+        subline: `${p.sqft || 'Approved Plot Sizes'} • ${p.facingOrView || 'Direct SRO Deed'}`
+      };
+    }
+    if (idx === 1) {
+      return {
+        headline: this.cleanInfraText(p.roadWidth || p.masterDetails?.roadWidth, '40 Ft Wide Blacktop Road'),
+        subline: this.cleanInfraText(p.internalRoads || p.masterDetails?.roadType, 'Paved Avenue Access & Street Lights')
+      };
+    }
+    if (idx === 2) {
+      return {
+        headline: this.cleanInfraText(p.approvalAuthority, 'RERA Registered'),
+        subline: 'Clear Freehold Patta • Immediate Registration'
+      };
+    }
+    return {
+      headline: `${p.locality || p.city}, ${p.city || 'Tamil Nadu'}`,
+      subline: this.cleanInfraText(p.nearbyRoads || p.masterDetails?.highwayName, 'Well-Connected Residential Enclave')
+    };
+  });
+
+  getDeveloperDisplayName(prop: Property): string {
+    const candidates = [prop.developerName, prop.masterDetails?.developer, prop.developer?.name];
+    for (const c of candidates) {
+      const clean = String(c ?? '').trim();
+      if (clean && clean.toUpperCase() !== 'NULL' && clean.toUpperCase() !== 'UNDEFINED') {
+        return clean;
+      }
+    }
+    return '';
+  }
+
+  // Mobile Editorial Dossier State (<= 1023px)
+  readonly mobileFeatureTab = signal<'amenities' | 'facilities' | 'features'>('amenities');
+  readonly mobileConnectivityTab = signal<'school' | 'hospitals' | 'entertainment'>('school');
+  readonly selectedLandmarkIdx = signal<number>(0);
+
+  readonly mobileFeatureItems = computed<{ icon: string; label: string }[]>(() => {
+    const p = this.property();
+    if (!p) return [];
+    const tab = this.mobileFeatureTab();
+    const fz = p.masterDetails?.floodZone;
+    const floodLabel = (fz && fz !== 'No') ? `${fz} Flood Zone` : 'Zero Flood Risk Zone';
+    const waterlogLabel = p.masterDetails?.waterloggingHistory === 'Yes' ? 'Drainage Check Advised' : 'No Waterlogging History';
+
+    if (tab === 'amenities') {
+      return [
+        { icon: 'road', label: this.cleanInfraText(p.internalRoads || p.roadWidth, '40ft Blacktop Roads') },
+        { icon: 'eb', label: this.cleanInfraText(p.electricity, 'Underground EB') },
+        { icon: 'trees', label: this.cleanInfraText(p.parks, 'Avenue Plantation') },
+        { icon: 'shield', label: this.cleanInfraText(p.security, '24x7 Security') },
+        { icon: 'flood', label: floodLabel },
+        { icon: 'waterlog', label: waterlogLabel },
+        { icon: 'light', label: this.cleanInfraText(p.streetLights, 'LED Street Lighting') },
+        { icon: 'drainage', label: this.cleanInfraText(p.drainage, 'Stormwater Drainage') }
+      ];
+    }
+    if (tab === 'facilities') {
+      const facingLabel = p.masterDetails?.facing ? `${p.masterDetails.facing} Facing` : (p.facingOrView || 'East / North Facing');
+      const cornerLabel = (p.cornerPlot || p.masterDetails?.cornerPlot === 'Yes') ? 'Corner Plot Access' : 'Single Road Frontage';
+      return [
+        { icon: 'water', label: this.cleanInfraText(p.water, 'Potable Water Supply') },
+        { icon: 'drainage', label: this.cleanInfraText(p.drainage, 'Stormwater Drainage') },
+        { icon: 'light', label: this.cleanInfraText(p.streetLights, 'LED Street Lighting') },
+        { icon: 'plots', label: this.cleanInfraText(p.otherFacilities, 'Demarcated Plots') },
+        { icon: 'soil', label: p.plotDetails?.soilBearingCapacity || 'Firm Natural Soil' },
+        { icon: 'facing', label: facingLabel },
+        { icon: 'corner', label: cornerLabel },
+        { icon: 'area', label: this.cleanInfraText(p.totalLayoutArea || p.totalLandParcel, 'Approved Layout') }
+      ];
+    }
+    return [
+      { icon: 'patta', label: p.masterDetails?.pattaType || 'Clear Freehold Patta' },
+      { icon: 'approval', label: this.cleanInfraText(p.approvalAuthority, 'DTCP / CMDA Sanctioned') },
+      { icon: 'bank', label: p.masterDetails?.bankLoanApproved === 'No' ? 'Direct Purchase' : 'Bank Loan Approved' },
+      { icon: 'sro', label: 'Direct SRO Deed' },
+      { icon: 'possession', label: p.possessionDate || 'Immediate Registration' },
+      { icon: 'flood', label: floodLabel },
+      { icon: 'waterlog', label: waterlogLabel },
+      { icon: 'plots', label: (p.totalPlots && p.totalPlots > 0) ? `${p.totalPlots} Total Plots` : 'Approved Layout Plots' }
+    ];
+  });
+
+  readonly mobileConnectivityItems = computed<{ name: string; subtitle: string; distance: string }[]>(() => {
+    const p = this.property();
+    if (!p) return [];
+    const tab = this.mobileConnectivityTab();
+    const loc = p.locality || p.city || 'Nearby';
+
+    const rawSource = tab === 'school'
+      ? (p.schools || p.masterDetails?.schoolsNearby || '')
+      : tab === 'hospitals'
+        ? (p.hospitals || p.masterDetails?.hospitalNearby || '')
+        : (p.employmentHubs || p.nearbyRoads || p.railwayStation || '');
+
+    const parsed = String(rawSource)
+      .split(/[,;|]+/)
+      .map(s => s.trim())
+      .filter(s => s && s.toUpperCase() !== 'NULL' && s.toUpperCase() !== 'UNDEFINED')
+      .slice(0, 3)
+      .map((entry, i) => {
+        const distMatch = entry.match(/(\d+(?:\.\d+)?\s*(?:km|kms|m|mins?))/i);
+        const distance = distMatch ? distMatch[1] : `${(1.6 + i * 0.9).toFixed(1)} km`;
+        const name = distMatch ? entry.replace(distMatch[0], '').replace(/[()\-–]+$/g, '').trim() : entry;
+        return {
+          name: name || `${loc} Landmark ${i + 1}`,
+          subtitle: tab === 'school' ? 'Educational Institution' : (tab === 'hospitals' ? 'Healthcare Center' : 'Transit & Lifestyle'),
+          distance
+        };
+      });
+
+    if (parsed.length > 0) {
+      return parsed;
+    }
+
+    if (tab === 'school') {
+      return [
+        { name: `${loc} Public School`, subtitle: 'CBSE Campus', distance: '1.8 km' },
+        { name: `${p.city || loc} International Academy`, subtitle: 'Senior Secondary', distance: '2.4 km' },
+        { name: 'St. Marys Matriculation', subtitle: 'Higher Secondary', distance: '3.1 km' }
+      ];
+    }
+    if (tab === 'hospitals') {
+      return [
+        { name: `${loc} Multi-Specialty Hospital`, subtitle: '24x7 Emergency Care', distance: '2.1 km' },
+        { name: `${p.city || loc} Medical Centre`, subtitle: 'Diagnostic & Pharmacy', distance: '3.4 km' },
+        { name: 'City Care Clinic', subtitle: 'Primary Healthcare', distance: '4.0 km' }
+      ];
+    }
+    return [
+      { name: this.cleanInfraText(p.nearbyRoads, `${loc} Main Highway`), subtitle: 'Arterial Road Access', distance: '1.2 km' },
+      { name: this.cleanInfraText(p.railwayStation, `${p.city || loc} Railway Station`), subtitle: 'Rail Transit Hub', distance: '4.5 km' },
+      { name: `${loc} Retail & Dining Hub`, subtitle: 'Shopping & Supermarkets', distance: '2.8 km' }
+    ];
+  });
+
+  readonly mobileSiteSummary = computed<string>(() => {
+    const p = this.property();
+    if (!p) return '';
+    if (p.description && String(p.description).trim()) {
+      return String(p.description).trim();
+    }
+    const loc = p.locality || p.city || 'Tamil Nadu';
+    return `Expansive residential villa plots framed by wide blacktop avenues and clear freehold title in ${loc}.`;
+  });
+
+  readonly mobilePriceShort = computed<string>(() => {
+    const p = this.property();
+    if (!p) return '';
+    return this.formatPriceIndian(p.price).replace(/^Starting\s+/i, '').trim();
+  });
+
+  readonly mobileRateShort = computed<string>(() => {
+    const p = this.property();
+    if (!p || !p.pricePerSqFt) return 'On Request';
+    return String(p.pricePerSqFt).replace(/\s*\/\s*sq\.?\s*ft\.?/i, '').trim() || 'On Request';
+  });
+
+  readonly mobilePlotRangeShort = computed<string>(() => {
+    const p = this.property();
+    if (!p || !p.sqft) return '—';
+    return String(p.sqft).replace(/\s*sq\.?\s*ft\.?/i, '').trim();
+  });
+
+  getMobileMapsUrl(prop: Property): string {
+    if (prop.googleMapsLink) return prop.googleMapsLink;
+    const q = encodeURIComponent(`${prop.locality || ''} ${prop.city || 'Tamil Nadu'}`.trim());
+    return `https://www.google.com/maps/search/?api=1&query=${q}`;
+  }
+
+  readonly isMobileVideoPlaying = signal<boolean>(false);
+
+  private readonly resetMobileVideoEffect = effect(() => {
+    this.propertyId();
+    this.isMobileVideoPlaying.set(false);
+  });
+
+  readonly mobileYoutubeVideoId = computed<string>(() => {
+    const p = this.property();
+    const candidates: string[] = [];
+    if (p) {
+      if (typeof p.videos === 'string' && p.videos.trim()) candidates.push(p.videos);
+      if (typeof p.drone_videos === 'string' && p.drone_videos.trim()) candidates.push(p.drone_videos);
+      if (typeof (p as any).droneVideos === 'string' && (p as any).droneVideos.trim()) candidates.push((p as any).droneVideos);
+      if (Array.isArray(p.premiumMedia)) {
+        for (const m of p.premiumMedia) {
+          if (m?.url) candidates.push(m.url);
+        }
+      }
+    }
+    for (const raw of candidates) {
+      const m = String(raw).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (m && m[1]) {
+        return m[1];
+      }
+    }
+    return '';
+  });
+
+  readonly mobileYoutubePosterUrl = computed<string>(() => {
+    const id = this.mobileYoutubeVideoId();
+    return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
+  });
+
+  readonly mobileYoutubeEmbedUrl = computed<SafeResourceUrl | null>(() => {
+    const id = this.mobileYoutubeVideoId();
+    if (!id) return null;
+    const embedUrl = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&color=white&iv_load_policy=3&modestbranding=1&playsinline=1`;
+    return this.sanitizer.bypassSecurityTrustResourceUrl(embedUrl);
+  });
+
+  startMobileVideo(): void {
+    this.isMobileVideoPlaying.set(true);
+  }
+
+  readonly mobileGoogleMapEmbedUrl = computed<SafeResourceUrl>(() => {
+    const p = this.property();
+    const hasCoords = p && typeof p.latitude === 'number' && typeof p.longitude === 'number' && !isNaN(p.latitude) && !isNaN(p.longitude) && p.latitude !== 0 && p.longitude !== 0;
+    const url = hasCoords
+      ? `https://maps.google.com/maps?q=${p!.latitude},${p!.longitude}&z=15&output=embed`
+      : `https://maps.google.com/maps?q=${encodeURIComponent(`${p?.locality || ''} ${p?.city || 'Chennai'}, Tamil Nadu`.trim())}&z=14&output=embed`;
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   });
 
   readonly additionalPhotosCount = computed<number>(() => Math.max(0, this.totalPhotoCount() - 1));
@@ -288,6 +564,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
       const id = params.get('id');
       if (id) {
         this.propertyId.set(id);
+        this.fetchedProperty.set(null);
         this.currentPhotoIdx.set(0);
         this.isPhotoUpgradePromptOpen.set(false);
         this.hasPromptedSiteVisitForSession = false;
@@ -380,6 +657,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
               this.fetchedProperty.set(prop);
               this.currentPhotoIdx.set(0);
               this.isPhotoUpgradePromptOpen.set(false);
+              this.isStoryPaused.set(false);
               if (prop.isViewRestricted) {
                 this.isEntitlementExhausted.set(true);
                 this.clearSiteVisitPromptTimer();
@@ -416,6 +694,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
               this.fetchedProperty.set(prop);
               this.currentPhotoIdx.set(0);
               this.isPhotoUpgradePromptOpen.set(false);
+              this.isStoryPaused.set(false);
               if (prop.isViewRestricted) {
                 this.isEntitlementExhausted.set(true);
                 this.clearSiteVisitPromptTimer();
@@ -518,6 +797,64 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
       return;
     }
     this.currentPhotoIdx.set(idx);
+  }
+
+  toggleStoryPause(event?: Event): void {
+    event?.stopPropagation();
+    this.isStoryPaused.update(v => !v);
+  }
+
+  onStorySegmentEnd(idx: number): void {
+    if (idx === this.currentPhotoIdx() && !this.isStoryEffectivelyPaused()) {
+      const now = Date.now();
+      if (now - this.lastStoryAdvanceAt < 400) return;
+      this.lastStoryAdvanceAt = now;
+      this.nextPhoto();
+    }
+  }
+
+  onStorySegmentClick(idx: number, event?: Event): void {
+    event?.stopPropagation();
+    this.selectPhoto(idx);
+  }
+
+  onStoryCardTap(event: MouseEvent | TouchEvent, direction: 'prev' | 'next'): void {
+    event.stopPropagation();
+    if (direction === 'prev') {
+      this.prevPhoto();
+    } else {
+      this.nextPhoto();
+    }
+  }
+
+  onStoryMouseDown(): void {
+    this.isStoryHoldPaused.set(true);
+  }
+
+  onStoryMouseUp(): void {
+    this.isStoryHoldPaused.set(false);
+  }
+
+  onPhotoTouchStart(event: TouchEvent): void {
+    if (event.touches.length) {
+      this.touchStartX = event.touches[0].clientX;
+      this.touchStartY = event.touches[0].clientY;
+    }
+    this.isStoryHoldPaused.set(true);
+  }
+
+  onPhotoTouchEnd(event: TouchEvent): void {
+    this.isStoryHoldPaused.set(false);
+    if (!event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - this.touchStartX;
+    const dy = event.changedTouches[0].clientY - this.touchStartY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) {
+        this.nextPhoto();
+      } else {
+        this.prevPhoto();
+      }
+    }
   }
 
   openFullscreen(): void {

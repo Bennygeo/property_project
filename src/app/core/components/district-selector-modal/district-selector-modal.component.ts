@@ -89,6 +89,16 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
             <div class="popular-chips-section">
               <span class="chips-label">Major Real Estate Hubs:</span>
               <div class="chips-grid">
+                <button 
+                  type="button" 
+                  class="popular-chip-btn" 
+                  [class.active]="!locationService.selectedDistrict()"
+                  (click)="selectDistrict('')">
+                  <span class="chip-name">All Districts &amp; Regions</span>
+                  @if (!locationService.selectedDistrict()) {
+                    <span class="material-symbols-outlined chip-check">check</span>
+                  }
+                </button>
                 @for (d of locationService.popularDistricts(); track d.id) {
                   <button 
                     type="button" 
@@ -109,7 +119,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
           <div class="districts-container">
             <div class="districts-header-row">
               <span class="section-title">
-                {{ locationService.searchQuery() ? 'Matching Districts' : 'All Tamil Nadu Districts' }}
+                {{ locationService.searchQuery() ? 'Matching Districts' : 'Available Districts' }}
                 ({{ locationService.filteredDistricts().length }})
               </span>
               <span class="region-hint">Click any district to view local registry</span>
@@ -154,7 +164,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
                   Find a Plot exclusively serves all 38 districts of Tamil Nadu.
                 </p>
                 <button type="button" class="btn-reset-filter" (click)="clearSearch()">
-                  View All 38 Tamil Nadu Districts
+                  View All Available Districts
                 </button>
               </div>
             }
@@ -164,7 +174,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
           <div class="district-modal-footer">
             <div class="footer-state-note">
               <span class="material-symbols-outlined">verified</span>
-              <span>Currently selected: <strong>{{ locationService.selectedDistrict() }}</strong>, Tamil Nadu</span>
+              <span>Currently selected: <strong>{{ locationService.selectedDistrictLabel() }}</strong>, Tamil Nadu</span>
             </div>
 
             <button 

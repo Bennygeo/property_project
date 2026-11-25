@@ -144,7 +144,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
               <th class="th-right">Avg Rate (₹/sq.ft)</th>
               <th class="th-right">YoY Growth</th>
               <th class="th-right">Rental Yield</th>
-              <th class="th-center">Verified Supply</th>
+              <th class="th-center">Available Supply</th>
               <th class="th-right">Action</th>
             </tr>
           </thead>

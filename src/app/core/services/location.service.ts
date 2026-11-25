@@ -95,11 +95,28 @@ export class LocationService {
   /** All 38 Tamil Nadu districts list */
   readonly districts = TAMIL_NADU_DISTRICTS;
 
-  /** Popular districts for one-tap quick chips */
-  readonly popularDistricts = computed(() => this.districts.filter(d => d.isPopular));
+  /** Map of active district names (lowercase) -> property count (> 0) from live database */
+  readonly activeDistrictMap = signal<Map<string, number> | null>(null);
 
-  /** Currently selected Tamil Nadu district */
+  /** Districts that have at least 1 published property in the database */
+  readonly activeDistricts = computed<TamilNaduDistrict[]>(() => {
+    const map = this.activeDistrictMap();
+    if (!map) return this.districts;
+    return this.districts.filter(d => {
+      const nameLower = d.name.toLowerCase();
+      if ((map.get(nameLower) || 0) > 0) return true;
+      return d.altNames?.some(alt => (map.get(alt.toLowerCase()) || 0) > 0) ?? false;
+    });
+  });
+
+  /** Popular districts for one-tap quick chips (only districts with > 0 properties) */
+  readonly popularDistricts = computed(() => this.activeDistricts().filter(d => d.isPopular));
+
+  /** Currently selected Tamil Nadu district ('' = All Districts & Regions) */
   readonly selectedDistrict = signal<string>(this.getStoredDistrict());
+
+  /** Human-friendly label for UI pills */
+  readonly selectedDistrictLabel = computed(() => this.selectedDistrict() || 'All Districts & Regions');
 
   /** Increments every time setDistrict() is called so search bars re-sync when header district changes */
   readonly districtChangeRevision = signal<number>(0);
@@ -119,11 +136,12 @@ export class LocationService {
   /** Filter query in the district selection dialog */
   readonly searchQuery = signal<string>('');
 
-  /** Filtered districts list based on typeahead query */
+  /** Filtered districts list based on typeahead query (excluding 0-count districts) */
   readonly filteredDistricts = computed(() => {
+    const base = this.activeDistricts();
     const q = this.searchQuery().trim().toLowerCase();
-    if (!q) return this.districts;
-    return this.districts.filter(d => {
+    if (!q) return base;
+    return base.filter(d => {
       const matchName = d.name.toLowerCase().includes(q);
       const matchAlt = d.altNames?.some(alt => alt.toLowerCase().includes(q));
       const matchRegion = d.region.toLowerCase().includes(q);
@@ -136,16 +154,37 @@ export class LocationService {
       // Never request geolocation permission on page load (Lighthouse Best Practices: geolocation-on-start).
       // Only auto-detect silently if permission was ALREADY granted by the user previously.
       this.checkPermissionStatus();
+      this.refreshActiveDistricts();
     }
   }
 
+  refreshActiveDistricts(): void {
+    this.propertyService.fetchDistricts().subscribe({
+      next: (res) => {
+        if (!res || !res.success) return;
+        const map = new Map<string, number>();
+        for (const d of res.allDistricts || []) {
+          const count = Number(d.propertyCount || 0);
+          if (count > 0 && d.name) {
+            map.set(d.name.trim().toLowerCase(), count);
+          }
+        }
+        this.activeDistrictMap.set(map);
+      }
+    });
+  }
+
   private getStoredDistrict(): string {
-    if (typeof window === 'undefined') return 'Chennai';
-    try {
-      return localStorage.getItem(this.STORAGE_KEY) || 'Chennai';
-    } catch {
-      return 'Chennai';
+    // Do not target any area by default; show all districts & regions until user searches or selects one
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.removeItem(this.STORAGE_KEY);
+        localStorage.removeItem(this.STORAGE_MANUAL_FLAG);
+      } catch {
+        // Ignore storage errors
+      }
     }
+    return '';
   }
 
   /**
@@ -160,10 +199,6 @@ export class LocationService {
           this.isBlocked.set(true);
         } else if (status.state === 'granted') {
           this.isBlocked.set(false);
-          const isManual = localStorage.getItem(this.STORAGE_MANUAL_FLAG) === 'true';
-          if (!isManual) {
-            this.detectLocation({ autoPromptOnBlock: false, silentOnSuccess: true });
-          }
         }
       });
 
@@ -173,11 +208,6 @@ export class LocationService {
             this.isBlocked.set(true);
           } else if (status.state === 'granted') {
             this.isBlocked.set(false);
-            const isManual = localStorage.getItem(this.STORAGE_MANUAL_FLAG) === 'true';
-            if (!isManual) {
-              // Browser permission was just granted! Immediately detect GPS location without refresh
-              this.detectLocation({ autoPromptOnBlock: false, silentOnSuccess: false });
-            }
           }
         });
       };
@@ -358,12 +388,29 @@ export class LocationService {
    */
   setDistrict(districtName: string, source: 'manual' | 'gps' = 'manual'): void {
     this.ngZone.run(() => {
+      const trimmed = (districtName || '').trim();
+      const isAll = !trimmed || trimmed.toLowerCase() === 'all' || trimmed.toLowerCase() === 'all districts & regions';
+
+      if (isAll) {
+        this.selectedDistrict.set('');
+        this.districtChangeRevision.update(n => n + 1);
+        this.detectedLocality.set(null);
+        if (typeof window !== 'undefined') {
+          try {
+            localStorage.removeItem(this.STORAGE_KEY);
+            localStorage.removeItem(this.STORAGE_MANUAL_FLAG);
+          } catch {}
+        }
+        this.closeDistrictModal();
+        return;
+      }
+
       const matched = this.districts.find(
-        d => d.name.toLowerCase() === districtName.toLowerCase() ||
-          d.altNames?.some(a => a.toLowerCase() === districtName.toLowerCase())
+        d => d.name.toLowerCase() === trimmed.toLowerCase() ||
+          d.altNames?.some(a => a.toLowerCase() === trimmed.toLowerCase())
       );
 
-      const name = matched ? matched.name : districtName;
+      const name = matched ? matched.name : trimmed;
       this.selectedDistrict.set(name);
       this.districtChangeRevision.update(n => n + 1);
 
@@ -392,6 +439,7 @@ export class LocationService {
   openDistrictModal(): void {
     this.searchQuery.set('');
     this.isModalOpen.set(true);
+    this.refreshActiveDistricts();
   }
 
   closeDistrictModal(): void {

@@ -74,7 +74,6 @@
         <strong [class.auth-text]="behaviorService.isLoggedIn()">
           {{ behaviorService.displayFullTitle() }}
         </strong>
-        <span *ngIf="behaviorService.isLoggedIn()" class="auth-pill">Verified</span>
         <button *ngIf="!behaviorService.isLoggedIn()" type="button" class="btn-text-edit" (click)="startEditPhone()">Change</button>
       </div>
       <ng-template #editPhoneTpl>

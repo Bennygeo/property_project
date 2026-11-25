@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Option 1 Brand Element: Aari Needle & Silk Infinity Thread -->
+  <path fill-rule="evenodd" fill="currentColor" d="M 22 16 C 25 13, 29 14, 31 17 C 33 20, 32 24, 30 26 L 74 74 L 82 84 L 70 77 L 26 30 C 23 31, 20 30, 18 27 C 16 24, 18 19, 22 16 Z M 24 20 C 22.5 21.2, 22.2 23.2, 23.4 24.6 C 24.6 26, 26.6 26.2, 28 25 C 29.4 23.8, 29.6 21.8, 28.4 20.4 C 27.2 19, 25.2 18.8, 24 20 Z"/>
+  <path d="M 25 23 C 8 44, 16 78, 46 82 C 74 86, 86 58, 72 34 C 62 18, 44 18, 36 32" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <polygon fill="currentColor" points="50,42 56,48 50,54 44,48"/>
+</svg>

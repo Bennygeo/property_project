@@ -306,7 +306,7 @@ export class UserProfilePageComponent implements OnInit {
     }
 
     if ((hub || budget || assetClass) && !titleReq) {
-      titleReq = 'Clear Title / Patta Verified';
+      titleReq = 'Clear Title / Patta';
     }
     if ((hub || budget || assetClass) && !reraReq) {
       reraReq = 'TNRERA & DTCP Approved';
@@ -466,7 +466,7 @@ export class UserProfilePageComponent implements OnInit {
         if (this.propertyService.isShortlisted(pId) && !map.has(upper)) {
           map.set(upper, {
             id: pId,
-            title: ps.title || 'Verified Plotted Development',
+            title: ps.title || 'Plotted Development',
             propertyType: (ps.propertyType || 'Gated CMDA Plots') as PropertyType,
             locality: ps.locality || 'Kanyakumari',
             city: ps.city || 'Kanyakumari',
@@ -481,7 +481,7 @@ export class UserProfilePageComponent implements OnInit {
               rera: 'TNRERA Approved',
               brokerage: '0% Brokerage',
               points: 4,
-              specialTag: 'Cadastral Verified'
+              specialTag: 'Cadastral Audited'
             },
             highlights: ['DTCP / CMDA Approved', 'Clear Title', 'Immediate Registration'],
             mediaPoints: 4,

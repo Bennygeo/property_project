@@ -21,9 +21,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/settings.php';
+require_once __DIR__ . '/../../helpers/media.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Settings;
+use Mannidam\Helpers\Media;
 
 $rawInputName = trim((string)($_GET['name'] ?? $_GET['developer'] ?? $_GET['slug'] ?? $_GET['id'] ?? ''));
 
@@ -316,6 +318,7 @@ try {
 
         $waNum = !empty($r['whatsapp_number']) ? preg_replace('/[^\d]/', '', (string)$r['whatsapp_number']) : Settings::getWhatsAppFullNumber();
         $waUrl = 'https://wa.me/' . $waNum . '?text=' . urlencode("Hi Find a Plot, I am interested in {$r['project_name']} (REF: {$pId})");
+        $projectPhotos = Media::resolveGallery($r['gallery'] ?? '', $img, 4);
 
         $sanitizedProperties[] = [
             'id'              => $pId,
@@ -343,7 +346,8 @@ try {
                 'Individual Water & EB Ready'
             ],
             'mediaPoints'     => 4,
-            'freePhotos'      => [$img],
+            'freePhotos'      => $projectPhotos,
+            'totalPhotoCount' => count($projectPhotos),
             'whatsappUrl'     => $waUrl,
             'possessionDate'  => $r['possession_date'] ?: 'Immediate',
             'projectStatus'   => $r['project_status'] ?: 'Ready to Register',

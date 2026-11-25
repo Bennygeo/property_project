@@ -15,13 +15,10 @@ export const CANONICAL_BULK_HEADERS = [
   'Land Type',
 
   // 2. Pricing & Plot Sizing (projects table)
-  'Price From (₹)',
+  'Price Starts from',
   'Price To (₹)',
   'Price per sq.ft (₹)',
-  'Min Plot Size (sq.ft)',
-  'Max Plot Size (sq.ft)',
-  'Total Price (₹)',
-  'Plot Size (sq.ft)',
+  'Plot Range',
 
   // 3. Project Status, Stage & Timeline (projects table)
   'Project Stage',
@@ -43,10 +40,8 @@ export const CANONICAL_BULK_HEADERS = [
 
   // 4. Layout Specifications & Parcels (project_details table)
   'Total Layout Area',
-  'Total Plots',
-  'Total Units',
+  'Available Plots',
   'Units Sold',
-  'Available Plot Sizes',
   'Dimensions',
   'Facing',
   'Corner Plot (Yes/No)',
@@ -1215,7 +1210,7 @@ export class AdminDashboardComponent {
 
   loadAdminDevelopers(): void {
     this.isDevelopersLoading.set(true);
-    this.http.get<any>(`${environment.apiUrl}/builders/list.php`).pipe(
+    this.http.get<any>(`${environment.apiUrl}/builders/list.php?includeEmpty=1`).pipe(
       catchError(() => of({ success: false, data: { builders: [] } }))
     ).subscribe(res => {
       this.isDevelopersLoading.set(false);
@@ -3890,6 +3885,28 @@ export class AdminDashboardComponent {
         const activeSheet = workbook.Sheets[sheetName];
         const sheet2d: any[][] = XLSX.utils.sheet_to_json(activeSheet, { header: 1, defval: '' });
 
+        // Preserve clickable Excel cell hyperlinks when cell text is a label (e.g. "Watch Video")
+        const sheetRange = activeSheet['!ref'] ? XLSX.utils.decode_range(activeSheet['!ref']) : null;
+        if (sheetRange) {
+          for (let R = sheetRange.s.r; R <= sheetRange.e.r; R++) {
+            for (let C = sheetRange.s.c; C <= sheetRange.e.c; C++) {
+              const addr = XLSX.utils.encode_cell({ r: R, c: C });
+              const cell = activeSheet[addr];
+              const target = cell?.l?.Target ? String(cell.l.Target).trim() : '';
+              if (target && /^https?:\/\//i.test(target)) {
+                const rowIdx = R - sheetRange.s.r;
+                const colIdx = C - sheetRange.s.c;
+                if (sheet2d[rowIdx]) {
+                  const curVal = String(sheet2d[rowIdx][colIdx] ?? '').trim();
+                  if (!curVal || !/^https?:\/\//i.test(curVal)) {
+                    sheet2d[rowIdx][colIdx] = target;
+                  }
+                }
+              }
+            }
+          }
+        }
+
         if (!sheet2d || sheet2d.length === 0) {
           this.bulkUploadError.set(`No data found in sheet "${sheetName}".`);
           return;
@@ -4105,99 +4122,166 @@ export class AdminDashboardComponent {
           const propertyType = String(getCol(10, 'propertytype', 'type', 'proptype') || 'Residential').trim();
           const landType = String(getCol(11, 'landtype', 'landuse', 'land_type', 'land_use') || 'Residential').trim();
 
-          // --- 2. Pricing & Plot Sizing (projects table) ---
-          let priceFrom = getNumCol(12, 'pricefrom', 'price_from', 'minprice', 'startingprice');
-          let priceTo = getNumCol(13, 'priceto', 'price_to', 'maxprice');
-          let sqftRate = getNumCol(14, 'pricepersqft', 'sqftrate', 'ratepersqft', 'rate', 'ratesqft', 'pricesqft');
-          let minPlotSize = getNumCol(15, 'minplotsize', 'minplotsizesqft', 'min_plot_size') || 1200;
-          let maxPlotSize = getNumCol(16, 'maxplotsize', 'maxplotsizesqft', 'max_plot_size') || (minPlotSize ? Math.round(minPlotSize * 1.5) : 2400);
-          let totalPrice = getNumCol(17, 'totalprice', 'total_price', 'price', 'totalcost', 'cost');
-          let plotSizeSqft = getNumCol(18, 'plotsizesqft', 'plotsize', 'sqft', 'extent') || minPlotSize;
+          // Helpers for Indian currency strings ("36.72 Lakhs", "1.25 Cr") and plot ranges ("612 - 2400")
+          const parseIndianPrice = (val: any): number => {
+            if (val === undefined || val === null || val === '') return 0;
+            if (typeof val === 'number') return isNaN(val) ? 0 : Math.round(val);
+            const raw = String(val).trim();
+            if (!raw) return 0;
+            const match = raw.match(/([0-9]+(?:[.,][0-9]+)*)\s*(cr(?:ore)?s?|l(?:akh|ac)?s?|k|thousand)?/i);
+            if (!match) return 0;
+            const num = parseFloat(match[1].replace(/,/g, ''));
+            if (isNaN(num) || num <= 0) return 0;
+            const unit = (match[2] || '').toLowerCase();
+            if (unit.startsWith('cr')) return Math.round(num * 10000000);
+            if (unit.startsWith('l')) return Math.round(num * 100000);
+            if (unit.startsWith('k') || unit.startsWith('thousand')) return Math.round(num * 1000);
+            return Math.round(num);
+          };
 
-          if ((!totalPrice || totalPrice <= 0) && plotSizeSqft && sqftRate) {
-            totalPrice = Math.round(plotSizeSqft * sqftRate);
+          const parsePlotRange = (val: any): { min: number; max: number; label: string } => {
+            if (val === undefined || val === null || val === '') {
+              return { min: 0, max: 0, label: '' };
+            }
+            const raw = String(val).trim();
+            const nums = (raw.match(/\d+(?:\.\d+)?/g) || [])
+              .map(n => Math.round(parseFloat(n)))
+              .filter(n => !isNaN(n) && n > 0);
+            if (nums.length === 0) return { min: 0, max: 0, label: raw };
+            const min = Math.min(...nums);
+            const max = Math.max(...nums);
+            return { min, max, label: min === max ? `${min}` : `${min} - ${max}` };
+          };
+
+          // --- 2. Pricing & Plot Sizing (projects table) ---
+          const rawPriceStartsFrom = String(getCol(12, 'pricestartsfrom', 'pricestartfrom', 'startingprice', 'pricefrom', 'price_from', 'minprice', 'totalprice', 'total_price', 'price') || '').trim();
+          let priceFrom = parseIndianPrice(rawPriceStartsFrom);
+          let priceTo = parseIndianPrice(getCol(13, 'priceto', 'price_to', 'maxprice'));
+          let sqftRate = getNumCol(14, 'pricepersqft', 'sqftrate', 'ratepersqft', 'rate', 'ratesqft', 'pricesqft');
+          const rawPlotRange = String(getCol(15, 'plotrange', 'plotsizerange', 'availableplotsizes', 'plotsizes', 'plotsizesqft', 'plotsize') || '').trim();
+          const parsedRange = parsePlotRange(rawPlotRange);
+
+          const legacyMinSize = getNumCol(-1, 'minplotsize', 'minplotsizesqft', 'min_plot_size');
+          const legacyMaxSize = getNumCol(-1, 'maxplotsize', 'maxplotsizesqft', 'max_plot_size');
+          const minPlotSize = parsedRange.min > 0 ? parsedRange.min : (legacyMinSize && legacyMinSize > 0 ? legacyMinSize : 1200);
+          const maxPlotSize = parsedRange.max > 0 ? parsedRange.max : (legacyMaxSize && legacyMaxSize > 0 ? legacyMaxSize : Math.round(minPlotSize * 1.5));
+          const plotSizeSqft = minPlotSize;
+          const plotRange = parsedRange.label || `${minPlotSize} - ${maxPlotSize}`;
+
+          if ((!sqftRate || sqftRate <= 0) && minPlotSize > 0 && priceFrom > 0) {
+            sqftRate = Math.round(priceFrom / minPlotSize);
           }
-          if ((!sqftRate || sqftRate <= 0) && plotSizeSqft && totalPrice) {
-            sqftRate = Math.round(totalPrice / plotSizeSqft);
+          if ((!priceFrom || priceFrom <= 0) && minPlotSize > 0 && sqftRate && sqftRate > 0) {
+            priceFrom = Math.round(minPlotSize * sqftRate);
           }
           if (!priceFrom || priceFrom <= 0) {
-            priceFrom = totalPrice || (sqftRate && minPlotSize ? Math.round(sqftRate * minPlotSize) : 2880000);
+            priceFrom = 2880000;
           }
           if (!priceTo || priceTo <= 0) {
-            priceTo = Math.round(priceFrom * 1.45);
+            priceTo = (sqftRate && sqftRate > 0 && maxPlotSize > 0)
+              ? Math.round(maxPlotSize * sqftRate)
+              : Math.round(priceFrom * 1.45);
           }
+          const totalPrice = priceFrom;
           const cents = plotSizeSqft && plotSizeSqft > 0 ? Math.round((plotSizeSqft / 435.6) * 100) / 100 : 2.75;
 
           // --- 3. Project Stage & Legal Timelines (projects table) ---
-          const projectStage = String(getCol(19, 'projectstage', 'stage', 'constructionstage') || 'Ready to Register').trim();
-          const projectStatus = String(getCol(20, 'projectstatus', 'projstatus', 'status') || 'Active').trim();
-          const listingStatus = String(getCol(21, 'listingstatus', 'approvalstatus', 'publishstatus') || 'published').trim();
-          const launchDate = String(getCol(22, 'launchdate', 'launchedon') || '').trim();
-          const possessionDate = String(getCol(23, 'possessiondate', 'possessiontimeline', 'possession') || 'Immediate').trim();
-          const reraNo = String(getCol(24, 'reranumber', 'rerano', 'rera', 'reraregno') || 'CMDA / DTCP Sanctioned').trim();
-          const brokerage = String(getCol(25, 'brokerage', 'brokeragedeed', 'srodeed') || '0% Direct SRO Deed').trim();
-          const noBrokerage = String(getCol(26, 'nobrokerage', 'zerobrokerage') || 'Yes').trim();
-          const featured = String(getCol(27, 'featured', 'isfeatured', 'highlighted') || 'No').trim();
-          const freeAccess = String(getCol(28, 'freeaccess', 'freeview') || 'Yes').trim();
-          const whatsappNumber = String(getCol(29, 'whatsappnumber', 'whatsapp', 'phone', 'contactpersonphone', 'mobile') || '919486140936').trim();
-          const submittedBy = String(getCol(30, 'submittedby', 'submittedbyname') || developer).trim();
-          const reviewedBy = String(getCol(31, 'reviewedby', 'reviewedbyname') || 'Chief Registry Auditor').trim();
-          const reviewNotes = String(getCol(32, 'reviewnotes', 'auditnotes') || 'Verified against master plan').trim();
-          const rejectionReason = String(getCol(33, 'rejectionreason') || '').trim();
-          const reviewedAt = String(getCol(34, 'reviewedat') || '').trim();
+          const projectStage = String(getCol(16, 'projectstage', 'stage', 'constructionstage') || 'Ready to Register').trim();
+          const projectStatus = String(getCol(17, 'projectstatus', 'projstatus', 'status') || 'Active').trim();
+          const listingStatus = String(getCol(18, 'listingstatus', 'approvalstatus', 'publishstatus') || 'published').trim();
+          const launchDate = String(getCol(19, 'launchdate', 'launchedon') || '').trim();
+          const possessionDate = String(getCol(20, 'possessiondate', 'possessiontimeline', 'possession') || 'Immediate').trim();
+          const reraNo = String(getCol(21, 'reranumber', 'rerano', 'rera', 'reraregno') || 'CMDA / DTCP Sanctioned').trim();
+          const brokerage = String(getCol(22, 'brokerage', 'brokeragedeed', 'srodeed') || '0% Direct SRO Deed').trim();
+          const noBrokerage = String(getCol(23, 'nobrokerage', 'zerobrokerage') || 'Yes').trim();
+          const featured = String(getCol(24, 'featured', 'isfeatured', 'highlighted') || 'No').trim();
+          const freeAccess = String(getCol(25, 'freeaccess', 'freeview') || 'Yes').trim();
+          const whatsappNumber = String(getCol(26, 'whatsappnumber', 'whatsapp', 'phone', 'contactpersonphone', 'mobile') || '919486140936').trim();
+          const submittedBy = String(getCol(27, 'submittedby', 'submittedbyname') || developer).trim();
+          const reviewedBy = String(getCol(28, 'reviewedby', 'reviewedbyname') || 'Chief Registry Auditor').trim();
+          const reviewNotes = String(getCol(29, 'reviewnotes', 'auditnotes') || 'Verified against master plan').trim();
+          const rejectionReason = String(getCol(30, 'rejectionreason') || '').trim();
+          const reviewedAt = String(getCol(31, 'reviewedat') || '').trim();
 
           // --- 4. Layout Specifications & Parcels (project_details table) ---
-          const totalLayoutArea = String(getCol(35, 'totallayoutarea', 'layoutarea', 'totalarea', 'landextent', 'extent') || 'Approved Layout').trim();
-          const totalPlots = getNumCol(36, 'totalplots', 'plotsavailable') || 24;
-          const totalUnits = String(getCol(37, 'totalunits', 'units', 'numberofunits') || `${totalPlots} Plots`).trim();
-          const unitsSold = String(getCol(38, 'unitssold', 'soldunits') || 'Available').trim();
-          const availablePlotSizes = String(getCol(39, 'availableplotsizes', 'plotsizes', 'plotsizerange') || `${minPlotSize} - ${maxPlotSize} sq.ft`).trim();
-          const dimension = String(getCol(40, 'dimensions', 'dimension') || (plotSizeSqft ? `${Math.round(Math.sqrt(plotSizeSqft))} x ${Math.round(Math.sqrt(plotSizeSqft))}` : '30 x 40')).trim();
-          const facing = String(getCol(41, 'facing', 'direction', 'plotfacing') || 'East').trim();
-          const cornerPlot = String(getCol(42, 'cornerplot', 'corner') || 'No').trim();
-          const pattaType = String(getCol(43, 'pattatype', 'patta') || 'Individual Patta').trim();
-          const clearTitleAvailable = String(getCol(44, 'cleartitleecavailable', 'cleartitleavailable', 'cleartitle') || 'Yes').trim();
-          const bankLoanApproved = String(getCol(45, 'bankloanapproved', 'bankloan', 'bankapproval') || 'Yes').trim();
-          const suitedFor = String(getCol(46, 'suitedfor', 'suitability') || 'Immediate Construction / Investment').trim();
+          const totalLayoutArea = String(getCol(32, 'totallayoutarea', 'layoutarea', 'totalarea', 'landextent', 'extent') || 'Approved Layout').trim();
+          const availablePlots = getNumCol(33, 'availableplots', 'available_plots', 'plotsavailable', 'totalplots', 'total_plots', 'totalunits', 'total_units') || 24;
+          const totalPlots = availablePlots;
+          const totalUnits = `${availablePlots} Plots`;
+          const unitsSold = String(getCol(34, 'unitssold', 'soldunits') || 'Available').trim();
+          const availablePlotSizes = `${minPlotSize} - ${maxPlotSize} sq.ft`;
+          const dimension = String(getCol(35, 'dimensions', 'dimension') || (plotSizeSqft ? `${Math.round(Math.sqrt(plotSizeSqft))} x ${Math.round(Math.sqrt(plotSizeSqft))}` : '30 x 40')).trim();
+          const facing = String(getCol(36, 'facing', 'direction', 'plotfacing') || 'East').trim();
+          const cornerPlot = String(getCol(37, 'cornerplot', 'corner') || 'No').trim();
+          const pattaType = String(getCol(38, 'pattatype', 'patta') || 'Individual Patta').trim();
+          const clearTitleAvailable = String(getCol(39, 'cleartitleecavailable', 'cleartitleavailable', 'cleartitle') || 'Yes').trim();
+          const bankLoanApproved = String(getCol(40, 'bankloanapproved', 'bankloan', 'bankapproval') || 'Yes').trim();
+          const suitedFor = String(getCol(41, 'suitedfor', 'suitability') || 'Immediate Construction / Investment').trim();
 
           // --- 5. Approvals & Sanctions (project_details table) ---
-          const approvalAuthority = String(getCol(47, 'approvalauthority', 'dtcpapproved', 'cmdaapproved') || 'DTCP / CMDA').trim();
-          const approvalReference = String(getCol(48, 'approvalreference', 'approvalref', 'lpno', 'dtcplpapprovalno', 'dtcpapprovalno') || '').trim();
-          const approvalDate = String(getCol(49, 'approvaldate', 'sanctiondate') || '').trim();
-          const reraDetails = String(getCol(50, 'reradetails', 'reranotes') || '').trim();
+          const approvalAuthority = String(getCol(42, 'approvalauthority', 'dtcpapproved', 'cmdaapproved') || 'DTCP / CMDA').trim();
+          const approvalReference = String(getCol(43, 'approvalreference', 'approvalref', 'lpno', 'dtcplpapprovalno', 'dtcpapprovalno') || '').trim();
+          const approvalDate = String(getCol(44, 'approvaldate', 'sanctiondate') || '').trim();
+          const reraDetails = String(getCol(45, 'reradetails', 'reranotes') || '').trim();
 
           // --- 6. Infrastructure & Utilities (project_details table) ---
-          const roadWidth = String(getCol(51, 'roadwidth', 'roadwidthft', 'roadsize') || '30ft & 40ft').trim();
-          const roadType = String(getCol(52, 'roadtype', 'roadsurface') || 'Tar Road').trim();
-          const internalRoads = String(getCol(53, 'internalroads', 'roadtype') || `${roadWidth} ${roadType}`).trim();
-          const streetLights = String(getCol(54, 'streetlights', 'lighting') || 'LED Avenue Lighting').trim();
-          const drainageFacility = String(getCol(55, 'drainagefacility', 'drainage') || 'Underground Stormwater Drainage').trim();
-          const waterConnection = String(getCol(56, 'waterconnection', 'watersupply', 'water') || 'Individual OHT Water Supply').trim();
-          const electricity = String(getCol(57, 'electricity', 'power', 'eb') || 'EB 3-Phase Underground Cabling').trim();
-          const parks = String(getCol(58, 'parksplayarea', 'parks', 'park', 'playarea') || 'Landscaped Children Park').trim();
-          const security = String(getCol(59, 'compoundwallgatedsecurity', 'security', 'gated', 'compoundwallgated') || '24x7 Boom Barrier Security & CCTV').trim();
-          const otherFacilities = String(getCol(60, 'otherfacilitiesamenities', 'otherfacilities', 'otheramenities', 'amenities') || '').trim();
+          const roadWidth = String(getCol(46, 'roadwidth', 'roadwidthft', 'roadsize') || '30ft & 40ft').trim();
+          const roadType = String(getCol(47, 'roadtype', 'roadsurface') || 'Tar Road').trim();
+          const internalRoads = String(getCol(48, 'internalroads', 'roadtype') || `${roadWidth} ${roadType}`).trim();
+          const streetLights = String(getCol(49, 'streetlights', 'lighting') || 'LED Avenue Lighting').trim();
+          const drainageFacility = String(getCol(50, 'drainagefacility', 'drainage') || 'Underground Stormwater Drainage').trim();
+          const waterConnection = String(getCol(51, 'waterconnection', 'watersupply', 'water') || 'Individual OHT Water Supply').trim();
+          const electricity = String(getCol(52, 'electricity', 'power', 'eb') || 'EB 3-Phase Underground Cabling').trim();
+          const parks = String(getCol(53, 'parksplayarea', 'parks', 'park', 'playarea') || 'Landscaped Children Park').trim();
+          const security = String(getCol(54, 'compoundwallgatedsecurity', 'security', 'gated', 'compoundwallgated') || '24x7 Boom Barrier Security & CCTV').trim();
+          const otherFacilities = String(getCol(55, 'otherfacilitiesamenities', 'otherfacilities', 'otheramenities', 'amenities') || '').trim();
 
           // --- 7. Location Coordinates & Growth Corridors (project_details table) ---
-          const googleMapsLink = String(getCol(61, 'gpscoordinatesmaplink', 'gps', 'googlemapslink', 'coordinates', 'latlong') || '').trim();
-          const corridor = String(getCol(62, 'corridor', 'growthcorridor') || 'GST Road').trim();
-          const nearbyRoads = String(getCol(63, 'nearbyroadshighwayname', 'nearbyroads', 'highwayname', 'highway') || 'GST Road (NH 45)').trim();
-          const railwayStationNearby = String(getCol(64, 'railwaystationnamekm', 'railwaystation', 'railwaystationnearby') || '').trim();
-          const schoolsNearby = String(getCol(65, 'schoolsnamekm', 'schools', 'schoolsnearby') || '').trim();
-          const hospitalNearby = String(getCol(66, 'hospitalsnamekm', 'hospitals', 'hospitalnearby') || '').trim();
-          const employmentHubs = String(getCol(67, 'employmenthubs', 'itparks', 'sez') || '').trim();
-          const residentialDevelopment = String(getCol(68, 'residentialdevelopmentsurrounding', 'residentialdevelopment') || '').trim();
-          const infrastructureProjects = String(getCol(69, 'infrastructureprojects', 'metroextension') || '').trim();
+          const googleMapsLink = String(getCol(56, 'gpscoordinatesmaplink', 'gps', 'googlemapslink', 'coordinates', 'latlong') || '').trim();
+          const corridor = String(getCol(57, 'corridor', 'growthcorridor') || 'GST Road').trim();
+          const nearbyRoads = String(getCol(58, 'nearbyroadshighwayname', 'nearbyroads', 'highwayname', 'highway') || 'GST Road (NH 45)').trim();
+          const railwayStationNearby = String(getCol(59, 'railwaystationnamekm', 'railwaystation', 'railwaystationnearby') || '').trim();
+          const schoolsNearby = String(getCol(60, 'schoolsnamekm', 'schools', 'schoolsnearby') || '').trim();
+          const hospitalNearby = String(getCol(61, 'hospitalsnamekm', 'hospitals', 'hospitalnearby') || '').trim();
+          const employmentHubs = String(getCol(62, 'employmenthubs', 'itparks', 'sez') || '').trim();
+          const residentialDevelopment = String(getCol(63, 'residentialdevelopmentsurrounding', 'residentialdevelopment') || '').trim();
+          const infrastructureProjects = String(getCol(64, 'infrastructureprojects', 'metroextension') || '').trim();
 
           // --- 8. Media, Digital Masterplan & Documents (projects & project_details tables) ---
-          const coverImage = String(getCol(70, 'coverimageurl', 'coverimage', 'image', 'photo') || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80').trim();
-          const interactiveMap = String(getCol(71, 'interactivemapurl', 'interactivemap', '3dmap') || 'assets/secura-masterplan-3d.html').trim();
-          const gallery = String(getCol(72, 'galleryimageurls', 'gallery', 'galleryurls') || '').trim();
-          const videos = String(getCol(73, 'videourls', 'videos') || '').trim();
-          const droneVideos = String(getCol(74, 'dronevideourls', 'dronevideos') || '').trim();
-          const layoutPdf = String(getCol(75, 'layoutpdfurl', 'layoutpdf', 'layoutplan') || `https://onenewstory.in/p_demo_5/backend/uploads/layout_${pId}.pdf`).trim();
-          const brochure = String(getCol(76, 'brochurepdfurl', 'brochure') || `https://onenewstory.in/p_demo_5/backend/uploads/brochure_${pId}.pdf`).trim();
-          const remarks = String(getCol(77, 'remarks', 'notes', 'comments', 'description') || '').trim();
+          const coverImage = String(getCol(65, 'coverimageurl', 'coverimage', 'image', 'photo') || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80').trim();
+          const interactiveMap = String(getCol(66, 'interactivemapurl', 'interactivemap', '3dmap') || 'assets/secura-masterplan-3d.html').trim();
+          const gallery = String(getCol(67, 'galleryimageurls', 'gallery', 'galleryurls') || '').trim();
+          const ytUrlRegex = /(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)[A-Za-z0-9_-]{11}[^\s,]*/i;
+          let videos = String(getCol(-1,
+            'videourls', 'videourl', 'videos', 'video', 'videolink', 'videolinks',
+            'youtube', 'youtubeurl', 'youtubelink', 'youtubevideo', 'yturl', 'ytlink',
+            'walkthroughvideo', 'walkthroughurl', 'walkthrough', 'sitevideo', 'projectvideo', 'tourvideo', 'promovideo'
+          ) || '').trim();
+          let droneVideos = String(getCol(-1,
+            'dronevideourls', 'dronevideourl', 'dronevideos', 'dronevideo',
+            'droneurl', 'dronelink', 'aerialvideo', 'aerialurl', 'drone'
+          ) || '').trim();
+
+          // Fallback: scan any cell in the row for YouTube URLs if video columns were named differently
+          if (!videos || !ytUrlRegex.test(videos)) {
+            const foundNonDrone = cells.find(c =>
+              !c.norm.includes('drone') && !c.norm.includes('aerial') && ytUrlRegex.test(String(c.value || ''))
+            );
+            if (foundNonDrone) {
+              videos = String(foundNonDrone.value).trim();
+            }
+          }
+          if (!droneVideos) {
+            const foundDrone = cells.find(c =>
+              (c.norm.includes('drone') || c.norm.includes('aerial')) && /https?:\/\//i.test(String(c.value || ''))
+            );
+            if (foundDrone) {
+              droneVideos = String(foundDrone.value).trim();
+            }
+          }
+          const layoutPdf = String(getCol(70, 'layoutpdfurl', 'layoutpdf', 'layoutplan') || `https://onenewstory.in/p_demo_5/backend/uploads/layout_${pId}.pdf`).trim();
+          const brochure = String(getCol(71, 'brochurepdfurl', 'brochure') || `https://onenewstory.in/p_demo_5/backend/uploads/brochure_${pId}.pdf`).trim();
+          const remarks = String(getCol(72, 'remarks', 'notes', 'comments', 'description') || '').trim();
 
           // Validate GPS for visual auditing
           const gpsAudit = validateGpsData(googleMapsLink);
@@ -4235,6 +4319,8 @@ export class AdminDashboardComponent {
             landType,
             land_type: landType,
             landUse: landType,
+            priceStartsFrom: rawPriceStartsFrom || priceFrom,
+            price_starts_from: rawPriceStartsFrom || priceFrom,
             priceFrom,
             price_from: priceFrom,
             priceTo,
@@ -4242,6 +4328,8 @@ export class AdminDashboardComponent {
             pricePerSqft: sqftRate,
             sqftRate,
             sqft_rate: sqftRate,
+            plotRange,
+            plot_range: plotRange,
             minPlotSize,
             min_plot_size: minPlotSize,
             maxPlotSize,
@@ -4284,6 +4372,8 @@ export class AdminDashboardComponent {
             reviewed_at: reviewedAt,
             totalLayoutArea,
             total_layout_area: totalLayoutArea,
+            availablePlots,
+            available_plots: availablePlots,
             totalPlots,
             total_plots: totalPlots,
             totalUnits,
@@ -4368,10 +4458,11 @@ export class AdminDashboardComponent {
           invalidGps: invalidGpsCount
         });
 
+        const videoRowsCount = mappedRows.filter(m => !!(m.videos || m.droneVideos)).length;
         this.notificationService.show({
           type: 'success',
           title: 'Excel File Parsed',
-          message: `Successfully loaded ${mappedRows.length} property rows from ${file.name}.`,
+          message: `Successfully loaded ${mappedRows.length} property rows from ${file.name} (${videoRowsCount} with video URLs).`,
           icon: 'table_chart'
         });
       } catch (err: any) {
@@ -4468,13 +4559,10 @@ export class AdminDashboardComponent {
       'Gated CMDA Plots',                               // Category
       'Residential',                                    // Property Type
       'Residential',                                    // Land Type
-      2880000,                                          // Price From (₹)
-      4800000,                                          // Price To (₹)
-      2400,                                             // Price per sq.ft (₹)
-      1200,                                             // Min Plot Size (sq.ft)
-      2000,                                             // Max Plot Size (sq.ft)
-      2880000,                                          // Total Price (₹)
-      1200,                                             // Plot Size (sq.ft)
+      '36.72 Lakhs',                                    // Price Starts from
+      14400000,                                         // Price To (₹)
+      6000,                                             // Price per sq.ft (₹)
+      '612 - 2400',                                     // Plot Range
       'Ready to Register',                              // Project Stage
       'Active',                                         // Project Status
       'published',                                      // Listing Status
@@ -4492,10 +4580,8 @@ export class AdminDashboardComponent {
       '',                                               // Rejection Reason
       '2025-01-15 10:30:00',                            // Reviewed At
       '10.5 Acres',                                     // Total Layout Area
-      48,                                               // Total Plots
-      '48 Plots',                                       // Total Units
+      48,                                               // Available Plots
       '18 Sold',                                        // Units Sold
-      '1200, 1500, 1800, 2000 sq.ft',                   // Available Plot Sizes
       '30 x 40, 30 x 50, 40 x 50',                      // Dimensions
       'East',                                           // Facing
       'No',                                             // Corner Plot (Yes/No)
@@ -4549,13 +4635,10 @@ export class AdminDashboardComponent {
       'DTCP Sanctioned Plots',                          // Category
       'Residential',                                    // Property Type
       'Residential',                                    // Land Type
-      4500000,                                          // Price From (₹)
-      7200000,                                          // Price To (₹)
-      3000,                                             // Price per sq.ft (₹)
-      1500,                                             // Min Plot Size (sq.ft)
-      2400,                                             // Max Plot Size (sq.ft)
-      4500000,                                          // Total Price (₹)
-      1500,                                             // Plot Size (sq.ft)
+      '15.54 Lakhs',                                    // Price Starts from
+      6080000,                                          // Price To (₹)
+      1900,                                             // Price per sq.ft (₹)
+      '818 - 3200',                                     // Plot Range
       'Ready for Construction',                         // Project Stage
       'Selling Fast',                                   // Project Status
       'published',                                      // Listing Status
@@ -4573,10 +4656,8 @@ export class AdminDashboardComponent {
       '',                                               // Rejection Reason
       '2025-02-05 14:00:00',                            // Reviewed At
       '8.2 Acres',                                      // Total Layout Area
-      36,                                               // Total Plots
-      '36 Plots',                                       // Total Units
+      65,                                               // Available Plots
       '22 Sold',                                        // Units Sold
-      '1500, 1800, 2400 sq.ft',                         // Available Plot Sizes
       '30 x 50, 40 x 60',                               // Dimensions
       'North',                                          // Facing
       'Yes',                                            // Corner Plot (Yes/No)
@@ -4630,13 +4711,10 @@ export class AdminDashboardComponent {
       'Farm Land & Estates',                            // Category
       'Agricultural',                                   // Property Type
       'Agricultural',                                   // Land Type
-      1800000,                                          // Price From (₹)
-      5400000,                                          // Price To (₹)
-      750,                                              // Price per sq.ft (₹)
-      2400,                                             // Min Plot Size (sq.ft)
-      7200,                                             // Max Plot Size (sq.ft)
-      1800000,                                          // Total Price (₹)
-      2400,                                             // Plot Size (sq.ft)
+      '29.99 Lakhs',                                    // Price Starts from
+      9240000,                                          // Price To (₹)
+      4200,                                             // Price per sq.ft (₹)
+      '714 - 2200',                                     // Plot Range
       'Ready to Register',                              // Project Stage
       'New Launch',                                     // Project Status
       'published',                                      // Listing Status
@@ -4654,10 +4732,8 @@ export class AdminDashboardComponent {
       '',                                               // Rejection Reason
       '2025-03-05 11:15:00',                            // Reviewed At
       '25 Acres',                                       // Total Layout Area
-      18,                                               // Total Plots
-      '18 Farm Plots',                                  // Total Units
+      46,                                               // Available Plots
       '6 Sold',                                         // Units Sold
-      '2400, 4800, 7200 sq.ft / 5 - 15 Cents',          // Available Plot Sizes
       '40 x 60, 60 x 80',                               // Dimensions
       'North-East',                                     // Facing
       'Yes',                                            // Corner Plot (Yes/No)
@@ -4712,7 +4788,7 @@ export class AdminDashboardComponent {
     this.notificationService.show({
       type: 'info',
       title: 'Template Downloaded',
-      message: 'Comprehensive Bulk Upload template downloaded with all 78 fields matching projects and project_details database schema.',
+      message: 'Comprehensive Bulk Upload template downloaded with all 73 fields matching projects and project_details database schema.',
       icon: 'download'
     });
   }

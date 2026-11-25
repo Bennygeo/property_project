@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Concept 1 Brand Element: Silk Lotus Petal & Zari Bead Star -->
+  <g fill="currentColor">
+    <!-- Central 4-petal lotus star -->
+    <path d="M 50 12 C 57 28, 57 38, 50 47 C 43 38, 43 28, 50 12 Z"/>
+    <path d="M 50 88 C 57 72, 57 62, 50 53 C 43 62, 43 72, 50 88 Z"/>
+    <path d="M 12 50 C 28 43, 38 43, 47 50 C 38 57, 28 57, 12 50 Z"/>
+    <path d="M 88 50 C 72 43, 62 43, 53 50 C 62 57, 72 57, 88 50 Z"/>
+    <!-- Diagonal zari petals -->
+    <path d="M 22 22 C 34 28, 40 34, 46 46 C 34 40, 28 34, 22 22 Z"/>
+    <path d="M 78 22 C 72 34, 66 40, 54 46 C 60 34, 66 28, 78 22 Z"/>
+    <path d="M 22 78 C 28 66, 34 60, 46 54 C 40 66, 34 72, 22 78 Z"/>
+    <path d="M 78 78 C 66 72, 60 66, 54 54 C 66 60, 72 66, 78 78 Z"/>
+    <!-- Zari bead dots -->
+    <circle cx="50" cy="6" r="2.2"/>
+    <circle cx="50" cy="94" r="2.2"/>
+    <circle cx="6" cy="50" r="2.2"/>
+    <circle cx="94" cy="50" r="2.2"/>
+  </g>
+</svg>

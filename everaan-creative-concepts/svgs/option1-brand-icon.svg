@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;display=swap');
+  </style>
+  <!-- Option 1 Brand Icon: Italic E pierced by Aari Needle & Thread Loop -->
+  <text x="53" y="72" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="74" font-weight="600" font-style="italic" fill="currentColor">E</text>
+  <path fill-rule="evenodd" fill="currentColor" d="M 18 18 C 20.5 16, 23.5 17, 25.5 19.5 C 27 21.5, 27 24, 25.5 26 L 68 79 L 73 87 L 64 82 L 22.5 28.5 C 20 29.5, 17.5 28.5, 16 26.5 C 14 24, 15.5 20, 18 18 Z M 20 21 C 19 21.8, 18.8 23.5, 19.8 24.8 C 20.8 26, 22.5 26.2, 23.5 25.4 C 24.5 24.6, 24.6 22.8, 23.6 21.6 C 22.6 20.4, 21 20.2, 20 21 Z"/>
+  <path d="M 21 24 C 10 46, 16 74, 42 82 C 58 87, 78 82, 84 65" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <polygon fill="currentColor" points="84,58 88,62 84,66 80,62"/>
+</svg>

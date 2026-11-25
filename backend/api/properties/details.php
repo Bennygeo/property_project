@@ -10,10 +10,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/settings.php';
+require_once __DIR__ . '/../../helpers/media.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
 use Mannidam\Helpers\Settings;
+use Mannidam\Helpers\Media;
 
 Response::initCors();
 
@@ -333,23 +335,8 @@ $mainImg = ($rawMainImg !== '' && (str_starts_with($rawMainImg, 'http') || str_s
     ? $rawMainImg
     : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
 
-// Parse Gallery (supports JSON array and comma-separated URL strings, including relative '/' paths)
-$gallery = [];
-if (!empty($prop['gallery'])) {
-    $rawGallery = (string)$prop['gallery'];
-    $dec = json_decode($rawGallery, true);
-    $candidates = is_array($dec)
-        ? $dec
-        : (preg_split('/\s*,\s*/', trim($rawGallery)) ?: []);
-    foreach ($candidates as $u) {
-        $url = trim((string)$u);
-        if ($url !== '' && (str_starts_with($url, 'http') || str_starts_with($url, '/'))) {
-            $gallery[] = $url;
-        }
-    }
-    $gallery = array_values(array_unique($gallery));
-}
-$allFreePhotos = !empty($gallery) ? $gallery : [$mainImg];
+// Parse Gallery and guarantee at least 4 photos across all properties
+$allFreePhotos = Media::resolveGallery($prop['gallery'] ?? '', $mainImg, 4);
 $totalPhotoCount = count($allFreePhotos);
 $freePhotos = $isViewRestricted ? [$allFreePhotos[0]] : $allFreePhotos;
 

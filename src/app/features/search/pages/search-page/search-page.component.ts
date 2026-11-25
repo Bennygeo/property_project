@@ -105,8 +105,6 @@ export class SearchPageComponent implements OnInit {
       const headerDist = this.locationService.selectedDistrict();
       const rev = this.locationService.districtChangeRevision();
 
-      if (!headerDist) return;
-
       const isExplicitDistrictSwitch = this.lastHeaderDistrictRev !== -1 && rev !== this.lastHeaderDistrictRev;
       const isInitialSync = this.lastHeaderDistrictRev === -1;
 
@@ -126,6 +124,7 @@ export class SearchPageComponent implements OnInit {
         this.syncUrlParams();
       } else if (isInitialSync) {
         this.lastHeaderDistrictRev = rev;
+        if (!headerDist) return;
         const snap = this.route.snapshot.queryParams;
         const hasUrlSearch = !!(snap['district'] || snap['localities'] || snap['q']);
         if (!hasUrlSearch && !this.isSearchManuallyAdjusted()) {
@@ -160,7 +159,7 @@ export class SearchPageComponent implements OnInit {
 
   readonly filteredMainHubs = computed(() => {
     const q = this.districtSearchQuery().trim().toLowerCase();
-    const hubs = this.mainHubs();
+    const hubs = this.mainHubs().filter(h => (h.propertyCount || 0) > 0);
     if (!q) return hubs;
     return hubs.filter(h => h.name.toLowerCase().includes(q));
   });
@@ -168,11 +167,10 @@ export class SearchPageComponent implements OnInit {
   readonly filteredRegionalGroups = computed(() => {
     const q = this.districtSearchQuery().trim().toLowerCase();
     const groups = this.regionalGroups();
-    if (!q) return groups;
     return groups
       .map(g => ({
         regionName: g.regionName,
-        districts: g.districts.filter(d => d.name.toLowerCase().includes(q))
+        districts: g.districts.filter(d => (d.propertyCount || 0) > 0 && (!q || d.name.toLowerCase().includes(q)))
       }))
       .filter(g => g.districts.length > 0);
   });
@@ -470,7 +468,7 @@ export class SearchPageComponent implements OnInit {
   readonly mobileApprovalOptions = [
     { value: 'CMDA', label: 'CMDA Approved' },
     { value: 'DTCP', label: 'DTCP Approved' },
-    { value: 'RERA', label: 'TNRERA Verified' }
+    { value: 'RERA', label: 'TNRERA Registered' }
   ];
   readonly mobilePlotTypeOptions = [
     { value: 'Gated Community Plot', label: 'Gated Community Plot' },
@@ -559,7 +557,7 @@ export class SearchPageComponent implements OnInit {
       const count = b.projectCount ?? b.propertyCount ?? 0;
       return {
         label: b.name,
-        sub: count > 0 ? `Verified Developer • ${count} Projects` : 'Verified Developer • View Profile',
+        sub: count > 0 ? `Developer • ${count} Projects` : 'Developer • View Profile',
         type: 'developer',
         icon: 'apartment',
         query: b.name
@@ -1158,7 +1156,7 @@ export class SearchPageComponent implements OnInit {
 
     const titleReq = this.directOwnerOnly()
       ? 'Direct Owner / Zero Brokerage'
-      : (this.readyToMoveOnly() ? 'Immediate Registration / Clear Patta' : 'Clear Title / Patta Verified');
+      : (this.readyToMoveOnly() ? 'Immediate Registration / Clear Patta' : 'Clear Title / Patta');
 
     const reraVer = this.cmdaOnly()
       ? 'CMDA / DTCP Sanctioned Layout'
@@ -1328,7 +1326,7 @@ export class SearchPageComponent implements OnInit {
           const count = matchedDev.projectCount ?? matchedDev.propertyCount ?? 0;
           this.selectSuggestion({
             label: matchedDev.name,
-            sub: count > 0 ? `Verified Developer • ${count} Projects` : 'Verified Developer • View Profile',
+            sub: count > 0 ? `Developer • ${count} Projects` : 'Developer • View Profile',
             type: 'developer',
             icon: 'apartment',
             query: matchedDev.name
@@ -1396,7 +1394,7 @@ export class SearchPageComponent implements OnInit {
       const devName = item.query || item.label;
       this.propertyService.recordUserSearchHistory({
         label: item.label || devName,
-        sub: item.sub || 'Verified Developer',
+        sub: item.sub || 'Developer',
         type: 'developer',
         query: devName
       });

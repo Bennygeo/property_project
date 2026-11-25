@@ -501,7 +501,7 @@ export class CompareService {
     addRow('Legal & Approvals', 'DTCP / CMDA Sanction', 'verified', p1?.dtcpApproved || 'Sanctioned', p2?.dtcpApproved || 'Sanctioned');
     addRow('Legal & Approvals', 'Approval / Sanction No.', 'numbers', p1?.dtcpApprovalNo || p1?.plotDetails?.layoutSanctionNo, p2?.dtcpApprovalNo || p2?.plotDetails?.layoutSanctionNo);
     addRow('Legal & Approvals', 'RERA Registration', 'gavel', p1?.badges?.rera || p1?.plotDetails?.reraLayoutNo || 'Applicable', p2?.badges?.rera || p2?.plotDetails?.reraLayoutNo || 'Applicable');
-    addRow('Legal & Approvals', 'Survey Cadastral Audit', 'fact_check', p1?.cadastralAudit?.surveyNumber ? `Survey #${p1.cadastralAudit.surveyNumber}` : 'Verified SRO Deed', p2?.cadastralAudit?.surveyNumber ? `Survey #${p2.cadastralAudit.surveyNumber}` : 'Verified SRO Deed');
+    addRow('Legal & Approvals', 'Survey Cadastral Audit', 'fact_check', p1?.cadastralAudit?.surveyNumber ? `Survey #${p1.cadastralAudit.surveyNumber}` : 'Registered SRO Deed', p2?.cadastralAudit?.surveyNumber ? `Survey #${p2.cadastralAudit.surveyNumber}` : 'Registered SRO Deed');
 
     // Location & Accessibility
     addRow('Location & Accessibility', 'Locality / Area', 'location_city', p1?.locality, p2?.locality);
@@ -510,7 +510,7 @@ export class CompareService {
     
     // Media & Verifications
     addRow('Media & Verifications', 'Photos & Blueprints', 'photo_library', `${p1?.freePhotos?.length || 4} Photos Available`, `${p2?.freePhotos?.length || 4} Photos Available`);
-    addRow('Media & Verifications', 'Promoter / Developer', 'corporate_fare', p1?.developerName || p1?.masterDetails?.developer || p1?.developer?.name || 'Verified Promoter', p2?.developerName || p2?.masterDetails?.developer || p2?.developer?.name || 'Verified Promoter');
+    addRow('Media & Verifications', 'Promoter / Developer', 'corporate_fare', p1?.developerName || p1?.masterDetails?.developer || p1?.developer?.name || 'Registered Promoter', p2?.developerName || p2?.masterDetails?.developer || p2?.developer?.name || 'Registered Promoter');
 
     return rows;
   });

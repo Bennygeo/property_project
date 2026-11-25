@@ -21,7 +21,7 @@ import { Component } from '@angular/core';
             <span class="material-symbols-outlined text-emerald">verified</span>
           </div>
           <div>
-            <div class="prop-title">100% RERA Verified</div>
+            <div class="prop-title">100% RERA Approved</div>
             <div class="prop-sub">30-Year Encumbrance &amp; Patta Cleared</div>
           </div>
         </div>

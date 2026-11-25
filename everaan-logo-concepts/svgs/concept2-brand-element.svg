@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Concept 2 Brand Element: Zari Peacock Plume & Bead-Eye -->
+  <g fill="currentColor">
+    <path fill-rule="evenodd" d="M 56 12 C 74 15, 82 32, 71 53 C 63 69, 47 79, 36 89 C 33 71, 30 53, 37 36 C 42 22, 49 12, 56 12 Z M 56 25 C 48 26, 44 35, 46 44 C 49 53, 57 54, 63 46 C 67 38, 64 26, 56 25 Z"/>
+    <polygon points="55,31 61,38.5 55,46 49,38.5"/>
+    <path d="M 32 67 L 19 55 M 33 56 L 19 41 M 36 44 L 25 28 M 74 47 L 86 36 M 75 35 L 85 23" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+</svg>

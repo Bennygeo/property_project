@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" fill="none">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@800&amp;display=swap');
+  </style>
+  <!-- Option 4 Main Logo: Avant-Garde Parisian Wide Display + Woven Satin-Stitch Ribbon -->
+  <text x="242" y="68" text-anchor="middle" font-family="'Syne', sans-serif" font-size="54" font-weight="800" letter-spacing="2" fill="currentColor">EVERAAN</text>
+  <!-- Bold contrasting satin-stitch ribbon weaving across the twin AA -->
+  <path d="M 248 64 C 276 42, 304 42, 336 62 C 350 70, 366 68, 378 56" stroke="var(--accent, #D92B6B)" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <polygon fill="var(--accent, #D92B6B)" points="472,56 482,64 472,72 462,64"/>
+</svg>

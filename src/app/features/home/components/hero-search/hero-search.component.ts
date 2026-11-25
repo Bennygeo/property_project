@@ -248,7 +248,7 @@ export interface PropertyTypeOption {
                     @if (autoListedDevelopers().length > 0) {
                       <div class="suggest-section">
                         <div class="suggest-header" style="display:flex;align-items:center;justify-content:space-between;">
-                          <span>Verified Developers &amp; Builders</span>
+                          <span>Developers &amp; Builders</span>
                           <span class="suggest-tag">Developer</span>
                         </div>
                         <div class="suggest-list">
@@ -273,7 +273,7 @@ export interface PropertyTypeOption {
                     @if (matchedDevelopers().length > 0) {
                       <div class="suggest-section">
                         <div class="suggest-header" style="display:flex;align-items:center;justify-content:space-between;">
-                          <span>Verified Developers &amp; Builders ({{ matchedDevelopers().length }})</span>
+                          <span>Developers &amp; Builders ({{ matchedDevelopers().length }})</span>
                           <span class="suggest-tag">Developer</span>
                         </div>
                         <div class="suggest-list">
@@ -297,7 +297,7 @@ export interface PropertyTypeOption {
                     @if (matchedProperties().length > 0) {
                       <div class="suggest-section">
                         <div class="suggest-header suggest-header-props">
-                          <span>Verified Properties &amp; Projects ({{ matchedProperties().length }})</span>
+                          <span>Properties &amp; Projects ({{ matchedProperties().length }})</span>
                         </div>
                         <div class="suggest-list suggest-list-props">
                           @for (prop of matchedProperties(); track prop.id) {
@@ -336,7 +336,7 @@ export interface PropertyTypeOption {
                     @if (googlePlacesList().length > 0) {
                       <div class="suggest-section">
                         <div class="suggest-header suggest-header-places">
-                          <span>Google Places Verified Locations ({{ googlePlacesList().length }})</span>
+                          <span>Google Places Locations ({{ googlePlacesList().length }})</span>
                         </div>
                         <div class="suggest-list">
                           @for (place of googlePlacesList(); track place.placeId || place.label) {
@@ -566,6 +566,7 @@ export interface PropertyTypeOption {
                     [value]="locationService.selectedDistrict()" 
                     (change)="onMobileDistrictChange($event)"
                     aria-label="Select District">
+                    <option value="" [selected]="!locationService.selectedDistrict()">All Districts &amp; Regions</option>
                     @for (dist of locationService.districts; track dist.id) {
                       <option [value]="dist.name" [selected]="dist.name === locationService.selectedDistrict()">
                         {{ dist.name }}
@@ -629,7 +630,7 @@ export interface PropertyTypeOption {
                     @if (isMobileSuggestDropdownOpen()) {
                       <div class="nb-suggest-dropdown">
                         @if (mobileSearchType() === 'developer') {
-                          <div class="nb-suggest-group-header">Verified Builders &amp; Developers</div>
+                          <div class="nb-suggest-group-header">Builders &amp; Developers</div>
                           @for (dev of getMobileDeveloperSuggestions(); track dev.name) {
                             <div class="nb-suggest-row" (click)="selectMobileDeveloperItem(dev)">
                               <span class="material-symbols-outlined nb-s-icon">apartment</span>
@@ -655,7 +656,7 @@ export interface PropertyTypeOption {
                             }
                           }
                           @if (mobileSearchInputText().trim().length >= 2 && matchedProperties().length > 0) {
-                            <div class="nb-suggest-group-header">Verified Projects ({{ matchedProperties().length }})</div>
+                            <div class="nb-suggest-group-header">Projects ({{ matchedProperties().length }})</div>
                             @for (prop of matchedProperties().slice(0, 4); track prop.id) {
                               <div class="nb-suggest-row" (click)="addMobileLocalityChip(prop.locality || prop.title)">
                                 <span class="material-symbols-outlined nb-s-icon">verified</span>
@@ -716,8 +717,7 @@ export interface PropertyTypeOption {
                       class="nb-checkbox" 
                       [checked]="mobileVerifiedProjectsOnly()" 
                       (change)="toggleMobileVerifiedProjects()" />
-                    <span class="nb-checkbox-text">New Verified Builder Layouts</span>
-                    <span class="nb-offer-badge">Verified</span>
+                    <span class="nb-checkbox-text">New Builder Layouts</span>
                   </label>
                 </div>
 
@@ -2817,7 +2817,7 @@ export class HeroSearchComponent implements OnInit {
   readonly mobileApprovalOptions = [
     { value: 'CMDA', label: 'CMDA Approved' },
     { value: 'DTCP', label: 'DTCP Approved' },
-    { value: 'RERA', label: 'TNRERA Verified' }
+    { value: 'RERA', label: 'TNRERA Registered' }
   ];
 
   readonly mobilePlotTypeOptions = [
@@ -2943,7 +2943,7 @@ export class HeroSearchComponent implements OnInit {
       const count = b.projectCount ?? b.propertyCount ?? 0;
       return {
         name: b.name,
-        sub: count > 0 ? `Verified Developer • ${count} Projects` : 'Verified Developer • View Profile'
+        sub: count > 0 ? `Developer • ${count} Projects` : 'Developer • View Profile'
       };
     });
   });
@@ -2959,7 +2959,7 @@ export class HeroSearchComponent implements OnInit {
         const count = b.projectCount ?? b.propertyCount ?? 0;
         return {
           name: b.name,
-          sub: count > 0 ? `Verified Developer • ${count} Projects` : 'Verified Developer • View Profile'
+          sub: count > 0 ? `Developer • ${count} Projects` : 'Developer • View Profile'
         };
       });
   });
@@ -2979,7 +2979,7 @@ export class HeroSearchComponent implements OnInit {
     if (!devName) return;
     this.propertyService.recordUserSearchHistory({
       label: devName,
-      sub: sub || 'Verified Developer',
+      sub: sub || 'Developer',
       type: 'developer',
       query: devName
     });
@@ -3021,7 +3021,7 @@ export class HeroSearchComponent implements OnInit {
     this.executeSearch();
   }
   readonly trendingLocations = signal<LocationSuggestion[]>([
-    { name: 'GST Road (NH45)', city: 'Chengalpattu', tag: '300+ Verified Plots', sub: 'Vandalur, Tambaram & Madurantakam', query: 'GST Road', propertyCount: 302 },
+    { name: 'GST Road (NH45)', city: 'Chengalpattu', tag: '300+ Plots', sub: 'Vandalur, Tambaram & Madurantakam', query: 'GST Road', propertyCount: 302 },
     { name: 'Chennai–Bengaluru Highway (NH48)', city: 'Kancheepuram', tag: 'Industrial & Electronics Hub', sub: 'Sriperumbudur, Walajabad & Ranipet', query: 'NH48', propertyCount: 217 },
     { name: 'Salem–Kochi Highway (NH544)', city: 'Coimbatore', tag: 'High Capital Appreciation', sub: 'Avinashi Road, Sulur & Erode Belt', query: 'NH544', propertyCount: 200 },
     { name: 'Madurai–Kanyakumari Highway (NH44)', city: 'Madurai', tag: 'Southern Transit Corridor', sub: 'Madurai South, Virudhunagar & Tirunelveli', query: 'NH44', propertyCount: 159 },
@@ -3317,7 +3317,7 @@ export class HeroSearchComponent implements OnInit {
           const count = b.projectCount ?? b.propertyCount ?? 0;
           return {
             name: b.name,
-            sub: count > 0 ? `Verified Developer • ${count} Projects` : 'Verified Developer • View Profile'
+            sub: count > 0 ? `Developer • ${count} Projects` : 'Developer • View Profile'
           };
         });
     }
@@ -3454,7 +3454,7 @@ export class HeroSearchComponent implements OnInit {
     this.isHeroInputManuallyAdjusted.set(true);
     this.propertyService.recordUserSearchHistory({
       label: place.label || text,
-      sub: place.sub || 'Verified Google Place',
+      sub: place.sub || 'Google Place',
       type: 'google_place',
       query: text
     });
@@ -3769,7 +3769,7 @@ export class HeroSearchComponent implements OnInit {
     const assetLabel = this.selectedTypes().length > 0 ? this.selectedTypes().join(', ') : '';
     const titleLabel = this.selectedStatus() === 'ready'
       ? 'Ready to Register / Clear Patta'
-      : 'Clear Title / Patta Verified';
+      : 'Clear Title / Patta';
 
     this.propertyService.updateUserAcquisitionPreferences({
       targetHubCorridor: hubValue,

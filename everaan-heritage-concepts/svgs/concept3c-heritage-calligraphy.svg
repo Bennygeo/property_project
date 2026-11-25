@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 175" fill="none">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Charm:wght@700&amp;family=Montserrat:wght@500&amp;display=swap');
+    </style>
+  </defs>
+  <!-- Concept 3C: Classic Heritage Calligraphy (Charm 700) -->
+  <g transform="translate(246, 12)">
+    <path d="M 0 36 C -11 23, -11 9, 0 0 C 11 9, 11 23, 0 36 Z" stroke="var(--accent, #C8A152)" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+    <path d="M 0 31 C -5.5 22, -5.5 13, 0 6.5 C 5.5 13, 5.5 22, 0 31 Z" fill="var(--primary, #63102B)"/>
+    <path d="M -5 38 C -20 35, -31 25, -33 12 C -20 13, -9 23, -5 38 Z" stroke="var(--accent, #C8A152)" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+    <path d="M -9 34 C -18 31, -24.5 25, -26 17.5 C -18.5 18.5, -12 25, -9 34 Z" fill="var(--primary, #63102B)"/>
+    <path d="M 5 38 C 20 35, 31 25, 33 12 C 20 13, 9 23, 5 38 Z" stroke="var(--accent, #C8A152)" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+    <path d="M 9 34 C 18 31, 24.5 25, 26 17.5 C 18.5 18.5, 12 25, 9 34 Z" fill="var(--primary, #63102B)"/>
+    <polygon points="-41,25 -37.5,22.5 -34,25 -37.5,27.5" fill="var(--accent, #C8A152)"/>
+    <polygon points="34,25 37.5,22.5 41,25 37.5,27.5" fill="var(--accent, #C8A152)"/>
+  </g>
+
+  <text x="244" y="110" text-anchor="middle" font-family="'Charm', Georgia, serif" font-size="72" font-weight="700" letter-spacing="0.5" fill="var(--primary, #63102B)">Everaan</text>
+
+  <g>
+    <path d="M 396 55 C 426 66, 424 108, 388 125" stroke="var(--accent, #C8A152)" stroke-width="1.65" stroke-linecap="round" fill="none"/>
+    <path d="M 382 127.2 Q 372 129.5, 363 130.8" stroke="var(--accent, #C8A152)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M 352 132.2 Q 342 133.4, 332 134.2" stroke="var(--accent, #C8A152)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M 321 134.8 Q 311 135.4, 301 135.7" stroke="var(--accent, #C8A152)" stroke-width="1.75" stroke-linecap="round"/>
+    <path d="M 290 135.9 Q 280 136, 270 135.9" stroke="var(--accent, #C8A152)" stroke-width="1.75" stroke-linecap="round"/>
+    <path d="M 259 135.6 Q 249 135.2, 239 134.6" stroke="var(--accent, #C8A152)" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M 228 133.9 Q 219 133.1, 210 132.2" stroke="var(--accent, #C8A152)" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 199 131 Q 191 130, 183 128.9" stroke="var(--accent, #C8A152)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 172 127.4 Q 165 126.4, 159 125.4" stroke="var(--accent, #C8A152)" stroke-width="1.35" stroke-linecap="round"/>
+    <path fill-rule="evenodd" fill="var(--accent, #C8A152)" d="M 401 48 C 403.2 49.2, 403.6 52.4, 401.8 55.6 L 364 121 L 359 125.5 L 361.5 119.5 L 396.2 52.4 C 397.8 49.2, 399.2 47.2, 401 48 Z M 399.5 51 C 398.7 50.6, 397.4 52, 396.5 53.8 C 395.6 55.6, 395.6 57.2, 396.4 57.6 C 397.2 58, 398.5 56.6, 399.4 54.8 C 400.3 53, 400.3 51.4, 399.5 51 Z"/>
+  </g>
+
+  <line x1="80" y1="154" x2="116" y2="154" stroke="var(--accent, #C8A152)" stroke-width="1.1"/>
+  <polygon points="119,151.5 122.5,154 119,156.5 115.5,154" fill="var(--accent, #C8A152)"/>
+  <text x="260" y="157.5" text-anchor="middle" font-family="'Montserrat', 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" letter-spacing="4.2" fill="var(--primary, #63102B)">EMBROIDERY &amp; STITCHES</text>
+  <polygon points="401,151.5 404.5,154 401,156.5 397.5,154" fill="var(--accent, #C8A152)"/>
+  <line x1="404" y1="154" x2="440" y2="154" stroke="var(--accent, #C8A152)" stroke-width="1.1"/>
+</svg>
