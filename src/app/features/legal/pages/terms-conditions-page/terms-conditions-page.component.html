@@ -1,0 +1,247 @@
+<div class="terms-page-shell">
+  <app-header></app-header>
+
+  <!-- Editorial Header Band -->
+  <header class="terms-hero">
+    <div class="terms-container">
+      <nav class="terms-breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/" class="crumb-link">Home</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">Terms &amp; Conditions</span>
+      </nav>
+
+      <div class="terms-eyebrow">LEGAL AGREEMENT · FIND A PLOT REGISTRY</div>
+      <h1 class="terms-title">Terms &amp; Conditions</h1>
+
+      <div class="terms-meta-row">
+        <span class="terms-meta-pill">
+          <span class="material-symbols-outlined meta-icon" aria-hidden="true">calendar_today</span>
+          Last Updated: November 2026
+        </span>
+        <span class="terms-meta-pill">
+          <span class="material-symbols-outlined meta-icon" aria-hidden="true">balance</span>
+          Jurisdiction: Chennai, Tamil Nadu (India)
+        </span>
+      </div>
+
+      <p class="terms-lead">
+        These Terms &amp; Conditions ("Terms") govern your access to and use of the Find a Plot website, digital
+        registry, AI Concierge, and subscription services operated by <strong>Find a Plot Marketplace Ltd.</strong>
+        ("Find a Plot", "we", "us", or "our"). By browsing, registering, or posting a listing on our platform,
+        you agree to be bound by these Terms along with our
+        <a routerLink="/privacy-policy" class="inline-link">Privacy Policy</a> and
+        <a routerLink="/safety-guide" class="inline-link">Safety Guide</a>.
+      </p>
+
+      <div class="terms-highlights-grid">
+        <div class="terms-highlight-card">
+          <div class="hl-icon-wrap">
+            <span class="material-symbols-outlined" aria-hidden="true">hub</span>
+          </div>
+          <div class="hl-body">
+            <strong class="hl-title">Intermediary Platform</strong>
+            <span class="hl-desc">Connects plot buyers, owners, and developers; not a party to property sales.</span>
+          </div>
+        </div>
+
+        <div class="terms-highlight-card">
+          <div class="hl-icon-wrap">
+            <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+          </div>
+          <div class="hl-body">
+            <strong class="hl-title">Verified Listing Standards</strong>
+            <span class="hl-desc">Accurate DTCP, CMDA, and RERA disclosures required from all advertisers.</span>
+          </div>
+        </div>
+
+        <div class="terms-highlight-card">
+          <div class="hl-icon-wrap">
+            <span class="material-symbols-outlined" aria-hidden="true">gavel</span>
+          </div>
+          <div class="hl-body">
+            <strong class="hl-title">Indian Law &amp; Chennai Jurisdiction</strong>
+            <span class="hl-desc">Governed by the laws of India with exclusive courts in Chennai, Tamil Nadu.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Content Grid -->
+  <main class="terms-main">
+    <div class="terms-container terms-grid">
+      <!-- Left Sticky Sidebar -->
+      <aside class="terms-toc" aria-label="Terms & Conditions Sections">
+        <div class="toc-card">
+          <div class="toc-heading">Clauses</div>
+          <nav class="toc-list">
+            @for (sec of sections; track sec.id) {
+              <button
+                type="button"
+                class="toc-item"
+                [class.is-active]="activeSection() === sec.id"
+                (click)="scrollToSection(sec.id)">
+                <span class="toc-num">{{ sec.num }}</span>
+                <span class="toc-label">{{ sec.title }}</span>
+              </button>
+            }
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Right Terms Document -->
+      <article class="terms-doc">
+        <!-- Section 01 -->
+        <section id="definitions-and-scope" class="terms-section">
+          <div class="section-header">
+            <span class="section-num">01</span>
+            <h2>Definitions &amp; Platform Scope</h2>
+          </div>
+          <p>
+            Find a Plot operates as an online real estate information, discovery, and advisory marketplace focused on
+            residential plots, gated layouts, and property developments across Tamil Nadu.
+          </p>
+          <ul>
+            <li><strong>"User" or "Visitor":</strong> Any individual, buyer, investor, or entity browsing, searching, or submitting inquiries on Find a Plot.</li>
+            <li><strong>"Advertiser" / "Developer" / "Owner":</strong> Any property owner, RERA-registered promoter, or authorised developer posting listings or project details.</li>
+            <li><strong>"Services":</strong> Plot search, locality intelligence, comparison tools, site visit coordination, AI Concierge, and paid membership or developer subscription plans.</li>
+          </ul>
+        </section>
+
+        <!-- Section 02 -->
+        <section id="eligibility-and-accounts" class="terms-section">
+          <div class="section-header">
+            <span class="section-num">02</span>
+            <h2>User Eligibility &amp; Accounts</h2>
+          </div>
+          <ul>
+            <li><strong>Contractual Capacity:</strong> You must be at least 18 years of age and legally competent to enter into a binding contract under the Indian Contract Act, 1872.</li>
+            <li><strong>Accurate Registration:</strong> You agree to provide truthful name, mobile number, and email information during OTP sign-in and profile setup.</li>
+            <li><strong>Account Security:</strong> You are solely responsible for maintaining the confidentiality of your OTPs, session access, and all actions taken through your account.</li>
+          </ul>
+        </section>
+
+        <!-- Section 03 -->
+        <section id="listings-and-verification" class="terms-section">
+          <div class="section-header">
+            <span class="section-num">03</span>
+            <h2>Property Listings &amp; Verification</h2>
+          </div>
+          <p>Advertisers submitting plots or layouts to Find a Plot represent and warrant that:</p>
+          <ul>
+            <li><strong>Accuracy &amp; Authority:</strong> All dimensions, pricing, survey details, photographs, and DTCP, CMDA, or TNRERA registration numbers are genuine, current, and posted with the lawful owner's explicit consent.</li>
+            <li><strong>Editorial &amp; Compliance Review:</strong> Find a Plot reserves the right to review, edit, re-categorise, suspend, or reject any listing that fails our four-eyes compliance check or violates platform policies without prior notice.</li>
+            <li><strong>Independent Buyer Due Diligence:</strong> While we perform document checks where indicated, Find a Plot does not warrant absolute title perfection. Buyers must independently verify original parent deeds, 30-year Encumbrance Certificates (EC), Patta/Chitta, and physical boundaries before transacting. See our <a routerLink="/safety-guide" class="inline-link">Safety Guide</a>.</li>
+          </ul>
+        </section>
+
+        <!-- Section 04 -->
+        <section id="subscriptions-and-payments" class="terms-section">
+          <div class="section-header">
+            <span class="section-num">04</span>
+            <h2>Subscriptions, Billing &amp; Refunds</h2>
+          </div>
+          <ul>
+            <li><strong>Paid Plans:</strong> Access to premium advisory tiers or developer listing packages is governed by the plan pricing, validity period, and GST disclosures displayed at checkout.</li>
+            <li><strong>Payment Processing:</strong> All subscription fees are processed through authorised payment gateways. You agree to pay applicable taxes and charges associated with your chosen plan.</li>
+            <li><strong>Cancellations &amp; Refunds:</strong> Once a subscription or listing promotion has been activated, fees are generally non-refundable unless expressly stated in writing or required due to a verified duplicate billing error.</li>
+          </ul>
+        </section>
+
+        <!-- Section 05 -->
+        <section id="prohibited-conduct" class="terms-section">
+          <div class="section-header">
+            <span class="section-num">05</span>
+            <h2>Prohibited Conduct &amp; Restrictions</h2>
+          </div>
+          <p>You agree not to use Find a Plot to:</p>
+          <ul>
+            <li>Post false, misleading, duplicate, or unauthorised listings, or misrepresent broker status as a direct owner.</li>
+            <li>Scrape, harvest, crawl, or systematically copy property listings, locality benchmarks, or user contact details for competing commercial use.</li>
+            <li>Demand upfront "visit fees" or "gate pass charges" from prospective buyers, or send deceptive QR codes and phishing links.</li>
+            <li>Upload malware, attempt unauthorised access to admin or developer portals, or interfere with platform availability.</li>
+          </ul>
+        </section>
+
+        <!-- Section 06 -->
+        <section id="intellectual-property" class="terms-section">
+          <div class="section-header">
+            <span class="section-num">06</span>
+            <h2>Intellectual Property Rights</h2>
+          </div>
+          <p>
+            All trademarks, brand logos, architectural UI designs, text, locality intelligence compilations, software
+            code, and graphics on Find a Plot are the exclusive intellectual property of Find a Plot Marketplace Ltd.
+            or its licensors.
+          </p>
+          <p>
+            By uploading property photographs, floor/layout plans, or descriptions, you grant Find a Plot a
+            non-exclusive, royalty-free licence to display, format, watermark, and promote that content across our
+            platform and search indexes.
+          </p>
+        </section>
+
+        <!-- Section 07 -->
+        <section id="disclaimers-and-liability" class="terms-section">
+          <div class="section-header">
+            <span class="section-num">07</span>
+            <h2>Intermediary Status &amp; Disclaimers</h2>
+          </div>
+          <ul>
+            <li><strong>Intermediary Role:</strong> Under Section 79 of the Information Technology Act, 2000, Find a Plot acts strictly as an online intermediary facilitating discovery between buyers and sellers. We are not a broker, legal advisor, escrow agent, or party to any sale agreement.</li>
+            <li><strong>"As Is" Availability:</strong> The platform is provided on an "as is" and "as available" basis without warranties of uninterrupted operation, error-free data, or specific investment returns.</li>
+            <li><strong>Limitation of Liability:</strong> To the maximum extent permitted by law, Find a Plot shall not be liable for any indirect, incidental, or consequential damages, or for disputes arising out of offline property transactions between users.</li>
+          </ul>
+        </section>
+
+        <!-- Section 08 -->
+        <section id="termination-and-indemnity" class="terms-section">
+          <div class="section-header">
+            <span class="section-num">08</span>
+            <h2>Termination &amp; Indemnification</h2>
+          </div>
+          <ul>
+            <li><strong>Suspension or Termination:</strong> We may suspend or permanently terminate your account, remove listings, or block access immediately if you breach these Terms, engage in fraudulent activity, or receive repeated verified user complaints.</li>
+            <li><strong>Indemnification:</strong> You agree to indemnify and hold harmless Find a Plot Marketplace Ltd., its directors, officers, and employees from any claims, losses, penalties, or legal expenses arising from your listings, misuse of the platform, or violation of applicable laws.</li>
+          </ul>
+        </section>
+
+        <!-- Section 09 -->
+        <section id="governing-law-and-contact" class="terms-section">
+          <div class="section-header">
+            <span class="section-num">09</span>
+            <h2>Governing Law &amp; Legal Contact</h2>
+          </div>
+          <p>
+            These Terms are governed by and construed in accordance with the laws of India. Subject to applicable
+            arbitration or statutory provisions, all disputes arising out of or relating to these Terms shall be
+            subject to the exclusive jurisdiction of the competent courts in <strong>Chennai, Tamil Nadu, India</strong>.
+          </p>
+
+          <div class="legal-contact-card">
+            <div class="contact-grid">
+              <div class="contact-item">
+                <span class="contact-label">Legal Entity</span>
+                <strong class="contact-value">Find a Plot Marketplace Ltd.</strong>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Legal &amp; Compliance Email</span>
+                <a href="mailto:legal@findaplot.in" class="contact-link">legal&#64;findaplot.in</a>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Concierge Desk</span>
+                <a href="tel:18004197568" class="contact-link">1800-419-PLOT (1800-419-7568)</a>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Registered Office</span>
+                <span class="contact-value">Chennai, Tamil Nadu, India</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

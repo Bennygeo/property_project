@@ -116,6 +116,20 @@ export interface RegionalGroupItem {
   districts: DistrictHubItem[];
 }
 
+export interface SimilarProjectItem {
+  id: string;
+  projectName: string;
+  propertyType: string;
+  locality: string;
+  city: string;
+  district: string;
+  price: string;
+  pricePerSqFt: string;
+  imageUrl: string;
+  isRera: boolean;
+  possessionLabel: string;
+}
+
 export interface DistrictsResponse {
   success: boolean;
   mainHubs: DistrictHubItem[];
@@ -1722,6 +1736,12 @@ export class PropertyService {
           const sqlProp = res.data;
           sqlProp.price = formatPriceIndian(sqlProp.price);
           sqlProp.isShortlisted = this.isShortlisted(sqlProp.id);
+          if (Array.isArray(sqlProp.developerProjects)) {
+            sqlProp.developerProjects = sqlProp.developerProjects.map(dp => ({
+              ...dp,
+              imageUrl: sanitizeMediaUrl(dp.imageUrl, '', 480)
+            }));
+          }
           return sqlProp;
         }
         return null;
@@ -2148,6 +2168,33 @@ export class PropertyService {
       catchError(() => tryGet('/api/geo/lookup.php')),
       catchError(() => tryGet(`${environment.apacheApiUrl}/geo/lookup.php`)),
       map(res => (res && res.success && Array.isArray(res.data)) ? res.data : []),
+      catchError(() => of([]))
+    );
+  }
+
+  /**
+   * Fetches similar projects ranked by locality and price proximity.
+   */
+  getSimilarProjects(id: string, limit: number = 4): Observable<SimilarProjectItem[]> {
+    const cleanId = (id || '').trim();
+    if (!cleanId) return of([]);
+
+    const qs = `id=${encodeURIComponent(cleanId)}&limit=${limit}`;
+    const tryGet = (baseUrl: string) =>
+      this.http.get<{ success: boolean; data: SimilarProjectItem[] }>(`${baseUrl}?${qs}`);
+
+    return tryGet(`${environment.apiUrl}/properties/similar.php`).pipe(
+      catchError(() => tryGet('/P_demo_5/backend/api/properties/similar.php')),
+      catchError(() => tryGet('/p_demo_5/backend/api/properties/similar.php')),
+      catchError(() => tryGet('/api/properties/similar.php')),
+      catchError(() => tryGet(`${environment.apacheApiUrl}/properties/similar.php`)),
+      map(res => {
+        if (!res || !res.success || !Array.isArray(res.data)) return [];
+        return res.data.map(item => ({
+          ...item,
+          imageUrl: sanitizeMediaUrl(item.imageUrl, '', 640)
+        }));
+      }),
       catchError(() => of([]))
     );
   }

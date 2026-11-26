@@ -102,6 +102,7 @@ export interface DeveloperProfile {
   onTimeTrack: string;
   aboutText: string;
   corporateOffice: string;
+  logoUrl?: string | null;
 }
 
 export interface FaqItem {
@@ -201,6 +202,25 @@ export interface Property {
   roadWidthFt?: number;
   highwayName?: string;
   developerProjectsCount?: number;
+  developerProjects?: {
+    id: string;
+    projectName: string;
+    locality: string;
+    city: string;
+    price: string;
+    imageUrl: string;
+    isRera: boolean;
+  }[];
+  localityBenchmark?: {
+    scopeLabel: string;
+    totalLayouts: number;
+    avgSqftRate: number;
+    minSqftRate: number;
+    maxSqftRate: number;
+    thisSqftRate: number;
+    diffPercent: number;
+    badgeText: string;
+  };
   isRadiusSuggestion?: boolean;
   isClosestProximity?: boolean;
   isSuggested?: boolean;

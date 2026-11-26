@@ -151,6 +151,46 @@ export const routes: Routes = [
     title: 'Find a Plot AI Concierge — Conversational Property Intelligence'
   },
   {
+    path: 'privacy-policy',
+    loadComponent: () => import('./features/legal/pages/privacy-policy-page/privacy-policy-page.component').then(m => m.PrivacyPolicyPageComponent),
+    title: 'Privacy Policy — Find a Plot Registry'
+  },
+  {
+    path: 'privacy',
+    redirectTo: 'privacy-policy',
+    pathMatch: 'full'
+  },
+  {
+    path: 'feedback',
+    loadComponent: () => import('./features/legal/pages/feedback-page/feedback-page.component').then(m => m.FeedbackPageComponent),
+    title: 'Feedback — Find a Plot Registry'
+  },
+  {
+    path: 'safety-guide',
+    loadComponent: () => import('./features/legal/pages/safety-guide-page/safety-guide-page.component').then(m => m.SafetyGuidePageComponent),
+    title: 'Safety Guide — Find a Plot Registry'
+  },
+  {
+    path: 'safety',
+    redirectTo: 'safety-guide',
+    pathMatch: 'full'
+  },
+  {
+    path: 'terms-and-conditions',
+    loadComponent: () => import('./features/legal/pages/terms-conditions-page/terms-conditions-page.component').then(m => m.TermsConditionsPageComponent),
+    title: 'Terms & Conditions — Find a Plot Registry'
+  },
+  {
+    path: 'terms',
+    redirectTo: 'terms-and-conditions',
+    pathMatch: 'full'
+  },
+  {
+    path: 'sitemap',
+    loadComponent: () => import('./features/legal/pages/sitemap-page/sitemap-page.component').then(m => m.SitemapPageComponent),
+    title: 'Sitemap — Find a Plot Registry'
+  },
+  {
     path: '**',
     redirectTo: ''
   }

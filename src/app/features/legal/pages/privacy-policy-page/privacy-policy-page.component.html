@@ -1,0 +1,310 @@
+<div class="legal-page-shell">
+  <app-header></app-header>
+
+  <!-- Editorial Header Band -->
+  <header class="legal-hero">
+    <div class="legal-container">
+      <nav class="legal-breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/" class="crumb-link">Home</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">Privacy Policy</span>
+      </nav>
+
+      <div class="legal-eyebrow">LEGAL &amp; COMPLIANCE · FIND A PLOT REGISTRY</div>
+      <h1 class="legal-title">Privacy Policy</h1>
+
+      <div class="legal-meta-row">
+        <span class="legal-meta-pill">
+          <span class="material-symbols-outlined meta-icon" aria-hidden="true">calendar_today</span>
+          Last Updated: November 2026
+        </span>
+        <span class="legal-meta-pill">
+          <span class="material-symbols-outlined meta-icon" aria-hidden="true">gavel</span>
+          Applicable Law: DPDP Act 2023 &amp; IT Act 2000 (India)
+        </span>
+      </div>
+
+      <p class="legal-lead">
+        Find a Plot Marketplace Ltd. ("Find a Plot", "we", "our", or "us") is committed to protecting the
+        privacy and security of your personal data. This Privacy Policy explains how we collect, use, store,
+        share, and safeguard information when you search for verified plots, submit listings, schedule site
+        visits, or use our digital real estate registry and advisory services.
+      </p>
+
+      <div class="legal-highlights-grid">
+        <div class="legal-highlight-card">
+          <div class="hl-icon-wrap">
+            <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="hl-body">
+            <strong class="hl-title">Transparent Data Use</strong>
+            <span class="hl-desc">No sale of personal contact data to unrelated third-party brokers.</span>
+          </div>
+        </div>
+
+        <div class="legal-highlight-card">
+          <div class="hl-icon-wrap">
+            <span class="material-symbols-outlined" aria-hidden="true">policy</span>
+          </div>
+          <div class="hl-body">
+            <strong class="hl-title">Indian Regulatory Compliance</strong>
+            <span class="hl-desc">Aligned with the DPDP Act 2023 &amp; IT SPDI Rules.</span>
+          </div>
+        </div>
+
+        <div class="legal-highlight-card">
+          <div class="hl-icon-wrap">
+            <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+          </div>
+          <div class="hl-body">
+            <strong class="hl-title">Dedicated Grievance Redressal</strong>
+            <span class="hl-desc">Direct acknowledgement and response within 24 hours.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Content Grid -->
+  <main class="legal-main">
+    <div class="legal-container legal-grid">
+      <!-- Left Sticky Sidebar -->
+      <aside class="legal-toc" aria-label="Privacy Policy Sections">
+        <div class="toc-card">
+          <div class="toc-heading">Contents</div>
+          <nav class="toc-list">
+            @for (sec of sections; track sec.id) {
+              <button
+                type="button"
+                class="toc-item"
+                [class.is-active]="activeSection() === sec.id"
+                (click)="scrollToSection(sec.id)">
+                <span class="toc-num">{{ sec.num }}</span>
+                <span class="toc-label">{{ sec.title }}</span>
+              </button>
+            }
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Right Policy Document -->
+      <article class="legal-doc">
+        <!-- Section 01 -->
+        <section id="personal-data-we-collect" class="legal-section">
+          <div class="section-header">
+            <span class="section-num">01</span>
+            <h2>Personal Data We Collect</h2>
+          </div>
+          <p>
+            We collect personal data directly from you, automatically through your interactions with the Find a Plot
+            platform, and from verification or mapping partners when you use our services:
+          </p>
+
+          <h3>Account, Identity &amp; Contact Information</h3>
+          <ul>
+            <li>Full name, mobile number, email address, and OTP authentication records when you register or sign in.</li>
+            <li>Preferred Tamil Nadu district, budget range, plot size preferences, and buyer or investor intent.</li>
+            <li>Developer, promoter, or property owner credentials when posting listings or managing projects.</li>
+          </ul>
+
+          <h3>Property Listing &amp; Regulatory Verification Data</h3>
+          <ul>
+            <li>Plot dimensions, survey numbers, layout details, pricing, photographs, and site plans submitted for listing.</li>
+            <li>DTCP, CMDA, RERA registration numbers, and title compliance records reviewed by our four-eyes verification team.</li>
+          </ul>
+
+          <h3>Inquiries, Site Visits &amp; Advisory Interactions</h3>
+          <ul>
+            <li>Callback requests, site visit bookings, shortlisted properties, comparison selections, and chat transcripts with the Find a Plot AI Concierge.</li>
+            <li>Billing, GST, and transaction reference details when purchasing membership or developer subscription plans.</li>
+          </ul>
+
+          <h3>Device, Technical &amp; Location Signals</h3>
+          <ul>
+            <li>IP address, browser type, operating system, session identifiers, and approximate district/locality signals used to personalise search and locality intelligence.</li>
+          </ul>
+        </section>
+
+        <!-- Section 02 -->
+        <section id="how-we-use-data" class="legal-section">
+          <div class="section-header">
+            <span class="section-num">02</span>
+            <h2>How We Use Your Personal Data</h2>
+          </div>
+          <p>We process your personal data for specific, lawful purposes necessary to operate our real estate registry:</p>
+          <ul>
+            <li><strong>Account Access &amp; Security:</strong> Verify identity via OTP, prevent fraudulent listings, and secure your profile and saved shortlists.</li>
+            <li><strong>Connecting Buyers &amp; Sellers:</strong> Facilitate site visit scheduling, developer callbacks, and direct property inquiries requested by you.</li>
+            <li><strong>Listing Verification &amp; Compliance:</strong> Conduct DTCP, CMDA, and RERA compliance checks before publishing plots and layouts.</li>
+            <li><strong>Locality Intelligence &amp; Search:</strong> Deliver district-aware search results, price benchmarks, and nearby transit/amenity insights.</li>
+            <li><strong>Subscriptions &amp; Billing:</strong> Process membership upgrades, issue invoices, and manage plan entitlements.</li>
+            <li><strong>Service Communications &amp; Legal Obligations:</strong> Send transactional alerts, respond to support tickets, and comply with statutory requests.</li>
+          </ul>
+        </section>
+
+        <!-- Section 03 -->
+        <section id="who-we-share-with" class="legal-section">
+          <div class="section-header">
+            <span class="section-num">03</span>
+            <h2>Who We Share Your Personal Data With</h2>
+          </div>
+          <p>
+            Find a Plot does not sell your personal contact details to unrelated third-party data brokers. We share
+            information only on a strict need-to-know basis:
+          </p>
+          <ul>
+            <li><strong>Verified Developers, Owners &amp; Advisors:</strong> When you explicitly submit an inquiry, request a brochure, or book a site visit for a specific plot or project.</li>
+            <li><strong>Infrastructure &amp; Service Providers:</strong> Cloud hosting, SMS/OTP gateways, payment processors, and mapping/places providers bound by confidentiality and data-processing agreements.</li>
+            <li><strong>Internal Operations &amp; Compliance Teams:</strong> Sales executives, property advisors, and compliance officers handling your active site visits or listing reviews.</li>
+            <li><strong>Regulatory &amp; Law Enforcement Authorities:</strong> When required by applicable Indian law, court order, or statutory real estate regulatory inspection.</li>
+          </ul>
+        </section>
+
+        <!-- Section 04 -->
+        <section id="storage-and-retention" class="legal-section">
+          <div class="section-header">
+            <span class="section-num">04</span>
+            <h2>Data Storage and Retention</h2>
+          </div>
+          <p>
+            Your personal data is stored on secure servers located in India in compliance with the Digital Personal Data
+            Protection Act, 2023 and the Information Technology Act, 2000.
+          </p>
+          <ul>
+            <li>We retain account and property verification records for as long as your account remains active or as required to maintain audit trails for published listings.</li>
+            <li>Transaction, GST, and subscription invoices are retained for the statutory period mandated under Indian tax and corporate laws.</li>
+            <li>Once the retention purpose is fulfilled or upon a valid erasure request, personal data is securely deleted or irreversibly anonymised.</li>
+          </ul>
+        </section>
+
+        <!-- Section 05 -->
+        <section id="your-rights" class="legal-section">
+          <div class="section-header">
+            <span class="section-num">05</span>
+            <h2>Your Rights</h2>
+          </div>
+          <p>Under the Digital Personal Data Protection Act, 2023, you have the following rights regarding your personal data:</p>
+          <ul>
+            <li><strong>Right to Access:</strong> Request a summary of the personal data we hold about you and how it has been processed.</li>
+            <li><strong>Right to Correction &amp; Updating:</strong> Update or correct inaccurate profile details, contact numbers, or listing information.</li>
+            <li><strong>Right to Erasure:</strong> Request deletion of your account and personal data, subject to statutory retention obligations.</li>
+            <li><strong>Right to Withdraw Consent:</strong> Opt out of non-essential marketing notifications or withdraw consent for optional processing at any time.</li>
+            <li><strong>Right to Grievance Redressal:</strong> Escalate any privacy concern directly to our Grievance Officer for timely resolution.</li>
+          </ul>
+        </section>
+
+        <!-- Section 06 -->
+        <section id="data-protection" class="legal-section">
+          <div class="section-header">
+            <span class="section-num">06</span>
+            <h2>Data Protection Practices</h2>
+          </div>
+          <p>
+            We implement technical and organisational safeguards designed to protect your personal data against
+            unauthorised access, alteration, disclosure, or loss:
+          </p>
+          <ul>
+            <li>Transport-layer encryption (HTTPS/TLS) for all data transmitted between your browser and our APIs.</li>
+            <li>Role-based access control (RBAC), four-eyes administrative review, and audit logging across internal portals.</li>
+            <li>OTP-based session verification and regular security assessments of our registry infrastructure.</li>
+          </ul>
+          <p class="legal-note">
+            While we maintain industry-standard safeguards, no internet transmission is completely immune from risk. We
+            encourage you to keep your OTPs and account credentials confidential.
+          </p>
+        </section>
+
+        <!-- Section 07 -->
+        <section id="third-party-services" class="legal-section">
+          <div class="section-header">
+            <span class="section-num">07</span>
+            <h2>Third-Party Websites, Apps and Services</h2>
+          </div>
+          <p>
+            Our platform integrates third-party mapping, locality intelligence (such as Google Places), payment gateways,
+            and external RERA or government registry links for your convenience.
+          </p>
+          <p>
+            These external services operate under their own privacy policies and terms of use. Find a Plot is not
+            responsible for the privacy practices or content of third-party websites or applications you visit outside
+            our domain.
+          </p>
+        </section>
+
+        <!-- Section 08 -->
+        <section id="children-privacy" class="legal-section">
+          <div class="section-header">
+            <span class="section-num">08</span>
+            <h2>Children's Privacy</h2>
+          </div>
+          <p>
+            Find a Plot services are intended strictly for individuals aged 18 years and above who are legally competent
+            to enter into real estate inquiries and contracts. We do not knowingly collect personal data from children
+            under 18. If you believe a minor has submitted personal data on our platform, please contact our Grievance
+            Officer so we can promptly remove the information.
+          </p>
+        </section>
+
+        <!-- Section 09 -->
+        <section id="policy-changes" class="legal-section">
+          <div class="section-header">
+            <span class="section-num">09</span>
+            <h2>Changes to This Privacy Policy</h2>
+          </div>
+          <p>
+            We may update this Privacy Policy periodically to reflect changes in our platform features, regulatory
+            guidance, or applicable Indian laws. Any material updates will be posted on this page with an updated
+            "Last Updated" date. Continued use of Find a Plot after such updates constitutes your acknowledgement of the
+            revised policy.
+          </p>
+        </section>
+
+        <!-- Section 10 -->
+        <section id="grievance-office" class="legal-section">
+          <div class="section-header">
+            <span class="section-num">10</span>
+            <h2>How to Contact Us – Grievance Office</h2>
+          </div>
+          <p>
+            If you have questions about this Privacy Policy, wish to exercise your data rights, or have a complaint
+            regarding how your personal data is handled, please contact our designated Grievance Officer:
+          </p>
+
+          <div class="grievance-card">
+            <div class="grievance-row">
+              <div class="grievance-item">
+                <span class="grievance-label">Entity</span>
+                <strong class="grievance-value">Find a Plot Marketplace Ltd.</strong>
+              </div>
+              <div class="grievance-item">
+                <span class="grievance-label">Grievance Officer Email</span>
+                <a href="mailto:privacy@findaplot.in" class="grievance-link">privacy&#64;findaplot.in</a>
+              </div>
+            </div>
+
+            <div class="grievance-row">
+              <div class="grievance-item">
+                <span class="grievance-label">Toll-Free Concierge Desk</span>
+                <a href="tel:18004197568" class="grievance-link">1800-419-PLOT (1800-419-7568)</a>
+              </div>
+              <div class="grievance-item">
+                <span class="grievance-label">Registered Office</span>
+                <span class="grievance-value">Chennai, Tamil Nadu, India</span>
+              </div>
+            </div>
+
+            <div class="grievance-sla">
+              <span class="material-symbols-outlined sla-icon" aria-hidden="true">schedule</span>
+              <span>
+                <strong>Response SLA:</strong> Acknowledgement within <strong>24 hours</strong> and resolution within
+                <strong>15 working days</strong> from receipt of a valid request.
+              </span>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

@@ -25,7 +25,6 @@ import { RouterModule } from '@angular/router';
       <!-- 3-Column Editorial Hairline Strip -->
       <div class="why-columns">
         <div class="why-col">
-          <span class="material-symbols-outlined why-icon" aria-hidden="true">verified_user</span>
           <h3 class="why-col-title">Legal &amp; Site Audited</h3>
           <p class="why-col-desc">
             RERA/DTCP approvals, Patta &amp; 30-yr EC audited alongside road access, drainage &amp; soil checks.
@@ -33,7 +32,6 @@ import { RouterModule } from '@angular/router';
         </div>
 
         <div class="why-col">
-          <span class="material-symbols-outlined why-icon" aria-hidden="true">trending_up</span>
           <h3 class="why-col-title">Location &amp; Growth</h3>
           <p class="why-col-desc">
             Connectivity to highways, transit &amp; schools mapped against upcoming metro &amp; infra corridors.
@@ -41,7 +39,6 @@ import { RouterModule } from '@angular/router';
         </div>
 
         <div class="why-col">
-          <span class="material-symbols-outlined why-icon" aria-hidden="true">analytics</span>
           <h3 class="why-col-title">Fair Price &amp; 100-Pt Score</h3>
           <p class="why-col-desc">
             Benchmarked against nearby SRO deeds and ranked objectively so you choose from the best few.

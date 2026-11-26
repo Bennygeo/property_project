@@ -1,0 +1,251 @@
+:host {
+  display: block;
+}
+
+.sitemap-page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.sm-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Editorial Header Band */
+.sm-hero {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 2rem 0 2.1rem;
+}
+
+.sm-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-bottom: 0.85rem;
+
+  .crumb-link {
+    color: #5e8f72;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .crumb-sep {
+    color: #cbd5e1;
+  }
+
+  .crumb-current {
+    color: #475569;
+  }
+}
+
+.sm-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5e8f72;
+  margin-bottom: 0.4rem;
+}
+
+.sm-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.sm-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  color: #0f3b4a;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.6rem;
+  line-height: 1.2;
+}
+
+.sm-lead {
+  max-width: 72ch;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+}
+
+.xml-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f3b4a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  .material-symbols-outlined {
+    font-size: 17px;
+    color: #5e8f72;
+  }
+
+  &:hover {
+    border-color: #5e8f72;
+    background: #ffffff;
+  }
+}
+
+/* Main Grid */
+.sm-main {
+  flex: 1;
+  padding: 2rem 0 3.5rem;
+}
+
+.sm-cards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sm-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.35rem 1.4rem;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid #f1f5f9;
+
+  .card-icon {
+    font-size: 20px;
+    color: #5e8f72;
+  }
+
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0f3b4a;
+    margin: 0;
+  }
+}
+
+.link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dir-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  .link-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0f3b4a;
+  }
+
+  .link-desc {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.45;
+  }
+
+  &:hover {
+    border-color: #5e8f72;
+    background: #ffffff;
+  }
+}
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+
+  @media (min-width: 480px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.districts-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.65rem;
+
+  @media (min-width: 540px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 880px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.dir-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f3b4a;
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+
+  .chip-arrow {
+    font-size: 16px;
+    color: #5e8f72;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    border-color: #5e8f72;
+    background: #ffffff;
+    transform: translateY(-1px);
+  }
+}

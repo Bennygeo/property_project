@@ -1,0 +1,260 @@
+<div class="feedback-page-shell">
+  <app-header></app-header>
+
+  <!-- Editorial Header Band -->
+  <header class="fb-hero">
+    <div class="fb-container">
+      <nav class="fb-breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/" class="crumb-link">Home</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">Feedback</span>
+      </nav>
+
+      <div class="fb-eyebrow">HELP US IMPROVE · FIND A PLOT REGISTRY</div>
+      <h1 class="fb-title">Share Your Feedback</h1>
+      <p class="fb-lead">
+        Whether you spotted a listing discrepancy, want to report an unverified broker, or have ideas to make
+        Find a Plot better, your feedback goes directly to our quality and product team.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content Grid -->
+  <main class="fb-main">
+    <div class="fb-container fb-grid">
+      <!-- Left: Form or Confirmation -->
+      <section class="fb-card" aria-label="Feedback Form">
+        @if (submittedRef(); as refCode) {
+          <div class="fb-success-state">
+            <div class="success-icon-wrap">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+            </div>
+            <h2>Thank you for your feedback!</h2>
+            <p class="success-copy">
+              We have logged your submission and our team will review it promptly. Please keep your reference code
+              for any follow-up.
+            </p>
+            <div class="ref-pill">
+              <span class="ref-label">Reference Code</span>
+              <strong class="ref-code">{{ refCode }}</strong>
+            </div>
+            <div class="success-actions">
+              <button type="button" class="btn-primary" (click)="resetForm()">Submit Another Feedback</button>
+              <a routerLink="/" class="btn-secondary">Back to Home</a>
+            </div>
+          </div>
+        } @else {
+          <form (ngSubmit)="submitFeedback()" novalidate>
+            <!-- 1. User Role -->
+            <div class="form-block">
+              <label class="block-label">I am a</label>
+              <div class="role-pills">
+                @for (role of userRoles; track role) {
+                  <button
+                    type="button"
+                    class="role-pill"
+                    [class.is-selected]="userRole() === role"
+                    (click)="userRole.set(role)">
+                    {{ role }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <!-- 2. Feedback Category -->
+            <div class="form-block">
+              <label class="block-label">Feedback Category</label>
+              <div class="category-grid">
+                @for (cat of categories; track cat.label) {
+                  <button
+                    type="button"
+                    class="category-card"
+                    [class.is-selected]="category() === cat.label"
+                    (click)="category.set(cat.label)">
+                    <span class="material-symbols-outlined cat-icon" aria-hidden="true">{{ cat.icon }}</span>
+                    <span class="cat-label">{{ cat.label }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <!-- 3. Overall Rating -->
+            <div class="form-block">
+              <label class="block-label">Overall Experience</label>
+              <div class="rating-row">
+                <div class="stars-group" (mouseleave)="hoverRating.set(0)">
+                  @for (star of [1, 2, 3, 4, 5]; track star) {
+                    <button
+                      type="button"
+                      class="star-btn"
+                      [class.is-active]="(hoverRating() || rating()) >= star"
+                      (mouseenter)="hoverRating.set(star)"
+                      (click)="setRating(star)"
+                      [attr.aria-label]="'Rate ' + star + ' out of 5'">
+                      <span class="material-symbols-outlined" aria-hidden="true">star</span>
+                    </button>
+                  }
+                </div>
+                <span class="rating-text">{{ ratingLabels[hoverRating() || rating()] }}</span>
+              </div>
+            </div>
+
+            <!-- 4. Contact & Reference Fields -->
+            <div class="fields-grid">
+              <div class="field-group">
+                <label for="fb-name" class="field-label">Full Name <span class="req">*</span></label>
+                <input
+                  id="fb-name"
+                  name="name"
+                  type="text"
+                  class="field-input"
+                  placeholder="Enter your name"
+                  [(ngModel)]="name"
+                  maxlength="120"
+                  required />
+              </div>
+
+              <div class="field-group">
+                <label for="fb-email" class="field-label">Email Address <span class="req">*</span></label>
+                <input
+                  id="fb-email"
+                  name="email"
+                  type="email"
+                  class="field-input"
+                  placeholder="you@example.com"
+                  [(ngModel)]="email"
+                  maxlength="160"
+                  required />
+              </div>
+
+              <div class="field-group">
+                <label for="fb-phone" class="field-label">Mobile Number <span class="opt">(Optional)</span></label>
+                <input
+                  id="fb-phone"
+                  name="phone"
+                  type="tel"
+                  class="field-input"
+                  placeholder="+91 98XXX XXXXX"
+                  [(ngModel)]="phone"
+                  maxlength="32" />
+              </div>
+
+              <div class="field-group">
+                <label for="fb-prop-ref" class="field-label">Property ID or URL <span class="opt">(Optional)</span></label>
+                <input
+                  id="fb-prop-ref"
+                  name="propertyRef"
+                  type="text"
+                  class="field-input"
+                  placeholder="e.g. Plot #104 or listing link"
+                  [(ngModel)]="propertyRef"
+                  maxlength="160" />
+              </div>
+            </div>
+
+            <!-- 5. Feedback Message -->
+            <div class="form-block">
+              <div class="label-row">
+                <label for="fb-message" class="field-label">Your Feedback <span class="req">*</span></label>
+                <span class="char-counter">{{ message.length }} / 1000</span>
+              </div>
+              <textarea
+                id="fb-message"
+                name="message"
+                rows="5"
+                class="field-textarea"
+                placeholder="Tell us what worked well, what issue you faced, or what we should improve..."
+                [(ngModel)]="message"
+                maxlength="1000"
+                required></textarea>
+            </div>
+
+            @if (errorMsg(); as err) {
+              <div class="fb-error-banner" role="alert">
+                <span class="material-symbols-outlined" aria-hidden="true">error</span>
+                <span>{{ err }}</span>
+              </div>
+            }
+
+            <div class="fb-submit-row">
+              <p class="privacy-note">
+                By submitting, you agree to our
+                <a routerLink="/privacy-policy" class="privacy-link">Privacy Policy</a>.
+              </p>
+              <button type="submit" class="btn-primary" [disabled]="submitting()">
+                {{ submitting() ? 'Submitting...' : 'Submit Feedback' }}
+              </button>
+            </div>
+          </form>
+        }
+      </section>
+
+      <!-- Right Sidebar -->
+      <aside class="fb-sidebar">
+        <div class="side-card">
+          <div class="side-eyebrow">DIRECT SUPPORT</div>
+          <h3>Need immediate help?</h3>
+          <p class="side-copy">
+            Speak directly with our property verification &amp; concierge desk for urgent listing or site-visit queries.
+          </p>
+
+          <div class="support-links">
+            <a href="tel:18004197568" class="support-item">
+              <span class="material-symbols-outlined" aria-hidden="true">call</span>
+              <div>
+                <span class="support-label">Toll-Free Desk</span>
+                <strong class="support-value">1800-419-PLOT (1800-419-7568)</strong>
+              </div>
+            </a>
+
+            <a href="mailto:feedback@findaplot.in" class="support-item">
+              <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+              <div>
+                <span class="support-label">Feedback Email</span>
+                <strong class="support-value">feedback&#64;findaplot.in</strong>
+              </div>
+            </a>
+
+            <div class="support-item is-static">
+              <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+              <div>
+                <span class="support-label">Support Hours</span>
+                <strong class="support-value">Mon – Sat, 9:00 AM – 7:00 PM IST</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <div class="side-eyebrow">PROCESS</div>
+          <h3>What happens next?</h3>
+          <ol class="steps-list">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong>Instant Ticket Reference</strong>
+                <p>You receive a unique reference code immediately upon submission.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong>Quality &amp; Verification Review</strong>
+                <p>Listing reports and broker flags are routed to our four-eyes compliance desk.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong>Follow-Up Within 24 Hours</strong>
+                <p>Our team reaches out via email or phone if clarification or resolution is needed.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

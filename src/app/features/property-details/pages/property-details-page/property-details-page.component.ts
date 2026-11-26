@@ -8,7 +8,7 @@ import {
   Property,
   PremiumMediaItem
 } from '../../../../core/models/property.model';
-import { PropertyService } from '../../../../core/services/property.service';
+import { PropertyService, SimilarProjectItem } from '../../../../core/services/property.service';
 import { WalletService } from '../../../../core/services/wallet.service';
 import { SubscriptionService } from '../../../../core/services/subscription.service';
 import { NotificationService } from '../../../../core/services/notification.service';
@@ -236,62 +236,79 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
     return '';
   }
 
-  // Mobile Editorial Dossier State (<= 1023px)
-  readonly mobileFeatureTab = signal<'amenities' | 'facilities' | 'features'>('amenities');
+  // Mobile & Desktop Editorial Dossier State
+  readonly mobileFeatureTab = signal<'amenities' | 'facilities'>('amenities');
   readonly mobileConnectivityTab = signal<'school' | 'hospitals' | 'entertainment'>('school');
   readonly selectedLandmarkIdx = signal<number>(0);
 
-  readonly mobileFeatureItems = computed<{ icon: string; label: string }[]>(() => {
+  private isFeatureValueAvailable(raw: string | null | undefined, extraUnavailableTerms: string[] = []): boolean {
+    const val = String(raw ?? '').trim().toLowerCase();
+    if (!val || val === 'null' || val === 'undefined') return true;
+    if (/^(no|none|nil|n\/a|na|not available|unavailable|absent)\b/i.test(val) || val.includes('not available')) {
+      return false;
+    }
+    return !extraUnavailableTerms.some(term => val.includes(term.toLowerCase()));
+  }
+
+  private cleanFunctionLabel(val: string | null | undefined, fallback: string): string {
+    const cleaned = this.cleanInfraText(val, '');
+    if (!cleaned) return fallback;
+    const stripped = cleaned.replace(/^(?:yes|no|available|not available)\s*[-–:]\s*/i, '').trim();
+    return stripped || fallback;
+  }
+
+  readonly mobileFeatureItems = computed<{ icon: string; label: string; available: boolean; tooltip: string }[]>(() => {
     const p = this.property();
     if (!p) return [];
     const tab = this.mobileFeatureTab();
     const fz = p.masterDetails?.floodZone;
-    const floodLabel = (fz && fz !== 'No') ? `${fz} Flood Zone` : 'Zero Flood Risk Zone';
-    const waterlogLabel = p.masterDetails?.waterloggingHistory === 'Yes' ? 'Drainage Check Advised' : 'No Waterlogging History';
+    const isFloodSafe = !(fz && fz !== 'No');
+    const isDryDrained = p.masterDetails?.waterloggingHistory !== 'Yes';
 
     if (tab === 'amenities') {
+      const roadRaw = String(p.internalRoads || p.roadWidth || '').trim();
+      const roadLabel = /(gravel|mud|wbm)/i.test(roadRaw) ? 'Internal Road' : 'Blacktop Road';
       return [
-        { icon: 'road', label: this.cleanInfraText(p.internalRoads || p.roadWidth, '40ft Blacktop Roads') },
-        { icon: 'eb', label: this.cleanInfraText(p.electricity, 'Underground EB') },
-        { icon: 'trees', label: this.cleanInfraText(p.parks, 'Avenue Plantation') },
-        { icon: 'shield', label: this.cleanInfraText(p.security, '24x7 Security') },
-        { icon: 'flood', label: floodLabel },
-        { icon: 'waterlog', label: waterlogLabel },
-        { icon: 'light', label: this.cleanInfraText(p.streetLights, 'LED Street Lighting') },
-        { icon: 'drainage', label: this.cleanInfraText(p.drainage, 'Stormwater Drainage') }
+        { icon: 'road', label: roadLabel, available: this.isFeatureValueAvailable(roadRaw), tooltip: this.cleanInfraText(roadRaw, roadLabel) },
+        { icon: 'eb', label: 'EB Power Supply', available: this.isFeatureValueAvailable(p.electricity), tooltip: this.cleanInfraText(p.electricity, 'EB Power Supply') },
+        { icon: 'trees', label: 'OSR / Park', available: this.isFeatureValueAvailable(p.parks), tooltip: this.cleanInfraText(p.parks, 'OSR / Park') },
+        { icon: 'shield', label: 'Gated Security', available: this.isFeatureValueAvailable(p.security, ['open layout']), tooltip: this.cleanInfraText(p.security, 'Gated Security') },
+        { icon: 'water', label: 'Potable Water', available: this.isFeatureValueAvailable(p.water), tooltip: this.cleanInfraText(p.water, 'Potable Water') },
+        { icon: 'light', label: 'Street Lights', available: this.isFeatureValueAvailable(p.streetLights, ['provision only']), tooltip: this.cleanInfraText(p.streetLights, 'Street Lights') },
+        { icon: 'drainage', label: 'Stormwater Drain', available: this.isFeatureValueAvailable(p.drainage), tooltip: this.cleanInfraText(p.drainage, 'Stormwater Drain') },
+        { icon: 'plots', label: 'Demarcated Plots', available: this.isFeatureValueAvailable(p.otherFacilities), tooltip: this.cleanInfraText(p.otherFacilities, 'Demarcated Plots') }
       ];
     }
-    if (tab === 'facilities') {
-      const facingLabel = p.masterDetails?.facing ? `${p.masterDetails.facing} Facing` : (p.facingOrView || 'East / North Facing');
-      const cornerLabel = (p.cornerPlot || p.masterDetails?.cornerPlot === 'Yes') ? 'Corner Plot Access' : 'Single Road Frontage';
-      return [
-        { icon: 'water', label: this.cleanInfraText(p.water, 'Potable Water Supply') },
-        { icon: 'drainage', label: this.cleanInfraText(p.drainage, 'Stormwater Drainage') },
-        { icon: 'light', label: this.cleanInfraText(p.streetLights, 'LED Street Lighting') },
-        { icon: 'plots', label: this.cleanInfraText(p.otherFacilities, 'Demarcated Plots') },
-        { icon: 'soil', label: p.plotDetails?.soilBearingCapacity || 'Firm Natural Soil' },
-        { icon: 'facing', label: facingLabel },
-        { icon: 'corner', label: cornerLabel },
-        { icon: 'area', label: this.cleanInfraText(p.totalLayoutArea || p.totalLandParcel, 'Approved Layout') }
-      ];
-    }
+
+    const facingLabel = p.masterDetails?.facing ? `${p.masterDetails.facing} Facing` : (p.facingOrView || 'East / North Facing');
+    const isCorner = !!(p.cornerPlot || p.masterDetails?.cornerPlot === 'Yes');
+    const isBankLoan = p.masterDetails?.bankLoanApproved !== 'No';
     return [
-      { icon: 'patta', label: p.masterDetails?.pattaType || 'Clear Freehold Patta' },
-      { icon: 'approval', label: this.cleanInfraText(p.approvalAuthority, 'DTCP / CMDA Sanctioned') },
-      { icon: 'bank', label: p.masterDetails?.bankLoanApproved === 'No' ? 'Direct Purchase' : 'Bank Loan Approved' },
-      { icon: 'sro', label: 'Direct SRO Deed' },
-      { icon: 'possession', label: p.possessionDate || 'Immediate Registration' },
-      { icon: 'flood', label: floodLabel },
-      { icon: 'waterlog', label: waterlogLabel },
-      { icon: 'plots', label: (p.totalPlots && p.totalPlots > 0) ? `${p.totalPlots} Total Plots` : 'Approved Layout Plots' }
+      { icon: 'flood', label: 'Flood-Safe Zone', available: isFloodSafe, tooltip: isFloodSafe ? 'Zero Flood Risk Zone' : `${fz} Flood Zone` },
+      { icon: 'waterlog', label: 'Dry & Drained', available: isDryDrained, tooltip: isDryDrained ? 'No Waterlogging History' : 'Waterlogging History Reported' },
+      { icon: 'soil', label: this.cleanFunctionLabel(p.plotDetails?.soilBearingCapacity, 'Firm Soil'), available: true, tooltip: p.plotDetails?.soilBearingCapacity || 'Firm Natural Soil' },
+      { icon: 'facing', label: facingLabel, available: true, tooltip: facingLabel },
+      { icon: 'corner', label: 'Corner Plot', available: isCorner, tooltip: isCorner ? 'Corner Plot Access' : 'Single Road Frontage' },
+      { icon: 'patta', label: this.cleanFunctionLabel(p.masterDetails?.pattaType, 'Freehold Patta'), available: true, tooltip: p.masterDetails?.pattaType || 'Clear Freehold Patta' },
+      { icon: 'approval', label: this.cleanFunctionLabel(p.approvalAuthority, 'DTCP / CMDA'), available: true, tooltip: this.cleanInfraText(p.approvalAuthority, 'DTCP / CMDA Sanctioned') },
+      { icon: 'bank', label: 'Bank Loan', available: isBankLoan, tooltip: isBankLoan ? 'Bank Loan Approved' : 'Direct Purchase' }
     ];
   });
 
-  readonly mobileConnectivityItems = computed<{ name: string; subtitle: string; distance: string }[]>(() => {
+  readonly mobileConnectivityItems = computed<{ name: string; subtitle: string; distance: string; icon: 'school' | 'hospital' | 'road' | 'rail' | 'lifestyle' }[]>(() => {
     const p = this.property();
     if (!p) return [];
     const tab = this.mobileConnectivityTab();
     const loc = p.locality || p.city || 'Nearby';
+
+    const resolveIcon = (name: string, subtitle: string): 'school' | 'hospital' | 'road' | 'rail' | 'lifestyle' => {
+      if (tab === 'school') return 'school';
+      if (tab === 'hospitals') return 'hospital';
+      const combined = `${name} ${subtitle}`;
+      if (/(rail|station|metro|train)/i.test(combined)) return 'rail';
+      if (/(road|highway|nh-|sh-|gst|omr|ecr|bypass|arterial)/i.test(combined)) return 'road';
+      return 'lifestyle';
+    };
 
     const rawSource = tab === 'school'
       ? (p.schools || p.masterDetails?.schoolsNearby || '')
@@ -308,10 +325,13 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
         const distMatch = entry.match(/(\d+(?:\.\d+)?\s*(?:km|kms|m|mins?))/i);
         const distance = distMatch ? distMatch[1] : `${(1.6 + i * 0.9).toFixed(1)} km`;
         const name = distMatch ? entry.replace(distMatch[0], '').replace(/[()\-–]+$/g, '').trim() : entry;
+        const finalName = name || `${loc} Landmark ${i + 1}`;
+        const subtitle = tab === 'school' ? 'Educational Institution' : (tab === 'hospitals' ? 'Healthcare Center' : 'Transit & Lifestyle');
         return {
-          name: name || `${loc} Landmark ${i + 1}`,
-          subtitle: tab === 'school' ? 'Educational Institution' : (tab === 'hospitals' ? 'Healthcare Center' : 'Transit & Lifestyle'),
-          distance
+          name: finalName,
+          subtitle,
+          distance,
+          icon: resolveIcon(finalName, subtitle)
         };
       });
 
@@ -321,23 +341,326 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
 
     if (tab === 'school') {
       return [
-        { name: `${loc} Public School`, subtitle: 'CBSE Campus', distance: '1.8 km' },
-        { name: `${p.city || loc} International Academy`, subtitle: 'Senior Secondary', distance: '2.4 km' },
-        { name: 'St. Marys Matriculation', subtitle: 'Higher Secondary', distance: '3.1 km' }
+        { name: `${loc} Public School`, subtitle: 'CBSE Campus', distance: '1.8 km', icon: 'school' },
+        { name: `${p.city || loc} International Academy`, subtitle: 'Senior Secondary', distance: '2.4 km', icon: 'school' },
+        { name: 'St. Marys Matriculation', subtitle: 'Higher Secondary', distance: '3.1 km', icon: 'school' }
       ];
     }
     if (tab === 'hospitals') {
       return [
-        { name: `${loc} Multi-Specialty Hospital`, subtitle: '24x7 Emergency Care', distance: '2.1 km' },
-        { name: `${p.city || loc} Medical Centre`, subtitle: 'Diagnostic & Pharmacy', distance: '3.4 km' },
-        { name: 'City Care Clinic', subtitle: 'Primary Healthcare', distance: '4.0 km' }
+        { name: `${loc} Multi-Specialty Hospital`, subtitle: '24x7 Emergency Care', distance: '2.1 km', icon: 'hospital' },
+        { name: `${p.city || loc} Medical Centre`, subtitle: 'Diagnostic & Pharmacy', distance: '3.4 km', icon: 'hospital' },
+        { name: 'City Care Clinic', subtitle: 'Primary Healthcare', distance: '4.0 km', icon: 'hospital' }
       ];
     }
     return [
-      { name: this.cleanInfraText(p.nearbyRoads, `${loc} Main Highway`), subtitle: 'Arterial Road Access', distance: '1.2 km' },
-      { name: this.cleanInfraText(p.railwayStation, `${p.city || loc} Railway Station`), subtitle: 'Rail Transit Hub', distance: '4.5 km' },
-      { name: `${loc} Retail & Dining Hub`, subtitle: 'Shopping & Supermarkets', distance: '2.8 km' }
+      { name: this.cleanInfraText(p.nearbyRoads, `${loc} Main Highway`), subtitle: 'Arterial Road Access', distance: '1.2 km', icon: 'road' },
+      { name: this.cleanInfraText(p.railwayStation, `${p.city || loc} Railway Station`), subtitle: 'Rail Transit Hub', distance: '4.5 km', icon: 'rail' },
+      { name: `${loc} Retail & Dining Hub`, subtitle: 'Shopping & Supermarkets', distance: '2.8 km', icon: 'lifestyle' }
     ];
+  });
+
+  readonly openFaqIdx = signal<number | null>(0);
+  readonly localityIntelTab = signal<'overview' | 'benchmark' | 'transit'>('overview');
+
+  readonly localityIntel = computed(() => {
+    const p = this.property();
+    if (!p) return null;
+
+    const loc = p.locality || p.city || 'This Locality';
+    const dist = p.district || p.city || 'Tamil Nadu';
+    const bench = p.localityBenchmark;
+    const thisRate = Number(bench?.thisSqftRate || p.sqftRate || 0);
+    const avgRate = Number(bench?.avgSqftRate || thisRate || 0);
+    const minRate = Number(bench?.minSqftRate || Math.min(thisRate, avgRate) || 0);
+    const maxRate = Number(bench?.maxSqftRate || Math.max(thisRate, avgRate) || 0);
+    const scaleMax = Math.max(thisRate, avgRate, maxRate, 1);
+
+    const fmtRate = (n: number) => (n > 0 ? `₹ ${n.toLocaleString('en-IN')} / sq.ft` : 'On Request');
+
+    const roadHint = this.cleanInfraText(p.nearbyRoads, `${loc} arterial road network`);
+    const railHint = this.cleanInfraText(p.railwayStation, 'Suburban rail connectivity');
+    const hubHint = this.cleanInfraText(p.employmentHubs, 'Nearby industrial & commercial hubs');
+
+    const overview = `${loc} in ${dist} is an emerging residential plotted corridor offering ${roadHint.toLowerCase()} with clear DTCP/RERA-sanctioned layouts and strong end-user demand.`;
+
+    const highlights = [
+      { icon: 'corridor' as const, title: 'Employment Corridor', sub: hubHint },
+      { icon: 'highway' as const, title: 'Highway Access', sub: roadHint },
+      { icon: 'green' as const, title: 'Green Environment', sub: this.cleanInfraText(p.parks, 'Peaceful low-density residential belt') },
+      { icon: 'growth' as const, title: 'Appreciation Potential', sub: `${bench?.totalLayouts || 1}+ verified layouts in ${bench?.scopeLabel || loc}` }
+    ];
+
+    const positives: string[] = [
+      `Clear freehold title with ${this.cleanInfraText(p.approvalAuthority, 'DTCP / RERA')} approval`,
+      `Direct connectivity via ${roadHint}`,
+      p.masterDetails?.floodZone && p.masterDetails.floodZone !== 'No'
+        ? `Elevated drainage plan for ${p.masterDetails.floodZone} zone`
+        : 'Zero flood risk zone with natural ground elevation'
+    ];
+
+    const considerations: string[] = [
+      'Peak-hour traffic along main arterial connector roads',
+      this.isFeatureValueAvailable(p.drainage)
+        ? 'Ongoing underground civic utility expansion in surrounding pockets'
+        : 'Verify individual stormwater drainage & septic connection before construction'
+    ];
+
+    const transitItems = [
+      { icon: 'highway' as const, name: roadHint, category: 'Arterial Road / Highway' },
+      { icon: 'rail' as const, name: railHint, category: 'Nearest Rail Transit' },
+      { icon: 'corridor' as const, name: hubHint, category: 'Employment & Industrial Hub' }
+    ];
+
+    return {
+      localityName: loc,
+      districtName: dist,
+      overview,
+      benchmark: {
+        scopeLabel: bench?.scopeLabel || loc,
+        totalLayouts: bench?.totalLayouts || 1,
+        thisRateLabel: fmtRate(thisRate),
+        avgRateLabel: fmtRate(avgRate),
+        minRateLabel: fmtRate(minRate),
+        maxRateLabel: fmtRate(maxRate),
+        thisBarPct: Math.min(100, Math.max(18, Math.round((thisRate / scaleMax) * 100))),
+        avgBarPct: Math.min(100, Math.max(18, Math.round((avgRate / scaleMax) * 100))),
+        diffPercent: bench?.diffPercent ?? 0,
+        badgeText: bench?.badgeText || 'Verified Registry Rate'
+      },
+      highlights,
+      positives,
+      considerations,
+      transitItems
+    };
+  });
+
+  toggleFaq(idx: number): void {
+    this.openFaqIdx.set(this.openFaqIdx() === idx ? null : idx);
+  }
+
+  getUnitsSoldLabel(prop: Property): string {
+    const raw = String((prop as any).unitsSold ?? '').trim();
+    if (raw && raw.toUpperCase() !== 'NULL' && raw.toUpperCase() !== 'UNDEFINED') {
+      return raw;
+    }
+    return 'Limited Availability';
+  }
+
+  getDeveloperInitials(name: string): string {
+    const words = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) return 'FP';
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+
+  readonly plotSizeMatrix = computed<{ sizeLabel: string; estPrice: string }[]>(() => {
+    const p = this.property();
+    if (!p) return [];
+    const rate = Number(p.sqftRate || 0);
+    const raw = String(p.availablePlotSizes || '').trim();
+    const tokens = raw
+      .split(/[,;|]+/)
+      .map(s => s.trim())
+      .filter(s => s && s.toUpperCase() !== 'NULL' && s.toUpperCase() !== 'UNDEFINED');
+
+    if (tokens.length > 0) {
+      return tokens.slice(0, 8).map(tok => {
+        const numMatch = tok.replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
+        const numSqft = numMatch ? Number(numMatch[1]) : 0;
+        const hasSqftUnit = /sq/i.test(tok);
+        const sizeLabel = hasSqftUnit ? tok : (numSqft > 0 ? `${numSqft.toLocaleString('en-IN')} sq.ft` : tok);
+        const estPrice = (rate > 0 && numSqft >= 100)
+          ? this.formatPriceIndian(String(Math.round(numSqft * rate))).replace(/^Starting\s+/i, '').trim()
+          : '';
+        return { sizeLabel, estPrice };
+      });
+    }
+
+    const minSz = Number(p.minPlotSize || 0);
+    const maxSz = Number(p.maxPlotSize || 0);
+    const sizes: number[] = [];
+    if (minSz > 0) sizes.push(minSz);
+    if (minSz > 0 && maxSz > minSz) {
+      const mid = Math.round(((minSz + maxSz) / 2) / 50) * 50;
+      if (mid > minSz && mid < maxSz) sizes.push(mid);
+      sizes.push(maxSz);
+    }
+    return sizes.map(sz => ({
+      sizeLabel: `${sz.toLocaleString('en-IN')} sq.ft`,
+      estPrice: rate > 0 ? this.formatPriceIndian(String(Math.round(sz * rate))).replace(/^Starting\s+/i, '').trim() : ''
+    }));
+  });
+
+  readonly corridorGrowthCards = computed<{ icon: 'infra' | 'residential' | 'hubs'; title: string; detail: string }[]>(() => {
+    const p = this.property();
+    if (!p) return [];
+    const loc = p.locality || p.city || 'this corridor';
+    return [
+      {
+        icon: 'infra',
+        title: 'Upcoming Infrastructure',
+        detail: this.cleanInfraText(p.infrastructureProjects, `Arterial road widening and civic infrastructure upgrades supporting ${loc}.`)
+      },
+      {
+        icon: 'residential',
+        title: 'Residential Growth',
+        detail: this.cleanInfraText(p.residentialDevelopment, `Active residential villa-plot and gated community expansion across ${loc}.`)
+      },
+      {
+        icon: 'hubs',
+        title: 'Employment Hubs',
+        detail: this.cleanInfraText(p.employmentHubs, `Direct commuting access to nearby industrial parks, SIPCOT zones, and business hubs.`)
+      }
+    ];
+  });
+
+  readonly developerTrustStats = computed<{ label: string; value: string }[]>(() => {
+    const p = this.property();
+    if (!p) return [];
+    return [
+      { label: 'Established', value: this.cleanInfraText(p.developer?.establishedYear, 'Verified') },
+      { label: 'Projects', value: `${p.developerProjectsCount || 1} Projects` },
+      { label: 'Delivered', value: this.cleanInfraText(p.developer?.deliveredSqFt, 'DTCP / RERA') },
+      { label: 'On-Time Track', value: this.cleanInfraText(p.developer?.onTimeTrack, 'Verified') }
+    ];
+  });
+
+  readonly dossierFaqs = computed<{ q: string; a: string }[]>(() => {
+    const p = this.property();
+    if (!p) return [];
+    const name = p.projectName || p.project_name || p.masterDetails?.projectName || p.title;
+    const loc = p.locality || p.city || 'this location';
+    const dist = p.district || p.city || 'Tamil Nadu';
+    const road = this.cleanInfraText(p.nearbyRoads || p.roadWidth, 'local arterial roads');
+    const price = this.mobilePriceShort() || p.price || 'Price on Request';
+    const rate = p.pricePerSqFt ? ` (${p.pricePerSqFt})` : '';
+    const sizes = p.sqft || 'approved residential plot dimensions';
+    const bench = p.localityBenchmark;
+    const benchText = (bench && bench.avgSqftRate > 0)
+      ? ` The ${bench.scopeLabel} average rate is ₹ ${bench.avgSqftRate.toLocaleString('en-IN')} / sq.ft (${bench.badgeText}).`
+      : '';
+    const devName = this.getDeveloperDisplayName(p);
+    const devCount = p.developerProjectsCount || 1;
+    const safety = this.cleanFunctionLabel(p.security, 'Demarcated plot boundaries and planned layout security');
+    const openArea = this.cleanFunctionLabel(p.parks, 'OSR / open space reservation as per DTCP norms');
+    const hospitalsRaw = this.cleanInfraText(p.hospitals, '');
+    const hospitalsAnswer = hospitalsRaw
+      ? `Yes, nearby healthcare facilities around ${name} include ${hospitalsRaw}.`
+      : `Yes, multi-specialty hospitals and clinics are accessible within a short drive from ${loc}.`;
+    const approval = this.cleanInfraText(p.approvalAuthority, 'DTCP / CMDA');
+    const rera = this.cleanInfraText(p.rera_no || p.badges?.rera, 'RERA Registered');
+    const possession = this.cleanInfraText(p.possessionDate || p.projectStatus, 'Ready to Register');
+
+    const items: { q: string; a: string }[] = [
+      {
+        q: `Where is ${name} located?`,
+        a: `${name} is located in ${loc}, ${dist}, with direct connectivity via ${road}.`
+      },
+      {
+        q: `What is the price and plot size range of ${name}?`,
+        a: `Plots at ${name} start at ${price}${rate} with available sizes of ${sizes}.${benchText}`
+      }
+    ];
+
+    if (devName) {
+      items.push({
+        q: `Who is the developer of ${name}?`,
+        a: `${devName} is the developer of ${name}${devCount > 1 ? `, with ${devCount} verified projects listed on Find A Plot` : ''}.`
+      });
+    }
+
+    items.push(
+      {
+        q: `What are the safety features of ${name}?`,
+        a: `${name} offers ${safety} for resident peace of mind.`
+      },
+      {
+        q: `Does ${name} have open space or park areas?`,
+        a: `Open area and greenery provision: ${openArea}.`
+      },
+      {
+        q: `Are there good hospitals in the vicinity of ${name}?`,
+        a: hospitalsAnswer
+      },
+      {
+        q: `What is the stamp duty on ${name}?`,
+        a: `For residential plots in Tamil Nadu, buyers typically pay 7% stamp duty and 2% registration charges on the sale or guideline value.`
+      },
+      {
+        q: `What is the possession and approval status of ${name}?`,
+        a: `${name} holds ${approval} approval (${rera}), and its current status is ${possession}.`
+      }
+    );
+
+    return items;
+  });
+
+  readonly desktopHeroTheme = computed<{ base: string; orbLeft: string; orbRight: string; starTint: string }>(() => {
+    const themes = [
+      {
+        // 1. Deep Emerald
+        base: '#123e29',
+        orbLeft: '#34d399',
+        orbRight: '#4ade80',
+        starTint: '#fef3c7'
+      },
+      {
+        // 2. Slate Teal
+        base: '#0d3644',
+        orbLeft: '#38bdf8',
+        orbRight: '#2dd4bf',
+        starTint: '#fef3c7'
+      },
+      {
+        // 3. Royal Indigo
+        base: '#1e1b4b',
+        orbLeft: '#818cf8',
+        orbRight: '#a78bfa',
+        starTint: '#fef3c7'
+      },
+      {
+        // 4. Festive Burgundy
+        base: '#4a1525',
+        orbLeft: '#fb7185',
+        orbRight: '#f59e0b',
+        starTint: '#fde68a'
+      },
+      {
+        // 5. Sapphire Ocean
+        base: '#0f2952',
+        orbLeft: '#60a5fa',
+        orbRight: '#38bdf8',
+        starTint: '#e0f2fe'
+      },
+      {
+        // 6. Warm Bronze Espresso
+        base: '#3b2310',
+        orbLeft: '#f59e0b',
+        orbRight: '#fbbf24',
+        starTint: '#fef3c7'
+      },
+      {
+        // 7. Plum Velvet
+        base: '#3d1538',
+        orbLeft: '#e879f9',
+        orbRight: '#f472b6',
+        starTint: '#fce7f3'
+      },
+      {
+        // 8. Forest Pine
+        base: '#133834',
+        orbLeft: '#2dd4bf',
+        orbRight: '#86efac',
+        starTint: '#fef3c7'
+      }
+    ];
+    const seed = String(this.propertyId() || this.property()?.id || '');
+    let hash = 0;
+    for (let i = 0; i < seed.length; i++) {
+      hash = ((hash << 5) - hash + seed.charCodeAt(i)) | 0;
+    }
+    return themes[Math.abs(hash) % themes.length];
   });
 
   readonly mobileSiteSummary = computed<string>(() => {
@@ -488,6 +811,14 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
     return false;
   }
 
+  // Similar Projects fetched from DB ranked by locality & price proximity
+  readonly similarProjects = signal<SimilarProjectItem[]>([]);
+
+  scrollSimilarProjects(container: HTMLElement, direction: 'prev' | 'next'): void {
+    const delta = direction === 'next' ? 320 : -320;
+    container.scrollBy({ left: delta, behavior: 'smooth' });
+  }
+
   // Similar Properties in same City/Corridor
   readonly similarProperties = computed<Property[]>(() => {
     const current = this.property();
@@ -565,6 +896,9 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
       if (id) {
         this.propertyId.set(id);
         this.fetchedProperty.set(null);
+        this.similarProjects.set([]);
+        this.openFaqIdx.set(0);
+        this.localityIntelTab.set('overview');
         this.currentPhotoIdx.set(0);
         this.isPhotoUpgradePromptOpen.set(false);
         this.hasPromptedSiteVisitForSession = false;
@@ -574,6 +908,9 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
         setTimeout(() => this.setupWhatsAppObserver(), 400);
 
         this.loadProperty(id);
+        this.propertyService.getSimilarProjects(id, 4).subscribe(items => {
+          this.similarProjects.set(items);
+        });
       }
     });
   }
@@ -1076,6 +1413,18 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
         });
       }
     });
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onFullscreenKeydown(event: KeyboardEvent): void {
+    if (!this.isFullscreenOpen()) return;
+    if (event.key === 'Escape') {
+      this.closeFullscreen();
+    } else if (event.key === 'ArrowRight' && !this.isViewRestricted()) {
+      this.nextPhoto();
+    } else if (event.key === 'ArrowLeft' && !this.isViewRestricted()) {
+      this.prevPhoto();
+    }
   }
 
   getPromptWhatsAppUrl(): string {

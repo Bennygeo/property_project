@@ -470,17 +470,161 @@ $masterDetails = [
     'remarks'             => $prop['infrastructure_projects'] ?? ''
 ];
 
-// Developer Profile
+// Developer Profile & Real Project Count + Sibling Projects
 $devDisplayName = !empty($prop['developer_name']) ? $prop['developer_name'] : ($prop['dev_name'] ?? $prop['submitted_by'] ?? '');
+$devIdInt = (int)($prop['developer_id'] ?? 0);
+$devNameLower = strtolower(trim((string)$devDisplayName));
+
+$devProjectsCount = 1;
+$devOtherProjects = [];
+
+if ($devIdInt > 0 || $devNameLower !== '') {
+    $devProjStmt = $db->prepare("
+        SELECT
+            p.project_id,
+            p.project_name,
+            p.locality,
+            p.city,
+            p.price_from,
+            p.price_to,
+            p.sqft_rate,
+            p.min_plot_size,
+            p.cover_image,
+            p.rera_no,
+            pd.rera_details,
+            pd.gallery
+        FROM projects p
+        LEFT JOIN project_details pd ON p.project_id = pd.project_id
+        WHERE (:devId > 0 AND p.developer_id = :devId)
+           OR (:dn1 <> '' AND LOWER(TRIM(COALESCE(p.developer_name, ''))) = :dn2)
+           OR (:dn3 <> '' AND LOWER(TRIM(COALESCE(p.submitted_by, ''))) = :dn4)
+        ORDER BY p.featured DESC, p.project_name ASC
+    ");
+    $devProjStmt->bindValue(':devId', $devIdInt, PDO::PARAM_INT);
+    $devProjStmt->bindValue(':dn1', $devNameLower, PDO::PARAM_STR);
+    $devProjStmt->bindValue(':dn2', $devNameLower, PDO::PARAM_STR);
+    $devProjStmt->bindValue(':dn3', $devNameLower, PDO::PARAM_STR);
+    $devProjStmt->bindValue(':dn4', $devNameLower, PDO::PARAM_STR);
+    $devProjStmt->execute();
+    $allDevRows = $devProjStmt->fetchAll(PDO::FETCH_ASSOC);
+
+    if (!empty($allDevRows)) {
+        $devProjectsCount = max(1, count($allDevRows));
+        foreach ($allDevRows as $dr) {
+            if ($dr['project_id'] === $id) {
+                continue;
+            }
+            $dPriceFrom = $dr['price_from'] !== null ? (float)$dr['price_from'] : null;
+            $dPriceTo   = $dr['price_to'] !== null ? (float)$dr['price_to'] : null;
+            $dRate      = $dr['sqft_rate'] !== null ? (float)$dr['sqft_rate'] : null;
+            $dMinSz     = (int)($dr['min_plot_size'] ?? 0);
+            $dMainImg   = (!empty($dr['cover_image']) && str_starts_with($dr['cover_image'], 'http'))
+                ? $dr['cover_image']
+                : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+            $dGallery   = Media::resolveGallery($dr['gallery'] ?? '', $dMainImg, 1);
+            $dReraNo    = trim((string)($dr['rera_no'] ?? ''));
+            $dReraDet   = trim((string)($dr['rera_details'] ?? ''));
+
+            $devOtherProjects[] = [
+                'id'          => $dr['project_id'],
+                'projectName' => $dr['project_name'] ?: 'Residential Plot Layout',
+                'locality'    => $dr['locality'] ?: '',
+                'city'        => $dr['city'] ?: '',
+                'price'       => formatStartingPrice($dPriceFrom, $dPriceTo, $dRate, $dMinSz),
+                'imageUrl'    => $dGallery[0] ?? $dMainImg,
+                'isRera'      => ($dReraNo !== '' && strtoupper($dReraNo) !== 'NULL' && strtoupper($dReraNo) !== 'NO')
+                              || ($dReraDet !== '' && strtoupper($dReraDet) !== 'NULL' && strtoupper($dReraDet) !== 'NO')
+            ];
+            if (count($devOtherProjects) >= 4) {
+                break;
+            }
+        }
+    }
+}
+
 $developer = !empty($devDisplayName) ? [
     'name'              => $devDisplayName,
     'establishedYear'   => $prop['dev_est_year'] ?? '2015',
-    'projectsCompleted' => $prop['dev_projects_completed'] ?? '12',
+    'projectsCompleted' => (string)$devProjectsCount,
     'deliveredSqFt'     => $prop['dev_delivered_sqft'] ?? '1.2M sq.ft',
     'onTimeTrack'       => $prop['dev_on_time'] ?? '98%',
     'corporateOffice'   => $prop['dev_office'] ?? ($prop['city'] . ', Tamil Nadu'),
-    'aboutText'         => $prop['dev_about'] ?? 'Premier layout and plotted development builder with verified approvals and clear titles.'
+    'aboutText'         => $prop['dev_about'] ?? 'Premier layout and plotted development builder with verified approvals and clear titles.',
+    'logoUrl'           => $prop['dev_logo'] ?? null
 ] : null;
+
+// Live Locality / District Price Benchmark from projects table
+$benchLoc  = strtolower(trim((string)($prop['locality'] ?? '')));
+$benchDist = strtolower(trim((string)($prop['district'] ?? '')));
+$benchCity = strtolower(trim((string)($prop['city'] ?? '')));
+$benchScope = trim((string)($prop['locality'] ?? '')) ?: (trim((string)($prop['district'] ?? '')) ?: trim((string)($prop['city'] ?? 'Area')));
+
+$benchRow = ['cnt' => 0, 'avg_rate' => 0, 'min_rate' => 0, 'max_rate' => 0];
+if ($benchLoc !== '') {
+    $bStmt = $db->prepare("
+        SELECT
+            COUNT(*) AS cnt,
+            ROUND(AVG(NULLIF(sqft_rate, 0))) AS avg_rate,
+            MIN(NULLIF(sqft_rate, 0)) AS min_rate,
+            MAX(NULLIF(sqft_rate, 0)) AS max_rate
+        FROM projects
+        WHERE LOWER(TRIM(COALESCE(locality, ''))) = :bLoc
+    ");
+    $bStmt->bindValue(':bLoc', $benchLoc, PDO::PARAM_STR);
+    $bStmt->execute();
+    $benchRow = $bStmt->fetch(PDO::FETCH_ASSOC) ?: $benchRow;
+}
+
+if ((int)($benchRow['cnt'] ?? 0) < 2 || (float)($benchRow['avg_rate'] ?? 0) <= 0) {
+    $benchScope = trim((string)($prop['district'] ?? '')) ?: (trim((string)($prop['city'] ?? '')) ?: $benchScope);
+    $bStmt2 = $db->prepare("
+        SELECT
+            COUNT(*) AS cnt,
+            ROUND(AVG(NULLIF(sqft_rate, 0))) AS avg_rate,
+            MIN(NULLIF(sqft_rate, 0)) AS min_rate,
+            MAX(NULLIF(sqft_rate, 0)) AS max_rate
+        FROM projects
+        WHERE (:bDist <> '' AND LOWER(TRIM(COALESCE(district, ''))) = :bDist2)
+           OR (:bCity <> '' AND LOWER(TRIM(COALESCE(city, ''))) = :bCity2)
+    ");
+    $bStmt2->bindValue(':bDist', $benchDist, PDO::PARAM_STR);
+    $bStmt2->bindValue(':bDist2', $benchDist, PDO::PARAM_STR);
+    $bStmt2->bindValue(':bCity', $benchCity, PDO::PARAM_STR);
+    $bStmt2->bindValue(':bCity2', $benchCity, PDO::PARAM_STR);
+    $bStmt2->execute();
+    $benchRow2 = $bStmt2->fetch(PDO::FETCH_ASSOC);
+    if ($benchRow2 && (int)($benchRow2['cnt'] ?? 0) > 0 && (float)($benchRow2['avg_rate'] ?? 0) > 0) {
+        $benchRow = $benchRow2;
+    }
+}
+
+$thisRateVal = (int)round((float)($sqftRate ?? 0));
+$areaAvgVal  = (int)round((float)($benchRow['avg_rate'] ?? 0));
+$areaMinVal  = (int)round((float)($benchRow['min_rate'] ?? 0));
+$areaMaxVal  = (int)round((float)($benchRow['max_rate'] ?? 0));
+$benchCount  = max(1, (int)($benchRow['cnt'] ?? 1));
+$diffPct     = ($areaAvgVal > 0 && $thisRateVal > 0) ? (int)round((($thisRateVal - $areaAvgVal) / $areaAvgVal) * 100) : 0;
+
+if ($areaAvgVal <= 0 || $thisRateVal <= 0) {
+    $benchBadgeText = 'Verified Registry Rate';
+} elseif ($diffPct <= -3) {
+    $benchBadgeText = abs($diffPct) . '% Below Area Avg';
+} elseif ($diffPct >= 3) {
+    $benchBadgeText = $diffPct . '% Above Area Avg';
+} else {
+    $benchBadgeText = 'In Line with Area Avg';
+}
+
+$localityBenchmark = [
+    'scopeLabel'   => $benchScope ?: 'Area',
+    'totalLayouts' => $benchCount,
+    'avgSqftRate'  => $areaAvgVal,
+    'minSqftRate'  => $areaMinVal,
+    'maxSqftRate'  => $areaMaxVal,
+    'thisSqftRate' => $thisRateVal,
+    'diffPercent'  => $diffPct,
+    'badgeText'    => $benchBadgeText
+];
 
 // Amenities List derived from project_details columns
 $amenitiesList = [
@@ -771,7 +915,9 @@ $response = [
     'cadastralAudit'         => $isViewRestricted ? null : $cadastralAudit,
     'faqs'                   => $isViewRestricted ? [] : $faqs,
     'developer'              => $developer,
-    'developerProjectsCount' => 1,
+    'developerProjectsCount' => $devProjectsCount,
+    'developerProjects'      => $devOtherProjects,
+    'localityBenchmark'      => $localityBenchmark,
     'masterDetails'          => $isViewRestricted ? null : $masterDetails,
     'subdividedPlots'        => [],
     // PRD M06 Entitlement & Paywall Metadata

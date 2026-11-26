@@ -1,0 +1,235 @@
+<div class="safety-page-shell">
+  <app-header></app-header>
+
+  <!-- Editorial Header Band -->
+  <header class="safety-hero">
+    <div class="safety-container">
+      <nav class="safety-breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/" class="crumb-link">Home</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">Safety Guide</span>
+      </nav>
+
+      <div class="safety-eyebrow">TRUST &amp; FRAUD PREVENTION · FIND A PLOT REGISTRY</div>
+      <h1 class="safety-title">Safety Guide</h1>
+      <p class="safety-lead">
+        Find a Plot is committed to transparent, verified real estate discovery. While our compliance desk conducts
+        four-eyes checks on DTCP, CMDA, and RERA records, independent due diligence and safe payment habits protect
+        you from fraud. Follow these guidelines before making any booking or payment.
+      </p>
+
+      <div class="safety-highlights-grid">
+        <div class="safety-highlight-card">
+          <div class="hl-icon-wrap">
+            <span class="material-symbols-outlined" aria-hidden="true">money_off</span>
+          </div>
+          <div class="hl-body">
+            <strong class="hl-title">Zero Upfront Visit Fees</strong>
+            <span class="hl-desc">Never pay gate pass, registration, or site-visit charges over a phone call.</span>
+          </div>
+        </div>
+
+        <div class="safety-highlight-card">
+          <div class="hl-icon-wrap">
+            <span class="material-symbols-outlined" aria-hidden="true">fact_check</span>
+          </div>
+          <div class="hl-body">
+            <strong class="hl-title">Verify Original Title &amp; Approvals</strong>
+            <span class="hl-desc">Always inspect original DTCP/CMDA/RERA approvals and 30-year EC records.</span>
+          </div>
+        </div>
+
+        <div class="safety-highlight-card">
+          <div class="hl-icon-wrap">
+            <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+          </div>
+          <div class="hl-body">
+            <strong class="hl-title">Never Scan QR Codes to Receive Money</strong>
+            <span class="hl-desc">Entering your UPI PIN always debits money — never use it for refunds or tokens.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Content Grid -->
+  <main class="safety-main">
+    <div class="safety-container safety-grid">
+      <!-- Left Sticky Sidebar -->
+      <aside class="safety-toc" aria-label="Safety Guide Sections">
+        <div class="toc-card">
+          <div class="toc-heading">Safety Topics</div>
+          <nav class="toc-list">
+            @for (sec of sections; track sec.id) {
+              <button
+                type="button"
+                class="toc-item"
+                [class.is-active]="activeSection() === sec.id"
+                (click)="scrollToSection(sec.id)">
+                <span class="toc-num">{{ sec.num }}</span>
+                <span class="toc-label">{{ sec.title }}</span>
+              </button>
+            }
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Right Safety Document -->
+      <article class="safety-doc">
+        <!-- Section 01 -->
+        <section id="golden-rules" class="safety-section">
+          <div class="section-header">
+            <span class="section-num">01</span>
+            <h2>Golden Rules for Safe Transactions</h2>
+          </div>
+          <p>
+            Whether you are shortlisting a residential plot, gated layout, or villa project, treat any request for
+            hurried online payments as a serious warning sign:
+          </p>
+          <ul>
+            <li><strong>Never Pay Advance Money Over Calls:</strong> Do not transfer token amounts or booking deposits via UPI, net banking, or wallets to someone you have not met in person at the property site.</li>
+            <li><strong>No "Gate Pass" or "Site Visit" Charges:</strong> Genuine developers, owners, and Find a Plot advisors never charge a fee to unlock a property gate, issue a visitor pass, or schedule a site visit.</li>
+            <li><strong>Verify Owner &amp; Promoter Identity:</strong> If an agent or representative shows you a plot, verify their authorisation and meet the actual legal owner or RERA-registered promoter directly before any payment.</li>
+            <li><strong>Use Traceable Payment Channels:</strong> Make token or booking payments only into verified developer escrow/company accounts via NEFT, RTGS, or cheque — never in unaccounted cash or personal wallets.</li>
+          </ul>
+        </section>
+
+        <!-- Section 02 -->
+        <section id="common-scams" class="safety-section">
+          <div class="section-header">
+            <span class="section-num">02</span>
+            <h2>Common Real Estate Scams to Avoid</h2>
+          </div>
+          <p>Stay alert for these recurring fraud patterns reported across online property portals:</p>
+
+          <div class="scam-cards-grid">
+            <div class="scam-card">
+              <div class="scam-title-row">
+                <span class="material-symbols-outlined scam-icon" aria-hidden="true">warning</span>
+                <h3>Gate Pass &amp; Visit Fee Scams</h3>
+              </div>
+              <p>
+                Fraudsters posing as owners or security guards ask for ₹500–₹2,500 upfront to "generate a visit pass"
+                before letting you inspect the plot. Walk away immediately if anyone demands money to view a property.
+              </p>
+            </div>
+
+            <div class="scam-card">
+              <div class="scam-title-row">
+                <span class="material-symbols-outlined scam-icon" aria-hidden="true">qr_code_scanner</span>
+                <h3>UPI &amp; QR Code "Receive Money" Scams</h3>
+              </div>
+              <p>
+                Scammers send a QR code or collect request claiming you will <em>receive</em> a token refund or deposit.
+                You never need to scan a QR code or enter your UPI PIN to receive funds.
+              </p>
+            </div>
+
+            <div class="scam-card">
+              <div class="scam-title-row">
+                <span class="material-symbols-outlined scam-icon" aria-hidden="true">trending_down</span>
+                <h3>"Too Good to Be True" Distress Deals</h3>
+              </div>
+              <p>
+                Be cautious of plots listed far below the locality benchmark rate with claims of urgent "armed forces /
+                NRI transfer" or guaranteed double returns. Cross-check against Find a Plot's Locality Price Benchmark.
+              </p>
+            </div>
+
+            <div class="scam-card">
+              <div class="scam-title-row">
+                <span class="material-symbols-outlined scam-icon" aria-hidden="true">person_off</span>
+                <h3>Impersonated Owners &amp; Fake Brokers</h3>
+              </div>
+              <p>
+                Verify that the person executing the sale agreement holds the original parent deed, Aadhaar/PAN match,
+                and valid Power of Attorney (if applicable) rather than relying solely on WhatsApp PDFs.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 03 -->
+        <section id="buyer-checklist" class="safety-section">
+          <div class="section-header">
+            <span class="section-num">03</span>
+            <h2>Plot &amp; Property Verification Checklist</h2>
+          </div>
+          <p>
+            Before signing a sale agreement or paying a booking advance in Tamil Nadu, complete these essential
+            verification steps with an independent property lawyer:
+          </p>
+          <ul>
+            <li><strong>TNRERA Registration:</strong> Confirm the project's TNRERA number on the official Tamil Nadu RERA portal for layouts exceeding statutory thresholds.</li>
+            <li><strong>DTCP / CMDA Layout Approval:</strong> Verify the final layout approval number, approved road widths, and mandatory Open Space Reservation (OSR) gift deed compliance.</li>
+            <li><strong>30-Year Encumbrance Certificate (EC):</strong> Obtain an up-to-date EC from the Sub-Registrar Office (SRO) to confirm clear title and no undisclosed mortgages or litigations.</li>
+            <li><strong>Patta, Chitta &amp; FMB Sketch:</strong> Cross-check survey numbers, sub-division details, and physical plot boundaries against the Field Measurement Book (FMB) sketch.</li>
+            <li><strong>Physical Site Visit &amp; Neighbour Check:</strong> Visit the site in person, verify boundary stones, road access, and groundwater/flood-line history, and speak with neighbouring plot owners.</li>
+          </ul>
+        </section>
+
+        <!-- Section 04 -->
+        <section id="seller-safety" class="safety-section">
+          <div class="section-header">
+            <span class="section-num">04</span>
+            <h2>Safety Tips for Owners &amp; Developers</h2>
+          </div>
+          <p>Property owners and promoters listing on Find a Plot should also safeguard their documents and identity:</p>
+          <ul>
+            <li><strong>Watermark Document Copies:</strong> Share watermarked copies of layout plans or EC extracts marked <em>"For Verification Only"</em> rather than unwatermarked high-resolution scans of original deeds.</li>
+            <li><strong>Meet Prospective Buyers Safely:</strong> Conduct site visits during daylight hours and log visitor details before handing over keys or sensitive site documents.</li>
+            <li><strong>Protect Identity &amp; Bank Details:</strong> Never share personal Aadhaar/PAN copies or bank OTPs with unverified callers claiming to be corporate buyers or portal agents.</li>
+          </ul>
+        </section>
+
+        <!-- Section 05 -->
+        <section id="online-security" class="safety-section">
+          <div class="section-header">
+            <span class="section-num">05</span>
+            <h2>Account, OTP &amp; Payment Security</h2>
+          </div>
+          <ul>
+            <li><strong>Never Share Your OTP:</strong> Find a Plot executives will <strong>never</strong> call or message asking for your login OTP, UPI PIN, or card CVV.</li>
+            <li><strong>Verify Official Channels:</strong> Only trust communications referencing our official toll-free concierge desk (<strong>1800-419-PLOT</strong>) or official domain emails ending in <strong>&#64;findaplot.in</strong>.</li>
+            <li><strong>Beware of Spoofed Payment Links:</strong> Do not click shortened or unfamiliar links sent on WhatsApp to "verify your listing" or "unlock buyer leads".</li>
+          </ul>
+        </section>
+
+        <!-- Section 06 -->
+        <section id="report-fraud" class="safety-section">
+          <div class="section-header">
+            <span class="section-num">06</span>
+            <h2>How to Report Suspicious Activity</h2>
+          </div>
+          <p>
+            If you encounter a suspicious listing, fake broker, or attempted payment scam, preserve all screenshots,
+            chat transcripts, phone numbers, and transaction IDs, and report it immediately:
+          </p>
+
+          <div class="report-card">
+            <div class="report-grid">
+              <div class="report-item">
+                <span class="report-label">Report on Find a Plot</span>
+                <a routerLink="/feedback" class="report-link">Submit a Fraud / Misleading Ad Report →</a>
+              </div>
+              <div class="report-item">
+                <span class="report-label">Trust &amp; Safety Email</span>
+                <a href="mailto:safety@findaplot.in" class="report-link">safety&#64;findaplot.in</a>
+              </div>
+              <div class="report-item">
+                <span class="report-label">Find a Plot Concierge Desk</span>
+                <a href="tel:18004197568" class="report-link">1800-419-PLOT (1800-419-7568)</a>
+              </div>
+              <div class="report-item">
+                <span class="report-label">National Cyber Crime Helpline (India)</span>
+                <span class="report-value">Dial <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

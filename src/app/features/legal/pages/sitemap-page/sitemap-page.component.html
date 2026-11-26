@@ -1,0 +1,130 @@
+<div class="sitemap-page-shell">
+  <app-header></app-header>
+
+  <!-- Editorial Header Band -->
+  <header class="sm-hero">
+    <div class="sm-container">
+      <nav class="sm-breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/" class="crumb-link">Home</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-current">Sitemap</span>
+      </nav>
+
+      <div class="sm-eyebrow">DIRECTORY · FIND A PLOT REGISTRY</div>
+      <div class="sm-title-row">
+        <div>
+          <h1 class="sm-title">Sitemap</h1>
+          <p class="sm-lead">
+            Navigate every public section of Find a Plot — from plot search and developer showcases to Tamil Nadu
+            district corridors, legal policies, and support channels.
+          </p>
+        </div>
+        <a href="sitemap.xml" target="_blank" rel="noopener" class="xml-pill">
+          <span class="material-symbols-outlined" aria-hidden="true">code</span>
+          <span>XML Sitemap</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Directory Grid -->
+  <main class="sm-main">
+    <div class="sm-container">
+      <div class="sm-cards-grid">
+        <!-- Explore & Discovery -->
+        <section class="sm-card">
+          <div class="card-head">
+            <span class="material-symbols-outlined card-icon" aria-hidden="true">explore</span>
+            <h2>Explore &amp; Discovery</h2>
+          </div>
+          <ul class="link-list">
+            @for (item of exploreLinks; track item.route) {
+              <li>
+                <a [routerLink]="item.route" class="dir-link">
+                  <span class="link-title">{{ item.label }}</span>
+                  @if (item.desc) {
+                    <span class="link-desc">{{ item.desc }}</span>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <!-- Owners, Developers & Advisory -->
+        <section class="sm-card">
+          <div class="card-head">
+            <span class="material-symbols-outlined card-icon" aria-hidden="true">apartment</span>
+            <h2>Owners, Developers &amp; Advisory</h2>
+          </div>
+          <ul class="link-list">
+            @for (item of portalLinks; track item.route) {
+              <li>
+                <a [routerLink]="item.route" class="dir-link">
+                  <span class="link-title">{{ item.label }}</span>
+                  @if (item.desc) {
+                    <span class="link-desc">{{ item.desc }}</span>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <!-- Trust, Legal & Support -->
+        <section class="sm-card">
+          <div class="card-head">
+            <span class="material-symbols-outlined card-icon" aria-hidden="true">verified_user</span>
+            <h2>Trust, Legal &amp; Support</h2>
+          </div>
+          <ul class="link-list">
+            @for (item of trustLinks; track item.route) {
+              <li>
+                <a [routerLink]="item.route" class="dir-link">
+                  <span class="link-title">{{ item.label }}</span>
+                  @if (item.desc) {
+                    <span class="link-desc">{{ item.desc }}</span>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <!-- Browse by Property Type -->
+        <section class="sm-card">
+          <div class="card-head">
+            <span class="material-symbols-outlined card-icon" aria-hidden="true">category</span>
+            <h2>Browse by Property Type</h2>
+          </div>
+          <div class="chip-grid">
+            @for (item of propertyTypeLinks; track item.label) {
+              <a [routerLink]="item.route" [queryParams]="item.queryParams" class="dir-chip">
+                <span>{{ item.label }}</span>
+                <span class="material-symbols-outlined chip-arrow" aria-hidden="true">arrow_forward</span>
+              </a>
+            }
+          </div>
+        </section>
+      </div>
+
+      <!-- Full-Width Tamil Nadu Districts -->
+      <section class="sm-card sm-districts-card">
+        <div class="card-head">
+          <span class="material-symbols-outlined card-icon" aria-hidden="true">location_on</span>
+          <h2>Browse Plots by Tamil Nadu District</h2>
+        </div>
+        <div class="districts-grid">
+          @for (dist of districts; track dist) {
+            <a [routerLink]="'/search'" [queryParams]="{ district: dist }" class="dir-chip">
+              <span>Plots in {{ dist }}</span>
+              <span class="material-symbols-outlined chip-arrow" aria-hidden="true">arrow_forward</span>
+            </a>
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

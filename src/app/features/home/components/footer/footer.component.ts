@@ -25,6 +25,10 @@ import { RouterLink } from '@angular/router';
             <a routerLink="/search" class="footer-link"><span class="link-prefix">→</span> Properties</a>
             <a routerLink="/developers" class="footer-link"><span class="link-prefix">→</span> Developers</a>
             <a routerLink="/post-property" class="footer-link"><span class="link-prefix">→</span> Post Listing</a>
+            <a routerLink="/privacy-policy" class="footer-link"><span class="link-prefix">→</span> Privacy Policy</a>
+            <a routerLink="/feedback" class="footer-link"><span class="link-prefix">→</span> Feedback</a>
+            <a routerLink="/safety-guide" class="footer-link"><span class="link-prefix">→</span> Safety Guide</a>
+            <a routerLink="/terms-and-conditions" class="footer-link"><span class="link-prefix">→</span> Terms</a>
             <a href="tel:18004197568" class="footer-link phone-link" title="Concierge Desk">
               <span class="material-symbols-outlined icon-xs">call</span>
               <span>1800-419-PLOT</span>
@@ -57,13 +61,17 @@ import { RouterLink } from '@angular/router';
           </div>
 
           <div class="legal-right">
-            <a href="#" class="sub-link">Privacy</a>
+            <a routerLink="/privacy-policy" class="sub-link">Privacy Policy</a>
             <span class="dot-divider">·</span>
-            <a href="#" class="sub-link">Terms</a>
+            <a routerLink="/feedback" class="sub-link">Feedback</a>
+            <span class="dot-divider">·</span>
+            <a routerLink="/safety-guide" class="sub-link">Safety Guide</a>
+            <span class="dot-divider">·</span>
+            <a routerLink="/terms-and-conditions" class="sub-link">Terms &amp; Conditions</a>
             <span class="dot-divider">·</span>
             <a href="#" class="sub-link">RERA Disclosures</a>
             <span class="dot-divider">·</span>
-            <a href="#" class="sub-link">Sitemap</a>
+            <a routerLink="/sitemap" class="sub-link">Sitemap</a>
           </div>
         </div>
       </div>
@@ -357,12 +365,12 @@ import { RouterLink } from '@angular/router';
       flex-wrap: wrap;
     }
     .sub-link {
-      color: #64748b;
+      color: #94a3b8;
       text-decoration: none;
       transition: color 0.15s;
     }
     .sub-link:hover {
-      color: #cbd5e1;
+      color: #ffffff;
     }
   `]
 })
