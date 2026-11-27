@@ -1736,8 +1736,6 @@
   cursor: pointer;
 
   &.active {
-    background: #e6f2f0;
-    border-color: #3d2b1f;
 
     .med-lm-icon-box {
       background: #ffffff;
@@ -2127,7 +2125,7 @@
 }
 
 .med-plot-stat-val {
-  font-size: 0.86rem;
+  font-size: 1rem;
   font-weight: 500;
   color: #000000;
 }
@@ -2720,7 +2718,7 @@
     align-items: center;
 
     .med-heading {
-      font-size: 28px;
+      font-size: 24px;
       line-height: 1.18;
       color: #7c5e4b;
       opacity: 0.85;
