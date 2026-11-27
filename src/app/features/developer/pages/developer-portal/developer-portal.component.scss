@@ -215,7 +215,7 @@
 // 2. NAV TABS BAR
 .portal-nav-bar {
   background: #ffffff;
-  border-bottom: 1px solid #e7decb;
+  border-bottom: 1px solid #ddd6d0;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -256,7 +256,7 @@
 
     &.active {
       color: #3d2b1f;
-      border-bottom-color: #c9a23f;
+      border-bottom-color: #6e5546;
       font-weight: 700;
     }
   }
@@ -277,7 +277,7 @@
 
 .kpi-card {
   background: #ffffff;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 8px;
   padding: 18px 20px;
   display: flex;
@@ -330,7 +330,7 @@
 // CARD BOX
 .card-box {
   background: #ffffff;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 8px;
   padding: 24px;
   margin-bottom: 24px;
@@ -364,7 +364,7 @@
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 8px;
   padding: 16px 20px;
 
@@ -414,7 +414,7 @@
     text-transform: uppercase;
     letter-spacing: 0.4px;
     padding: 12px 14px;
-    border-bottom: 1px solid #e7decb;
+    border-bottom: 1px solid #ddd6d0;
   }
 
   td {
@@ -474,7 +474,7 @@
     width: 32px;
     height: 32px;
     border-radius: 6px;
-    border: 1px solid #e7decb;
+    border: 1px solid #ddd6d0;
     transition: all 0.2s;
 
     &:hover {
@@ -538,7 +538,7 @@
 
 .project-registry-card {
   background: #ffffff;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -674,7 +674,7 @@
 
 .form-header-intro {
   margin-bottom: 24px;
-  border-bottom: 1px solid #e7decb;
+  border-bottom: 1px solid #ddd6d0;
   padding-bottom: 16px;
 
   .post-free-badge {
@@ -717,7 +717,7 @@
   color: #3d2b1f;
   background: #faf6ee;
   padding: 8px 12px;
-  border-left: 3px solid #c9a23f;
+  border-left: 3px solid #6e5546;
   border-radius: 4px;
   margin: 24px 0 16px 0;
 
@@ -776,7 +776,7 @@
 
     &:focus {
       outline: none;
-      border-color: #c9a23f;
+      border-color: #6e5546;
       box-shadow: 0 0 0 2px rgba(201, 162, 63, 0.2);
     }
   }
@@ -795,7 +795,7 @@
     height: 38px;
     max-width: 120px;
     object-fit: contain;
-    border: 1px solid #e7decb;
+    border: 1px solid #ddd6d0;
     border-radius: 6px;
     padding: 2px 6px;
     background: #ffffff;
@@ -936,7 +936,7 @@
         transition: all 0.15s;
 
         &:hover {
-          background: #e7decb;
+          background: #ddd6d0;
           color: #0f172a;
         }
 
@@ -963,7 +963,7 @@
   align-items: flex-end;
   gap: 12px;
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 6px;
   padding: 10px 14px;
 
@@ -1014,7 +1014,7 @@
   align-items: center;
   gap: 12px;
   margin-top: 28px;
-  border-top: 1px solid #e7decb;
+  border-top: 1px solid #ddd6d0;
   padding-top: 20px;
 }
 
@@ -1037,7 +1037,7 @@
 
 .upcoming-item-card {
   background: #ffffff;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -1170,7 +1170,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 8px;
   background: #faf6ee;
 }
@@ -1246,7 +1246,7 @@
 .portal-avail-list {
   max-height: 340px;
   overflow-y: auto;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 8px;
 
   &.compact {
@@ -1331,7 +1331,7 @@
 
 .dev-modal-card {
   background: #ffffff;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 8px;
   width: 100%;
   max-width: 780px;
@@ -1348,7 +1348,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 18px 22px;
-  border-bottom: 1px solid #e7decb;
+  border-bottom: 1px solid #ddd6d0;
 
   h3 {
     margin: 0 0 4px 0;
@@ -1365,7 +1365,7 @@
 
   .btn-close-modal {
     background: #faf6ee;
-    border: 1px solid #e7decb;
+    border: 1px solid #ddd6d0;
     border-radius: 6px;
     color: #475569;
     width: 32px;
@@ -1391,7 +1391,7 @@
 }
 
 .modal-link-box {
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 8px;
   padding: 14px;
   background: #faf6ee;
@@ -1425,6 +1425,6 @@
   justify-content: flex-end;
   gap: 10px;
   padding: 14px 22px;
-  border-top: 1px solid #e7decb;
+  border-top: 1px solid #ddd6d0;
   background: #faf6ee;
 }

@@ -256,7 +256,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       background: #faf6ee;
       padding: 6px 14px;
       border-radius: 9999px;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       align-self: flex-start;
     }
     @media (min-width: 768px) {
@@ -386,7 +386,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       width: 100%;
       overflow-x: auto;
       border-radius: 0.75rem;
-      border: 1.5px solid #e7decb;
+      border: 1.5px solid #ddd6d0;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
       background: #ffffff;
     }
@@ -404,7 +404,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       text-transform: uppercase;
       letter-spacing: 0.06em;
       font-weight: 600;
-      border-bottom: 1.5px solid #e7decb;
+      border-bottom: 1.5px solid #ddd6d0;
     }
     th {
       padding: 0.875rem 1rem;
@@ -448,7 +448,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       font-weight: 600;
       background: #f4ede0;
       color: var(--text-slate-700);
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       letter-spacing: 0.02em;
     }
     .td-rate {

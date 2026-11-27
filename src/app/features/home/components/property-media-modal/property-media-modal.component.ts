@@ -357,7 +357,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       width: 2.25rem;
       height: 2.25rem;
       border-radius: 9999px;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       background: #ffffff;
       color: var(--text-slate-500);
       display: flex;
@@ -686,7 +686,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
     }
     .lock-desc {
       font-size: 13px;
-      color: #e7decb;
+      color: #ddd6d0;
       line-height: 1.5;
       margin: 0 0 1.25rem 0;
     }
@@ -797,7 +797,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       font-weight: 600;
       color: var(--text-slate-700);
       background: #ffffff;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       padding: 0.25rem 0.6rem;
       border-radius: 6px;
     }

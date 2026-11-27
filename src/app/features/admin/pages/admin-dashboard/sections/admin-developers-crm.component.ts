@@ -90,7 +90,7 @@ export interface AdminDevelopersCrmComponent extends AdminDashboardComponent { }
     }
     .modal-form-section {
       background: #faf6ee;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 8px;
       padding: 1rem 1.25rem;
       display: flex;
@@ -120,7 +120,7 @@ export interface AdminDevelopersCrmComponent extends AdminDashboardComponent { }
       gap: 10px;
       padding: 0.9rem 1.5rem;
       background: #faf6ee;
-      border-top: 1px solid #e7decb;
+      border-top: 1px solid #ddd6d0;
     }
     .btn-modal-cancel {
       background: #ffffff;

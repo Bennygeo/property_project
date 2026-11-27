@@ -52,7 +52,7 @@ import { RouterModule } from '@angular/router';
       padding-top: 2.25rem;
       padding-bottom: 2.5rem;
       background: #ffffff;
-      border-top: 1px solid #e7decb;
+      border-top: 1px solid #ddd6d0;
     }
     @media (min-width: 768px) {
       .why-section {
@@ -145,7 +145,7 @@ import { RouterModule } from '@angular/router';
     @media (min-width: 768px) {
       .why-col {
         border-top: none;
-        border-left: 1px solid #e7decb;
+        border-left: 1px solid #ddd6d0;
         padding: 0.25rem 1.75rem;
       }
       .why-col:first-child {

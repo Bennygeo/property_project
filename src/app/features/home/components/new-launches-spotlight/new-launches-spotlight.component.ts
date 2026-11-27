@@ -333,7 +333,7 @@ import { Property } from '../../../../core/models/property.model';
     .deal-card {
       background: #ffffff;
       border-radius: 1.25rem;
-      border: 1.5px solid #e7decb;
+      border: 1.5px solid #ddd6d0;
       overflow: hidden;
       box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 6px -2px rgba(15, 23, 42, 0.02);
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -348,7 +348,7 @@ import { Property } from '../../../../core/models/property.model';
       border-top: 4px solid #ef4444;
     }
     .deal-discount {
-      border-top: 4px solid #9a7118;
+      border-top: 4px solid #6e5546;
     }
 
     /* Card Top Ribbon */
@@ -548,7 +548,7 @@ import { Property } from '../../../../core/models/property.model';
     /* Price Analysis Matrix */
     .price-matrix {
       background: #faf6ee;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 0.75rem;
       padding: 0.875rem 1rem;
       display: flex;
@@ -735,7 +735,7 @@ import { Property } from '../../../../core/models/property.model';
       gap: 8px;
       font-size: 12px;
       font-weight: 600;
-      color: #e7decb;
+      color: #ddd6d0;
     }
     .trust-icon {
       font-size: 18px;

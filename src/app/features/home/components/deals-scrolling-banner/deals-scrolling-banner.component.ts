@@ -233,7 +233,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     .flash-billboard {
       position: relative;
       border-radius: 0 0 6px 6px !important;
-      border: 1px solid var(--hairline-border, #e7decb);
+      border: 1px solid var(--hairline-border, #ddd6d0);
       border-top: none;
       overflow: hidden;
       isolation: isolate;
@@ -444,7 +444,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     .desc-200 {
       font-size: 13.5px;
       line-height: 1.5;
-      color: #e7decb;
+      color: #ddd6d0;
       letter-spacing: -0.01em;
       margin: 0;
       display: -webkit-box;
@@ -463,7 +463,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       align-items: center;
       gap: 6px;
       background: #9a7118;
-      border: 1px solid #d6b24c;
+      border: 1px solid #6e5546;
       color: #ffffff;
       padding: 0.45rem 0.95rem;
       border-radius: 4px !important;
@@ -478,7 +478,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
 
     .btn-banner-action:hover {
       background: #7d5a10;
-      border-color: #eedb72;
+      border-color: #c8bdb5;
       box-shadow: 0 4px 14px rgba(154, 113, 24, 0.4);
       transform: translateY(-1px);
     }
@@ -730,7 +730,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
         max-height: 100px;
         width: 100%;
         margin-top: 0;
-        border: 1px solid var(--hairline-border, #e7decb);
+        border: 1px solid var(--hairline-border, #ddd6d0);
         border-top: none;
         border-radius: 0 0 6px 6px !important;
         overflow: hidden;

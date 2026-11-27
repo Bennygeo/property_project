@@ -6,7 +6,7 @@
       - Primary Theme: #c9a23f (brand green), #b08a2e (hover), #7a5e1c (dark text)
       - Secondary Theme: #3d2b1f (brand teal)
       - Background Subtle: #faf2cc
-      - Neutrals: #ffffff, #faf6ee, #f4ede0, #e7decb, #0f172a, #334155, #64748b
+      - Neutrals: #ffffff, #faf6ee, #f4ede0, #ddd6d0, #0f172a, #334155, #64748b
    ========================================================================== */
 
 :host {
@@ -23,7 +23,7 @@
   --text-muted: #64748b;
   --text-light: #94a3b8;
 
-  --border-subtle: #e7decb;
+  --border-subtle: #ddd6d0;
   --border-dark: #3d2b1f;
   --border-green: #c9a23f;
   --bg-page: #faf6ee;
@@ -114,7 +114,7 @@
   padding: 0.35rem 0.875rem;
   border-radius: 6px;
   margin-bottom: 0.875rem;
-  border: 1px solid rgba(201, 162, 63, 0.3);
+  border: 1px solid rgba(61, 43, 31, 0.3);
 }
 
 .hero-pill-icon {
@@ -206,7 +206,7 @@
   border-radius: 6px;
   text-decoration: none;
   transition: all 0.15s ease;
-  border: 1px solid rgba(201, 162, 63, 0.25);
+  border: 1px solid rgba(61, 43, 31, 0.25);
 }
 
 .active-plan-profile-banner .btn-profile-link:hover {
@@ -264,7 +264,7 @@
 .hud-plan-badge.is-paid {
   background: var(--brand-green-subtle);
   color: var(--brand-green-dark);
-  border: 1px solid rgba(201, 162, 63, 0.3);
+  border: 1px solid rgba(61, 43, 31, 0.3);
 }
 
 .hud-plan-badge .material-symbols-outlined {
@@ -346,7 +346,7 @@
 
 .meter-progress-track {
   height: 6px;
-  background: #e7decb;
+  background: #ddd6d0;
   border-radius: 4px;
   overflow: hidden;
 }
@@ -585,7 +585,7 @@
 
 .plan-card.plan-explorer .plan-quotas-box {
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
 }
 
 .plan-card.plan-explorer .quota-icon {
@@ -814,7 +814,7 @@
 }
 
 .plan-card.plan-smart-buyer.is-current {
-  border-color: rgba(201, 162, 63, 0.2) !important;
+  border-color: rgba(61, 43, 31, 0.2) !important;
   box-shadow: none !important;
 }
 
@@ -850,7 +850,7 @@
 }
 
 .plan-card.is-downgrade-disabled .btn-plan-cta.downgrade-cta {
-  background: #e7decb !important;
+  background: #ddd6d0 !important;
   color: #64748b !important;
   border: 1px solid #cbd5e1 !important;
   box-shadow: none !important;
@@ -1099,7 +1099,7 @@
 }
 
 .btn-plan-cta.downgrade-cta {
-  background: #e7decb;
+  background: #ddd6d0;
   color: #64748b;
   border: 1px solid #cbd5e1;
   box-shadow: none;
@@ -1231,7 +1231,7 @@
   gap: 0.25rem;
   background: var(--brand-green-subtle);
   color: var(--brand-green-dark);
-  border: 1px solid rgba(201, 162, 63, 0.4);
+  border: 1px solid rgba(61, 43, 31, 0.4);
   padding: 0.35rem 0.625rem;
   font-size: 0.75rem;
   font-weight: 600;
@@ -1719,7 +1719,7 @@
 /* User Strip */
 .rzp-user-strip {
   background: #faf6ee;
-  border-bottom: 1px solid #e7decb;
+  border-bottom: 1px solid #ddd6d0;
   padding: 0.75rem 1.5rem;
   display: flex;
   align-items: center;
@@ -1789,7 +1789,7 @@
 /* Sidebar Method Tabs */
 .rzp-methods-nav {
   background: #faf6ee;
-  border-right: 1px solid #e7decb;
+  border-right: 1px solid #ddd6d0;
   display: flex;
   flex-direction: column;
   padding: 0.75rem 0;
@@ -1923,7 +1923,7 @@
   position: absolute;
   right: 10px;
   background: #f4ede0;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   font-size: 9px;
   font-weight: 800;
   color: #64748b;
@@ -1964,7 +1964,7 @@
   align-items: center;
   gap: 4px;
   padding: 8px 4px;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 8px;
   font-size: 10px;
   font-weight: 700;
@@ -1997,7 +1997,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 8px;
   background: #ffffff;
   cursor: pointer;
@@ -2042,7 +2042,7 @@
   align-items: center;
   gap: 8px;
   background: #f0fdf4;
-  border: 1px solid #c9a23f;
+  border: 1px solid #6e5546;
   color: #3d2b1f;
   padding: 8px 12px;
   border-radius: 8px;
@@ -2058,7 +2058,7 @@
 /* Footer Actions */
 .rzp-modal-footer {
   background: #faf6ee;
-  border-top: 1px solid #e7decb;
+  border-top: 1px solid #ddd6d0;
   padding: 1rem 1.5rem;
   display: flex;
   align-items: center;
@@ -2168,7 +2168,7 @@
   letter-spacing: 0.75px;
   padding: 0.35rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid rgba(201, 162, 63, 0.25);
+  border: 1px solid rgba(61, 43, 31, 0.25);
   margin-bottom: 0.75rem;
 }
 
@@ -2288,8 +2288,8 @@
   width: 100%;
   margin: 6px 0 12px 0;
   background: repeating-linear-gradient(45deg,
-      #e7decb,
-      #e7decb 3px,
+      #ddd6d0,
+      #ddd6d0 3px,
       transparent 3px,
       transparent 7px);
   opacity: 0.85;
@@ -2463,7 +2463,7 @@
 .process-card-gold .card-step-badge.badge-gold {
   background: #e6f3eb;
   color: #7a5e1c;
-  border: 1px solid rgba(201, 162, 63, 0.25);
+  border: 1px solid rgba(61, 43, 31, 0.25);
 }
 
 .process-card-gold .card-step-title {

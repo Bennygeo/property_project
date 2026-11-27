@@ -319,7 +319,7 @@
   height: 64px;
   min-height: 64px;
   background: #FFFFFF;
-  border-bottom: 1px solid #e7decb;
+  border-bottom: 1px solid #ddd6d0;
   position: sticky;
   top: 0;
   z-index: 90;
@@ -346,7 +346,7 @@
   height: 36px;
   border-radius: 8px;
   background: #f4ede0;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   color: #475569;
   display: flex;
   align-items: center;
@@ -419,7 +419,7 @@
   font-weight: 600;
   color: #94A3B8;
   background: #FFFFFF;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 4px;
   padding: 1px 5px;
 }
@@ -455,7 +455,7 @@
   height: 36px;
   border-radius: 8px;
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   color: #475569;
   display: flex;
   align-items: center;
@@ -476,7 +476,7 @@
   padding: 4px 10px 4px 5px;
   border-radius: 9999px;
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
 }
 
 .p-avatar-mini {
@@ -621,7 +621,7 @@
 
 .roles-kpi-card {
   background: #FFFFFF;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 12px;
   padding: 1.1rem 1.25rem;
   display: flex;
@@ -690,7 +690,7 @@
   padding: 6px 12px;
   border-radius: 8px;
   background: #FFFFFF;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   font-size: 12.5px;
   font-weight: 500;
   color: #475569;
@@ -720,7 +720,7 @@
   height: 36px;
   border-radius: 8px;
   background: #FFFFFF;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   padding: 0 10px;
   font-size: 12.5px;
   color: #334155;
@@ -732,7 +732,7 @@
   height: 36px;
   border-radius: 8px;
   background: #FFFFFF;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   color: #475569;
   display: flex;
   align-items: center;
@@ -758,7 +758,7 @@
 /* TABLE */
 .table-container {
   background: #FFFFFF;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 12px;
   overflow-x: auto;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -779,7 +779,7 @@
   text-transform: uppercase;
   color: #64748B;
   letter-spacing: 0.04em;
-  border-bottom: 1px solid #e7decb;
+  border-bottom: 1px solid #ddd6d0;
   white-space: nowrap;
 }
 
@@ -896,13 +896,13 @@
 .role-badge.emerald {
   background: #DCFCE7;
   color: #3d2b1f;
-  border: 1px solid #c9a23f;
+  border: 1px solid #6e5546;
 }
 
 .role-badge.amber {
   background: #FEF3C7;
   color: #B45309;
-  border: 1px solid #FDE68A;
+  border: 1px solid #c8bdb5;
 }
 
 .role-badge.rose {
@@ -953,7 +953,7 @@
 }
 
 .perm-pill.more {
-  background: #e7decb;
+  background: #ddd6d0;
   color: #334155;
 }
 
@@ -1014,7 +1014,7 @@
 .btn-row-action {
   height: 30px;
   border-radius: 6px;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   background: #FFFFFF;
   display: inline-flex;
   align-items: center;
@@ -1052,7 +1052,7 @@
 /* ROLES CATALOG CARDS */
 .roles-catalog-section {
   background: #FFFFFF;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 12px;
   padding: 1.5rem;
 }
@@ -1088,7 +1088,7 @@
 
 .catalog-card {
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 10px;
   padding: 1rem 1.15rem;
   display: flex;
@@ -1106,7 +1106,7 @@
   font-size: 10px;
   font-weight: 700;
   color: #64748B;
-  background: #e7decb;
+  background: #ddd6d0;
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -1162,7 +1162,7 @@
 
 .modal-header {
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid #e7decb;
+  border-bottom: 1px solid #ddd6d0;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1207,7 +1207,7 @@
   height: 32px;
   border-radius: 6px;
   background: transparent;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   color: #64748B;
   display: flex;
   align-items: center;
@@ -1308,7 +1308,7 @@
   height: 38px;
   border-radius: 8px;
   background: #f4ede0;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   color: #475569;
   display: flex;
   align-items: center;
@@ -1321,7 +1321,7 @@
   padding: 0 10px;
   border-radius: 8px;
   background: #f4ede0;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   color: #334155;
   font-size: 12px;
   font-weight: 600;
@@ -1333,7 +1333,7 @@
 }
 
 .btn-input-action:hover {
-  background: #e7decb;
+  background: #ddd6d0;
 }
 
 .btn-input-action .material-symbols-outlined {
@@ -1343,7 +1343,7 @@
 /* PERMISSIONS MATRIX */
 .permissions-matrix-box {
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 10px;
   padding: 1rem;
 }
@@ -1397,7 +1397,7 @@
   padding: 8px 10px;
   border-radius: 8px;
   background: #FFFFFF;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -1436,7 +1436,7 @@
 .modal-footer {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid #e7decb;
+  border-top: 1px solid #ddd6d0;
   display: flex;
   align-items: center;
   justify-content: flex-end;

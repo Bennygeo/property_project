@@ -133,7 +133,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
       height: 28px;
       border-radius: 6px;
       background: #faf6ee;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -195,7 +195,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
 
     .purpose-item.selected {
       background: #faf2cc;
-      border-color: rgba(201, 162, 63, 0.35);
+      border-color: rgba(61, 43, 31, 0.35);
     }
 
     .radio-indicator {
@@ -212,7 +212,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
     }
 
     .purpose-item.selected .radio-indicator {
-      border-color: #c9a23f;
+      border-color: #6e5546;
       background: #c9a23f;
     }
 

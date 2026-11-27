@@ -69,7 +69,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
     .section-title {
       font-size: 1rem;
       font-weight: 600;
-      color: var(--text-slate-950);
+      color: black;
       letter-spacing: -0.02em;
       margin-top: 0.25rem;
     }

@@ -47,12 +47,12 @@ import { NotificationService } from '../../../../core/services/notification.serv
       color: #0f172a;
       border-radius: 8px;
       box-shadow: none !important;
-      border: 1px solid rgba(201, 162, 63, 0.35);
+      border: 1px solid rgba(61, 43, 31, 0.35);
       animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .toast-item.success {
       background: #ffffff;
-      border: 1px solid rgba(201, 162, 63, 0.4);
+      border: 1px solid rgba(61, 43, 31, 0.4);
     }
     .toast-item.success .toast-icon {
       color: #c9a23f;

@@ -298,7 +298,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       background: #ffffff;
       color: #64748b;
       cursor: pointer;
@@ -324,7 +324,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       margin: 1rem 1.5rem 0 1.5rem;
       padding: 11px 14px;
       background: #fffbeb;
-      border: 1px solid #fde68a;
+      border: 1px solid #c8bdb5;
       border-radius: 10px;
     }
 
@@ -385,13 +385,13 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
 
       &:hover:not(:disabled) {
         background: #f0fdf4;
-        border-color: #eedb72;
+        border-color: #c8bdb5;
         color: #3d2b1f;
       }
 
       &.detecting {
         background: #f0fdf4;
-        border-color: #eedb72;
+        border-color: #c8bdb5;
         color: #3d2b1f;
         cursor: wait;
       }
@@ -433,7 +433,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       font-size: 13.5px;
       color: #0f172a;
       background: #faf6ee;
-      border: 1.5px solid #e7decb;
+      border: 1.5px solid #ddd6d0;
       border-radius: 10px;
       outline: none;
       transition: all 0.15s ease;
@@ -441,7 +441,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
 
       &:focus {
         background: #ffffff;
-        border-color: #c9a23f;
+        border-color: #6e5546;
         box-shadow: 0 0 0 3px rgba(201, 162, 63, 0.15);
       }
 
@@ -457,7 +457,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       height: 26px;
       border-radius: 50%;
       border: none;
-      background: #e7decb;
+      background: #ddd6d0;
       color: #475569;
       display: flex;
       align-items: center;
@@ -502,7 +502,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       gap: 4px;
       padding: 5px 11px;
       background: #ffffff;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 500;
@@ -518,7 +518,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
 
       &.active {
         background: #f0fdf4;
-        border-color: #eedb72;
+        border-color: #c8bdb5;
         color: #3d2b1f;
         font-weight: 600;
       }
@@ -550,7 +550,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
     .section-title {
       font-size: 12px;
       font-weight: 700;
-      color: #475569;
+      color: black;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       white-space: nowrap;
@@ -584,7 +584,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       box-sizing: border-box;
       padding: 9px 12px;
       background: #ffffff;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 6px;
       text-align: left;
       cursor: pointer;
@@ -598,7 +598,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
 
       &.selected {
         background: #f0fdf4;
-        border-color: #eedb72;
+        border-color: #c8bdb5;
         box-shadow: 0 0 0 1px #eedb72;
 
         .district-title {

@@ -12,7 +12,7 @@
   align-items: center;
   gap: 10px;
   background: #ffffff;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 9999px;
   padding: 8px 16px;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
@@ -104,7 +104,7 @@
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 100px);
   background: #ffffff;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 16px;
   box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.05);
   z-index: 1060;
@@ -318,7 +318,7 @@
 /* Mindset Executive Brief Box */
 .brief-box {
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 12px;
   padding: 14px;
 }
@@ -382,7 +382,7 @@
 /* Recommendation */
 .recommendation-row {
   background: #f0fdf4;
-  border: 1px solid #c9a23f;
+  border: 1px solid #6e5546;
   border-radius: 10px;
   padding: 9px 12px;
   font-size: 12px;
@@ -473,7 +473,7 @@
   border-radius: 4px;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  background: #e7decb;
+  background: #ddd6d0;
   color: #475569;
   flex-shrink: 0;
 }
@@ -555,7 +555,7 @@
 
 .btn-ghost {
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 6px;
   padding: 3px 8px;
   font-size: 11px;

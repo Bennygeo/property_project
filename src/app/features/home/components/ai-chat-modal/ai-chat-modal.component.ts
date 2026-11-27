@@ -334,7 +334,7 @@ import { Property } from '../../../../core/models/property.model';
       gap: 8px;
       padding: 10px 18px;
       border-radius: 9999px;
-      border: 1px solid rgba(201, 162, 63, 0.25);
+      border: 1px solid rgba(61, 43, 31, 0.25);
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
       box-shadow: none;
@@ -345,7 +345,7 @@ import { Property } from '../../../../core/models/property.model';
     .ai-floating-trigger:hover {
       transform: translateY(-2px) scale(1.02);
       box-shadow: none;
-      border-color: rgba(201, 162, 63, 0.6);
+      border-color: rgba(61, 43, 31, 0.6);
     }
     .trigger-inner {
       display: flex;
@@ -508,7 +508,7 @@ import { Property } from '../../../../core/models/property.model';
       color: #0f172a;
     }
     .history-item.active {
-      background: #e7decb;
+      background: #ddd6d0;
       color: #0f172a;
       font-weight: 600;
     }
@@ -558,7 +558,7 @@ import { Property } from '../../../../core/models/property.model';
       gap: 10px;
       padding: 9px 12px;
       border-radius: 8px;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       background: #ffffff;
       color: #0f172a;
       cursor: pointer;
@@ -622,7 +622,7 @@ import { Property } from '../../../../core/models/property.model';
       align-items: center;
       justify-content: center;
       border-radius: 8px;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       background: #ffffff;
       color: #475569;
       cursor: pointer;
@@ -639,7 +639,7 @@ import { Property } from '../../../../core/models/property.model';
       padding: 6px 12px;
       border-radius: 10px;
       background: #faf6ee;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       cursor: default;
       user-select: none;
     }
@@ -775,7 +775,7 @@ import { Property } from '../../../../core/models/property.model';
     .starter-card {
       padding: 14px 16px;
       border-radius: 12px;
-      border: 1.5px solid #e7decb;
+      border: 1.5px solid #ddd6d0;
       background: #ffffff;
       cursor: pointer;
       display: flex;
@@ -881,7 +881,7 @@ import { Property } from '../../../../core/models/property.model';
     }
     .assistant-bubble {
       background: #faf6ee;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       color: #0f172a;
       border-top-left-radius: 4px;
     }
@@ -908,7 +908,7 @@ import { Property } from '../../../../core/models/property.model';
     }
     .ai-property-card {
       background: #ffffff;
-      border: 1.5px solid #e7decb;
+      border: 1.5px solid #ddd6d0;
       border-radius: 12px;
       overflow: hidden;
       cursor: pointer;
@@ -1040,7 +1040,7 @@ import { Property } from '../../../../core/models/property.model';
       padding: 12px 18px;
       border-radius: 14px;
       background: #faf6ee;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1102,7 +1102,7 @@ import { Property } from '../../../../core/models/property.model';
       padding: 5px 12px;
       border-radius: 9999px;
       background: #ffffff;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       color: #475569;
       font-size: 12px;
       font-weight: 500;
@@ -1121,7 +1121,7 @@ import { Property } from '../../../../core/models/property.model';
     .input-capsule {
       width: 100%;
       background: #ffffff;
-      border: 1.5px solid #e7decb;
+      border: 1.5px solid #ddd6d0;
       border-radius: 28px;
       box-shadow: none;
       padding: 6px 8px 6px 18px;
@@ -1172,7 +1172,7 @@ import { Property } from '../../../../core/models/property.model';
       transform: scale(1.05);
     }
     .btn-send-capsule:disabled {
-      background: #e7decb;
+      background: #ddd6d0;
       color: #94a3b8;
       cursor: not-allowed;
     }

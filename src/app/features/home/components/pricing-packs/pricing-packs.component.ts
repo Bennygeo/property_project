@@ -366,7 +366,7 @@ import { PricingPack } from '../../../../core/models/pricing-pack.model';
       transition: all 0.15s;
     }
     .btn-buy-pack:hover {
-      background: #e7decb;
+      background: #ddd6d0;
     }
     .btn-featured {
       background: var(--brand-red);

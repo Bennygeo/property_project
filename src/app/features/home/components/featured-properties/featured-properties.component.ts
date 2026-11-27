@@ -203,7 +203,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
     .section-title {
       font-size: 1rem;
       font-weight: 500;
-      color: #0f172a;
+      color: black;
       letter-spacing: -0.025em;
       margin: 0;
     }
@@ -248,7 +248,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       font-weight: 500;
       padding: 0.3rem 0.75rem;
       background: #faf6ee;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 9999px;
     }
 
@@ -258,7 +258,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       gap: 4px;
       font-size: 13px;
       font-weight: 500;
-      color: #0f172a;
+      color: black;
       text-decoration: none;
       transition: color 0.15s ease;
       cursor: pointer;
@@ -356,7 +356,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
     /* Shimmer Skeleton Cards */
     .property-skeleton-card {
       background: #ffffff;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 10px;
       overflow: hidden;
       display: flex;
@@ -400,7 +400,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
     .empty-results-box {
       margin-top: 2rem;
       background: #fafafa;
-      border: 1px dashed #e7decb;
+      border: 1px dashed #ddd6d0;
       border-radius: 12px;
       padding: 3rem 1.5rem;
       text-align: center;

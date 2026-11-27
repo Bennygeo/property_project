@@ -5,7 +5,7 @@
 
 .plot-masterplan-wrapper {
   background: #ffffff;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
@@ -16,7 +16,7 @@
 .masterplan-topbar {
   padding: 1.25rem 1.5rem;
   background: #faf6ee;
-  border-bottom: 1px solid #e7decb;
+  border-bottom: 1px solid #ddd6d0;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -553,7 +553,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  border-top: 1px solid #e7decb;
+  border-top: 1px solid #ddd6d0;
 }
 
 .strip-label {
@@ -582,7 +582,7 @@
 }
 
 .plot-strip-btn:hover {
-  background: #e7decb;
+  background: #ddd6d0;
 }
 
 .plot-strip-btn.active {

@@ -92,7 +92,7 @@ import { CommonModule } from '@angular/common';
       max-width: 58rem;
       margin: 0 auto;
       border-radius: 0;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-bottom: none;
       background: #ffffff;
       height: 1.25rem;

@@ -972,7 +972,7 @@ export interface PropertyTypeOption {
       gap: 0;
       background: #ffffff;
       padding: 0;
-      border: 1.5px solid #e7decb;
+      border: 1.5px solid #ddd6d0;
       border-radius: 50px !important;
       overflow: hidden;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -1059,7 +1059,7 @@ export interface PropertyTypeOption {
       letter-spacing: 0.04em;
       background: var(--brand-green-subtle, #faf2cc);
       color: var(--brand-green, #c9a23f);
-      border: 1px solid var(--brand-green, #c9a23f);
+      border: 1px solid var(--brand-green, #6e5546);
       padding: 1px 6px;
       border-radius: 0;
     }
@@ -1070,7 +1070,7 @@ export interface PropertyTypeOption {
       padding: 0.3rem 0.85rem 0.3rem 0.35rem;
       border-radius: 6px;
       background: #ffffff;
-      border: 1.5px solid #e7decb;
+      border: 1.5px solid #ddd6d0;
       /* box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04); */
       margin-bottom: 1.25rem;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1206,7 +1206,7 @@ export interface PropertyTypeOption {
       padding: 0.4rem 0.85rem;
       border-radius: 8px;
       background: #ffffff;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       font-family: 'Montserrat', sans-serif;
       font-size: 12.5px;
       font-weight: 500;
@@ -1221,7 +1221,7 @@ export interface PropertyTypeOption {
 
     .rera-highlight-chip {
       background: #f0fdf4;
-      border-color: #c9a23f;
+      border-color: #6e5546;
       color: #3d2b1f;
       font-weight: 500;
       border-radius: 8px;
@@ -1266,7 +1266,7 @@ export interface PropertyTypeOption {
       display: flex;
       align-items: center;
       background: #ffffff;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 9999px;
       padding: 0.35rem 0.5rem 0.35rem 1.25rem;
       box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.10), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
@@ -1371,7 +1371,7 @@ export interface PropertyTypeOption {
     .pill-divider {
       width: 1px;
       height: 32px;
-      background: #e7decb;
+      background: #ddd6d0;
       margin: 0 0.25rem;
       flex-shrink: 0;
     }
@@ -1509,7 +1509,7 @@ export interface PropertyTypeOption {
       .buy-sell-tab-btn.active {
         background: transparent;
         border: none;
-        border-bottom: 3.5px solid var(--brand-green, #c9a23f) !important;
+        border-bottom: 3.5px solid var(--brand-green, #6e5546) !important;
         color: var(--brand-green, #c9a23f);
         font-weight: 700;
         box-shadow: none;
@@ -1565,7 +1565,7 @@ export interface PropertyTypeOption {
         height: 56px;
         border-radius: 50px !important; /* Curved border radius like the above buttons */
         background: #ffffff !important;
-        border: 1.5px solid #e7decb !important; /* Single border - no double border */
+        border: 1.5px solid #ddd6d0 !important; /* Single border - no double border */
         padding: 0 !important;
         box-sizing: border-box;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -1575,7 +1575,7 @@ export interface PropertyTypeOption {
       .pill-segment.segment-locality:active,
       .pill-segment.segment-locality:focus-within {
         background: #ffffff !important;
-        border-color: var(--brand-green, #c9a23f) !important;
+        border-color: var(--brand-green, #6e5546) !important;
         box-shadow: 0 2px 8px rgba(201, 162, 63, 0.15);
       }
       .pill-segment.segment-locality .segment-input-wrap {
@@ -1697,7 +1697,7 @@ export interface PropertyTypeOption {
         width: 100%;
         height: 46px;
         background: #ffffff;
-        border-bottom: 1px solid #e7decb;
+        border-bottom: 1px solid #ddd6d0;
         padding: 0 12px;
         box-sizing: border-box;
         flex-shrink: 0;
@@ -1724,7 +1724,7 @@ export interface PropertyTypeOption {
       .nb-mode-tab.active {
         color: var(--brand-green, #c9a23f);
         font-weight: 700;
-        border-bottom-color: var(--brand-green, #c9a23f);
+        border-bottom-color: var(--brand-green, #6e5546);
       }
 
       /* Scrollable Content Area */
@@ -1759,7 +1759,7 @@ export interface PropertyTypeOption {
         box-sizing: border-box;
       }
       .nb-district-select:focus {
-        border-color: var(--brand-green, #c9a23f);
+        border-color: var(--brand-green, #6e5546);
       }
       .nb-select-chevron {
         position: absolute;
@@ -1814,7 +1814,7 @@ export interface PropertyTypeOption {
       }
       .nb-search-type-btn.active {
         background: #ffffff;
-        border-color: var(--brand-green, #c9a23f);
+        border-color: var(--brand-green, #6e5546);
         color: var(--brand-green, #c9a23f);
       }
 
@@ -1835,7 +1835,7 @@ export interface PropertyTypeOption {
         box-sizing: border-box;
       }
       .nb-input-box:focus-within {
-        border-color: var(--brand-green, #c9a23f);
+        border-color: var(--brand-green, #6e5546);
       }
       .nb-input-search-icon {
         font-size: 20px;
@@ -2068,7 +2068,7 @@ export interface PropertyTypeOption {
       }
       .nb-option-btn.selected {
         background: var(--brand-green, #c9a23f);
-        border-color: var(--brand-green, #c9a23f);
+        border-color: var(--brand-green, #6e5546);
         color: #ffffff;
         font-weight: 600;
       }
@@ -2078,7 +2078,7 @@ export interface PropertyTypeOption {
         flex-shrink: 0;
         width: 100%;
         background: #ffffff;
-        border-top: 1px solid #e7decb;
+        border-top: 1px solid #ddd6d0;
       }
       .nb-submit-search-btn {
         width: 100%;
@@ -2230,7 +2230,7 @@ export interface PropertyTypeOption {
       font-weight: 500;
       color: var(--brand-green, #c9a23f);
       background: var(--brand-green-subtle, #faf2cc);
-      border: 1px solid rgba(201, 162, 63, 0.25);
+      border: 1px solid rgba(61, 43, 31, 0.25);
       padding: 2px 6px;
       border-radius: 4px;
       white-space: nowrap;
@@ -2290,7 +2290,7 @@ export interface PropertyTypeOption {
       border-radius: 6px;
       overflow: hidden;
       flex-shrink: 0;
-      background: #e7decb;
+      background: #ddd6d0;
     }
     .prop-thumb {
       width: 100%;
@@ -2497,7 +2497,7 @@ export interface PropertyTypeOption {
     }
     .custom-chkbox.checked {
       background: var(--brand-green, #c9a23f);
-      border-color: var(--brand-green, #c9a23f);
+      border-color: var(--brand-green, #6e5546);
       color: #ffffff;
     }
     .chkbox-mark {
@@ -2572,7 +2572,7 @@ export interface PropertyTypeOption {
     .tier-pill {
       padding: 0.5rem 0.5rem;
       border-radius: 6px;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       background: #ffffff;
       color: var(--text-slate-700);
       font-size: 11px;
@@ -2587,7 +2587,7 @@ export interface PropertyTypeOption {
     }
     .tier-pill.selected {
       background: var(--brand-green, #c9a23f);
-      border-color: var(--brand-green, #c9a23f);
+      border-color: var(--brand-green, #6e5546);
       color: #ffffff;
       font-weight: 500;
     }
@@ -2598,7 +2598,7 @@ export interface PropertyTypeOption {
       margin-top: 0.65rem;
       padding: 0.65rem 0.55rem 0.5rem;
       background: #faf6ee;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 8px;
       display: flex;
       flex-direction: column;
@@ -2608,7 +2608,7 @@ export interface PropertyTypeOption {
     .custom-slider-section.is-active,
     .mobile-slider-box.is-active {
       background: var(--brand-green-subtle, #faf2cc);
-      border-color: var(--brand-green, #c9a23f);
+      border-color: var(--brand-green, #6e5546);
     }
     .slider-header-row {
       display: flex;
@@ -2648,7 +2648,7 @@ export interface PropertyTypeOption {
       position: absolute;
       width: 100%;
       height: 4px;
-      background: #e7decb;
+      background: #ddd6d0;
       border-radius: 4px;
     }
     .range-slider-fill {
@@ -2686,12 +2686,12 @@ export interface PropertyTypeOption {
     }
     .range-slider-input::-webkit-slider-thumb:hover {
       transform: scale(1.18);
-      border-color: #c9a23f;
+      border-color: #6e5546;
     }
     .range-slider-input::-webkit-slider-thumb:active {
       transform: scale(1.25);
       background: #c9a23f;
-      border-color: #7a5e1c;
+      border-color: #6e5546;
     }
     .range-slider-input::-moz-range-thumb {
       pointer-events: auto;

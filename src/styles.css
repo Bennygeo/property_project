@@ -35,14 +35,14 @@
   --surface-muted: #efe6d5;
   --surface-slate-50: #faf6ee;
   --surface-slate-100: #f4ede0;
-  --surface-slate-200: #e7decb;
+  --surface-slate-200: #ddd6d0;
   --surface-slate-800: #4a3528;
   --surface-slate-900: #3d2b1f;
   --surface-slate-950: #2a1d15;
 
   /* Hairline Divisions & Borders */
-  --hairline-grid: #e7decb;
-  --hairline-border: #e7decb;
+  --hairline-grid: #ddd6d0;
+  --hairline-border: #ddd6d0;
   --hairline-dark: #3d2b1f;
 
   /* Typographic Hierarchy */

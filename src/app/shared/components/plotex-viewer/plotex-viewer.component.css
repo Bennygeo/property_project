@@ -15,7 +15,7 @@
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(61, 43, 31, 0.08);
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #0F172A;
   margin: 1.5rem 0 2.5rem 0;
@@ -39,7 +39,7 @@
 .app-header {
   height: 72px;
   background: #FFFFFF;
-  border-bottom: 1px solid #e7decb;
+  border-bottom: 1px solid #ddd6d0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -165,7 +165,7 @@
   display: flex;
   align-items: center;
   background: #f4ede0;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 30px;
   padding: 3px;
   gap: 2px;
@@ -243,7 +243,7 @@
 }
 
 .tour-pill-btn:hover {
-  background: #e7decb;
+  background: #ddd6d0;
 }
 
 .tour-pill-btn.active {
@@ -260,7 +260,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   background: #faf6ee;
   color: #475569;
   cursor: pointer;
@@ -643,7 +643,7 @@
 }
 
 .btn-close-panel:hover {
-  background: #e7decb;
+  background: #ddd6d0;
   color: #0F172A;
 }
 
@@ -706,7 +706,7 @@
 
 .metric-card {
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 10px;
   padding: 10px 12px;
 }
@@ -728,7 +728,7 @@
 
 /* Specs List */
 .panel-specs-list {
-  border-top: 1px solid #e7decb;
+  border-top: 1px solid #ddd6d0;
   padding-top: 10px;
   margin-bottom: 18px;
 }
@@ -812,7 +812,7 @@
 }
 
 .btn-outline:hover {
-  background: #e7decb;
+  background: #ddd6d0;
 }
 
 /* ==========================================================================
@@ -841,7 +841,7 @@
   height: 34px;
   border-radius: 50%;
   background: #FFFFFF;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   display: flex;
   align-items: center;
   justify-content: center;

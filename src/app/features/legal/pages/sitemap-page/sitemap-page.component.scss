@@ -19,7 +19,7 @@
 /* Editorial Header Band */
 .sm-hero {
   background: #ffffff;
-  border-bottom: 1px solid #e7decb;
+  border-bottom: 1px solid #ddd6d0;
   padding: 2rem 0 2.1rem;
 }
 
@@ -110,7 +110,7 @@
   }
 
   &:hover {
-    border-color: #c9a23f;
+    border-color: #6e5546;
     background: #ffffff;
   }
 }
@@ -134,7 +134,7 @@
 
 .sm-card {
   background: #ffffff;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   border-radius: 14px;
   padding: 1.35rem 1.4rem;
 }
@@ -176,7 +176,7 @@
   padding: 0.65rem 0.8rem;
   border-radius: 10px;
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   text-decoration: none;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 
@@ -193,7 +193,7 @@
   }
 
   &:hover {
-    border-color: #c9a23f;
+    border-color: #6e5546;
     background: #ffffff;
   }
 }
@@ -230,7 +230,7 @@
   padding: 0.65rem 0.85rem;
   border-radius: 10px;
   background: #faf6ee;
-  border: 1px solid #e7decb;
+  border: 1px solid #ddd6d0;
   color: #3d2b1f;
   font-size: 0.84rem;
   font-weight: 500;
@@ -244,7 +244,7 @@
   }
 
   &:hover {
-    border-color: #c9a23f;
+    border-color: #6e5546;
     background: #ffffff;
     transform: translateY(-1px);
   }

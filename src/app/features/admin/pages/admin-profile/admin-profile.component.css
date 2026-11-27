@@ -246,7 +246,7 @@
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
-  color: #e7decb;
+  color: #ddd6d0;
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
@@ -313,7 +313,7 @@
   width: 48px;
   height: 48px;
   border: 4px solid rgba(16, 185, 129, 0.2);
-  border-top-color: #9a7118;
+  border-top-color: #6e5546;
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
 }
@@ -609,7 +609,7 @@
 .stat-label {
   font-size: 12.5px;
   font-weight: 600;
-  color: #e7decb;
+  color: #ddd6d0;
   margin-top: 3px;
 }
 
@@ -819,7 +819,7 @@
 .empty-stream-card h4 {
   font-size: 1.15rem;
   font-weight: 600;
-  color: #e7decb;
+  color: #ddd6d0;
   margin: 0;
 }
 
@@ -892,7 +892,7 @@
   flex-shrink: 0;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #e7decb;
+  color: #ddd6d0;
 }
 
 .marker-icon {
@@ -1023,7 +1023,7 @@
 .action-badge.badge-login {
   background: rgba(148, 163, 184, 0.15);
   border: 1px solid rgba(148, 163, 184, 0.3);
-  color: #e7decb;
+  color: #ddd6d0;
 }
 
 .property-tag {
@@ -1089,7 +1089,7 @@
   align-items: center;
   gap: 4px;
   font-weight: 600;
-  color: #e7decb;
+  color: #ddd6d0;
 }
 
 .target-name .material-symbols-outlined {
@@ -1130,7 +1130,7 @@
 .notes-text {
   font-size: 13px;
   font-style: italic;
-  color: #e7decb;
+  color: #ddd6d0;
   margin: 0;
   line-height: 1.45;
 }

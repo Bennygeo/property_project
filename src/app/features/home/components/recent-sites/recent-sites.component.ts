@@ -205,8 +205,8 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       background: linear-gradient(
         90deg,
         rgba(226, 232, 240, 0.25) 0%,
-        var(--hairline-border, #e7decb) 10%,
-        var(--hairline-border, #e7decb) 90%,
+        var(--hairline-border, #ddd6d0) 10%,
+        var(--hairline-border, #ddd6d0) 90%,
         rgba(226, 232, 240, 0.25) 100%
       );
     }
@@ -278,7 +278,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .section-title {
       font-size: 1rem;
       font-weight: 500;
-      color: var(--text-slate-900, #0f172a);
+      color: black;
       letter-spacing: -0.02em;
       margin: 0;
     }
@@ -566,7 +566,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .btn-action-compare.is-comparing {
       color: #3d2b1f;
       background: rgba(255, 255, 255, 0.95);
-      border-color: #c9a23f;
+      border-color: #6e5546;
     }
 
     .btn-action-fav.is-shortlisted {
@@ -651,7 +651,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 6px;
       font-size: 13px;
       font-weight: 400;
-      color: var(--surface-slate-200, #e7decb);
+      color: var(--surface-slate-200, #ddd6d0);
     }
 
     .builder-icon {
@@ -698,7 +698,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 5px;
       font-size: 12px;
       font-weight: 500;
-      color: var(--surface-slate-200, #e7decb);
+      color: var(--surface-slate-200, #ddd6d0);
     }
 
     .helper-icon {
@@ -711,7 +711,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       align-items: center;
       gap: 6px;
       background: var(--brand-booked, #c9a23f);
-      /* border: 1px solid var(--brand-green-border, #b08a2e); */
+      /* border: 1px solid var(--brand-green-border, #6e5546); */
       color: #ffffff;
       padding: 0.5rem 0.95rem;
       border-radius: 3px !important;
@@ -730,7 +730,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     @media (hover: hover) and (pointer: fine) {
       .recent-site-card:hover .btn-explore-site {
         background: var(--brand-green-hover, #b08a2e);
-        border-color: var(--brand-green-hover, #b08a2e);
+        border-color: var(--brand-green-hover, #6e5546);
         color: #ffffff;
         box-shadow: 0 4px 12px rgba(201, 162, 63, 0.35);
       }

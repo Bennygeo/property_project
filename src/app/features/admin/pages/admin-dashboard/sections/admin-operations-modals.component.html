@@ -91,7 +91,7 @@
                 plan.description }}</p>
 
               <div
-                style="background: #faf6ee; border: 1px solid #e7decb; border-radius: 8px; padding: 0.85rem; margin-bottom: 1rem;">
+                style="background: #faf6ee; border: 1px solid #ddd6d0; border-radius: 8px; padding: 0.85rem; margin-bottom: 1rem;">
                 <div style="display: flex; align-items: baseline; gap: 6px;">
                   <span style="font-size: 18px; font-weight: 800; color: #3d2b1f;">₹{{ plan.priceInr | number:'1.0-0'
                     }}</span>
@@ -111,19 +111,19 @@
               </div>
               <div
                 style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; margin-bottom: 1rem;">
-                <div style="background: #ffffff; border: 1px solid #e7decb; border-radius: 6px; padding: 6px 8px;">
+                <div style="background: #ffffff; border: 1px solid #ddd6d0; border-radius: 6px; padding: 6px 8px;">
                   <span style="color: #64748b; display: block; font-size: 10px;">Project Views</span>
                   <strong style="color: #3d2b1f; font-size: 13px;">{{ plan.projectViewLimit }}</strong>
                 </div>
-                <div style="background: #ffffff; border: 1px solid #e7decb; border-radius: 6px; padding: 6px 8px;">
+                <div style="background: #ffffff; border: 1px solid #ddd6d0; border-radius: 6px; padding: 6px 8px;">
                   <span style="color: #64748b; display: block; font-size: 10px;">Comparisons</span>
                   <strong style="color: #3d2b1f; font-size: 13px;">{{ plan.comparisonLimit }}</strong>
                 </div>
-                <div style="background: #ffffff; border: 1px solid #e7decb; border-radius: 6px; padding: 6px 8px;">
+                <div style="background: #ffffff; border: 1px solid #ddd6d0; border-radius: 6px; padding: 6px 8px;">
                   <span style="color: #64748b; display: block; font-size: 10px;">Advisories</span>
                   <strong style="color: #3d2b1f; font-size: 13px;">{{ plan.advisorySessionLimit }}</strong>
                 </div>
-                <div style="background: #ffffff; border: 1px solid #e7decb; border-radius: 6px; padding: 6px 8px;">
+                <div style="background: #ffffff; border: 1px solid #ddd6d0; border-radius: 6px; padding: 6px 8px;">
                   <span style="color: #64748b; display: block; font-size: 10px;">Site Visits</span>
                   <strong style="color: #3d2b1f; font-size: 13px;">{{ plan.siteVisitLimit }}</strong>
                 </div>
@@ -189,7 +189,7 @@
 
               <!-- Modal Header -->
               <div
-                style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #e7decb; display: flex; align-items: center; justify-content: space-between; background: #faf6ee;">
+                style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #ddd6d0; display: flex; align-items: center; justify-content: space-between; background: #faf6ee;">
                 <div style="display: flex; align-items: center; gap: 10px;">
                   <div
                     style="width: 36px; height: 36px; border-radius: 8px; background: #e1eff2; color: #3d2b1f; display: flex; align-items: center; justify-content: center;">
@@ -199,7 +199,7 @@
                     <h3 style="font-size: 15px; font-weight: 700; color: #3d2b1f; margin: 0;">Customize Plan: {{
                       editingPlan()?.name }}</h3>
                     <span style="font-size: 12px; color: #64748b;">Plan ID: <code
-                        style="background: #e7decb; padding: 1px 4px; border-radius: 4px;">{{ editingPlan()?.id }}</code></span>
+                        style="background: #ddd6d0; padding: 1px 4px; border-radius: 4px;">{{ editingPlan()?.id }}</code></span>
                   </div>
                 </div>
                 <button type="button" (click)="closeEditPlanModal()"
@@ -312,7 +312,7 @@
 
                   <!-- Boolean Feature Flags -->
                   <div
-                    style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; background: #faf6ee; padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #e7decb;">
+                    style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; background: #faf6ee; padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #ddd6d0;">
                     <label
                       style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #3d2b1f; cursor: pointer;">
                       <input type="checkbox" [(ngModel)]="editingPlan()!.hasLocationReport"
@@ -356,7 +356,7 @@
                     style="display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; padding-right: 4px;">
                     @for (feat of editingPlan()!.features; track feat; let fIdx = $index) {
                     <div
-                      style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #faf6ee; border: 1px solid #e7decb; border-radius: 6px; padding: 6px 10px;">
+                      style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #faf6ee; border: 1px solid #ddd6d0; border-radius: 6px; padding: 6px 10px;">
                       <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
                         <span class="material-symbols-outlined"
                           style="font-size: 16px; color: #c9a23f;">check_circle</span>
@@ -376,7 +376,7 @@
 
               <!-- Modal Actions Footer -->
               <div
-                style="padding: 1.25rem 1.5rem; border-top: 1px solid #e7decb; background: #faf6ee; display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
+                style="padding: 1.25rem 1.5rem; border-top: 1px solid #ddd6d0; background: #faf6ee; display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
                 <button type="button" (click)="closeEditPlanModal()"
                   style="padding: 8px 16px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; font-weight: 600; color: #64748b; cursor: pointer;">
                   Cancel
@@ -490,7 +490,7 @@
           <!-- DEDICATED WHATSAPP CONFIGURATION & FREE AGENT AUTO-REPLY PANEL -->
           @if (isWhatsappSettingsOpen()) {
           <div class="whatsapp-config-card"
-            style="background:#ffffff;border:1px solid #e7decb;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+            style="background:#ffffff;border:1px solid #ddd6d0;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,0,0,0.05);">
             <div
               style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f4ede0;padding-bottom:14px;margin-bottom:16px;">
               <div style="display:flex;align-items:center;gap:10px;">
@@ -514,7 +514,7 @@
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(360px, 1fr));gap:20px;">
               <!-- SECTION 1: BUSINESS WHATSAPP NUMBER -->
-              <div style="background:#faf6ee;border:1px solid #e7decb;border-radius:8px;padding:16px;">
+              <div style="background:#faf6ee;border:1px solid #ddd6d0;border-radius:8px;padding:16px;">
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
                   <span class="material-symbols-outlined" style="color:#9a7118;font-size:20px;">phone_iphone</span>
                   <h4 style="margin:0;font-size:14px;font-weight:700;color:#3d2b1f;">1. Marketplace WhatsApp Number</h4>
@@ -544,7 +544,7 @@
                 </div>
 
                 <div
-                  style="background:#faf2cc;border:1px solid #c9a23f;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
+                  style="background:#faf2cc;border:1px solid #6e5546;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
                   <span style="font-size:11px;font-weight:700;color:#3d2b1f;display:block;margin-bottom:3px;">Live
                     WhatsApp Click-to-Chat Preview:</span>
                   <a [href]="'https://wa.me/' + whatsappConfig().whatsapp_country_code + whatsappConfig().whatsapp_number"
@@ -562,7 +562,7 @@
               </div>
 
               <!-- SECTION 2: FREE AGENT AUTO-REPLY ENGINE -->
-              <div style="background:#faf6ee;border:1px solid #e7decb;border-radius:8px;padding:16px;">
+              <div style="background:#faf6ee;border:1px solid #ddd6d0;border-radius:8px;padding:16px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
                   <div style="display:flex;align-items:center;gap:8px;">
                     <span class="material-symbols-outlined" style="color:#c9a23f;font-size:20px;">smart_toy</span>
@@ -613,7 +613,7 @@
 
                 <!-- Live Test Agent Sandbox -->
                 <div
-                  style="background:#ffffff;border:1px solid #e7decb;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
+                  style="background:#ffffff;border:1px solid #ddd6d0;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                     <span style="font-size:11px;font-weight:700;color:#3d2b1f;">Interactive Free Agent Test:</span>
                     <button type="button" (click)="testFreeAgentAutoReply()" [disabled]="isGeneratingTestReply()"
@@ -628,7 +628,7 @@
 
                   @if (testReplyPreview()) {
                   <div
-                    style="background:#f0fdf4;border-left:3px solid #9a7118;padding:8px;border-radius:4px;font-size:12px;line-height:1.4;color:#14532d;white-space:pre-line;">
+                    style="background:#f0fdf4;border-left:3px solid #6e5546;padding:8px;border-radius:4px;font-size:12px;line-height:1.4;color:#14532d;white-space:pre-line;">
                     <strong style="display:block;font-size:11px;color:#3d2b1f;margin-bottom:4px;">AI Agent Output ({{
                       testReplyModelUsed() }}):</strong>
                     {{ testReplyPreview() }}
@@ -678,7 +678,7 @@
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
 
                   <!-- LEFT: Webhook Callback Settings (Configure in Meta Developer Dashboard) -->
-                  <div style="background:#faf6ee; border:1px solid #e7decb; border-radius:6px; padding:14px;">
+                  <div style="background:#faf6ee; border:1px solid #ddd6d0; border-radius:6px; padding:14px;">
                     <div style="display:flex; align-items:center; gap:6px; margin-bottom:10px;">
                       <span class="material-symbols-outlined" style="font-size:18px; color:#0284c7;">webhook</span>
                       <h5 style="margin:0; font-size:12px; font-weight:700; color:#3d2b1f; text-transform:uppercase;">
@@ -734,7 +734,7 @@
                   </div>
 
                   <!-- RIGHT: API Credentials & Live Verification -->
-                  <div style="background:#faf6ee; border:1px solid #e7decb; border-radius:6px; padding:14px;">
+                  <div style="background:#faf6ee; border:1px solid #ddd6d0; border-radius:6px; padding:14px;">
                     <div style="display:flex; align-items:center; gap:6px; margin-bottom:10px;">
                       <span class="material-symbols-outlined" style="font-size:18px; color:#9a7118;">key</span>
                       <h5 style="margin:0; font-size:12px; font-weight:700; color:#3d2b1f; text-transform:uppercase;">
@@ -775,7 +775,7 @@
                           placeholder="EAAG... (Paste permanent System User token with whatsapp_business_messaging permission)"
                           style="flex:1; padding:7px 10px; font-size:11px; font-family:monospace; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; color:#3d2b1f;" />
                         <button type="button" (click)="showMetaToken.set(!showMetaToken())"
-                          style="padding:7px 10px; background:#e7decb; color:#334155; border:none; border-radius:6px; font-size:11px; cursor:pointer;"
+                          style="padding:7px 10px; background:#ddd6d0; color:#334155; border:none; border-radius:6px; font-size:11px; cursor:pointer;"
                           title="Toggle token visibility">
                           <span class="material-symbols-outlined" style="font-size:15px;">{{ showMetaToken() ?
                             'visibility_off' : 'visibility' }}</span>
@@ -880,7 +880,7 @@
                       </p>
                       @if (m.autoReplyText) {
                       <div
-                        style="background:#f0fdf4;border:1px solid #c9a23f;border-left:3px solid #9a7118;padding:8px 10px;border-radius:6px;">
+                        style="background:#f0fdf4;border:1px solid #6e5546;border-left:3px solid #6e5546;padding:8px 10px;border-radius:6px;">
                         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
                           <span
                             style="font-size:11px;font-weight:700;color:#3d2b1f;display:inline-flex;align-items:center;gap:4px;">
@@ -1031,7 +1031,7 @@
               </div>
               } @else if (chatThreadMessages().length === 0) {
               <div
-                style="text-align:center;padding:3rem 1rem;background:#fff;border-radius:8px;border:1px solid #e7decb;">
+                style="text-align:center;padding:3rem 1rem;background:#fff;border-radius:8px;border:1px solid #ddd6d0;">
                 <span class="material-symbols-outlined" style="font-size:36px;color:#94a3b8;">chat_bubble_outline</span>
                 <p style="font-size:13px;font-weight:700;color:#3d2b1f;margin:6px 0 2px;">No logged chat messages yet
                 </p>
@@ -1064,7 +1064,7 @@
               <!-- SENDER: ADMIN (9486140936) -->
               @if (msg.senderType === 'admin') {
               <div
-                style="align-self:flex-end;max-width:78%;background:#d9fdd3;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #9a7118;">
+                style="align-self:flex-end;max-width:78%;background:#d9fdd3;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #6e5546;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;">
                   <span
                     style="font-size:11px;font-weight:800;color:#3d2b1f;display:inline-flex;align-items:center;gap:4px;">
@@ -1081,7 +1081,7 @@
               <!-- SENDER: FREE AI AGENT CONCIERGE -->
               @if (msg.senderType === 'ai_agent') {
               <div
-                style="align-self:flex-end;max-width:80%;background:#faf2cc;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #9a7118;border-left:2px solid #9a7118;">
+                style="align-self:flex-end;max-width:80%;background:#faf2cc;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #6e5546;border-left:2px solid #6e5546;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;">
                   <span
                     style="font-size:11px;font-weight:800;color:#3d2b1f;display:inline-flex;align-items:center;gap:4px;">
@@ -1100,7 +1100,7 @@
 
             <!-- Chat Input & Direct Actions Area -->
             <div
-              style="background:#ffffff;border-top:1px solid #e7decb;padding:12px 18px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+              style="background:#ffffff;border-top:1px solid #ddd6d0;padding:12px 18px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
               <textarea [(ngModel)]="adminChatReplyInput" rows="2"
                 placeholder="Type message reply to send from Admin (9486140936), or click 'Draft with Free AI Agent'..."
                 style="width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;resize:none;color:#3d2b1f;line-height:1.4;"></textarea>

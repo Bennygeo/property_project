@@ -113,7 +113,7 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
     .section-title {
       font-size: 1rem;
       font-weight: 500;
-      color: var(--text-slate-900, #0f172a);
+      color: black;
       letter-spacing: -0.02em;
       margin: 0;
     }
@@ -222,7 +222,7 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
 
     .developer-card {
       background: #ffffff;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 8px;
       position: relative;
       overflow: hidden;
@@ -318,7 +318,7 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
       flex-direction: column;
       align-items: center;
       background: #ffffff;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 8px;
       box-sizing: border-box;
       flex: 0 0 160px;

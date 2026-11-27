@@ -104,7 +104,7 @@ import { VisitorPurposeService } from '../../../../core/services/visitor-purpose
       display: flex;
       align-items: center;
       gap: 4px;
-      color: #e7decb;
+      color: #ddd6d0;
       font-weight: 600;
       text-decoration: none;
       transition: color 0.15s;

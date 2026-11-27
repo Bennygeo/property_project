@@ -6,7 +6,7 @@
       - Primary: #c9a23f (brand green), #b08a2e (hover), #7a5e1c (dark green)
       - Secondary: #3d2b1f (brand teal), #523b2c (teal hover)
       - Backgrounds: #ffffff (surface), #faf6ee (page background), #faf2cc (subtle green)
-      - Neutrals & Borders: #e7decb, #cbd5e1, #0f172a, #334155, #64748b
+      - Neutrals & Borders: #ddd6d0, #cbd5e1, #0f172a, #334155, #64748b
    3. STRICT CONSTRAINT: Border radius does NOT exceed 8px (maximum 8px, 6px, 4px)
    4. STRICT CONSTRAINT: ALL SHADOWS REMOVED (Zero box-shadows across all components)
    5. Spectrum motif B: standard rainbow rule
@@ -27,7 +27,7 @@
   --text-muted: #64748b;
   --text-light: #94a3b8;
 
-  --border-subtle: #e7decb;
+  --border-subtle: #ddd6d0;
   --border-dark: #3d2b1f;
   --border-green: #c9a23f;
   --bg-page: #faf6ee;
@@ -154,7 +154,7 @@
   text-decoration: none;
   cursor: pointer;
   transition: all 0.15s ease;
-  border: 1px solid rgba(201, 162, 63, 0.25);
+  border: 1px solid rgba(61, 43, 31, 0.25);
   box-shadow: none !important;
 }
 
@@ -365,7 +365,7 @@
 .badge-dtcp {
   background: var(--brand-green-subtle);
   color: var(--brand-green-dark);
-  border: 1px solid rgba(201, 162, 63, 0.3);
+  border: 1px solid rgba(61, 43, 31, 0.3);
 }
 
 .badge-cadastral {
@@ -492,7 +492,7 @@
 
 .about-body-text {
   font-size: 13px;
-  color: #e7decb;
+  color: #ddd6d0;
   line-height: 1.65;
   margin: 0;
 }
@@ -735,7 +735,7 @@
   font-weight: 700;
   padding: 0.35rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid rgba(201, 162, 63, 0.25);
+  border: 1px solid rgba(61, 43, 31, 0.25);
   box-shadow: none !important;
 }
 
@@ -986,7 +986,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(201, 162, 63, 0.25);
+  border: 1px solid rgba(61, 43, 31, 0.25);
   flex-shrink: 0;
   box-shadow: none !important;
 }
@@ -1215,7 +1215,7 @@
 .badge-rera-mini {
   background: rgba(254, 243, 199, 0.95);
   color: #92400e;
-  border: 1px solid #fde68a;
+  border: 1px solid #c8bdb5;
   border-radius: 6px;
   box-shadow: none !important;
 }
@@ -1325,7 +1325,7 @@
   font-weight: 700;
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid rgba(201, 162, 63, 0.25);
+  border: 1px solid rgba(61, 43, 31, 0.25);
   cursor: pointer;
   transition: all 0.15s ease;
   box-shadow: none !important;
@@ -1532,7 +1532,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(201, 162, 63, 0.25);
+  border: 1px solid rgba(61, 43, 31, 0.25);
   box-shadow: none !important;
 }
 
@@ -1561,7 +1561,7 @@
   font-weight: 700;
   color: var(--brand-green-dark);
   background: var(--brand-green-subtle);
-  border: 1px solid rgba(201, 162, 63, 0.3);
+  border: 1px solid rgba(61, 43, 31, 0.3);
   padding: 0.25rem 0.6rem;
   border-radius: 6px;
   width: fit-content;

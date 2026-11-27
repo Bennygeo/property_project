@@ -284,7 +284,7 @@ import { PricingPack } from '../../../../core/models/pricing-pack.model';
       border: 1px solid var(--hairline-border);
     }
     .pack-buy-btn:hover:not(:disabled) {
-      background: #e7decb;
+      background: #ddd6d0;
     }
     .pack-buy-btn.btn-primary {
       background: var(--brand-red);

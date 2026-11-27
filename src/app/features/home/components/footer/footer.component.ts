@@ -155,7 +155,7 @@ import { RouterLink } from '@angular/router';
       padding: 0 4px;
       color: var(--brand-green, #c9a23f);
       background: rgba(201, 162, 63, 0.2);
-      border: 1px dashed rgba(201, 162, 63, 0.5);
+      border: 1px dashed rgba(61, 43, 31, 0.5);
       border-radius: 3px;
       font-weight: 900;
       letter-spacing: 0.12em;
@@ -189,7 +189,7 @@ import { RouterLink } from '@angular/router';
       box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
     }
     .rera-num {
-      color: #e7decb;
+      color: #ddd6d0;
       font-weight: 600;
     }
     .rera-sep {

@@ -864,7 +864,7 @@
                     <div class="developer-suggestions-dropdown"
                       style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12); max-height: 260px; overflow-y: auto;">
                       <div
-                        style="padding: 6px 12px; background: #faf6ee; border-bottom: 1px solid #e7decb; font-size: 11px; font-weight: 600; color: #475569; display: flex; justify-content: space-between;">
+                        style="padding: 6px 12px; background: #faf6ee; border-bottom: 1px solid #ddd6d0; font-size: 11px; font-weight: 600; color: #475569; display: flex; justify-content: space-between;">
                         <span>SELECT VERIFIED DEVELOPER TO AUTO-FILL</span>
                         <span>{{ matchingAdminDevelopers().length }} matches</span>
                       </div>
@@ -926,7 +926,7 @@
                       @if (newPropReraValidation().isValid && newPropReraValidation().canonicalRera &&
                       newPropReraValidation().canonicalRera !== adminReraInput()) {
                       <button type="button" class="btn-canonical-fix" (click)="applyCanonicalRera()"
-                        style="padding: 0 12px; background: #f0fdf4; border: 1px solid #eedb72; color: #3d2b1f; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
+                        style="padding: 0 12px; background: #f0fdf4; border: 1px solid #c8bdb5; color: #3d2b1f; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
                         title="Apply standardized canonical RERA format">
                         Standardize
                       </button>
@@ -2074,7 +2074,7 @@
                   @if (newPropReraValidation().isValid && newPropReraValidation().canonicalRera &&
                   newPropReraValidation().canonicalRera !== adminReraInput()) {
                   <button type="button" class="btn-canonical-fix" (click)="applyCanonicalRera()"
-                    style="padding: 0 12px; background: #f0fdf4; border: 1px solid #eedb72; color: #3d2b1f; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
+                    style="padding: 0 12px; background: #f0fdf4; border: 1px solid #c8bdb5; color: #3d2b1f; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
                     title="Apply standardized canonical RERA format">
                     Standardize
                   </button>
@@ -2954,7 +2954,7 @@
 
           <!-- Controls Bar: Filter Chips, View Mode Switcher & Search -->
           <div
-            style="background: #ffffff; border: 1px solid #e7decb; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            style="background: #ffffff; border: 1px solid #ddd6d0; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
             <!-- Status Filter Tabs -->
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
               <button type="button" class="subtab-btn" [class.active]="siteVisitStatusFilter() === 'all'"
@@ -2962,7 +2962,7 @@
                 style="padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease;">
                 <span>All Visits</span>
                 <span
-                  style="margin-left: 6px; background: #e7decb; color: #334155; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 600;">{{
+                  style="margin-left: 6px; background: #ddd6d0; color: #334155; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 600;">{{
                   siteVisitsStats().total }}</span>
               </button>
               <button type="button" class="subtab-btn" [class.active]="siteVisitStatusFilter() === 'requested'"
@@ -3065,7 +3065,7 @@
           <!-- ======================================================== -->
           @if (siteVisitViewMode() === 'calendar') {
           <div class="site-visit-calendar-container"
-            style="background: #ffffff; border: 1px solid #e7decb; border-radius: 12px; padding: 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); margin-bottom: 24px;">
+            style="background: #ffffff; border: 1px solid #ddd6d0; border-radius: 12px; padding: 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); margin-bottom: 24px;">
 
             <!-- Calendar Month Toolbar -->
             <div class="calendar-toolbar"
@@ -3109,18 +3109,18 @@
                 <span style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">{{
                   calendarMonthStats().monthLabel }}:</span>
                 <span
-                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #f4ede0; color: #0f172a; font-weight: 700; border: 1px solid #e7decb;">
+                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #f4ede0; color: #0f172a; font-weight: 700; border: 1px solid #ddd6d0;">
                   {{ calendarMonthStats().total }} Scheduled
                 </span>
                 @if (calendarMonthStats().requested > 0) {
                 <span
-                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #fef3c7; color: #92400e; font-weight: 700; border: 1px solid #fde68a;">
+                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #fef3c7; color: #92400e; font-weight: 700; border: 1px solid #c8bdb5;">
                   {{ calendarMonthStats().requested }} Pending
                 </span>
                 }
                 @if (calendarMonthStats().confirmed > 0) {
                 <span
-                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #dcfce7; color: #3d2b1f; font-weight: 700; border: 1px solid #c9a23f;">
+                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #dcfce7; color: #3d2b1f; font-weight: 700; border: 1px solid #6e5546;">
                   {{ calendarMonthStats().confirmed }} Confirmed
                 </span>
                 }
@@ -3163,9 +3163,9 @@
               <div class="calendar-cell" (click)="selectCalendarDate(day.dateStr)"
                 [style.opacity]="day.isCurrentMonth ? '1' : '0.38'"
                 [style.background]="day.isSelected ? '#eff6ff' : (day.isToday ? '#f0f9ff' : '#ffffff')"
-                [style.borderColor]="day.isSelected ? '#2563eb' : (day.isToday ? '#0284c7' : '#e7decb')"
+                [style.borderColor]="day.isSelected ? '#2563eb' : (day.isToday ? '#0284c7' : '#ddd6d0')"
                 [style.boxShadow]="day.isSelected ? '0 0 0 2px #2563eb, 0 8px 16px rgba(37,99,235,0.1)' : 'none'"
-                style="min-height: 104px; border: 1px solid #e7decb; border-radius: 8px; padding: 8px; cursor: pointer; transition: all 0.15s ease; display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+                style="min-height: 104px; border: 1px solid #ddd6d0; border-radius: 8px; padding: 8px; cursor: pointer; transition: all 0.15s ease; display: flex; flex-direction: column; justify-content: space-between; position: relative;">
 
                 <!-- Cell Header: Day Number & Today Tag -->
                 <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -3203,7 +3203,7 @@
                   <!-- Mini Plot Preview Snippets -->
                   @for (v of day.visits.slice(0, 2); track v.id) {
                   <div
-                    style="font-size: 10px; background: #faf6ee; border: 1px solid #e7decb; border-radius: 4px; padding: 2px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #334155;"
+                    style="font-size: 10px; background: #faf6ee; border: 1px solid #ddd6d0; border-radius: 4px; padding: 2px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #334155;"
                     [title]="v.property_title + ' • ' + (v.user_name || 'Buyer #' + v.user_id)">
                     <span style="font-weight: 700; color: #0f172a;">{{ v.status === 'confirmed' ? '✓' : '•' }}</span>
                     {{ v.property_title }}
@@ -3231,7 +3231,7 @@
 
             <!-- Day Schedule Inspector Panel -->
             <div class="calendar-day-inspector"
-              style="margin-top: 24px; padding: 20px; border-radius: 10px; background: #faf6ee; border: 1px solid #e7decb;">
+              style="margin-top: 24px; padding: 20px; border-radius: 10px; background: #faf6ee; border: 1px solid #ddd6d0;">
               <div
                 style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
                 <div>
@@ -3272,7 +3272,7 @@
               <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 14px;">
                 @for (v of selectedDateVisits(); track v.id) {
                 <div class="calendar-visit-card"
-                  style="background: #ffffff; border: 1px solid #e7decb; border-radius: 10px; padding: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                  style="background: #ffffff; border: 1px solid #ddd6d0; border-radius: 10px; padding: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
                   <!-- Card Header: ID & Status -->
                   <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span class="font-mono text-muted"
@@ -3379,7 +3379,7 @@
               }
               } @else {
               <div
-                style="background: #ffffff; border: 1px solid #e7decb; border-radius: 8px; padding: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 10px;">
+                style="background: #ffffff; border: 1px solid #ddd6d0; border-radius: 8px; padding: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 10px;">
                 <div style="display: flex; align-items: center; gap: 12px;">
                   <div
                     style="width: 40px; height: 40px; border-radius: 8px; background: #eff6ff; color: #1d4ed8; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">

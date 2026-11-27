@@ -274,7 +274,7 @@ export interface BuyerDemandItem {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       background-color: #ffffff;
-      border: 1px solid var(--hairline-border, #e7decb);
+      border: 1px solid var(--hairline-border, #ddd6d0);
       border-radius: 12px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
       overflow: hidden;
@@ -292,7 +292,7 @@ export interface BuyerDemandItem {
     }
 
     .segment-item:not(:last-child) {
-      border-right: 1px solid var(--hairline-border, #e7decb);
+      border-right: 1px solid var(--hairline-border, #ddd6d0);
     }
 
     .segment-item:hover {
@@ -375,7 +375,7 @@ export interface BuyerDemandItem {
       }
 
       .segment-item:nth-child(-n+2) {
-        border-bottom: 1px solid var(--hairline-border, #e7decb);
+        border-bottom: 1px solid var(--hairline-border, #ddd6d0);
       }
     }
 
@@ -387,7 +387,7 @@ export interface BuyerDemandItem {
 
       .segment-item:not(:last-child) {
         border-right: none;
-        border-bottom: 1px solid var(--hairline-border, #e7decb);
+        border-bottom: 1px solid var(--hairline-border, #ddd6d0);
       }
 
       .segment-item {
@@ -423,7 +423,7 @@ export interface BuyerDemandItem {
       flex-direction: column;
       overflow: hidden;
       animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      border: 1px solid var(--hairline-border, #e7decb);
+      border: 1px solid var(--hairline-border, #ddd6d0);
     }
 
     .modal-header {
@@ -431,7 +431,7 @@ export interface BuyerDemandItem {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      border-bottom: 1px solid var(--hairline-border, #e7decb);
+      border-bottom: 1px solid var(--hairline-border, #ddd6d0);
       background-color: #ffffff;
     }
 
@@ -476,7 +476,7 @@ export interface BuyerDemandItem {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      border: 1px solid var(--hairline-border, #e7decb);
+      border: 1px solid var(--hairline-border, #ddd6d0);
       background: var(--surface-slate-50, #faf6ee);
       color: var(--text-slate-500, #64748b);
       display: flex;
@@ -509,7 +509,7 @@ export interface BuyerDemandItem {
 
     .demand-item-card {
       background: #ffffff;
-      border: 1px solid var(--hairline-border, #e7decb);
+      border: 1px solid var(--hairline-border, #ddd6d0);
       border-radius: 12px;
       padding: 1.15rem 1.35rem;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
@@ -583,7 +583,7 @@ export interface BuyerDemandItem {
       border-radius: 8px;
       padding: 0.65rem 0.85rem;
       margin: 0.75rem 0;
-      border: 1px solid var(--hairline-border, #e7decb);
+      border: 1px solid var(--hairline-border, #ddd6d0);
     }
 
     .spec-col {
@@ -648,7 +648,7 @@ export interface BuyerDemandItem {
     .modal-footer-bar {
       padding: 1rem 1.6rem;
       background: #ffffff;
-      border-top: 1px solid var(--hairline-border, #e7decb);
+      border-top: 1px solid var(--hairline-border, #ddd6d0);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -681,7 +681,7 @@ export interface BuyerDemandItem {
       font-weight: 600;
       color: var(--text-slate-700, #334155);
       text-decoration: none;
-      border: 1px solid var(--hairline-border, #e7decb);
+      border: 1px solid var(--hairline-border, #ddd6d0);
       border-radius: 9999px;
       transition: background 0.15s ease;
     }

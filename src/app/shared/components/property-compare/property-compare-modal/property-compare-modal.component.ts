@@ -486,7 +486,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       animation: zoomIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -508,7 +508,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       justify-content: space-between;
       padding: 18px 24px;
       background: #faf6ee;
-      border-bottom: 1px solid #e7decb;
+      border-bottom: 1px solid #ddd6d0;
       gap: 16px;
     }
 
@@ -569,7 +569,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .diff-toggle-wrap:hover {
-      border-color: #c9a23f;
+      border-color: #6e5546;
     }
 
     .diff-toggle-wrap input {
@@ -630,7 +630,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .btn-swap:hover {
-      border-color: #c9a23f;
+      border-color: #6e5546;
       color: #c9a23f;
     }
 
@@ -640,7 +640,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .btn-modal-close {
       background: transparent;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       color: #64748b;
       cursor: pointer;
       width: 34px;
@@ -676,7 +676,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .hero-col {
       background: #ffffff;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 0;
       overflow: hidden;
       display: flex;
@@ -685,11 +685,11 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .hero-left {
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
     }
 
     .hero-right {
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
     }
 
     .hero-col-header {
@@ -698,7 +698,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       justify-content: space-between;
       padding: 10px 14px;
       background: #faf6ee;
-      border-bottom: 1px solid #e7decb;
+      border-bottom: 1px solid #ddd6d0;
     }
 
     .col-indicator-badge {
@@ -734,7 +734,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       align-items: center;
       gap: 4px;
       background: transparent;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       color: #94a3b8;
       font-size: 11px;
       font-weight: 600;
@@ -939,7 +939,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       top: 10%;
       bottom: 10%;
       width: 2px;
-      background: #e7decb;
+      background: #ddd6d0;
       z-index: 1;
     }
 
@@ -967,7 +967,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       width: 48px;
       height: 48px;
       border-radius: 0;
-      background: #e7decb;
+      background: #ddd6d0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1017,7 +1017,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     /* CORE DIFFERENCES SUMMARY BOX */
     .differences-summary-section {
       background: #faf6ee;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 0;
       padding: 16px 20px;
       display: flex;
@@ -1073,7 +1073,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       display: flex;
       flex-direction: column;
       gap: 6px;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       box-shadow: none !important;
     }
 
@@ -1154,7 +1154,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       margin: 0;
       font-size: 15px;
       font-weight: 800;
-      color: #0f172a;
+      color: black;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1184,7 +1184,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .table-responsive-wrapper {
       overflow-x: auto;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       border-radius: 0;
     }
 
@@ -1343,7 +1343,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       justify-content: space-between;
       padding: 14px 24px;
       background: #faf6ee;
-      border-top: 1px solid #e7decb;
+      border-top: 1px solid #ddd6d0;
       gap: 16px;
     }
 
@@ -1451,7 +1451,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       max-width: 540px;
       background: #ffffff;
       border-radius: 18px;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.45);
       overflow: hidden;
       animation: fadeIn 0.2s ease-out;
@@ -1463,7 +1463,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       justify-content: space-between;
       padding: 16px 20px;
       background: #faf6ee;
-      border-bottom: 1px solid #e7decb;
+      border-bottom: 1px solid #ddd6d0;
     }
 
     .upgrade-badge-pill {
@@ -1489,7 +1489,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .btn-upgrade-close {
       background: #ffffff;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       color: #64748b;
       width: 32px;
       height: 32px;
@@ -1556,13 +1556,13 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 12px;
       padding: 11px 14px;
       border-radius: 12px;
-      border: 1px solid #e7decb;
+      border: 1px solid #ddd6d0;
       background: #faf6ee;
     }
 
     .tier-row.is-recommended {
       background: #f0f9f4;
-      border-color: #c9a23f;
+      border-color: #6e5546;
       box-shadow: 0 0 0 1px rgba(201, 162, 63, 0.25);
     }
 
@@ -1597,7 +1597,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .tier-cmp-badge {
       padding: 4px 8px;
       border-radius: 6px;
-      background: #e7decb;
+      background: #ddd6d0;
       color: #1e293b;
       font-size: 11.5px;
       font-weight: 700;
