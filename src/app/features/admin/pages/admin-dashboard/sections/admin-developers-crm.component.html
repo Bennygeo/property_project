@@ -106,7 +106,7 @@
                   </td>
                   <td>
                     <div class="dev-table-gradient-preview"
-                      [style.background]="dev.bgGradient || 'linear-gradient(135deg, #f0fdf4 0%, #faf6ee 50%, #e8f5e9 100%)'"
+                      [style.background]="dev.bgGradient || 'linear-gradient(135deg, #f2ece6 0%, #faf6ee 50%, #f2ece6 100%)'"
                       (click)="openEditDeveloperModal(dev)"
                       title="Click to customize developer page mild gradient theme">
                       <span class="gradient-preview-chip-text">{{ dev.bgGradient ? 'Custom Theme' : 'Emerald Default'
@@ -494,7 +494,7 @@
                     <div class="input-ctrl-wrapper" style="width: 100%;">
                       <label class="modal-label">Custom Background CSS (Flat Hex Color or Linear / Radial Gradient)</label>
                       <input type="text" [(ngModel)]="editDev.bgGradient"
-                        placeholder="e.g. #ffffff or linear-gradient(135deg, #f0fdf4 0%, #faf6ee 50%, #e8f5e9 100%)"
+                        placeholder="e.g. #ffffff or linear-gradient(135deg, #f2ece6 0%, #faf6ee 50%, #f2ece6 100%)"
                         class="modal-input font-mono text-xs">
                     </div>
                   </div>
@@ -1876,7 +1876,7 @@
                       <span class="badge-role" style="background:#fef3c7;color:#92400e;font-weight:700;">Not
                         Reachable</span>
                       } @else if (v.status === 'visit_confirmed') {
-                      <span class="badge-role" style="background:#dcfce7;color:#3d2b1f;font-weight:700;">Visit
+                      <span class="badge-role" style="background:#f2ece6;color:#3d2b1f;font-weight:700;">Visit
                         Confirmed</span>
                       } @else if (v.status && v.status.startsWith('closed')) {
                       <span class="badge-role" style="background:#fee2e2;color:#991b1b;font-weight:700;">Closed</span>

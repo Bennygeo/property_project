@@ -112,7 +112,7 @@ import { CommonModule } from '@angular/common';
       right: 0;
       width: 400px;
       height: 100%;
-      background: radial-gradient(ellipse at top right, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+      background: radial-gradient(ellipse at top right, rgba(61, 43, 31, 0.08) 0%, transparent 70%);
       pointer-events: none;
     }
   `]

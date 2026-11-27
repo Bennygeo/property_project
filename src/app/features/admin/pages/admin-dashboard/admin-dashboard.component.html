@@ -376,7 +376,7 @@
 
           <!-- 3. Users Online -->
           <div class="kpi-card highlight-emerald" title="Concurrent users active in the last 15 minutes">
-            <div class="kpi-icon-box" style="background:#dcfce7;color:#3d2b1f;">
+            <div class="kpi-icon-box" style="background:#f2ece6;color:#3d2b1f;">
               <span class="material-symbols-outlined">sensors</span>
             </div>
             <div class="kpi-details">
@@ -422,7 +422,7 @@
           <!-- 6. Total WhatsApp Requests (Clickable -> Dedicated Page & Message List) -->
           <div class="kpi-card is-clickable highlight-emerald" (click)="setTab('whatsapp_messages')"
             title="Click to view WhatsApp inquiry messages list">
-            <div class="kpi-icon-box" style="background:#dcfce7;color:#9a7118;">
+            <div class="kpi-icon-box" style="background:#f2ece6;color:#9a7118;">
               <span class="material-symbols-outlined">chat</span>
             </div>
             <div class="kpi-details">
@@ -543,7 +543,7 @@
             title="Administrative Property Search & Side-by-Side Comparison Matrix">
             <span class="material-symbols-outlined text-green">compare_arrows</span>
             <span>Search &amp; Compare</span>
-            <span class="tab-badge-studio" style="background:#dcfce7;color:#3d2b1f;">COMPARE</span>
+            <span class="tab-badge-studio" style="background:#f2ece6;color:#3d2b1f;">COMPARE</span>
           </a>
 
           <button type="button" class="admin-nav-item" [class.active]="activeTab() === 'financials'"
@@ -909,7 +909,7 @@
                       <span class="rera-status-pill" [class.is-valid]="rVal.isValid && !rVal.isExemptOrUnderProcess"
                         [class.is-invalid]="!rVal.isValid" [class.is-exempt]="rVal.isExemptOrUnderProcess"
                         style="font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px;"
-                        [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f0fdf4') : '#fef2f2'"
+                        [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f2ece6') : '#fef2f2'"
                         [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#3d2b1f') : '#b91c1c'"
                         [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #c9a23f') : '1px solid #fecaca'">
                         <span class="material-symbols-outlined" style="font-size: 13px;">{{ rVal.isValid ? 'verified' :
@@ -926,7 +926,7 @@
                       @if (newPropReraValidation().isValid && newPropReraValidation().canonicalRera &&
                       newPropReraValidation().canonicalRera !== adminReraInput()) {
                       <button type="button" class="btn-canonical-fix" (click)="applyCanonicalRera()"
-                        style="padding: 0 12px; background: #f0fdf4; border: 1px solid #c8bdb5; color: #3d2b1f; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
+                        style="padding: 0 12px; background: #f2ece6; border: 1px solid #c8bdb5; color: #3d2b1f; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
                         title="Apply standardized canonical RERA format">
                         Standardize
                       </button>
@@ -2057,7 +2057,7 @@
                   <span class="rera-status-pill" [class.is-valid]="rVal.isValid && !rVal.isExemptOrUnderProcess"
                     [class.is-invalid]="!rVal.isValid" [class.is-exempt]="rVal.isExemptOrUnderProcess"
                     style="font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px;"
-                    [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f0fdf4') : '#fef2f2'"
+                    [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f2ece6') : '#fef2f2'"
                     [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#3d2b1f') : '#b91c1c'"
                     [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #c9a23f') : '1px solid #fecaca'">
                     <span class="material-symbols-outlined" style="font-size: 13px;">{{ rVal.isValid ? 'verified' :
@@ -2074,7 +2074,7 @@
                   @if (newPropReraValidation().isValid && newPropReraValidation().canonicalRera &&
                   newPropReraValidation().canonicalRera !== adminReraInput()) {
                   <button type="button" class="btn-canonical-fix" (click)="applyCanonicalRera()"
-                    style="padding: 0 12px; background: #f0fdf4; border: 1px solid #c8bdb5; color: #3d2b1f; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
+                    style="padding: 0 12px; background: #f2ece6; border: 1px solid #c8bdb5; color: #3d2b1f; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
                     title="Apply standardized canonical RERA format">
                     Standardize
                   </button>
@@ -2923,8 +2923,8 @@
                   New</span>
               </div>
               <div class="stat-pill"
-                style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 16px; border-radius: 8px; cursor: pointer;"
-                [style.borderColor]="siteVisitStatusFilter() === 'confirmed' ? '#9a7118' : 'rgba(16, 185, 129, 0.3)'"
+                style="background: rgba(61, 43, 31, 0.12); border: 1px solid rgba(61, 43, 31, 0.3); padding: 8px 16px; border-radius: 8px; cursor: pointer;"
+                [style.borderColor]="siteVisitStatusFilter() === 'confirmed' ? '#9a7118' : 'rgba(61, 43, 31, 0.3)'"
                 (click)="siteVisitStatusFilter.set('confirmed')">
                 <span class="stat-num" style="font-size: 18px; font-weight: 700; color: #d6b24c; display: block;">{{
                   siteVisitsStats().confirmed }}</span>
@@ -2978,7 +2978,7 @@
                 style="padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease;">
                 <span>Confirmed</span>
                 <span
-                  style="margin-left: 6px; background: #dcfce7; color: #3d2b1f; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 600;">{{
+                  style="margin-left: 6px; background: #f2ece6; color: #3d2b1f; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 600;">{{
                   siteVisitsStats().confirmed }}</span>
               </button>
               <button type="button" class="subtab-btn" [class.active]="siteVisitStatusFilter() === 'completed'"
@@ -3120,7 +3120,7 @@
                 }
                 @if (calendarMonthStats().confirmed > 0) {
                 <span
-                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #dcfce7; color: #3d2b1f; font-weight: 700; border: 1px solid #6e5546;">
+                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #f2ece6; color: #3d2b1f; font-weight: 700; border: 1px solid #6e5546;">
                   {{ calendarMonthStats().confirmed }} Confirmed
                 </span>
                 }
@@ -3187,7 +3187,7 @@
                   @if (day.count > 0) {
                   <!-- SITE VISIT COUNT BADGE ON THE DATE -->
                   <div class="site-visit-count-badge"
-                    [style.background]="day.requestedCount > 0 ? '#fef3c7' : (day.confirmedCount > 0 ? '#dcfce7' : '#dbeafe')"
+                    [style.background]="day.requestedCount > 0 ? '#fef3c7' : (day.confirmedCount > 0 ? '#f2ece6' : '#dbeafe')"
                     [style.color]="day.requestedCount > 0 ? '#92400e' : (day.confirmedCount > 0 ? '#3d2b1f' : '#1e40af')"
                     [style.borderColor]="day.requestedCount > 0 ? '#fcd34d' : (day.confirmedCount > 0 ? '#eedb72' : '#bfdbfe')"
                     style="border: 1px solid #cbd5e1; padding: 3px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">

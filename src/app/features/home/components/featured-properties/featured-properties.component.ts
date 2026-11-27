@@ -532,7 +532,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       height: 6px;
       border-radius: 50%;
       background: #9a7118;
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+      box-shadow: 0 0 8px rgba(61, 43, 31, 0.7);
     }
 
     .insist-title {

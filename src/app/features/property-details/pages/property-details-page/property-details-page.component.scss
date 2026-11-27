@@ -800,7 +800,7 @@
     &.is-active {
       background: rgba(201, 162, 63, 0.35);
       border-color: #c8bdb5;
-      color: #dcfce7;
+      color: #f2ece6;
     }
 
     &:hover {
@@ -5653,7 +5653,7 @@
     transition: background 0.15s ease;
 
     &:hover {
-      background: #dcfce7;
+      background: #f2ece6;
     }
   }
 
@@ -5922,7 +5922,7 @@
 
   .floating-wa-sub {
     font-size: 10.5px;
-    color: #f0fdf4;
+    color: #f2ece6;
     display: flex;
     align-items: center;
     gap: 5px;
@@ -6667,7 +6667,7 @@
 
     &:nth-child(4),
     &:has(.transit-icon-box.bus) {
-      background: rgba(22, 163, 74, 0.01) !important;
+      background: rgba(61, 43, 31, 0.01) !important;
     }
 
     &:nth-child(5),

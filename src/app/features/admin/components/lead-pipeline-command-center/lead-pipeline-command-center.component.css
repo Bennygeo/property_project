@@ -244,13 +244,13 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+  box-shadow: 0 2px 6px rgba(61, 43, 31, 0.25);
   white-space: nowrap;
 }
 
 .crm-export-btn:hover:not(:disabled) {
   background: linear-gradient(135deg, #3d2b1f 0%, #3d2b1f 100%);
-  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+  box-shadow: 0 4px 12px rgba(61, 43, 31, 0.35);
   transform: translateY(-1px);
 }
 
@@ -329,7 +329,7 @@
 }
 
 .kpi-avatar-circle.bg-emerald {
-  background: #f0fdf4;
+  background: #f2ece6;
 }
 
 .ic-kpi-emerald {
@@ -393,7 +393,7 @@
 }
 
 .badge-green {
-  background: #dcfce7;
+  background: #f2ece6;
   color: #3d2b1f;
 }
 
@@ -657,7 +657,7 @@
 }
 
 .stage-step-pill.pill-closing {
-  background: #dcfce7;
+  background: #f2ece6;
   color: #9a7118;
 }
 
@@ -787,7 +787,7 @@
 }
 
 .milestone-closing {
-  background: #dcfce7;
+  background: #f2ece6;
   color: #3d2b1f;
   border: 1px solid #c8bdb5;
 }
@@ -888,7 +888,7 @@
 }
 
 .inspector-step-avatar.avatar-closing {
-  background: #f0fdf4;
+  background: #f2ece6;
   border-color: #6e5546;
   color: #9a7118;
 }
@@ -950,7 +950,7 @@
 }
 
 .dept-pill-closing {
-  background: #dcfce7;
+  background: #f2ece6;
   color: #3d2b1f;
 }
 
@@ -1016,7 +1016,7 @@
 .stat-trend-down {
   display: inline-block;
   width: fit-content;
-  background: #dcfce7;
+  background: #f2ece6;
   color: #3d2b1f;
   font-size: 10.5px;
   font-weight: 700;
@@ -1517,7 +1517,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #f0fdf4;
+  background: #f2ece6;
   border: 1px solid #6e5546;
   color: #3d2b1f;
   padding: 7px 14px;
@@ -1531,7 +1531,7 @@
 }
 
 .btn-export-secondary:hover:not(:disabled) {
-  background: #dcfce7;
+  background: #f2ece6;
   border-color: #c8bdb5;
   color: #3d2b1f;
 }
@@ -1645,7 +1645,7 @@
 
 .lead-card-won {
   border-left: 4px solid #6e5546;
-  background: #f0fdf4;
+  background: #f2ece6;
 }
 
 .lead-card-lost {
@@ -1961,7 +1961,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #dcfce7;
+  background: #f2ece6;
   border: 1px solid #c8bdb5;
   color: #9a7118;
   width: 32px;
@@ -2445,7 +2445,7 @@
 .form-select:focus,
 .form-textarea:focus {
   border-color: #6e5546;
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+  box-shadow: 0 0 0 3px rgba(61, 43, 31, 0.15);
 }
 
 .form-grid-2 {
@@ -2613,7 +2613,7 @@
 }
 
 .th-step.dept-th-closing .step-badge-no {
-  background: #dcfce7;
+  background: #f2ece6;
   color: #3d2b1f;
 }
 
@@ -2647,7 +2647,7 @@
 }
 
 .th-won .step-badge-no {
-  background: #dcfce7;
+  background: #f2ece6;
   color: #3d2b1f;
 }
 
@@ -2702,7 +2702,7 @@ thead th.sticky-actions {
 }
 
 .matrix-row.row-won {
-  background: rgba(22, 163, 74, 0.02);
+  background: rgba(61, 43, 31, 0.02);
 }
 
 .matrix-row.row-lost {
@@ -2844,7 +2844,7 @@ thead th.sticky-actions {
 .step-chip-status.completed .check-ic {
   font-size: 22px;
   color: #9a7118;
-  filter: drop-shadow(0 1px 2px rgba(22, 163, 74, 0.25));
+  filter: drop-shadow(0 1px 2px rgba(61, 43, 31, 0.25));
 }
 
 .step-chip-status.active-current {

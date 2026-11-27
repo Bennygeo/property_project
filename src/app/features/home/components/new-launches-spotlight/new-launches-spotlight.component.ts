@@ -367,7 +367,7 @@ import { Property } from '../../../../core/models/property.model';
       color: #9f1239;
     }
     .ribbon-discount {
-      background: linear-gradient(135deg, #f2ece6 0%, #d1fae5 100%);
+      background: linear-gradient(135deg, #f2ece6 0%, #f2ece6 100%);
       border-bottom: 1px solid #d2c6be;
       color: #3d2b1f;
     }
@@ -439,7 +439,7 @@ import { Property } from '../../../../core/models/property.model';
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
     .chip-emerald {
-      background: rgba(16, 185, 129, 0.92);
+      background: rgba(61, 43, 31, 0.92);
       color: #ffffff;
     }
     .chip-blue {
@@ -512,7 +512,7 @@ import { Property } from '../../../../core/models/property.model';
       font-size: 10.5px;
       font-weight: 600;
       color: #3d2b1f;
-      background: #d1fae5;
+      background: #f2ece6;
       padding: 2px 8px;
       border-radius: 4px;
     }
@@ -616,7 +616,7 @@ import { Property } from '../../../../core/models/property.model';
       border-radius: 6px;
     }
     .badge-green {
-      background: #d1fae5;
+      background: #f2ece6;
       border-color: #d2c6be;
     }
     .savings-pct {

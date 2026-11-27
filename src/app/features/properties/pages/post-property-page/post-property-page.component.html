@@ -241,7 +241,7 @@
                 @if (postPropReraValidation(); as rVal) {
                 <span
                   style="font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px;"
-                  [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f0fdf4') : '#fef2f2'"
+                  [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f2ece6') : '#fef2f2'"
                   [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#3d2b1f') : '#b91c1c'"
                   [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #c9a23f') : '1px solid #fecaca'">
                   <span class="material-symbols-outlined" style="font-size: 13px;">{{ rVal.isValid ? 'verified' :
@@ -486,7 +486,7 @@
                 <label class="input-label" style="margin: 0;">
                   Area / Location *
                   @if (pincodeSuggestedLocalities().length > 0) {
-                  <span style="font-size: 10px; font-weight: 500; color: #3d2b1f; background: #dcfce7; padding: 1px 6px; border-radius: 4px; margin-left: 4px;">PIN Options</span>
+                  <span style="font-size: 10px; font-weight: 500; color: #3d2b1f; background: #f2ece6; padding: 1px 6px; border-radius: 4px; margin-left: 4px;">PIN Options</span>
                   }
                 </label>
                 @if (isAreaResolving()) {
@@ -508,14 +508,14 @@
                 <div class="locality-suggestions-dropdown"
                   style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12); max-height: 240px; overflow-y: auto;">
                   <div
-                    style="padding: 6px 12px; background: #f0fdf4; border-bottom: 1px solid #6e5546; font-size: 11px; font-weight: 600; color: #3d2b1f; display: flex; justify-content: space-between;">
+                    style="padding: 6px 12px; background: #f2ece6; border-bottom: 1px solid #6e5546; font-size: 11px; font-weight: 600; color: #3d2b1f; display: flex; justify-content: space-between;">
                     <span>AREAS IN PIN {{ master.pincode }}</span>
                     <span>{{ filteredPincodeAreas().length }} options</span>
                   </div>
                   @for (loc of filteredPincodeAreas(); track loc) {
                   <div class="locality-suggestion-item" (mousedown)="selectAreaOption(loc)"
                     style="padding: 9px 12px; border-bottom: 1px solid #f4ede0; cursor: pointer; transition: background 0.15s ease; display: flex; justify-content: space-between; align-items: center;"
-                    onmouseover="this.style.background='#f0fdf4'" onmouseout="this.style.background='#ffffff'">
+                    onmouseover="this.style.background='#f2ece6'" onmouseout="this.style.background='#ffffff'">
                     <span style="font-size: 13px; font-weight: 600; color: #000000;">{{ loc }}</span>
                     <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; font-weight: 500;">
                       PIN {{ master.pincode }}
@@ -548,7 +548,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                       <span style="font-size: 13px; font-weight: 600; color: #000000;">{{ loc.locality }}</span>
                       @if (loc.pincode) {
-                      <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #f0fdf4; color: #3d2b1f; font-weight: 600;">
+                      <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #f2ece6; color: #3d2b1f; font-weight: 600;">
                         PIN: {{ loc.pincode }}
                       </span>
                       }
@@ -574,7 +574,7 @@
                 @for (loc of pincodeSuggestedLocalities().slice(0, 8); track loc) {
                 <button type="button" (click)="selectAreaOption(loc)"
                   style="border: 1px solid #cbd5e1; background: #faf6ee; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #000000; cursor: pointer; transition: all 0.15s ease;"
-                  [style.background]="master.areaLocation === loc ? '#dcfce7' : '#faf6ee'"
+                  [style.background]="master.areaLocation === loc ? '#f2ece6' : '#faf6ee'"
                   [style.borderColor]="master.areaLocation === loc ? '#eedb72' : '#cbd5e1'"
                   [style.fontWeight]="master.areaLocation === loc ? '600' : 'normal'"
                   onmouseover="this.style.background='#e0f2fe';this.style.borderColor='#7dd3fc'"
@@ -592,7 +592,7 @@
                 <label class="input-label" style="margin: 0;">
                   Village / Locality *
                   @if (pincodeSuggestedLocalities().length > 0) {
-                  <span style="font-size: 10px; font-weight: 500; color: #3d2b1f; background: #dcfce7; padding: 1px 6px; border-radius: 4px; margin-left: 4px;">PIN Options</span>
+                  <span style="font-size: 10px; font-weight: 500; color: #3d2b1f; background: #f2ece6; padding: 1px 6px; border-radius: 4px; margin-left: 4px;">PIN Options</span>
                   }
                 </label>
               </div>
@@ -607,14 +607,14 @@
               <div class="locality-suggestions-dropdown"
                 style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12); max-height: 240px; overflow-y: auto;">
                 <div
-                  style="padding: 6px 12px; background: #f0fdf4; border-bottom: 1px solid #6e5546; font-size: 11px; font-weight: 600; color: #3d2b1f; display: flex; justify-content: space-between;">
+                  style="padding: 6px 12px; background: #f2ece6; border-bottom: 1px solid #6e5546; font-size: 11px; font-weight: 600; color: #3d2b1f; display: flex; justify-content: space-between;">
                   <span>VILLAGES / LOCALITIES IN PIN {{ master.pincode }}</span>
                   <span>{{ filteredPincodeVillages().length }} options</span>
                 </div>
                 @for (loc of filteredPincodeVillages(); track loc) {
                 <div class="locality-suggestion-item" (mousedown)="selectVillageOption(loc)"
                   style="padding: 9px 12px; border-bottom: 1px solid #f4ede0; cursor: pointer; transition: background 0.15s ease; display: flex; justify-content: space-between; align-items: center;"
-                  onmouseover="this.style.background='#f0fdf4'" onmouseout="this.style.background='#ffffff'">
+                  onmouseover="this.style.background='#f2ece6'" onmouseout="this.style.background='#ffffff'">
                   <span style="font-size: 13px; font-weight: 600; color: #000000;">{{ loc }}</span>
                   <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; font-weight: 500;">
                     PIN {{ master.pincode }}
@@ -631,7 +631,7 @@
                 @for (loc of pincodeSuggestedLocalities().slice(0, 8); track loc) {
                 <button type="button" (click)="selectVillageOption(loc)"
                   style="border: 1px solid #cbd5e1; background: #faf6ee; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #000000; cursor: pointer; transition: all 0.15s ease;"
-                  [style.background]="master.villageLocality === loc ? '#dcfce7' : '#faf6ee'"
+                  [style.background]="master.villageLocality === loc ? '#f2ece6' : '#faf6ee'"
                   [style.borderColor]="master.villageLocality === loc ? '#eedb72' : '#cbd5e1'"
                   [style.fontWeight]="master.villageLocality === loc ? '600' : 'normal'"
                   onmouseover="this.style.background='#e0f2fe';this.style.borderColor='#7dd3fc'"

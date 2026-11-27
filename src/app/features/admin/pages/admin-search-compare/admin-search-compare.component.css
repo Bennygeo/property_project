@@ -285,7 +285,7 @@
 }
 
 .badge-count.full {
-  background: #dcfce7;
+  background: #f2ece6;
   color: #3d2b1f;
   border-color: #c8bdb5;
 }
@@ -627,7 +627,7 @@
 
 .list-item-row.is-in-compare {
   border-color: #6e5546;
-  background: #f0fdf4;
+  background: #f2ece6;
 }
 
 .list-thumb-wrap {

@@ -1204,7 +1204,7 @@ export interface PropertyTypeOption {
     }
 
     .rera-highlight-chip {
-      background: #f0fdf4;
+      background: #f2ece6;
       border-color: #6e5546;
       color: #3d2b1f;
       font-weight: 500;
@@ -2152,7 +2152,7 @@ export interface PropertyTypeOption {
     .suggest-header.suggest-header-props {
       background: var(--brand-green-subtle, #f2ece6);
       color: var(--brand-green-dark, #7a5e1c);
-      border-bottom: 1px solid rgba(61, 104, 78, 0.2);
+      border-bottom: 1px solid rgba(61, 43, 31, 0.2);
     }
     .suggest-header span.material-symbols-outlined {
       font-size: 16px;

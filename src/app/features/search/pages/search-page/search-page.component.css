@@ -2206,7 +2206,7 @@ input[type="radio"] {
 }
 
 .spec-pill.status-pill {
-  background: #f0fdf4;
+  background: #f2ece6;
   border: none !important;
   color: #000000;
   font-weight: 600;
@@ -2257,7 +2257,7 @@ input[type="radio"] {
   width: 32px;
   height: 32px;
   border-radius: 6px !important;
-  background: #eef7f2;
+  background: #f2ece6;
   color: #106f47;
   border: none !important;
   display: inline-flex;
@@ -4330,7 +4330,7 @@ input[type="radio"] {
   font-size: 10px;
   font-weight: 500;
   color: var(--brand-green, #c9a23f);
-  background: #f0f7f4;
+  background: #f2ece6;
   padding: 1px 6px;
   border-radius: 0 !important;
 }
@@ -4433,7 +4433,7 @@ input[type="radio"] {
 }
 
 .builder-choice-item.selected {
-  background: #f0f7f4;
+  background: #f2ece6;
   border-left-color: var(--brand-teal, #3d2b1f);
   color: var(--brand-teal, #3d2b1f);
   font-weight: 500;

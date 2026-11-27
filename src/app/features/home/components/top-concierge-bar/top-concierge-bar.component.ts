@@ -53,7 +53,7 @@ import { VisitorPurposeService } from '../../../../core/services/visitor-purpose
       gap: 0.375rem;
       padding: 2px 8px;
       border-radius: 4px;
-      background-color: rgba(16, 185, 129, 0.2);
+      background-color: rgba(61, 43, 31, 0.2);
       color: #eedb72;
       font-size: 10px;
       font-weight: 600;

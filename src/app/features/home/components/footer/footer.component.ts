@@ -186,7 +186,7 @@ import { RouterLink } from '@angular/router';
       height: 6px;
       border-radius: 50%;
       background: #9a7118;
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+      box-shadow: 0 0 8px rgba(61, 43, 31, 0.5);
     }
     .rera-num {
       color: #ddd6d0;
@@ -239,8 +239,8 @@ import { RouterLink } from '@angular/router';
       gap: 6px;
       padding: 0.25rem 0.65rem;
       border-radius: 9999px;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: rgba(61, 43, 31, 0.08);
+      border: 1px solid rgba(61, 43, 31, 0.25);
       color: #d6b24c;
       font-size: 12px;
       font-weight: 500;
@@ -248,8 +248,8 @@ import { RouterLink } from '@angular/router';
       transition: all 0.15s ease;
     }
     .wa-badge:hover {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(61, 43, 31, 0.16);
+      border-color: rgba(61, 43, 31, 0.45);
       color: #eedb72;
     }
     .wa-dot {

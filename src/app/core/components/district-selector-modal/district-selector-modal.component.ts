@@ -384,13 +384,13 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       transition: all 0.15s ease;
 
       &:hover:not(:disabled) {
-        background: #f0fdf4;
+        background: #f2ece6;
         border-color: #c8bdb5;
         color: #3d2b1f;
       }
 
       &.detecting {
-        background: #f0fdf4;
+        background: #f2ece6;
         border-color: #c8bdb5;
         color: #3d2b1f;
         cursor: wait;
@@ -517,7 +517,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       }
 
       &.active {
-        background: #f0fdf4;
+        background: #f2ece6;
         border-color: #c8bdb5;
         color: #3d2b1f;
         font-weight: 600;
@@ -597,7 +597,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       }
 
       &.selected {
-        background: #f0fdf4;
+        background: #f2ece6;
         border-color: #c8bdb5;
         box-shadow: 0 0 0 1px #eedb72;
 

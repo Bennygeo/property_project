@@ -1050,7 +1050,7 @@ import { LocationService } from '../../../../core/services/location.service';
       align-items: flex-start;
       justify-content: space-between;
       gap: 0.75rem;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(16, 185, 129, 0.1) 100%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(61, 43, 31, 0.1) 100%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       flex-shrink: 0;
     }
@@ -1094,7 +1094,7 @@ import { LocationService } from '../../../../core/services/location.service';
       gap: 5px;
       padding: 3px 10px 3px 7px;
       border-radius: 9999px;
-      background: rgba(16, 185, 129, 0.18);
+      background: rgba(61, 43, 31, 0.18);
       border: 1px solid rgba(52, 211, 153, 0.35);
       color: #eedb72;
       font-size: 11px;
@@ -1104,7 +1104,7 @@ import { LocationService } from '../../../../core/services/location.service';
       transition: all 0.15s ease;
     }
     .drawer-my-account-pill:hover {
-      background: rgba(16, 185, 129, 0.28);
+      background: rgba(61, 43, 31, 0.28);
       color: #ffffff;
     }
     .verified-shield-svg {

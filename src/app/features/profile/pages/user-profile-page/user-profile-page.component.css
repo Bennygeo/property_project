@@ -2671,7 +2671,7 @@ input:checked+.toggle-slider:before {
 }
 
 .status-completed {
-  background: #f0fdf4;
+  background: #f2ece6;
   color: #3d2b1f;
   border: 1px solid rgba(22, 101, 52, 0.2);
 }
@@ -2758,7 +2758,7 @@ input:checked+.toggle-slider:before {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  background: #f0fdf4;
+  background: #f2ece6;
   border: 1px solid rgba(61, 43, 31, 0.3);
   border-radius: 6px;
   padding: 0.75rem 1rem;
@@ -2973,7 +2973,7 @@ input:checked+.toggle-slider:before {
 }
 
 .rec-item {
-  background: #f0fdf4;
+  background: #f2ece6;
   border: 1px solid rgba(61, 43, 31, 0.25);
   border-radius: 6px;
   padding: 8px 12px;
@@ -3286,7 +3286,7 @@ input:checked+.toggle-slider:before {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #f0fdf4;
+  background: #f2ece6;
   border: 1px solid rgba(61, 43, 31, 0.25);
   border-radius: 6px;
   padding: 0.65rem 0.85rem;

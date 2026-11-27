@@ -104,7 +104,7 @@ import { Component } from '@angular/core';
     }
     .bg-red { background: #fee2e2; }
     .text-red { color: var(--brand-red); }
-    .bg-emerald { background: #d1fae5; }
+    .bg-emerald { background: #f2ece6; }
     .text-emerald { color: #3d2b1f; }
     .bg-amber { background: #fef3c7; }
     .text-amber { color: #92400e; }

@@ -269,7 +269,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       height: 8px;
       border-radius: 50%;
       background: #9a7118;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 0 0 3px rgba(61, 43, 31, 0.25);
       animation: pulseGreen 2s infinite;
     }
     @keyframes pulseGreen {

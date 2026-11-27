@@ -1255,11 +1255,11 @@ export class AdminDashboardComponent {
   ];
 
   readonly adminMildGradientPresets = [
-    { label: 'Emerald Sage Breeze', value: 'linear-gradient(135deg, #f0fdf4 0%, #faf6ee 50%, #e8f5e9 100%)', badge: 'Eco & Plotted' },
+    { label: 'Emerald Sage Breeze', value: 'linear-gradient(135deg, #f2ece6 0%, #faf6ee 50%, #f2ece6 100%)', badge: 'Eco & Plotted' },
     { label: 'Coastal Marine Mist', value: 'linear-gradient(135deg, #f0f9ff 0%, #faf6ee 50%, #e0f2fe 100%)', badge: 'Maritime & Teal' },
     { label: 'Warm Champagne', value: 'linear-gradient(135deg, #fffbeb 0%, #faf6ee 50%, #fef3c7 100%)', badge: 'Heritage Luxury' },
     { label: 'Slate Platinum', value: 'linear-gradient(135deg, #f4ede0 0%, #faf6ee 50%, #ddd6d0 100%)', badge: 'Executive Modern' },
-    { label: 'Nordic Botanical Mint', value: 'linear-gradient(135deg, #f2ece6 0%, #faf6ee 50%, #d1fae5 100%)', badge: 'Gated Townships' },
+    { label: 'Nordic Botanical Mint', value: 'linear-gradient(135deg, #f2ece6 0%, #faf6ee 50%, #f2ece6 100%)', badge: 'Gated Townships' },
     { label: 'Rose Blush Whisper', value: 'linear-gradient(135deg, #fff1f2 0%, #faf6ee 50%, #ffe4e6 100%)', badge: 'Boutique Estates' },
     { label: 'Lavender Royal Mist', value: 'linear-gradient(135deg, #f5f3ff 0%, #faf6ee 50%, #ede9fe 100%)', badge: 'Royal Enclaves' },
     { label: 'Pure Studio Canvas', value: 'linear-gradient(135deg, #ffffff 0%, #faf6ee 50%, #f4ede0 100%)', badge: 'Minimalist Clean' }
@@ -1269,7 +1269,7 @@ export class AdminDashboardComponent {
     { label: 'Pure White', value: '#ffffff', badge: 'Crisp Minimalist' },
     { label: 'Soft Alabaster', value: '#fafafa', badge: 'Warm Neutral' },
     { label: 'Cool Slate Canvas', value: '#faf6ee', badge: 'Executive Modern' },
-    { label: 'Mild Sage Tint', value: '#f0fdf4', badge: 'Eco Meadow' },
+    { label: 'Mild Sage Tint', value: '#f2ece6', badge: 'Eco Meadow' },
     { label: 'Coastal Sky Blue', value: '#f0f9ff', badge: 'Maritime Calm' },
     { label: 'Champagne Cream', value: '#fffbeb', badge: 'Heritage Luxury' },
     { label: 'Soft Botanical Mint', value: '#f2ece6', badge: 'Botanical Flat' },
@@ -1337,7 +1337,7 @@ export class AdminDashboardComponent {
       reraNumber: dev.reraNumber || '',
       logoUrl: dev.logoUrl || '',
       coverImageUrl: dev.coverImageUrl || '',
-      bgGradient: dev.bgGradient || 'linear-gradient(135deg, #f0fdf4 0%, #faf6ee 50%, #e8f5e9 100%)',
+      bgGradient: dev.bgGradient || 'linear-gradient(135deg, #f2ece6 0%, #faf6ee 50%, #f2ece6 100%)',
       corporateOffice: dev.corporateOffice || '',
       contactPhone: dev.contactPhone || '',
       contactEmail: dev.contactEmail || '',

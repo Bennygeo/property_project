@@ -82,7 +82,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #f0fdf4;
+  background: #f2ece6;
   color: #3d2b1f;
   border: 1px solid #c8bdb5;
   border-radius: 8px;
@@ -94,7 +94,7 @@
 }
 
 .btn-la-secondary:hover:not(:disabled) {
-  background: #dcfce7;
+  background: #f2ece6;
   border-color: #4ade80;
   color: #3d2b1f;
 }
@@ -521,7 +521,7 @@
 }
 
 .la-table tbody tr.row-selected {
-  background: #f0fdf4;
+  background: #f2ece6;
 }
 
 .la-table tbody tr.row-halted {
@@ -594,7 +594,7 @@
   height: 20px;
   border-radius: 4px;
   border: none;
-  background: #dcfce7;
+  background: #f2ece6;
   color: #3d2b1f;
   display: inline-flex;
   align-items: center;
