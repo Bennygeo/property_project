@@ -880,7 +880,6 @@ export interface PropertyTypeOption {
       pointer-events: none;
       overflow: hidden;
       z-index: 0;
-      background-color: #faf6ee;
     }
 
     .bg-hero-img {
@@ -2175,7 +2174,7 @@ export interface PropertyTypeOption {
       transition: background 0.15s;
     }
     .suggest-item:hover {
-      background: #f4ede0;
+      background: #f8f6f1ff;
     }
     .suggest-item-left {
       display: flex;
@@ -2454,9 +2453,6 @@ export interface PropertyTypeOption {
       cursor: pointer;
       transition: background 0.15s;
     }
-    .popover-check-row:hover {
-      background: #faf6ee;
-    }
     .custom-chkbox {
       width: 18px;
       height: 18px;
@@ -2553,12 +2549,8 @@ export interface PropertyTypeOption {
       font-weight: 500;
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s;
     }
-    .tier-pill:hover {
-      background: #faf6ee;
-      border-color: #cbd5e1;
-    }
+
     .tier-pill.selected {
       background: var(--brand-green, #c9a23f);
       border-color: var(--brand-green, #6e5546);

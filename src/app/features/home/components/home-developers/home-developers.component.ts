@@ -154,16 +154,11 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
       gap: 6px;
       font-size: 13.5px;
       font-weight: 500;
-      color: var(--brand-teal, #3d2b1f);
+      color: black;
       text-decoration: none;
       transition: color 0.15s ease, transform 0.15s ease;
       cursor: pointer;
       white-space: nowrap;
-    }
-
-    .meta-link:hover {
-      color: var(--brand-green, #c9a23f);
-      transform: translateX(2px);
     }
 
     .link-arrow {
