@@ -1395,15 +1395,15 @@ import { LocationService } from '../../../../core/services/location.service';
       max-width: 340px;
       height: 100vh;
       height: 100dvh;
-      background: var(--brand-teal, #3d2b1f);
-      color: #f4ede0;
+      background: #ffffff;
+      color: #000000;
       display: flex;
       flex-direction: column;
       animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 100000;
       overflow: hidden;
       border-radius: 22px 0 0 22px !important;
-      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.45);
+      box-shadow: -8px 0 32px rgba(61, 43, 31, 0.22);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -1423,8 +1423,8 @@ import { LocationService } from '../../../../core/services/location.service';
       align-items: flex-start;
       justify-content: space-between;
       gap: 0.75rem;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(61, 43, 31, 0.1) 100%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, #f2e8dc 0%, #faf6ee 65%, #f4ece0 100%);
+      border-bottom: 1px solid #ebe2d8;
       flex-shrink: 0;
     }
     .drawer-header-user {
@@ -1445,7 +1445,7 @@ import { LocationService } from '../../../../core/services/location.service';
     .drawer-header-user-name {
       font-size: 16px;
       font-weight: 700;
-      color: #ffffff;
+      color: #000000;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1456,7 +1456,7 @@ import { LocationService } from '../../../../core/services/location.service';
     .drawer-header-user-phone {
       font-size: 12.5px;
       font-weight: 500;
-      color: rgba(203, 213, 225, 0.85);
+      color: #555555;
       letter-spacing: 0.02em;
       line-height: 1.25;
     }
@@ -1467,9 +1467,9 @@ import { LocationService } from '../../../../core/services/location.service';
       gap: 5px;
       padding: 3px 10px 3px 7px;
       border-radius: 9999px;
-      background: rgba(61, 43, 31, 0.18);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #eedb72;
+      background: rgba(61, 43, 31, 0.09);
+      border: 1px solid rgba(61, 43, 31, 0.16);
+      color: #3d2b1f;
       font-size: 11px;
       font-weight: 600;
       text-decoration: none;
@@ -1477,13 +1477,13 @@ import { LocationService } from '../../../../core/services/location.service';
       transition: all 0.15s ease;
     }
     .drawer-my-account-pill:hover {
-      background: rgba(61, 43, 31, 0.28);
-      color: #ffffff;
+      background: rgba(61, 43, 31, 0.15);
+      color: #3d2b1f;
     }
     .verified-shield-svg {
       width: 13px;
       height: 13px;
-      color: #d6b24c;
+      color: #3d2b1f;
       flex-shrink: 0;
     }
     .drawer-user-avatar {
@@ -1495,7 +1495,7 @@ import { LocationService } from '../../../../core/services/location.service';
       justify-content: center;
       flex-shrink: 0;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       transition: transform 0.15s ease;
     }
     .drawer-user-avatar:hover {
@@ -1510,15 +1510,15 @@ import { LocationService } from '../../../../core/services/location.service';
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.1);
-      color: #ddd6d0;
+      border: 1px solid #e6ddd4;
+      background: #ffffff;
+      color: #3d2b1f;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 8px rgba(61, 43, 31, 0.12);
       transition: all 0.15s;
 
       .material-symbols-outlined {
@@ -1526,25 +1526,26 @@ import { LocationService } from '../../../../core/services/location.service';
       }
     }
     .drawer-close-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: rgba(255, 255, 255, 0.3);
-      color: #ffffff;
+      background: #faf6ee;
+      border-color: #3d2b1f;
+      color: #000000;
     }
     .drawer-scroll-body {
       padding: 1rem 1.25rem 1.5rem;
       overflow-y: auto;
       flex: 1;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
       scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+      scrollbar-color: rgba(61, 43, 31, 0.2) transparent;
     }
     .drawer-scroll-body::-webkit-scrollbar {
       width: 4px;
     }
     .drawer-scroll-body::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(61, 43, 31, 0.2);
       border-radius: 4px;
     }
     .drawer-btn-signin {
@@ -1552,23 +1553,22 @@ import { LocationService } from '../../../../core/services/location.service';
       width: 100%;
       height: 42px;
       border-radius: 10px;
-      background: var(--brand-green, #c9a23f);
+      background: #3d2b1f;
       color: #ffffff;
       font-size: 13px;
       font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 12px rgba(61, 43, 31, 0.2);
       transition: all 0.15s ease;
       -webkit-font-smoothing: antialiased;
     }
     .drawer-btn-signin:hover {
-      background: var(--brand-green-hover, #b08a2e);
-      border-color: rgba(255, 255, 255, 0.35);
+      background: #2b1e15;
       transform: translateY(-1px);
     }
     .drawer-section {
@@ -1583,7 +1583,7 @@ import { LocationService } from '../../../../core/services/location.service';
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: rgba(148, 163, 184, 0.85);
+      color: #6b7280;
       -webkit-font-smoothing: antialiased;
     }
     .drawer-nav {
@@ -1600,8 +1600,8 @@ import { LocationService } from '../../../../core/services/location.service';
       padding: 0.5rem 0.65rem;
       border-radius: 12px;
       font-size: 13.5px;
-      font-weight: 400;
-      color: #ddd6d0;
+      font-weight: 500;
+      color: #000000;
       letter-spacing: 0.01em;
       text-decoration: none;
       cursor: pointer;
@@ -1609,15 +1609,15 @@ import { LocationService } from '../../../../core/services/location.service';
       -webkit-font-smoothing: antialiased;
     }
     .drawer-nav-item:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
+      background: #faf6ee;
+      color: #000000;
     }
     .nav-icon-tile {
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: #f4f1ed;
+      border: 1px solid #eee8e1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1626,8 +1626,8 @@ import { LocationService } from '../../../../core/services/location.service';
     }
     .drawer-nav-item:hover .nav-icon-tile,
     .drawer-district-card:hover .nav-icon-tile {
-      background: rgba(255, 255, 255, 0.13);
-      border-color: rgba(255, 255, 255, 0.16);
+      background: #ece5dc;
+      border-color: #ddd6d0;
     }
     .nav-item-label {
       flex: 1;
@@ -1640,10 +1640,10 @@ import { LocationService } from '../../../../core/services/location.service';
       width: 19px;
       height: 19px;
       flex-shrink: 0;
-      opacity: 0.82;
+      opacity: 0.9;
       display: inline-block;
       vertical-align: middle;
-      color: #cbd5e1;
+      color: #57534e;
       stroke: currentColor;
       transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -1651,17 +1651,17 @@ import { LocationService } from '../../../../core/services/location.service';
     .drawer-district-card:hover .nav-flaticon {
       transform: scale(1.08);
       opacity: 1;
-      color: #ffffff;
+      color: #3d2b1f;
     }
     .nav-item-chevron {
       font-size: 18px !important;
-      color: rgba(148, 163, 184, 0.55) !important;
+      color: #9ca3af !important;
       margin-left: auto;
       flex-shrink: 0;
       transition: transform 0.15s ease, color 0.15s ease;
     }
     .drawer-nav-item:hover .nav-item-chevron {
-      color: #ffffff !important;
+      color: #3d2b1f !important;
       transform: translateX(2px);
     }
     .pts-badge {
@@ -1669,24 +1669,24 @@ import { LocationService } from '../../../../core/services/location.service';
       font-weight: 600;
       padding: 2px 7px;
       border-radius: 9999px;
-      background: rgba(52, 211, 153, 0.15);
-      color: #eedb72;
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      background: #f2ece6;
+      color: #3d2b1f;
+      border: 1px solid #ddd6d0;
       font-family: ui-monospace, monospace;
     }
     .drawer-signout-row {
       margin-top: auto;
       padding-top: 0.875rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid #eee8e1;
     }
     .btn-drawer-signout {
       width: 100%;
       height: 44px;
       border-radius: 10px;
-      border: 1px solid rgba(248, 113, 113, 0.32);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(239, 68, 68, 0.08) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.18);
-      color: #f4ede0;
+      border: none;
+      background: #ef5a3c;
+      box-shadow: 0 4px 12px rgba(239, 90, 60, 0.24);
+      color: #ffffff;
       font-family: var(--font-sans);
       font-size: 13.5px;
       font-weight: 600;
@@ -1703,24 +1703,23 @@ import { LocationService } from '../../../../core/services/location.service';
       width: 19px;
       height: 19px;
       flex-shrink: 0;
-      color: #f87171;
-      stroke: #f87171;
+      color: #ffffff;
+      stroke: #ffffff;
       transition: transform 0.2s ease, stroke 0.2s ease;
     }
     .btn-drawer-signout:hover,
     .btn-drawer-signout:active {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16) 0%, rgba(220, 38, 38, 0.24) 100%);
-      border-color: rgba(248, 113, 113, 0.55);
+      background: #dc482a;
       color: #ffffff;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px rgba(239, 68, 68, 0.18);
+      box-shadow: 0 6px 16px rgba(220, 72, 42, 0.3);
     }
     .btn-drawer-signout:hover .signout-icon {
       transform: translateX(2px);
-      stroke: #fca5a5;
+      stroke: #ffffff;
     }
     .drawer-footer {
       padding: 1.25rem 1rem 1.5rem;
-      background: rgba(0, 0, 0, 0.22);
+      background: #302218;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
@@ -1753,7 +1752,7 @@ import { LocationService } from '../../../../core/services/location.service';
       font-weight: 500;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: rgba(148, 163, 184, 0.7);
+      color: rgba(250, 246, 238, 0.72);
     }
     @media (max-width: 1023px) {
       .main-header {
