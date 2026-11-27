@@ -367,9 +367,9 @@ import { Property } from '../../../../core/models/property.model';
       color: #9f1239;
     }
     .ribbon-discount {
-      background: linear-gradient(135deg, #faf2cc 0%, #d1fae5 100%);
-      border-bottom: 1px solid #a7f3d0;
-      color: #065f46;
+      background: linear-gradient(135deg, #f2ece6 0%, #d1fae5 100%);
+      border-bottom: 1px solid #d2c6be;
+      color: #3d2b1f;
     }
     .ribbon-left {
       display: flex;
@@ -617,7 +617,7 @@ import { Property } from '../../../../core/models/property.model';
     }
     .badge-green {
       background: #d1fae5;
-      border-color: #a7f3d0;
+      border-color: #d2c6be;
     }
     .savings-pct {
       font-size: 11px;
@@ -625,7 +625,7 @@ import { Property } from '../../../../core/models/property.model';
       color: #991b1b;
     }
     .badge-green .savings-pct {
-      color: #065f46;
+      color: #3d2b1f;
     }
     .savings-sub {
       font-size: 9.5px;

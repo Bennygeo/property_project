@@ -774,7 +774,7 @@
     }
 
     &:hover {
-      background: #faf2cc;
+      background: #f2ece6;
       transform: translateY(-1px);
     }
   }
@@ -2287,7 +2287,7 @@
 .med-dev-count-pill {
   padding: 2px 9px;
   border-radius: 999px;
-  background: #faf2cc;
+  background: #f2ece6;
   border: 1px solid #6e5546;
   color: #3d2b1f;
   font-size: 0.7rem;
@@ -2471,7 +2471,7 @@
 .med-loc-bench-pill {
   padding: 2px 9px;
   border-radius: 999px;
-  background: #faf2cc;
+  background: #f2ece6;
   border: 1px solid #6e5546;
   color: #3d2b1f;
   font-size: 0.68rem;
@@ -3317,7 +3317,7 @@
 
   &.comparing {
     color: #3d2b1f;
-    background: #faf2cc;
+    background: #f2ece6;
     border: 1px solid #6e5546;
 
     span.material-symbols-outlined {
@@ -5599,7 +5599,7 @@
     }
 
     &.active {
-      background: var(--brand-green-subtle, #faf2cc);
+      background: var(--brand-green-subtle, #f2ece6);
       color: var(--brand-green-dark, #7a5e1c);
       font-weight: 500;
     }
@@ -6084,7 +6084,7 @@
       }
 
       &.comparing {
-        background: #faf2cc;
+        background: #f2ece6;
         border-color: #6e5546;
         color: #3d2b1f;
 
@@ -6786,9 +6786,9 @@
       height: 40px;
       padding: 0 0.85rem;
       border-radius: 6px;
-      background: #faf2cc;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
+      background: #f2ece6;
+      border: 1px solid #d2c6be;
+      color: #3d2b1f;
       font-size: 0.8rem;
       font-weight: 500;
       text-decoration: none;

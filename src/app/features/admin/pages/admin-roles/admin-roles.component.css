@@ -973,9 +973,9 @@
 }
 
 .status-badge-btn.active {
-  background: #faf2cc;
-  border-color: #A7F3D0;
-  color: #065F46;
+  background: #f2ece6;
+  border-color: #d2c6be;
+  color: #3d2b1f;
 }
 
 .status-badge-btn.active .status-indicator-dot {

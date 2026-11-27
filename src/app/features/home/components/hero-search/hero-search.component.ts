@@ -185,7 +185,7 @@ export interface PropertyTypeOption {
                           <span>Recent Search History</span>
                           <div style="display:flex;align-items:center;gap:8px;">
                             <button type="button" (click)="clearSearchHistory($event)"
-                              style="background:transparent;border:1px solid #cbd5e1;color:#64748b;font-size:10px;font-weight:600;padding:1px 7px;cursor:pointer;text-transform:uppercase;">
+                              style="background:transparent;border:1px solid #d2c6be;color:#5c4536;font-size:10px;font-weight:600;padding:1px 7px;cursor:pointer;text-transform:uppercase;">
                               Clear History
                             </button>
                             <span class="suggest-tag">History</span>
@@ -1020,11 +1020,6 @@ export interface PropertyTypeOption {
       transition: opacity 0.15s ease;
     }
 
-    .buy-sell-tab-btn:hover:not(.active) {
-      background: #faf6ee;
-      color: #0f172a;
-    }
-
     .buy-sell-tab-btn.active {
       background: var(--brand-green, #c9a23f);
       color: #ffffff;
@@ -1037,19 +1032,9 @@ export interface PropertyTypeOption {
       opacity: 0;
     }
 
-    .buy-sell-tab-btn.active:hover {
-      background: var(--brand-green, #c9a23f);
-      color: #ffffff;
-    }
-
     .buy-sell-tab-btn.btn-post-link {
       background: #ffffff;
       color: #334155;
-    }
-
-    .buy-sell-tab-btn.btn-post-link:hover {
-      background: #faf6ee;
-      color: #0f172a;
     }
 
     .tab-badge-free {
@@ -1057,7 +1042,7 @@ export interface PropertyTypeOption {
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      background: var(--brand-green-subtle, #faf2cc);
+      background: var(--brand-green-subtle, #f2ece6);
       color: var(--brand-green, #c9a23f);
       border: 1px solid var(--brand-green, #6e5546);
       padding: 1px 6px;
@@ -1139,9 +1124,9 @@ export interface PropertyTypeOption {
       gap: 0.45rem;
       padding: 0.35rem 0.95rem;
       border-radius: 9999px;
-      background: var(--brand-green-subtle, #faf2cc);
-      color: #065f46;
-      border: 1.5px solid #a7f3d0;
+      background: var(--brand-green-subtle, #f2ece6);
+      color: #3d2b1f;
+      border: 1.5px solid #d2c6be;
       font-family: 'Montserrat', sans-serif;
       font-size: 11.5px;
       font-weight: 500;
@@ -1286,10 +1271,6 @@ export interface PropertyTypeOption {
       transition: background 0.15s ease;
       cursor: pointer;
     }
-    .pill-segment:hover {
-      background: #faf6ee;
-    }
-
     .segment-locality {
       flex: 2.2;
       min-width: 0;
@@ -1413,22 +1394,15 @@ export interface PropertyTypeOption {
       font-size: 13.5px;
       font-weight: 600;
       letter-spacing: 0.02em;
-      background: #3d2b1f;
-      border: 1px solid #3d2b1f;
-      color: #faf6ee;
+      border: 2px solid #3d2b1f;
+      color: #3d2b1f;
       cursor: pointer;
+      background-color: white;
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .btn-pill-search .search-btn-icon {
       font-size: 17px;
-      color: #eedb72;
-    }
-    .btn-pill-search:hover {
-      background: #2a1d15;
-      border-color: #2a1d15;
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(61, 43, 31, 0.28);
-      transform: translateY(-1px);
+      color: #3d2b1f;
     }
     .btn-pill-search:active {
       transform: translateY(0);
@@ -2177,7 +2151,7 @@ export interface PropertyTypeOption {
       z-index: 2;
     }
     .suggest-header.suggest-header-props {
-      background: var(--brand-green-subtle, #faf2cc);
+      background: var(--brand-green-subtle, #f2ece6);
       color: var(--brand-green-dark, #7a5e1c);
       border-bottom: 1px solid rgba(61, 104, 78, 0.2);
     }
@@ -2229,7 +2203,7 @@ export interface PropertyTypeOption {
       font-size: 10px;
       font-weight: 500;
       color: var(--brand-green, #c9a23f);
-      background: var(--brand-green-subtle, #faf2cc);
+      background: var(--brand-green-subtle, #f2ece6);
       border: 1px solid rgba(61, 43, 31, 0.25);
       padding: 2px 6px;
       border-radius: 4px;
@@ -2261,7 +2235,7 @@ export interface PropertyTypeOption {
       font-size: 11px;
       font-weight: 500;
       color: var(--brand-green, #c9a23f);
-      background: var(--brand-green-subtle, #faf2cc);
+      background: var(--brand-green-subtle, #f2ece6);
       padding: 2px 7px;
       border-radius: 4px;
       white-space: nowrap;
@@ -2278,7 +2252,7 @@ export interface PropertyTypeOption {
       transition: background 0.15s ease;
     }
     .suggest-prop-item:hover {
-      background: var(--brand-green-subtle, #faf2cc);
+      background: var(--brand-green-subtle, #f2ece6);
     }
     .suggest-prop-item:last-child {
       border-bottom: none;
@@ -2525,7 +2499,7 @@ export interface PropertyTypeOption {
       justify-content: center;
       padding: 1px 6px;
       border-radius: 6px;
-      background: var(--brand-green-subtle, #faf2cc);
+      background: var(--brand-green-subtle, #f2ece6);
       color: var(--brand-green-dark, #7a5e1c);
       font-size: 10px;
       font-weight: 500;
@@ -2607,7 +2581,7 @@ export interface PropertyTypeOption {
     }
     .custom-slider-section.is-active,
     .mobile-slider-box.is-active {
-      background: var(--brand-green-subtle, #faf2cc);
+      background: var(--brand-green-subtle, #f2ece6);
       border-color: var(--brand-green, #6e5546);
     }
     .slider-header-row {
@@ -3165,10 +3139,10 @@ export class HeroSearchComponent implements OnInit {
     }
   }
 
-    openDedicatedMobileSearch(): void {
-      this.isMobileQuestionnaireOpen.set(true);
-      this.isLocationSuggestOpen.set(false);
-      if(typeof document !== 'undefined') {
+  openDedicatedMobileSearch(): void {
+    this.isMobileQuestionnaireOpen.set(true);
+    this.isLocationSuggestOpen.set(false);
+    if (typeof document !== 'undefined') {
       document.body.style.overflow = 'hidden';
       const heroInput = document.getElementById('hero-locality-input') as HTMLInputElement | null;
       heroInput?.blur();
@@ -3705,32 +3679,32 @@ export class HeroSearchComponent implements OnInit {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event?: MouseEvent): void {
     const target = event?.target as HTMLElement;
-      if (target?.closest('.nb-mobile-search-page') || target?.closest('.segment-locality')) {
-        return;
-      }
-      this.closeMobileQuestionnaire();
-      this.isLocationSuggestOpen.set(false);
-      this.isTypeDropdownOpen.set(false);
-      this.isBudgetDropdownOpen.set(false);
+    if (target?.closest('.nb-mobile-search-page') || target?.closest('.segment-locality')) {
+      return;
     }
+    this.closeMobileQuestionnaire();
+    this.isLocationSuggestOpen.set(false);
+    this.isTypeDropdownOpen.set(false);
+    this.isBudgetDropdownOpen.set(false);
+  }
 
-    @HostListener('document:keydown.escape')
-    onEscape(): void {
-      this.closeMobileQuestionnaire();
-      this.isLocationSuggestOpen.set(false);
-      this.isTypeDropdownOpen.set(false);
-      this.isBudgetDropdownOpen.set(false);
-    }
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeMobileQuestionnaire();
+    this.isLocationSuggestOpen.set(false);
+    this.isTypeDropdownOpen.set(false);
+    this.isBudgetDropdownOpen.set(false);
+  }
 
-    // Execute Search -> Navigates to /search with rich query parameters
-    executeSearch(): void {
-      this.closeMobileQuestionnaire();
-      const activeQ = this.propertyService.searchQuery().trim();
-      const headerDist = this.locationService.selectedDistrict();
-      const mobileChips = this.mobileSelectedLocalities();
-      const isSyncedDistrictOnly = mobileChips.length === 0 && !this.isHeroInputManuallyAdjusted() && !!activeQ && activeQ.toLowerCase() === headerDist.toLowerCase();
+  // Execute Search -> Navigates to /search with rich query parameters
+  executeSearch(): void {
+    this.closeMobileQuestionnaire();
+    const activeQ = this.propertyService.searchQuery().trim();
+    const headerDist = this.locationService.selectedDistrict();
+    const mobileChips = this.mobileSelectedLocalities();
+    const isSyncedDistrictOnly = mobileChips.length === 0 && !this.isHeroInputManuallyAdjusted() && !!activeQ && activeQ.toLowerCase() === headerDist.toLowerCase();
 
-      if(activeQ && !isSyncedDistrictOnly) {
+    if (activeQ && !isSyncedDistrictOnly) {
       this.propertyService.recordUserSearchHistory({
         label: activeQ,
         sub: 'Home Search Keyword',

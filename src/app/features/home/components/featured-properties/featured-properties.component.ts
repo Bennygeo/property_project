@@ -230,7 +230,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
     }
 
     .section-subtitle {
-      color: #64748b;
+      color: #333;
       font-size: 14px;
       margin: 0;
       line-height: 1.5;

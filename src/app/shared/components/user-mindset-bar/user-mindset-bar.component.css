@@ -159,9 +159,9 @@
 }
 
 .buyer-tag.is-auth {
-  background: #faf2cc;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background: #f2ece6;
+  color: #3d2b1f;
+  border: 1px solid #d2c6be;
 }
 
 .header-actions {
@@ -211,9 +211,9 @@
 
 /* Notice Cleared Banner */
 .notice-cleared {
-  background: #faf2cc;
-  border-bottom: 1px solid #a7f3d0;
-  color: #065f46;
+  background: #f2ece6;
+  border-bottom: 1px solid #d2c6be;
+  color: #3d2b1f;
   padding: 8px 16px;
   font-size: 12px;
   font-weight: 600;
@@ -253,11 +253,11 @@
 .auth-pill {
   font-size: 10px;
   font-weight: 700;
-  background: #faf2cc;
+  background: #f2ece6;
   color: #3d2b1f;
   padding: 1px 6px;
   border-radius: 4px;
-  border: 1px solid #a7f3d0;
+  border: 1px solid #d2c6be;
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -334,8 +334,8 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #3d2b1f;
-  background: #faf2cc;
-  border: 1px solid #a7f3d0;
+  background: #f2ece6;
+  border: 1px solid #d2c6be;
   padding: 2px 8px;
   border-radius: 4px;
 }
@@ -479,8 +479,8 @@
 }
 
 .footprint-type.is-plot {
-  background: #faf2cc;
-  color: #065f46;
+  background: #f2ece6;
+  color: #3d2b1f;
 }
 
 .footprint-title {

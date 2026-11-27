@@ -300,7 +300,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .section-subtitle {
-      color: var(--text-slate-500, #64748b);
+      color: #333;
       font-size: 14px;
       margin: 0;
       line-height: 1.5;
@@ -624,7 +624,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .site-price {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--brand-green-subtle, #faf2cc);
+      color: var(--brand-green-subtle, #f2ece6);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
     }
 

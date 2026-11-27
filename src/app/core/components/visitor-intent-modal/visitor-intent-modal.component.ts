@@ -194,7 +194,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
     }
 
     .purpose-item.selected {
-      background: #faf2cc;
+      background: #f2ece6;
       border-color: rgba(61, 43, 31, 0.35);
     }
 

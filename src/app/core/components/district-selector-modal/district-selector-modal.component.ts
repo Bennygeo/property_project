@@ -257,9 +257,9 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       align-items: center;
       gap: 6px;
       padding: 3px 10px;
-      background: #faf2cc;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
+      background: #f2ece6;
+      color: #3d2b1f;
+      border: 1px solid #d2c6be;
       border-radius: 9999px;
       font-size: 11.5px;
       font-weight: 600;
@@ -687,8 +687,8 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
         color: #6b21a8;
       }
       &[data-region="Cauvery Delta"] {
-        background: #faf2cc;
-        color: #065f46;
+        background: #f2ece6;
+        color: #3d2b1f;
       }
       &[data-region="Southern"] {
         background: #fff7ed;

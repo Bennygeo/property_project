@@ -666,8 +666,8 @@
 }
 
 .status-badge.available {
-  background: #faf2cc;
-  color: #065F46;
+  background: #f2ece6;
+  color: #3d2b1f;
 }
 
 .status-badge.reserved {

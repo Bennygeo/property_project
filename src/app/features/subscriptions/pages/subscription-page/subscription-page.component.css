@@ -5,7 +5,7 @@
    2. Only theme colors:
       - Primary Theme: #c9a23f (brand green), #b08a2e (hover), #7a5e1c (dark text)
       - Secondary Theme: #3d2b1f (brand teal)
-      - Background Subtle: #faf2cc
+      - Background Subtle: #f2ece6
       - Neutrals: #ffffff, #faf6ee, #f4ede0, #ddd6d0, #0f172a, #334155, #64748b
    ========================================================================== */
 
@@ -13,7 +13,7 @@
   --brand-green: #c9a23f;
   --brand-green-hover: #b08a2e;
   --brand-green-dark: #7a5e1c;
-  --brand-green-subtle: #faf2cc;
+  --brand-green-subtle: #f2ece6;
   --brand-teal: #3d2b1f;
   --brand-teal-hover: #523b2c;
   --brand-teal-subtle: #e8f3f6;
@@ -633,7 +633,7 @@
 }
 
 .plan-card.plan-smart-buyer .plan-quotas-box {
-  background: #faf2cc;
+  background: #f2ece6;
   border: 1px solid #c4e8d1;
 }
 

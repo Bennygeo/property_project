@@ -1464,7 +1464,7 @@ input[type="radio"] {
 }
 
 .budget-slider-box.is-active {
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   border-color: var(--brand-green, #6e5546);
 }
 
@@ -2478,7 +2478,7 @@ input[type="radio"] {
 
 .hl-item {
   color: var(--brand-green-dark, #7a5e1c);
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   padding: 1px 7px;
   border-radius: 0;
   font-weight: 500;
@@ -2708,7 +2708,7 @@ input[type="radio"] {
 
 .btn-list-shortlist.shortlisted {
   color: var(--brand-green, #c9a23f);
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   border-color: #cbd5e1;
 }
 
@@ -2925,7 +2925,7 @@ input[type="radio"] {
   width: 64px;
   height: 64px;
   border-radius: 0;
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   color: var(--brand-green, #c9a23f);
   display: flex;
   align-items: center;

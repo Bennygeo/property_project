@@ -393,7 +393,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--brand-green-subtle, #faf2cc);
+      color: var(--brand-green-subtle, #f2ece6);
       margin-bottom: 2px;
     }
 
@@ -438,7 +438,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     }
 
     .text-accent {
-      color: var(--brand-sold, #faf2cc);
+      color: var(--brand-sold, #f2ece6);
     }
 
     .desc-200 {
@@ -619,7 +619,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     .bpc-price {
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--brand-green-subtle, #faf2cc);
+      color: var(--brand-green-subtle, #f2ece6);
       white-space: nowrap;
       line-height: 1.2;
     }

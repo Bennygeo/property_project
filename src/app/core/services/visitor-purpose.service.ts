@@ -41,7 +41,7 @@ export class VisitorPurposeService {
       tagline: 'Verified plots and CMDA / DTCP layouts ready for immediate home construction.',
       icon: 'cottage',
       themeColor: '#c9a23f',
-      lightBg: '#faf2cc'
+      lightBg: '#f2ece6'
     },
     {
       key: 'investment',
@@ -59,7 +59,7 @@ export class VisitorPurposeService {
       tagline: 'Curated gated communities with clubhouse, wide roads, and elite amenities.',
       icon: 'workspace_premium',
       themeColor: '#c9a23f',
-      lightBg: '#faf2cc'
+      lightBg: '#f2ece6'
     },
     {
       key: 'growth_locations',
@@ -77,7 +77,7 @@ export class VisitorPurposeService {
       tagline: 'Clear-title approved plots under ₹25–35 Lakhs with high return potential.',
       icon: 'savings',
       themeColor: '#c9a23f',
-      lightBg: '#faf2cc'
+      lightBg: '#f2ece6'
     },
     {
       key: 'large_land',
@@ -95,7 +95,7 @@ export class VisitorPurposeService {
       tagline: 'Browsing verified plotted developments and market intelligence without immediate commitment.',
       icon: 'travel_explore',
       themeColor: '#c9a23f',
-      lightBg: '#faf2cc'
+      lightBg: '#f2ece6'
     }
   ];
 

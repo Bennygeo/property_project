@@ -1290,7 +1290,7 @@
 }
 
 .kpi-card.highlight-emerald {
-  border-color: #a7f3d0;
+  border-color: #d2c6be;
   background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
 }
 
@@ -2480,9 +2480,9 @@
 }
 
 .media-count-badge {
-  background: #faf2cc;
+  background: #f2ece6;
   color: #9a7118;
-  border: 1px solid #a7f3d0;
+  border: 1px solid #d2c6be;
   font-size: 11px;
   font-weight: 600;
   padding: 3px 10px;
@@ -2888,9 +2888,9 @@
 }
 
 .btn-set-cover:hover {
-  background: #faf2cc;
-  border-color: #a7f3d0;
-  color: #065f46;
+  background: #f2ece6;
+  border-color: #d2c6be;
+  color: #3d2b1f;
 }
 
 .btn-set-cover .material-symbols-outlined {
@@ -3408,7 +3408,7 @@
 }
 
 .fin-kpi-icon-box.bg-emerald-dim {
-  background: #faf2cc;
+  background: #f2ece6;
   color: #9a7118;
 }
 
@@ -4017,8 +4017,8 @@
 
 .txn-channel-badge.upi {
   color: #3d2b1f;
-  border-color: #A7F3D0;
-  background: #faf2cc;
+  border-color: #d2c6be;
+  background: #f2ece6;
 }
 
 .txn-channel-badge.card {
@@ -4625,7 +4625,7 @@
 .schematic-plot-box.avail {
   background: transparent;
   border-color: #6e5546;
-  color: #065f46;
+  color: #3d2b1f;
 }
 
 .schematic-plot-box.sold {
@@ -6077,8 +6077,8 @@
 }
 
 .excel-guide-banner {
-  background: linear-gradient(135deg, #f0fdf4 0%, #faf2cc 100%);
-  border: 1px solid #a7f3d0;
+  background: linear-gradient(135deg, #f0fdf4 0%, #f2ece6 100%);
+  border: 1px solid #d2c6be;
   border-radius: 8px;
   padding: 1.25rem 1.5rem;
   display: flex;
@@ -6146,8 +6146,8 @@
   font-size: 10.5px;
   font-weight: 600;
   color: #9a7118;
-  background: #faf2cc;
-  border: 1px solid #a7f3d0;
+  background: #f2ece6;
+  border: 1px solid #d2c6be;
   padding: 1px 6px;
   border-radius: 4px;
   margin-left: 6px;
@@ -7049,7 +7049,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #a7f3d0;
+  color: #d2c6be;
   flex-shrink: 0;
 }
 
@@ -7168,7 +7168,7 @@
 }
 
 .subtab-btn.active .subtab-badge {
-  background: #faf2cc;
+  background: #f2ece6;
   color: #3d2b1f;
 }
 
@@ -7252,7 +7252,7 @@
   width: 32px;
   height: 32px;
   border-radius: 6px;
-  background: #faf2cc;
+  background: #f2ece6;
   color: #3d2b1f;
   display: flex;
   align-items: center;
@@ -7307,7 +7307,7 @@
 }
 
 .tier-chip.tier-priority {
-  background: #faf2cc;
+  background: #f2ece6;
   color: #3d2b1f;
   border: 1px solid rgba(21, 128, 61, 0.2);
 }
@@ -7511,7 +7511,7 @@
 }
 
 .ch-badge.active {
-  background: #faf2cc;
+  background: #f2ece6;
   color: #3d2b1f;
 }
 
@@ -7666,7 +7666,7 @@
   width: 44px;
   height: 44px;
   border-radius: 8px;
-  background: #faf2cc;
+  background: #f2ece6;
   color: #7a5e1c;
   display: flex;
   align-items: center;
@@ -7695,7 +7695,7 @@
   font-size: 12px;
   font-weight: 600;
   color: #7a5e1c;
-  background: #faf2cc;
+  background: #f2ece6;
   padding: 3px 8px;
   border-radius: 6px;
   border: 1px solid #6e5546;
@@ -8290,7 +8290,7 @@
   font-size: 9px;
   font-weight: 700;
   color: #7a5e1c;
-  background: #faf2cc;
+  background: #f2ece6;
   border: 1px solid rgba(61, 43, 31, 0.3);
   padding: 1px 6px;
   border-radius: 4px;

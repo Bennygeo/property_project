@@ -70,7 +70,7 @@
   gap: 6px;
   background: rgba(201, 162, 63, 0.25);
   border: 1px solid rgba(61, 43, 31, 0.45);
-  color: var(--brand-green-subtle, #faf2cc);
+  color: var(--brand-green-subtle, #f2ece6);
   font-size: 11px;
   font-weight: 500;
   padding: 4px 12px;
@@ -214,7 +214,7 @@
 }
 
 .step-counter {
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   color: var(--brand-green-dark, #7a5e1c);
   border: 1px solid rgba(61, 43, 31, 0.25);
   font-size: 11px;
@@ -306,7 +306,7 @@
 
 .type-selector-card.selected {
   border-color: var(--brand-green, #6e5546);
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   box-shadow: 0 4px 14px -2px rgba(201, 162, 63, 0.18);
 }
 
@@ -449,7 +449,7 @@
 }
 
 .media-count-badge {
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   color: var(--brand-green-dark, #7a5e1c);
   border: 1px solid rgba(61, 43, 31, 0.25);
   font-size: 11px;
@@ -510,7 +510,7 @@
 }
 
 .tab-badge-recommended {
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   color: var(--brand-green-dark, #7a5e1c);
   border: 1px solid rgba(61, 43, 31, 0.25);
   font-size: 9px;
@@ -562,7 +562,7 @@
 
 .upload-dropzone.drag-over {
   border-color: var(--brand-green, #6e5546);
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   box-shadow: 0 0 0 4px rgba(201, 162, 63, 0.15);
   transform: scale(1.005);
 }
@@ -647,7 +647,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   border: 1px solid rgba(61, 43, 31, 0.3);
   color: var(--brand-green-dark, #7a5e1c);
   font-size: 12px;
@@ -875,7 +875,7 @@
 }
 
 .btn-set-cover:hover {
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   border-color: var(--brand-green, #6e5546);
   color: var(--brand-green-dark, #7a5e1c);
 }
@@ -1046,7 +1046,7 @@
 .showcase-badge-text {
   font-size: 9px;
   font-weight: 500;
-  color: var(--brand-green-subtle, #faf2cc);
+  color: var(--brand-green-subtle, #f2ece6);
   letter-spacing: 0.06em;
 }
 
@@ -1272,7 +1272,7 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   color: var(--brand-green, #c9a23f);
   display: flex;
   align-items: center;
@@ -1574,7 +1574,7 @@
   font-size: 11px;
   color: var(--brand-green-dark, #7a5e1c);
   font-weight: 500;
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   padding: 2px 6px;
   border-radius: 4px;
   border: 1px solid rgba(61, 43, 31, 0.35);
@@ -1681,7 +1681,7 @@
 }
 
 .btn-ad-whatsapp:hover {
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   border-color: var(--brand-green, #6e5546);
   color: var(--brand-green-dark, #7a5e1c);
 }
@@ -1726,7 +1726,7 @@
 
 .seller-ad-badge {
   font-size: 9.5px;
-  color: var(--brand-green-subtle, #faf2cc);
+  color: var(--brand-green-subtle, #f2ece6);
   font-weight: 500;
   letter-spacing: 0.08em;
 }
@@ -1777,7 +1777,7 @@
    PROPERTY MASTER EXCEL SCHEMA STYLES (USER)
    ========================================== */
 .excel-guide-banner {
-  background: linear-gradient(135deg, #ffffff 0%, var(--brand-green-subtle, #faf2cc) 100%);
+  background: linear-gradient(135deg, #ffffff 0%, var(--brand-green-subtle, #f2ece6) 100%);
   border: 1px solid rgba(61, 43, 31, 0.35) !important;
   border-radius: 12px;
   padding: 1.25rem 1.5rem;
@@ -1857,7 +1857,7 @@
   font-size: 10.5px;
   font-weight: 600;
   color: var(--brand-green-dark, #7a5e1c);
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   border: 1px solid rgba(61, 43, 31, 0.35);
   padding: 1px 6px;
   border-radius: 4px;
@@ -1888,7 +1888,7 @@
 }
 
 .calc-unit-pill.highlight {
-  background: var(--brand-green-subtle, #faf2cc);
+  background: var(--brand-green-subtle, #f2ece6);
   color: var(--brand-green-dark, #7a5e1c);
   border: 1px solid rgba(61, 43, 31, 0.35);
 }
@@ -1926,7 +1926,7 @@
 }
 
 .draft-status-pill.saved {
-  background: #faf2cc;
+  background: #f2ece6;
   color: #3d2b1f;
   border: 1px solid #6e5546;
 }
@@ -2487,7 +2487,7 @@
   }
 
   .mobile-step-pill.is-completed {
-    background: #faf2cc;
+    background: #f2ece6;
     border-color: #c8bdb5;
     color: #3d2b1f;
     font-weight: 600;

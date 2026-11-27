@@ -315,9 +315,9 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       align-items: center;
       gap: 0.25rem;
       padding: 0.2rem 0.6rem;
-      background: #faf2cc;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
+      background: #f2ece6;
+      color: #3d2b1f;
+      border: 1px solid #d2c6be;
       border-radius: 9999px;
       font-size: 11px;
       font-weight: 600;
@@ -537,11 +537,11 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       gap: 0.35rem;
       padding: 0.3rem 0.65rem;
       border-radius: 9999px;
-      background: #faf2cc;
+      background: #f2ece6;
       color: #3d2b1f;
       font-size: 11px;
       font-weight: 600;
-      border: 1px solid #a7f3d0;
+      border: 1px solid #d2c6be;
     }
     .badge-lifetime span { font-size: 14px; }
     .media-playlist {

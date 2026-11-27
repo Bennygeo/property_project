@@ -73,7 +73,7 @@
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
                 <span
                   style="font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.5px;"
-                  [style.background]="plan.id === 'explorer' ? '#f4ede0' : (plan.id === 'smart_buyer' ? '#faf2cc' : (plan.id === 'priority_buyer' ? '#e1eff2' : '#f7f0d8'))"
+                  [style.background]="plan.id === 'explorer' ? '#f4ede0' : (plan.id === 'smart_buyer' ? '#f2ece6' : (plan.id === 'priority_buyer' ? '#e1eff2' : '#f7f0d8'))"
                   [style.color]="plan.id === 'explorer' ? '#334155' : (plan.id === 'smart_buyer' ? '#7a5e1c' : (plan.id === 'priority_buyer' ? '#3d2b1f' : '#6e5719'))">
                   {{ plan.badgeText || (plan.priceInr === 0 ? 'Free Forever' : 'Standard Tier') }}
                 </span>
@@ -544,7 +544,7 @@
                 </div>
 
                 <div
-                  style="background:#faf2cc;border:1px solid #6e5546;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
+                  style="background:#f2ece6;border:1px solid #6e5546;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
                   <span style="font-size:11px;font-weight:700;color:#3d2b1f;display:block;margin-bottom:3px;">Live
                     WhatsApp Click-to-Chat Preview:</span>
                   <a [href]="'https://wa.me/' + whatsappConfig().whatsapp_country_code + whatsappConfig().whatsapp_number"
@@ -848,7 +848,7 @@
                   <td>
                     <div class="contact-cell">
                       <a [href]="'https://wa.me/' + m.contactPhone" target="_blank" rel="noopener"
-                        style="display:inline-flex;align-items:center;gap:5px;background:#faf2cc;color:#3d2b1f;padding:4px 10px;border-radius:6px;text-decoration:none;font-weight:700;font-size:13px;"
+                        style="display:inline-flex;align-items:center;gap:5px;background:#f2ece6;color:#3d2b1f;padding:4px 10px;border-radius:6px;text-decoration:none;font-weight:700;font-size:13px;"
                         title="Open live WhatsApp chat">
                         <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
                         <span>{{ m.contactPhone }}</span>
@@ -908,7 +908,7 @@
                   </td>
                   <td>
                     @if (m.status === 'completed') {
-                    <span class="badge-role" style="background:#faf2cc;color:#3d2b1f;font-weight:700;">Completed</span>
+                    <span class="badge-role" style="background:#f2ece6;color:#3d2b1f;font-weight:700;">Completed</span>
                     } @else if (m.status === 'contacted') {
                     <span class="badge-role" style="background:#e0f2fe;color:#0369a1;font-weight:700;">Contacted</span>
                     } @else {
@@ -1081,7 +1081,7 @@
               <!-- SENDER: FREE AI AGENT CONCIERGE -->
               @if (msg.senderType === 'ai_agent') {
               <div
-                style="align-self:flex-end;max-width:80%;background:#faf2cc;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #6e5546;border-left:2px solid #6e5546;">
+                style="align-self:flex-end;max-width:80%;background:#f2ece6;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #6e5546;border-left:2px solid #6e5546;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;">
                   <span
                     style="font-size:11px;font-weight:800;color:#3d2b1f;display:inline-flex;align-items:center;gap:4px;">

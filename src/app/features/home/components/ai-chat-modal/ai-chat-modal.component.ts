@@ -653,9 +653,9 @@ import { Property } from '../../../../core/models/property.model';
       font-weight: 600;
       padding: 1px 6px;
       border-radius: 9999px;
-      background: #faf2cc;
+      background: #f2ece6;
       color: #3d2b1f;
-      border: 1px solid #a7f3d0;
+      border: 1px solid #d2c6be;
     }
     .model-chevron {
       font-size: 18px;

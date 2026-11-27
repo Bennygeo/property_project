@@ -5,7 +5,7 @@
    2. Colors:
       - Primary: #c9a23f (brand green), #b08a2e (hover), #7a5e1c (dark green)
       - Secondary: #3d2b1f (brand teal), #523b2c (teal hover)
-      - Backgrounds: #ffffff (surface), #faf6ee (page background), #faf2cc (subtle green)
+      - Backgrounds: #ffffff (surface), #faf6ee (page background), #f2ece6 (subtle green)
       - Neutrals & Borders: #ddd6d0, #cbd5e1, #0f172a, #334155, #64748b
    3. STRICT CONSTRAINT: Border radius does NOT exceed 8px (maximum 8px, 6px, 4px)
    4. STRICT CONSTRAINT: ALL SHADOWS REMOVED (Zero box-shadows across all components)
@@ -17,7 +17,7 @@
   --brand-green: #c9a23f;
   --brand-green-hover: #b08a2e;
   --brand-green-dark: #7a5e1c;
-  --brand-green-subtle: #faf2cc;
+  --brand-green-subtle: #f2ece6;
   --brand-teal: #3d2b1f;
   --brand-teal-hover: #523b2c;
   --brand-teal-subtle: #e8f3f6;

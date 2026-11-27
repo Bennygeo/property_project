@@ -135,7 +135,7 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
     }
 
     .section-subtitle {
-      color: var(--text-slate-500, #64748b);
+      color: #333;
       font-size: 14px;
       margin: 0;
       line-height: 1.5;
