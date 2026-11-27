@@ -811,9 +811,10 @@ import { LocationService } from '../../../../core/services/location.service';
     }
     .desktop-sticky-search {
       display: none;
-      flex: 1;
-      max-width: 620px;
-      min-width: 280px;
+      flex: 1 1 auto;
+      max-width: none;
+      min-width: 240px;
+      margin-right: 0;
     }
     @media (min-width: 1024px) {
       .desktop-sticky-search {
