@@ -219,7 +219,7 @@
                     style="display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 11px; color: #64748b;">
                     @if (dev.reraNumber) {
                     <span
-                      style="display: inline-flex; align-items: center; gap: 2px; color: #166534; font-weight: 500;">
+                      style="display: inline-flex; align-items: center; gap: 2px; color: #3d2b1f; font-weight: 500;">
                       <span class="material-symbols-outlined" style="font-size: 12px;">verified</span>
                       RERA: {{ dev.reraNumber }}
                     </span>
@@ -242,7 +242,7 @@
                 <span
                   style="font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px;"
                   [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f0fdf4') : '#fef2f2'"
-                  [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#15803d') : '#b91c1c'"
+                  [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#3d2b1f') : '#b91c1c'"
                   [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #bbf7d0') : '1px solid #fecaca'">
                   <span class="material-symbols-outlined" style="font-size: 13px;">{{ rVal.isValid ? 'verified' :
                     'error' }}</span>
@@ -438,7 +438,7 @@
                 </span>
                 } @else if (pincodeResolvedSource()) {
                 <span
-                  style="font-size: 11px; color: #166534; font-weight: 600; display: inline-flex; align-items: center; gap: 2px;">
+                  style="font-size: 11px; color: #3d2b1f; font-weight: 600; display: inline-flex; align-items: center; gap: 2px;">
                   <span class="material-symbols-outlined" style="font-size: 13px;">check_circle</span>
                   Auto-filled
                 </span>
@@ -486,7 +486,7 @@
                 <label class="input-label" style="margin: 0;">
                   Area / Location *
                   @if (pincodeSuggestedLocalities().length > 0) {
-                  <span style="font-size: 10px; font-weight: 500; color: #166534; background: #dcfce7; padding: 1px 6px; border-radius: 4px; margin-left: 4px;">PIN Options</span>
+                  <span style="font-size: 10px; font-weight: 500; color: #3d2b1f; background: #dcfce7; padding: 1px 6px; border-radius: 4px; margin-left: 4px;">PIN Options</span>
                   }
                 </label>
                 @if (isAreaResolving()) {
@@ -508,7 +508,7 @@
                 <div class="locality-suggestions-dropdown"
                   style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12); max-height: 240px; overflow-y: auto;">
                   <div
-                    style="padding: 6px 12px; background: #f0fdf4; border-bottom: 1px solid #bbf7d0; font-size: 11px; font-weight: 600; color: #166534; display: flex; justify-content: space-between;">
+                    style="padding: 6px 12px; background: #f0fdf4; border-bottom: 1px solid #bbf7d0; font-size: 11px; font-weight: 600; color: #3d2b1f; display: flex; justify-content: space-between;">
                     <span>AREAS IN PIN {{ master.pincode }}</span>
                     <span>{{ filteredPincodeAreas().length }} options</span>
                   </div>
@@ -528,7 +528,7 @@
                   style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12); padding: 12px 14px;">
                   <div style="font-size: 12px; color: #64748b; line-height: 1.4;">
                     No postal area matching "<strong style="color: #0f172a;">{{ master.areaLocation }}</strong>" in PIN {{ master.pincode }}.
-                    <div style="margin-top: 4px; color: #059669; font-weight: 500;">
+                    <div style="margin-top: 4px; color: #9a7118; font-weight: 500;">
                       You can keep this as your custom area name.
                     </div>
                   </div>
@@ -548,7 +548,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                       <span style="font-size: 13px; font-weight: 600; color: #0f172a;">{{ loc.locality }}</span>
                       @if (loc.pincode) {
-                      <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #f0fdf4; color: #15803d; font-weight: 600;">
+                      <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #f0fdf4; color: #3d2b1f; font-weight: 600;">
                         PIN: {{ loc.pincode }}
                       </span>
                       }
@@ -592,7 +592,7 @@
                 <label class="input-label" style="margin: 0;">
                   Village / Locality *
                   @if (pincodeSuggestedLocalities().length > 0) {
-                  <span style="font-size: 10px; font-weight: 500; color: #166534; background: #dcfce7; padding: 1px 6px; border-radius: 4px; margin-left: 4px;">PIN Options</span>
+                  <span style="font-size: 10px; font-weight: 500; color: #3d2b1f; background: #dcfce7; padding: 1px 6px; border-radius: 4px; margin-left: 4px;">PIN Options</span>
                   }
                 </label>
               </div>
@@ -607,7 +607,7 @@
               <div class="locality-suggestions-dropdown"
                 style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12); max-height: 240px; overflow-y: auto;">
                 <div
-                  style="padding: 6px 12px; background: #f0fdf4; border-bottom: 1px solid #bbf7d0; font-size: 11px; font-weight: 600; color: #166534; display: flex; justify-content: space-between;">
+                  style="padding: 6px 12px; background: #f0fdf4; border-bottom: 1px solid #bbf7d0; font-size: 11px; font-weight: 600; color: #3d2b1f; display: flex; justify-content: space-between;">
                   <span>VILLAGES / LOCALITIES IN PIN {{ master.pincode }}</span>
                   <span>{{ filteredPincodeVillages().length }} options</span>
                 </div>

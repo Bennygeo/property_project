@@ -394,7 +394,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 4px;
       font-size: 14px;
       font-weight: 400;
-      color: #047857;
+      color: #3d2b1f;
       background: none !important;
       border: none !important;
       padding: 0 !important;
@@ -404,7 +404,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .card-rera-icon {
       font-size: 16px;
-      color: #059669;
+      color: #9a7118;
     }
 
     .card-rera-text {

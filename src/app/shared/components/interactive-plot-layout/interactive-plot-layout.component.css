@@ -35,7 +35,7 @@
   align-items: center;
   gap: 6px;
   background: #faf2cc;
-  color: #059669;
+  color: #9a7118;
   border: 1px solid #a7f3d0;
   padding: 2px 8px;
   border-radius: 9999px;
@@ -50,7 +50,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #10b981;
+  background: #9a7118;
   box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
   animation: pulse-green 1.8s infinite;
 }
@@ -202,7 +202,7 @@
 }
 
 .dot-green {
-  background: #22c55e;
+  background: #9a7118;
 }
 
 .dot-red {
@@ -442,7 +442,7 @@
 }
 
 .pill-available {
-  background: #10b981;
+  background: #9a7118;
   color: #ffffff;
   box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
 }

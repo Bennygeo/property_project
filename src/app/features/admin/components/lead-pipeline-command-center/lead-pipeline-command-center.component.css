@@ -79,7 +79,7 @@
 
 .ic-shield {
   font-size: 14px;
-  color: #059669;
+  color: #9a7118;
 }
 
 .crm-subtitle {
@@ -235,9 +235,9 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  background: linear-gradient(135deg, #9a7118 0%, #3d2b1f 100%);
   color: #ffffff;
-  border: 1px solid #047857;
+  border: 1px solid #3d2b1f;
   border-radius: 10px;
   padding: 8px 15px;
   font-size: 13px;
@@ -249,7 +249,7 @@
 }
 
 .crm-export-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+  background: linear-gradient(135deg, #3d2b1f 0%, #065f46 100%);
   box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
   transform: translateY(-1px);
 }
@@ -333,7 +333,7 @@
 }
 
 .ic-kpi-emerald {
-  color: #16a34a;
+  color: #9a7118;
   font-size: 22px;
 }
 
@@ -394,7 +394,7 @@
 
 .badge-green {
   background: #dcfce7;
-  color: #15803d;
+  color: #3d2b1f;
 }
 
 .badge-rose {
@@ -658,7 +658,7 @@
 
 .stage-step-pill.pill-closing {
   background: #dcfce7;
-  color: #16a34a;
+  color: #9a7118;
 }
 
 .stage-step-pill.pill-terminal {
@@ -678,7 +678,7 @@
 }
 
 .stage-type-icon.icon-closing {
-  color: #16a34a;
+  color: #9a7118;
 }
 
 .stage-type-icon.icon-terminal {
@@ -788,7 +788,7 @@
 
 .milestone-closing {
   background: #dcfce7;
-  color: #15803d;
+  color: #3d2b1f;
   border: 1px solid #eedb72;
 }
 
@@ -890,7 +890,7 @@
 .inspector-step-avatar.avatar-closing {
   background: #f0fdf4;
   border-color: #bbf7d0;
-  color: #16a34a;
+  color: #9a7118;
 }
 
 .inspector-step-avatar.avatar-terminal {
@@ -951,7 +951,7 @@
 
 .dept-pill-closing {
   background: #dcfce7;
-  color: #15803d;
+  color: #3d2b1f;
 }
 
 .dept-pill-terminal {
@@ -1017,7 +1017,7 @@
   display: inline-block;
   width: fit-content;
   background: #dcfce7;
-  color: #15803d;
+  color: #3d2b1f;
   font-size: 10.5px;
   font-weight: 700;
   padding: 2px 7px;
@@ -1519,7 +1519,7 @@
   gap: 6px;
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
-  color: #15803d;
+  color: #3d2b1f;
   padding: 7px 14px;
   border-radius: 8px;
   font-size: 12px;
@@ -1533,7 +1533,7 @@
 .btn-export-secondary:hover:not(:disabled) {
   background: #dcfce7;
   border-color: #eedb72;
-  color: #166534;
+  color: #3d2b1f;
 }
 
 .btn-export-secondary:disabled {
@@ -1603,7 +1603,7 @@
   width: 32px;
   height: 32px;
   border: 3px solid #e7decb;
-  border-top-color: #059669;
+  border-top-color: #9a7118;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -1644,7 +1644,7 @@
 }
 
 .lead-card-won {
-  border-left: 4px solid #16a34a;
+  border-left: 4px solid #9a7118;
   background: #f0fdf4;
 }
 
@@ -1847,7 +1847,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #047857;
+  color: #3d2b1f;
   font-size: 11px;
 }
 
@@ -1963,7 +1963,7 @@
   justify-content: center;
   background: #dcfce7;
   border: 1px solid #eedb72;
-  color: #16a34a;
+  color: #9a7118;
   width: 32px;
   height: 32px;
   border-radius: 8px;
@@ -1975,7 +1975,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #059669;
+  background: #9a7118;
   color: #ffffff;
   border: none;
   padding: 6px 12px;
@@ -2043,7 +2043,7 @@
 
 .drawer-header-ic {
   font-size: 28px;
-  color: #34d399;
+  color: #d6b24c;
 }
 
 .drawer-title-group h3 {
@@ -2115,7 +2115,7 @@
 }
 
 .btn-drawer-action.success {
-  background: #16a34a;
+  background: #9a7118;
   color: #ffffff;
 }
 
@@ -2139,7 +2139,7 @@
 
 .sec-ic {
   font-size: 20px;
-  color: #059669;
+  color: #9a7118;
 }
 
 .section-title-row h4 {
@@ -2170,7 +2170,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #059669;
+  background: #9a7118;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -2178,7 +2178,7 @@
 }
 
 .node-marker.won-marker {
-  background: #16a34a;
+  background: #9a7118;
 }
 
 .node-marker.drop-marker {
@@ -2277,7 +2277,7 @@
 .prop-price {
   font-size: 11px;
   font-weight: 600;
-  color: #059669;
+  color: #9a7118;
 }
 
 .prop-loc {
@@ -2444,7 +2444,7 @@
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
-  border-color: #059669;
+  border-color: #9a7118;
   box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
 }
 
@@ -2497,7 +2497,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #16a34a;
+  background: #9a7118;
   color: #ffffff;
   border: none;
   padding: 8px 16px;
@@ -2508,7 +2508,7 @@
 }
 
 .btn-submit-success:hover {
-  background: #15803d;
+  background: #3d2b1f;
 }
 
 .btn-submit-primary {
@@ -2609,12 +2609,12 @@
 }
 
 .th-step.dept-th-closing {
-  border-top-color: #16a34a;
+  border-top-color: #9a7118;
 }
 
 .th-step.dept-th-closing .step-badge-no {
   background: #dcfce7;
-  color: #15803d;
+  color: #3d2b1f;
 }
 
 .th-step.dept-th-terminal {
@@ -2648,7 +2648,7 @@
 
 .th-won .step-badge-no {
   background: #dcfce7;
-  color: #15803d;
+  color: #3d2b1f;
 }
 
 .th-lost .step-badge-no {
@@ -2843,7 +2843,7 @@ thead th.sticky-actions {
 
 .step-chip-status.completed .check-ic {
   font-size: 22px;
-  color: #16a34a;
+  color: #9a7118;
   filter: drop-shadow(0 1px 2px rgba(22, 163, 74, 0.25));
 }
 
@@ -3199,7 +3199,7 @@ thead th.sticky-actions {
 
 .chip-budget {
   background: #faf2cc;
-  color: #047857;
+  color: #3d2b1f;
 }
 
 .chip-intent {
@@ -3222,7 +3222,7 @@ thead th.sticky-actions {
   gap: 4px;
   font-size: 11.5px;
   font-weight: 700;
-  color: #15803d;
+  color: #3d2b1f;
 }
 
 .detail-notes-line {

@@ -10,13 +10,13 @@
   --brand-pale-yellow: #eedb72;
   --brand-mustard: #c9a23f;
 
-  --brand-green: #c9a23f;
-  --brand-green-hover: #b08a2e;
-  --brand-green-dark: #7a5e1c;
+  --brand-green: #3d2b1f;
+  --brand-green-hover: #2a1d15;
+  --brand-green-dark: #1f150f;
   --brand-green-subtle: #faf2cc;
-  --brand-green-border: #b08a2e;
+  --brand-green-border: #3d2b1f;
 
-  /* Red Palette Replaced by Brand Mustard */
+  /* Red Palette Replaced by Brand Dark Brown */
   --brand-red: var(--brand-green);
   --brand-red-hover: var(--brand-green-hover);
   --brand-red-dark: var(--brand-green-dark);
@@ -26,7 +26,7 @@
   --brand-teal: #3d2b1f;
   --brand-teal-hover: #523b2c;
 
-  --brand-booked: #eedb72;
+  --brand-booked: #9a7118;
   --brand-sold: #b45309;
 
   /* Surfaces & Planar Tones */
@@ -56,8 +56,8 @@
   --text-slate-300: #d6c7b2;
 
   /* Semantics */
-  --color-emerald-600: #059669;
-  --color-emerald-700: #047857;
+  --color-emerald-600: #8f6819;
+  --color-emerald-700: #6e4e10;
 
   /* Fonts: Primary font ('Montserrat') everywhere across the application */
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

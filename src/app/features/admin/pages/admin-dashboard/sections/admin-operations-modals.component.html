@@ -78,7 +78,7 @@
                   {{ plan.badgeText || (plan.priceInr === 0 ? 'Free Forever' : 'Standard Tier') }}
                 </span>
                 <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600;"
-                  [style.color]="plan.isActive ? '#15803d' : '#94a3b8'">
+                  [style.color]="plan.isActive ? '#3d2b1f' : '#94a3b8'">
                   <span class="material-symbols-outlined" style="font-size: 14px;">{{ plan.isActive ? 'check_circle' :
                     'do_not_disturb_on' }}</span>
                   {{ plan.isActive ? 'ACTIVE' : 'INACTIVE' }}
@@ -156,7 +156,7 @@
                 style="display: flex; align-items: center; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid #f4ede0; margin-bottom: 0.85rem; font-size: 12px;">
                 <span style="color: #64748b;">Subscribers: <strong style="color: #3d2b1f;">{{ plan.activeSubscribers ||
                     0 }}</strong></span>
-                <span style="color: #64748b;">Revenue: <strong style="color: #15803d;">₹{{ (plan.totalRevenueInr || 0) |
+                <span style="color: #64748b;">Revenue: <strong style="color: #3d2b1f;">₹{{ (plan.totalRevenueInr || 0) |
                     number:'1.0-0' }}</strong></span>
               </div>
 
@@ -406,7 +406,7 @@
         @if (activeTab() === 'whatsapp_messages') {
         <section class="tab-pane-section whatsapp-messages-pane">
           <div class="workspace-header-banner"
-            style="background: linear-gradient(135deg, #3d2b1f 0%, #14532d 60%, #166534 100%);">
+            style="background: linear-gradient(135deg, #3d2b1f 0%, #14532d 60%, #3d2b1f 100%);">
             <div class="banner-title-block">
               <div class="banner-icon-box" style="background: rgba(255,255,255,0.18); color: #ffffff;">
                 <span class="material-symbols-outlined">chat</span>
@@ -456,7 +456,7 @@
               </button>
 
               <button type="button" (click)="createTestWhatsAppRequest()"
-                style="display:inline-flex;align-items:center;gap:6px;background:#16a34a;color:#ffffff;border:none;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s ease;"
+                style="display:inline-flex;align-items:center;gap:6px;background:#9a7118;color:#ffffff;border:none;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s ease;"
                 title="Create a test WhatsApp inquiry directly to test the flow">
                 <span class="material-symbols-outlined" style="font-size:16px;">add_comment</span>
                 <span>+ Test WhatsApp Request ({{ whatsappConfig().whatsapp_number }})</span>
@@ -516,7 +516,7 @@
               <!-- SECTION 1: BUSINESS WHATSAPP NUMBER -->
               <div style="background:#faf6ee;border:1px solid #e7decb;border-radius:8px;padding:16px;">
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-                  <span class="material-symbols-outlined" style="color:#16a34a;font-size:20px;">phone_iphone</span>
+                  <span class="material-symbols-outlined" style="color:#9a7118;font-size:20px;">phone_iphone</span>
                   <h4 style="margin:0;font-size:14px;font-weight:700;color:#3d2b1f;">1. Marketplace WhatsApp Number</h4>
                 </div>
 
@@ -545,11 +545,11 @@
 
                 <div
                   style="background:#faf2cc;border:1px solid #bbf7d0;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
-                  <span style="font-size:11px;font-weight:700;color:#166534;display:block;margin-bottom:3px;">Live
+                  <span style="font-size:11px;font-weight:700;color:#3d2b1f;display:block;margin-bottom:3px;">Live
                     WhatsApp Click-to-Chat Preview:</span>
                   <a [href]="'https://wa.me/' + whatsappConfig().whatsapp_country_code + whatsappConfig().whatsapp_number"
                     target="_blank" rel="noopener"
-                    style="font-size:12px;font-family:monospace;color:#15803d;text-decoration:underline;word-break:break-all;">
+                    style="font-size:12px;font-family:monospace;color:#3d2b1f;text-decoration:underline;word-break:break-all;">
                     https://wa.me/{{ whatsappConfig().whatsapp_country_code }}{{ whatsappConfig().whatsapp_number }} ↗
                   </a>
                 </div>
@@ -572,8 +572,8 @@
                   <label
                     style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;">
                     <input type="checkbox" [(ngModel)]="whatsappConfig().whatsapp_auto_reply_enabled"
-                      style="accent-color:#16a34a;width:16px;height:16px;" />
-                    <span [style.color]="whatsappConfig().whatsapp_auto_reply_enabled ? '#166534' : '#64748b'">
+                      style="accent-color:#9a7118;width:16px;height:16px;" />
+                    <span [style.color]="whatsappConfig().whatsapp_auto_reply_enabled ? '#3d2b1f' : '#64748b'">
                       {{ whatsappConfig().whatsapp_auto_reply_enabled ? 'Auto-Reply ON' : 'Paused' }}
                     </span>
                   </label>
@@ -628,8 +628,8 @@
 
                   @if (testReplyPreview()) {
                   <div
-                    style="background:#f0fdf4;border-left:3px solid #16a34a;padding:8px;border-radius:4px;font-size:12px;line-height:1.4;color:#14532d;white-space:pre-line;">
-                    <strong style="display:block;font-size:11px;color:#166534;margin-bottom:4px;">AI Agent Output ({{
+                    style="background:#f0fdf4;border-left:3px solid #9a7118;padding:8px;border-radius:4px;font-size:12px;line-height:1.4;color:#14532d;white-space:pre-line;">
+                    <strong style="display:block;font-size:11px;color:#3d2b1f;margin-bottom:4px;">AI Agent Output ({{
                       testReplyModelUsed() }}):</strong>
                     {{ testReplyPreview() }}
                   </div>
@@ -637,7 +637,7 @@
                 </div>
 
                 <button type="button" (click)="saveWhatsappSettings()" [disabled]="isSavingWhatsappSettings()"
-                  style="display:inline-flex;align-items:center;gap:6px;background:#16a34a;color:#ffffff;border:none;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">
+                  style="display:inline-flex;align-items:center;gap:6px;background:#9a7118;color:#ffffff;border:none;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">
                   <span class="material-symbols-outlined" style="font-size:16px;">check_circle</span>
                   <span>Save Free Agent Settings</span>
                 </button>
@@ -661,7 +661,7 @@
                         <span
                           style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:4px; text-transform:uppercase; letter-spacing:0.5px;"
                           [style.background]="metaWhatsappConfig().isLive ? '#dcfce7' : '#fef3c7'"
-                          [style.color]="metaWhatsappConfig().isLive ? '#15803d' : '#b45309'"
+                          [style.color]="metaWhatsappConfig().isLive ? '#3d2b1f' : '#b45309'"
                           [style.border]="metaWhatsappConfig().isLive ? '1px solid #eedb72' : '1px solid #fde68a'">
                           {{ metaWhatsappConfig().isLive ? '● Live Connected' : '○ Setup Required' }}
                         </span>
@@ -736,7 +736,7 @@
                   <!-- RIGHT: API Credentials & Live Verification -->
                   <div style="background:#faf6ee; border:1px solid #e7decb; border-radius:6px; padding:14px;">
                     <div style="display:flex; align-items:center; gap:6px; margin-bottom:10px;">
-                      <span class="material-symbols-outlined" style="font-size:18px; color:#16a34a;">key</span>
+                      <span class="material-symbols-outlined" style="font-size:18px; color:#9a7118;">key</span>
                       <h5 style="margin:0; font-size:12px; font-weight:700; color:#3d2b1f; text-transform:uppercase;">
                         Meta Cloud API Credentials (Paste Here)</h5>
                     </div>
@@ -766,7 +766,7 @@
                           style="font-size:10px; font-weight:700; color:#475569; text-transform:uppercase;">Permanent
                           System User Access Token *</label>
                         @if (metaWhatsappConfig().isTokenConfigured) {
-                        <span style="font-size:10px; color:#166534; font-weight:600;">✓ Active Token Configured</span>
+                        <span style="font-size:10px; color:#3d2b1f; font-weight:600;">✓ Active Token Configured</span>
                         }
                       </div>
                       <div style="display:flex; gap:6px;">
@@ -795,7 +795,7 @@
                       </button>
 
                       <button type="button" (click)="testMetaCloudApi()" [disabled]="isTestingMetaApi()"
-                        style="display:inline-flex; align-items:center; gap:6px; background:#16a34a; color:#ffffff; border:none; padding:8px 14px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">
+                        style="display:inline-flex; align-items:center; gap:6px; background:#9a7118; color:#ffffff; border:none; padding:8px 14px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">
                         <span class="material-symbols-outlined" style="font-size:15px;">send</span>
                         <span>{{ isTestingMetaApi() ? 'Sending Test...' : 'Send Test WhatsApp to 9486140936' }}</span>
                       </button>
@@ -805,7 +805,7 @@
                     @if (metaApiTestResult()) {
                     <div style="margin-top:10px; padding:8px 12px; border-radius:6px; font-size:11px; line-height:1.4;"
                       [style.background]="metaApiTestResult().startsWith('Success') ? '#dcfce7' : '#fee2e2'"
-                      [style.color]="metaApiTestResult().startsWith('Success') ? '#15803d' : '#b91c1c'"
+                      [style.color]="metaApiTestResult().startsWith('Success') ? '#3d2b1f' : '#b91c1c'"
                       [style.border]="metaApiTestResult().startsWith('Success') ? '1px solid #eedb72' : '1px solid #fca5a5'">
                       {{ metaApiTestResult() }}
                     </div>
@@ -836,7 +836,7 @@
                 <tr>
                   <td>
                     <div class="user-cell">
-                      <div class="user-cell-avatar" style="background:#dcfce7;color:#166534;font-weight:700;">
+                      <div class="user-cell-avatar" style="background:#dcfce7;color:#3d2b1f;font-weight:700;">
                         {{ m.contactName?.charAt(0) || 'L' }}
                       </div>
                       <div>
@@ -848,7 +848,7 @@
                   <td>
                     <div class="contact-cell">
                       <a [href]="'https://wa.me/' + m.contactPhone" target="_blank" rel="noopener"
-                        style="display:inline-flex;align-items:center;gap:5px;background:#faf2cc;color:#15803d;padding:4px 10px;border-radius:6px;text-decoration:none;font-weight:700;font-size:13px;"
+                        style="display:inline-flex;align-items:center;gap:5px;background:#faf2cc;color:#3d2b1f;padding:4px 10px;border-radius:6px;text-decoration:none;font-weight:700;font-size:13px;"
                         title="Open live WhatsApp chat">
                         <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
                         <span>{{ m.contactPhone }}</span>
@@ -880,16 +880,16 @@
                       </p>
                       @if (m.autoReplyText) {
                       <div
-                        style="background:#f0fdf4;border:1px solid #bbf7d0;border-left:3px solid #16a34a;padding:8px 10px;border-radius:6px;">
+                        style="background:#f0fdf4;border:1px solid #bbf7d0;border-left:3px solid #9a7118;padding:8px 10px;border-radius:6px;">
                         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
                           <span
-                            style="font-size:11px;font-weight:700;color:#166534;display:inline-flex;align-items:center;gap:4px;">
+                            style="font-size:11px;font-weight:700;color:#3d2b1f;display:inline-flex;align-items:center;gap:4px;">
                             <span class="material-symbols-outlined"
-                              style="font-size:14px;color:#16a34a;">smart_toy</span>
+                              style="font-size:14px;color:#9a7118;">smart_toy</span>
                             <span>Free Agent Auto-Reply</span>
                           </span>
                           <button type="button" (click)="generateLeadReply(m)"
-                            style="background:none;border:none;color:#15803d;font-size:11px;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;"
+                            style="background:none;border:none;color:#3d2b1f;font-size:11px;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;"
                             title="Regenerate auto-reply with active agent">
                             ↻ Regenerate
                           </button>
@@ -900,7 +900,7 @@
                       } @else {
                       <button type="button" (click)="generateLeadReply(m)"
                         style="display:inline-flex;align-items:center;gap:4px;background:#faf6ee;border:1px solid #cbd5e1;color:#3d2b1f;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;">
-                        <span class="material-symbols-outlined" style="font-size:14px;color:#16a34a;">smart_toy</span>
+                        <span class="material-symbols-outlined" style="font-size:14px;color:#9a7118;">smart_toy</span>
                         <span>Generate AI Reply</span>
                       </button>
                       }
@@ -908,7 +908,7 @@
                   </td>
                   <td>
                     @if (m.status === 'completed') {
-                    <span class="badge-role" style="background:#faf2cc;color:#166534;font-weight:700;">Completed</span>
+                    <span class="badge-role" style="background:#faf2cc;color:#3d2b1f;font-weight:700;">Completed</span>
                     } @else if (m.status === 'contacted') {
                     <span class="badge-role" style="background:#e0f2fe;color:#0369a1;font-weight:700;">Contacted</span>
                     } @else {
@@ -925,14 +925,14 @@
                         <span>Chat Log ({{ m.chatCount || 1 }})</span>
                       </button>
                       <a [href]="getDirectWhatsAppReplyUrl(m)" target="_blank" rel="noopener" class="btn-action-primary"
-                        style="background:#16a34a;text-decoration:none;"
+                        style="background:#9a7118;text-decoration:none;"
                         [title]="m.autoReplyText ? 'Send AI Auto-Reply on WhatsApp' : 'Send WhatsApp Dossier Reply'">
                         <span class="material-symbols-outlined">send</span>
                         <span>{{ m.autoReplyText ? 'Send AI Reply' : 'Reply on WA' }}</span>
                       </a>
                       @if (m.status !== 'completed') {
                       <button type="button" class="btn-action-icon" (click)="updateWhatsappStatus(m.id, 'completed')"
-                        title="Mark as Completed" style="color:#16a34a;">
+                        title="Mark as Completed" style="color:#9a7118;">
                         <span class="material-symbols-outlined">done_all</span>
                       </button>
                       }
@@ -948,7 +948,7 @@
                     <p style="font-size:12px;margin:4px 0 16px;color:#94a3b8;">When visitors inquire about properties
                       via WhatsApp, their message records will appear here.</p>
                     <button type="button" (click)="createTestWhatsAppRequest()"
-                      style="display:inline-flex;align-items:center;gap:6px;background:#16a34a;color:#ffffff;border:none;padding:9px 18px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,0.1);"
+                      style="display:inline-flex;align-items:center;gap:6px;background:#9a7118;color:#ffffff;border:none;padding:9px 18px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,0.1);"
                       title="Click to test WhatsApp request">
                       <span class="material-symbols-outlined" style="font-size:18px;">add_comment</span>
                       <span>Create Test WhatsApp Request ({{ whatsappConfig().whatsapp_number }})</span>
@@ -973,10 +973,10 @@
 
             <!-- Chat Header -->
             <div
-              style="background:linear-gradient(135deg, #3d2b1f 0%, #14532d 60%, #166534 100%);color:#ffffff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+              style="background:linear-gradient(135deg, #3d2b1f 0%, #14532d 60%, #3d2b1f 100%);color:#ffffff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
               <div style="display:flex;align-items:center;gap:12px;">
                 <div
-                  style="width:42px;height:42px;background:#dcfce7;color:#166534;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;">
+                  style="width:42px;height:42px;background:#dcfce7;color:#3d2b1f;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;">
                   {{ selectedChatLead()?.contactName?.charAt(0) || 'U' }}
                 </div>
                 <div>
@@ -1064,10 +1064,10 @@
               <!-- SENDER: ADMIN (9486140936) -->
               @if (msg.senderType === 'admin') {
               <div
-                style="align-self:flex-end;max-width:78%;background:#d9fdd3;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #16a34a;">
+                style="align-self:flex-end;max-width:78%;background:#d9fdd3;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #9a7118;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;">
                   <span
-                    style="font-size:11px;font-weight:800;color:#166534;display:inline-flex;align-items:center;gap:4px;">
+                    style="font-size:11px;font-weight:800;color:#3d2b1f;display:inline-flex;align-items:center;gap:4px;">
                     <span class="material-symbols-outlined" style="font-size:13px;">admin_panel_settings</span>
                     <span>{{ msg.senderName || 'Admin Desk (' + whatsappConfig().whatsapp_number + ')' }}</span>
                   </span>
@@ -1081,14 +1081,14 @@
               <!-- SENDER: FREE AI AGENT CONCIERGE -->
               @if (msg.senderType === 'ai_agent') {
               <div
-                style="align-self:flex-end;max-width:80%;background:#faf2cc;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #059669;border-left:2px solid #10b981;">
+                style="align-self:flex-end;max-width:80%;background:#faf2cc;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #9a7118;border-left:2px solid #9a7118;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;">
                   <span
-                    style="font-size:11px;font-weight:800;color:#047857;display:inline-flex;align-items:center;gap:4px;">
-                    <span class="material-symbols-outlined" style="font-size:14px;color:#059669;">smart_toy</span>
+                    style="font-size:11px;font-weight:800;color:#3d2b1f;display:inline-flex;align-items:center;gap:4px;">
+                    <span class="material-symbols-outlined" style="font-size:14px;color:#9a7118;">smart_toy</span>
                     <span>{{ msg.senderName || 'Find a Plot AI Concierge' }} (Auto-Reply)</span>
                   </span>
-                  <span style="font-size:10px;color:#047857;">{{ msg.createdAt | slice:11:16 }} 🤖</span>
+                  <span style="font-size:10px;color:#3d2b1f;">{{ msg.createdAt | slice:11:16 }} 🤖</span>
                 </div>
                 <p style="font-size:13px;color:#064e3b;margin:0;line-height:1.45;white-space:pre-line;">{{
                   msg.messageText }}</p>
@@ -1116,7 +1116,7 @@
                 <div style="display:flex;align-items:center;gap:8px;">
                   <button type="button" (click)="sendAdminChatReply(true)"
                     [disabled]="isSendingAdminReply() || !adminChatReplyInput().trim()"
-                    style="display:inline-flex;align-items:center;gap:5px;background:#059669;color:#ffffff;border:none;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;"
+                    style="display:inline-flex;align-items:center;gap:5px;background:#9a7118;color:#ffffff;border:none;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;"
                     title="Send and log as AI Concierge Auto-Reply">
                     <span class="material-symbols-outlined" style="font-size:16px;">smart_toy</span>
                     <span>Send as AI Agent</span>

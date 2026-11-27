@@ -601,7 +601,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
       {
         // 1. Deep Emerald
         base: '#123e29',
-        orbLeft: '#34d399',
+        orbLeft: '#d6b24c',
         orbRight: '#4ade80',
         starTint: '#fef3c7'
       },

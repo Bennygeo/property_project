@@ -27,7 +27,7 @@
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #0f766e 0%, #059669 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #9a7118 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -83,7 +83,7 @@
   align-items: center;
   gap: 6px;
   background: #f0fdf4;
-  color: #15803d;
+  color: #3d2b1f;
   border: 1px solid #eedb72;
   border-radius: 8px;
   padding: 8px 14px;
@@ -96,7 +96,7 @@
 .btn-la-secondary:hover:not(:disabled) {
   background: #dcfce7;
   border-color: #4ade80;
-  color: #166534;
+  color: #3d2b1f;
 }
 
 .btn-la-outline {
@@ -175,7 +175,7 @@
 }
 
 .wl-card.sales { border-top: 3px solid #2563eb; }
-.wl-card.advisor { border-top: 3px solid #059669; }
+.wl-card.advisor { border-top: 3px solid #9a7118; }
 .wl-card.ops { border-top: 3px solid #ea580c; }
 .wl-card.summary { border-top: 3px solid #0f172a; }
 
@@ -196,7 +196,7 @@
 
 .wl-badge.neutral { background: #f4ede0; color: #334155; }
 .wl-badge.sales { background: #eff6ff; color: #1d4ed8; }
-.wl-badge.advisor { background: #faf2cc; color: #047857; }
+.wl-badge.advisor { background: #faf2cc; color: #3d2b1f; }
 .wl-badge.ops { background: #fff7ed; color: #c2410c; }
 
 .wl-big-num {
@@ -409,7 +409,7 @@
 }
 
 .bulk-count-pill {
-  background: #047857;
+  background: #3d2b1f;
   color: #ffffff;
   font-size: 11.5px;
   font-weight: 700;
@@ -468,7 +468,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #047857;
+  background: #3d2b1f;
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -595,7 +595,7 @@
   border-radius: 4px;
   border: none;
   background: #dcfce7;
-  color: #15803d;
+  color: #3d2b1f;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -626,7 +626,7 @@
 }
 
 .mini-tag.views { background: #eef2ff; color: #4338ca; }
-.mini-tag.shortlist { background: #faf2cc; color: #047857; }
+.mini-tag.shortlist { background: #faf2cc; color: #3d2b1f; }
 .mini-tag.visits { background: #fff7ed; color: #c2410c; }
 
 /* Stage Column */
@@ -712,7 +712,7 @@
 }
 
 .assigned-indicator.sales { color: #2563eb; }
-.assigned-indicator.advisor { color: #059669; }
+.assigned-indicator.advisor { color: #9a7118; }
 .assigned-indicator.ops { color: #ea580c; }
 
 .unassigned-hint {

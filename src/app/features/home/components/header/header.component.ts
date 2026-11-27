@@ -154,12 +154,12 @@ import { LocationService } from '../../../../core/services/location.service';
                   <div class="drawer-user-avatar" (click)="router.navigate(['/profile']); closeMobileMenu()">
                     <!-- Illustrated Vector Profile Portrait Avatar -->
                     <svg class="avatar-portrait-svg" viewBox="0 0 48 48" fill="none">
-                      <circle cx="24" cy="24" r="23" fill="#134e5e" stroke="#34d399" stroke-width="2"/>
+                      <circle cx="24" cy="24" r="23" fill="#3d2b1f" stroke="#d6b24c" stroke-width="2"/>
                       <circle cx="24" cy="24" r="20" fill="rgba(52, 211, 153, 0.14)"/>
                       <!-- Shoulders / Suit -->
                       <path d="M10 42C11.5 34.5 17 31 24 31C31 31 36.5 34.5 38 42" fill="#0f2937"/>
                       <!-- Collar Accent -->
-                      <path d="M20 31L24 36L28 31" fill="#34d399"/>
+                      <path d="M20 31L24 36L28 31" fill="#d6b24c"/>
                       <!-- Neck -->
                       <rect x="21.5" y="25" width="5" height="7" rx="2.5" fill="#f3c6a5"/>
                       <!-- Face -->
@@ -185,7 +185,7 @@ import { LocationService } from '../../../../core/services/location.service';
                 <div class="drawer-header-user">
                   <div class="drawer-user-avatar" (click)="authService.openOtpModal(); closeMobileMenu()">
                     <svg class="avatar-portrait-svg" viewBox="0 0 48 48" fill="none">
-                      <circle cx="24" cy="24" r="23" fill="#134e5e" stroke="rgba(255,255,255,0.25)" stroke-width="1.8"/>
+                      <circle cx="24" cy="24" r="23" fill="#3d2b1f" stroke="rgba(255,255,255,0.25)" stroke-width="1.8"/>
                       <circle cx="24" cy="18" r="6.5" fill="rgba(255,255,255,0.75)"/>
                       <path d="M11 40C12.8 33 17.8 29.5 24 29.5C30.2 29.5 35.2 33 37 40" fill="rgba(255,255,255,0.55)"/>
                     </svg>
@@ -434,7 +434,7 @@ import { LocationService } from '../../../../core/services/location.service';
 
       .loc-pin-icon {
         font-size: 17px;
-        color: #16a34a;
+        color: #9a7118;
 
         &.detecting {
           animation: spin 1s linear infinite;
@@ -516,7 +516,7 @@ import { LocationService } from '../../../../core/services/location.service';
 
         .material-symbols-outlined {
           font-size: 20px;
-          color: #34d399;
+          color: #d6b24c;
         }
       }
 
@@ -1110,7 +1110,7 @@ import { LocationService } from '../../../../core/services/location.service';
     .verified-shield-svg {
       width: 13px;
       height: 13px;
-      color: #34d399;
+      color: #d6b24c;
       flex-shrink: 0;
     }
     .drawer-user-avatar {

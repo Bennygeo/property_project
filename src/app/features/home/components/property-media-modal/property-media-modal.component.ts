@@ -538,7 +538,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       padding: 0.3rem 0.65rem;
       border-radius: 9999px;
       background: #faf2cc;
-      color: #047857;
+      color: #3d2b1f;
       font-size: 11px;
       font-weight: 600;
       border: 1px solid #a7f3d0;
@@ -708,7 +708,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       color: #faf6ee;
     }
     .text-amber { color: #f59e0b; }
-    .text-emerald { color: #10b981; }
+    .text-emerald { color: #9a7118; }
     .unlock-actions-row {
       display: flex;
       align-items: center;

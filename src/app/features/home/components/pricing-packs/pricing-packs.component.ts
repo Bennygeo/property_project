@@ -176,7 +176,7 @@ import { PricingPack } from '../../../../core/models/pricing-pack.model';
       color: var(--brand-red);
     }
     .text-emerald {
-      color: #047857;
+      color: #3d2b1f;
     }
     .pricing-title {
       font-size: 1.45rem;

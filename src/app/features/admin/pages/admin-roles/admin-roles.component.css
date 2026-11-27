@@ -262,8 +262,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 6px #10B981;
+  background: #9a7118;
+  box-shadow: 0 0 6px #9a7118;
 }
 
 .admin-role {
@@ -895,7 +895,7 @@
 
 .role-badge.emerald {
   background: #DCFCE7;
-  color: #15803D;
+  color: #3d2b1f;
   border: 1px solid #BBF7D0;
 }
 
@@ -979,7 +979,7 @@
 }
 
 .status-badge-btn.active .status-indicator-dot {
-  background: #10B981;
+  background: #9a7118;
 }
 
 .status-badge-btn.suspended {

@@ -2400,8 +2400,8 @@ input:checked+.toggle-slider:before {
   width: 7px;
   height: 7px;
   border-radius: 4px;
-  background: #10b981;
-  box-shadow: 0 0 6px #10b981;
+  background: #9a7118;
+  box-shadow: 0 0 6px #9a7118;
 }
 
 .tier-name {
@@ -2445,7 +2445,7 @@ input:checked+.toggle-slider:before {
 .countdown-days {
   font-size: 26px;
   font-weight: 800;
-  color: #34d399;
+  color: #d6b24c;
 }
 
 .countdown-unit {
@@ -2659,7 +2659,7 @@ input:checked+.toggle-slider:before {
 .status-confirmed,
 .status-scheduled {
   background: #faf2cc;
-  color: #15803d;
+  color: #3d2b1f;
   border: 1px solid rgba(21, 128, 61, 0.2);
 }
 
@@ -2672,7 +2672,7 @@ input:checked+.toggle-slider:before {
 
 .status-completed {
   background: #f0fdf4;
-  color: #166534;
+  color: #3d2b1f;
   border: 1px solid rgba(22, 101, 52, 0.2);
 }
 
@@ -2783,7 +2783,7 @@ input:checked+.toggle-slider:before {
 .exec-label {
   font-size: 10px;
   text-transform: uppercase;
-  color: #15803d;
+  color: #3d2b1f;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -2813,7 +2813,7 @@ input:checked+.toggle-slider:before {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #15803d;
+  background: #3d2b1f;
   color: #ffffff;
   font-size: 11px;
   font-weight: 600;
@@ -2824,7 +2824,7 @@ input:checked+.toggle-slider:before {
 }
 
 .btn-whatsapp-mini:hover {
-  background: #166534;
+  background: #3d2b1f;
 }
 
 .btn-whatsapp-mini .material-symbols-outlined {
@@ -2994,7 +2994,7 @@ input:checked+.toggle-slider:before {
 
 .rec-price {
   font-weight: 700;
-  color: #15803d;
+  color: #3d2b1f;
 }
 
 .rec-locality {
@@ -3050,7 +3050,7 @@ input:checked+.toggle-slider:before {
   align-items: center;
   gap: 5px;
   background: #faf2cc;
-  color: #166534;
+  color: #3d2b1f;
   font-size: 11px;
   font-weight: 700;
   padding: 4px 10px;
@@ -3111,7 +3111,7 @@ input:checked+.toggle-slider:before {
 
 .channel-pill.active {
   background: #faf2cc;
-  color: #15803d;
+  color: #3d2b1f;
   border-color: rgba(21, 128, 61, 0.25);
 }
 
@@ -3307,7 +3307,7 @@ input:checked+.toggle-slider:before {
 .legal-lbl {
   font-size: 10px;
   text-transform: uppercase;
-  color: #166534;
+  color: #3d2b1f;
   font-weight: 700;
   letter-spacing: 0.04em;
 }

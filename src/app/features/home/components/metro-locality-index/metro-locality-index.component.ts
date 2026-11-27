@@ -268,7 +268,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #10b981;
+      background: #9a7118;
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
       animation: pulseGreen 2s infinite;
     }
@@ -329,7 +329,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       padding: 1px 6px;
       border-radius: 4px;
       background: #f4ede0;
-      color: #047857;
+      color: #3d2b1f;
       font-family: ui-monospace, monospace;
       font-weight: 600;
       transition: all 0.15s ease;
@@ -460,7 +460,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
     .td-growth {
       text-align: right;
       font-family: ui-monospace, monospace;
-      color: #047857;
+      color: #3d2b1f;
       font-weight: 600;
     }
     .td-yield {

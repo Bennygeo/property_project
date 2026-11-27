@@ -104,7 +104,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #10b981;
+  background: #9a7118;
   display: inline-block;
 }
 
@@ -125,7 +125,7 @@
 }
 
 .p-avatar.ra {
-  background: #059669;
+  background: #9a7118;
 }
 
 .p-avatar.be {
@@ -247,8 +247,8 @@
 }
 
 .status-icon-circle.ready {
-  background: #10b981;
-  border-color: #059669;
+  background: #9a7118;
+  border-color: #9a7118;
   color: #ffffff;
 }
 
@@ -286,7 +286,7 @@
 
 .badge-count.full {
   background: #dcfce7;
-  color: #15803d;
+  color: #3d2b1f;
   border-color: #eedb72;
 }
 
@@ -505,11 +505,11 @@
 
 .verified-toggle-label input[type="checkbox"] {
   cursor: pointer;
-  accent-color: #059669;
+  accent-color: #9a7118;
 }
 
 .text-green {
-  color: #059669;
+  color: #9a7118;
   font-size: 18px;
 }
 
@@ -599,7 +599,7 @@
 }
 
 .card-wrapper.is-in-compare {
-  outline: 2px solid #059669;
+  outline: 2px solid #9a7118;
   outline-offset: 4px;
 }
 
@@ -626,7 +626,7 @@
 }
 
 .list-item-row.is-in-compare {
-  border-color: #059669;
+  border-color: #9a7118;
   background: #f0fdf4;
 }
 
@@ -650,7 +650,7 @@
   position: absolute;
   top: 6px;
   left: 6px;
-  background: #059669;
+  background: #9a7118;
   color: #ffffff;
   font-size: 10px;
   font-weight: 600;
@@ -798,8 +798,8 @@
 }
 
 .btn-list-compare.active {
-  background: #059669;
-  border-color: #059669;
+  background: #9a7118;
+  border-color: #9a7118;
   color: #ffffff;
 }
 

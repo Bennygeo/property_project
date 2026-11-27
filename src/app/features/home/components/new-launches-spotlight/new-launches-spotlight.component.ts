@@ -348,7 +348,7 @@ import { Property } from '../../../../core/models/property.model';
       border-top: 4px solid #ef4444;
     }
     .deal-discount {
-      border-top: 4px solid #10b981;
+      border-top: 4px solid #9a7118;
     }
 
     /* Card Top Ribbon */
@@ -511,7 +511,7 @@ import { Property } from '../../../../core/models/property.model';
     .badge-status-green {
       font-size: 10.5px;
       font-weight: 600;
-      color: #047857;
+      color: #3d2b1f;
       background: #d1fae5;
       padding: 2px 8px;
       border-radius: 4px;
@@ -597,13 +597,13 @@ import { Property } from '../../../../core/models/property.model';
       font-size: 10px;
       font-weight: 600;
       text-transform: uppercase;
-      color: #10b981;
+      color: #9a7118;
       letter-spacing: 0.04em;
     }
     .val-discount {
       font-size: 1.35rem;
       font-weight: 900;
-      color: #047857;
+      color: #3d2b1f;
       letter-spacing: -0.02em;
     }
     .savings-badge {
@@ -633,7 +633,7 @@ import { Property } from '../../../../core/models/property.model';
       color: #b91c1c;
     }
     .badge-green .savings-sub {
-      color: #047857;
+      color: #3d2b1f;
     }
 
     /* Metric Pills */
@@ -740,7 +740,7 @@ import { Property } from '../../../../core/models/property.model';
     .trust-icon {
       font-size: 18px;
     }
-    .text-emerald { color: #34d399; }
+    .text-emerald { color: #d6b24c; }
     .text-amber { color: #fbbf24; }
     .text-blue { color: #60a5fa; }
     .btn-browse-all {

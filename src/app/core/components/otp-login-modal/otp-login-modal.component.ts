@@ -400,7 +400,7 @@ import { NotificationService } from '../../services/notification.service';
     }
     .footer-icon {
       font-size: 13px;
-      color: #10b981;
+      color: #9a7118;
     }
 
     .spinner {

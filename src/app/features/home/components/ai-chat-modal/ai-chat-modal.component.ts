@@ -366,7 +366,7 @@ import { Property } from '../../../../core/models/property.model';
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: #22c55e;
+      background-color: #9a7118;
       box-shadow: none;
     }
 
@@ -654,7 +654,7 @@ import { Property } from '../../../../core/models/property.model';
       padding: 1px 6px;
       border-radius: 9999px;
       background: #faf2cc;
-      color: #047857;
+      color: #3d2b1f;
       border: 1px solid #a7f3d0;
     }
     .model-chevron {
@@ -743,7 +743,7 @@ import { Property } from '../../../../core/models/property.model';
     }
     .greeting-avatar span {
       font-size: 28px;
-      color: #34d399;
+      color: #d6b24c;
     }
     .greeting-title {
       font-size: 1.75rem;
@@ -842,7 +842,7 @@ import { Property } from '../../../../core/models/property.model';
     }
     .assistant-avatar span {
       font-size: 19px;
-      color: #34d399;
+      color: #d6b24c;
     }
     .user-avatar {
       background: #0f172a;

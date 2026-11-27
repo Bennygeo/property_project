@@ -197,7 +197,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #10b981;
+      background: #9a7118;
     }
 
     .section-title {
@@ -531,7 +531,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #10b981;
+      background: #9a7118;
       box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
     }
 

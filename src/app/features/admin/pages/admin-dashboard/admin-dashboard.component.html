@@ -91,7 +91,7 @@
           <span class="material-symbols-outlined nav-icon text-emerald">timeline</span>
           @if (!isSidebarCollapsed()) {
           <span class="nav-label">Master Lead Pipeline</span>
-          <span class="nav-badge" style="background:#059669;color:#ffffff;">10 STAGES</span>
+          <span class="nav-badge" style="background:#9a7118;color:#ffffff;">10 STAGES</span>
           }
         </button>
 
@@ -376,13 +376,13 @@
 
           <!-- 3. Users Online -->
           <div class="kpi-card highlight-emerald" title="Concurrent users active in the last 15 minutes">
-            <div class="kpi-icon-box" style="background:#dcfce7;color:#15803d;">
+            <div class="kpi-icon-box" style="background:#dcfce7;color:#3d2b1f;">
               <span class="material-symbols-outlined">sensors</span>
             </div>
             <div class="kpi-details">
               <div class="kpi-label-row">
                 <span class="kpi-label">Users Online</span>
-                <span class="kpi-tag-pulse" style="background:#faf2cc;color:#166534;">
+                <span class="kpi-tag-pulse" style="background:#faf2cc;color:#3d2b1f;">
                   <span class="live-dot"></span>LIVE
                 </span>
               </div>
@@ -422,16 +422,16 @@
           <!-- 6. Total WhatsApp Requests (Clickable -> Dedicated Page & Message List) -->
           <div class="kpi-card is-clickable highlight-emerald" (click)="setTab('whatsapp_messages')"
             title="Click to view WhatsApp inquiry messages list">
-            <div class="kpi-icon-box" style="background:#dcfce7;color:#16a34a;">
+            <div class="kpi-icon-box" style="background:#dcfce7;color:#9a7118;">
               <span class="material-symbols-outlined">chat</span>
             </div>
             <div class="kpi-details">
               <div class="kpi-label-row">
                 <span class="kpi-label">WhatsApp Inquiries</span>
-                <span class="kpi-tag-pulse" style="background:#faf2cc;color:#166534;">CHAT</span>
+                <span class="kpi-tag-pulse" style="background:#faf2cc;color:#3d2b1f;">CHAT</span>
               </div>
               <span class="kpi-value text-emerald">{{ dashboardMetrics().totalWhatsappRequests }}</span>
-              <span class="kpi-action-link" style="color:#16a34a;">Open Messages List →</span>
+              <span class="kpi-action-link" style="color:#9a7118;">Open Messages List →</span>
             </div>
           </div>
 
@@ -543,7 +543,7 @@
             title="Administrative Property Search & Side-by-Side Comparison Matrix">
             <span class="material-symbols-outlined text-green">compare_arrows</span>
             <span>Search &amp; Compare</span>
-            <span class="tab-badge-studio" style="background:#dcfce7;color:#15803d;">COMPARE</span>
+            <span class="tab-badge-studio" style="background:#dcfce7;color:#3d2b1f;">COMPARE</span>
           </a>
 
           <button type="button" class="admin-nav-item" [class.active]="activeTab() === 'financials'"
@@ -575,7 +575,7 @@
             (click)="setTab('lead_pipeline')">
             <span class="material-symbols-outlined text-emerald">timeline</span>
             <span>Master Lead Pipeline</span>
-            <span class="tab-badge-studio" style="background:#059669;color:#ffffff;">10 STAGES</span>
+            <span class="tab-badge-studio" style="background:#9a7118;color:#ffffff;">10 STAGES</span>
           </button>
 
           <button type="button" class="admin-nav-item" [class.active]="activeTab() === 'leads_assignment'"
@@ -621,7 +621,7 @@
             (click)="setTab('whatsapp_messages')" title="View WhatsApp Concierge Inquiries & Messages">
             <span class="material-symbols-outlined text-green">chat</span>
             <span>WhatsApp Requests</span>
-            <span class="tab-badge-studio" style="background:#16a34a;color:#ffffff;">{{
+            <span class="tab-badge-studio" style="background:#9a7118;color:#ffffff;">{{
               dashboardMetrics().totalWhatsappRequests }} MSGS</span>
           </button>
         </div>
@@ -885,7 +885,7 @@
                           style="display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 11px; color: #64748b;">
                           @if (dev.reraNumber) {
                           <span
-                            style="display: inline-flex; align-items: center; gap: 2px; color: #166534; font-weight: 500;">
+                            style="display: inline-flex; align-items: center; gap: 2px; color: #3d2b1f; font-weight: 500;">
                             <span class="material-symbols-outlined" style="font-size: 12px;">verified</span>
                             RERA: {{ dev.reraNumber }}
                           </span>
@@ -910,7 +910,7 @@
                         [class.is-invalid]="!rVal.isValid" [class.is-exempt]="rVal.isExemptOrUnderProcess"
                         style="font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px;"
                         [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f0fdf4') : '#fef2f2'"
-                        [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#15803d') : '#b91c1c'"
+                        [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#3d2b1f') : '#b91c1c'"
                         [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #bbf7d0') : '1px solid #fecaca'">
                         <span class="material-symbols-outlined" style="font-size: 13px;">{{ rVal.isValid ? 'verified' :
                           'error' }}</span>
@@ -926,7 +926,7 @@
                       @if (newPropReraValidation().isValid && newPropReraValidation().canonicalRera &&
                       newPropReraValidation().canonicalRera !== adminReraInput()) {
                       <button type="button" class="btn-canonical-fix" (click)="applyCanonicalRera()"
-                        style="padding: 0 12px; background: #f0fdf4; border: 1px solid #eedb72; color: #166534; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
+                        style="padding: 0 12px; background: #f0fdf4; border: 1px solid #eedb72; color: #3d2b1f; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
                         title="Apply standardized canonical RERA format">
                         Standardize
                       </button>
@@ -2058,7 +2058,7 @@
                     [class.is-invalid]="!rVal.isValid" [class.is-exempt]="rVal.isExemptOrUnderProcess"
                     style="font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px;"
                     [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f0fdf4') : '#fef2f2'"
-                    [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#15803d') : '#b91c1c'"
+                    [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#3d2b1f') : '#b91c1c'"
                     [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #bbf7d0') : '1px solid #fecaca'">
                     <span class="material-symbols-outlined" style="font-size: 13px;">{{ rVal.isValid ? 'verified' :
                       'error' }}</span>
@@ -2074,7 +2074,7 @@
                   @if (newPropReraValidation().isValid && newPropReraValidation().canonicalRera &&
                   newPropReraValidation().canonicalRera !== adminReraInput()) {
                   <button type="button" class="btn-canonical-fix" (click)="applyCanonicalRera()"
-                    style="padding: 0 12px; background: #f0fdf4; border: 1px solid #eedb72; color: #166534; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
+                    style="padding: 0 12px; background: #f0fdf4; border: 1px solid #eedb72; color: #3d2b1f; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;"
                     title="Apply standardized canonical RERA format">
                     Standardize
                   </button>
@@ -2924,9 +2924,9 @@
               </div>
               <div class="stat-pill"
                 style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 16px; border-radius: 8px; cursor: pointer;"
-                [style.borderColor]="siteVisitStatusFilter() === 'confirmed' ? '#10b981' : 'rgba(16, 185, 129, 0.3)'"
+                [style.borderColor]="siteVisitStatusFilter() === 'confirmed' ? '#9a7118' : 'rgba(16, 185, 129, 0.3)'"
                 (click)="siteVisitStatusFilter.set('confirmed')">
-                <span class="stat-num" style="font-size: 18px; font-weight: 700; color: #34d399; display: block;">{{
+                <span class="stat-num" style="font-size: 18px; font-weight: 700; color: #d6b24c; display: block;">{{
                   siteVisitsStats().confirmed }}</span>
                 <span class="stat-lbl"
                   style="font-size: 11px; color: #a7f3d0; text-transform: uppercase;">Confirmed</span>
@@ -2978,7 +2978,7 @@
                 style="padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease;">
                 <span>Confirmed</span>
                 <span
-                  style="margin-left: 6px; background: #dcfce7; color: #166534; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 600;">{{
+                  style="margin-left: 6px; background: #dcfce7; color: #3d2b1f; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 600;">{{
                   siteVisitsStats().confirmed }}</span>
               </button>
               <button type="button" class="subtab-btn" [class.active]="siteVisitStatusFilter() === 'completed'"
@@ -3120,7 +3120,7 @@
                 }
                 @if (calendarMonthStats().confirmed > 0) {
                 <span
-                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #dcfce7; color: #166534; font-weight: 700; border: 1px solid #bbf7d0;">
+                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #dcfce7; color: #3d2b1f; font-weight: 700; border: 1px solid #bbf7d0;">
                   {{ calendarMonthStats().confirmed }} Confirmed
                 </span>
                 }
@@ -3188,7 +3188,7 @@
                   <!-- SITE VISIT COUNT BADGE ON THE DATE -->
                   <div class="site-visit-count-badge"
                     [style.background]="day.requestedCount > 0 ? '#fef3c7' : (day.confirmedCount > 0 ? '#dcfce7' : '#dbeafe')"
-                    [style.color]="day.requestedCount > 0 ? '#92400e' : (day.confirmedCount > 0 ? '#166534' : '#1e40af')"
+                    [style.color]="day.requestedCount > 0 ? '#92400e' : (day.confirmedCount > 0 ? '#3d2b1f' : '#1e40af')"
                     [style.borderColor]="day.requestedCount > 0 ? '#fcd34d' : (day.confirmedCount > 0 ? '#eedb72' : '#bfdbfe')"
                     style="border: 1px solid #cbd5e1; padding: 3px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
                     <span style="display: inline-flex; align-items: center; gap: 3px;">
@@ -3196,7 +3196,7 @@
                       <span>{{ day.count }} {{ day.count === 1 ? 'Visit' : 'Visits' }}</span>
                     </span>
                     <span style="width: 7px; height: 7px; border-radius: 50%;"
-                      [style.background]="day.requestedCount > 0 ? '#f59e0b' : (day.confirmedCount > 0 ? '#10b981' : '#3b82f6')">
+                      [style.background]="day.requestedCount > 0 ? '#f59e0b' : (day.confirmedCount > 0 ? '#9a7118' : '#3b82f6')">
                     </span>
                   </div>
 
@@ -3297,7 +3297,7 @@
                         <span>{{ v.user_phone }}</span>
                       </a>
                       <a [href]="'https://wa.me/' + (v.user_phone | slice:0:15)" target="_blank"
-                        style="font-size: 12px; color: #16a34a; text-decoration: none; display: inline-flex; align-items: center; gap: 3px;">
+                        style="font-size: 12px; color: #9a7118; text-decoration: none; display: inline-flex; align-items: center; gap: 3px;">
                         <span class="material-symbols-outlined" style="font-size: 13px;">chat</span>
                         <span>WhatsApp</span>
                       </a>
@@ -3344,7 +3344,7 @@
 
                     @if (v.status === 'requested') {
                     <button type="button" (click)="quickUpdateVisitStatus(v, 'confirmed')"
-                      style="padding: 6px 10px; font-size: 11px; background: #16a34a; color: #ffffff; border-radius: 5px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+                      style="padding: 6px 10px; font-size: 11px; background: #9a7118; color: #ffffff; border-radius: 5px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
                       <span class="material-symbols-outlined" style="font-size: 13px;">check</span>
                       <span>Confirm</span>
                     </button>
@@ -3437,7 +3437,7 @@
                           <span>{{ v.user_phone }}</span>
                         </a>
                         <a [href]="'https://wa.me/' + (v.user_phone | slice:0:15)" target="_blank" class="text-muted-xs"
-                          style="color: #16a34a; text-decoration: none; display: inline-flex; align-items: center; gap: 2px;"
+                          style="color: #9a7118; text-decoration: none; display: inline-flex; align-items: center; gap: 2px;"
                           title="Chat on WhatsApp">
                           <span class="material-symbols-outlined" style="font-size: 12px;">chat</span>
                           <span>WhatsApp</span>
@@ -3518,7 +3518,7 @@
 
                       @if (v.status === 'requested') {
                       <button type="button" (click)="quickUpdateVisitStatus(v, 'confirmed')"
-                        style="padding: 6px 10px; font-size: 11px; background: #16a34a; color: #ffffff; border-radius: 5px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;"
+                        style="padding: 6px 10px; font-size: 11px; background: #9a7118; color: #ffffff; border-radius: 5px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;"
                         title="Mark Site Visit Confirmed">
                         <span class="material-symbols-outlined" style="font-size: 14px;">check</span>
                         <span>Confirm</span>

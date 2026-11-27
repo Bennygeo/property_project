@@ -48,7 +48,7 @@
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  background: linear-gradient(135deg, #9a7118 0%, #9a7118 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -113,8 +113,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 8px #10b981;
+  background: #9a7118;
+  box-shadow: 0 0 8px #9a7118;
   display: inline-block;
 }
 
@@ -208,7 +208,7 @@
 }
 
 .p-avatar.ra {
-  background: #059669;
+  background: #9a7118;
   color: #ffffff;
 }
 
@@ -313,7 +313,7 @@
   width: 48px;
   height: 48px;
   border: 4px solid rgba(16, 185, 129, 0.2);
-  border-top-color: #10b981;
+  border-top-color: #9a7118;
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
 }
@@ -394,10 +394,10 @@
   right: -2px;
   width: 20px;
   height: 20px;
-  background: #10b981;
+  background: #9a7118;
   border: 3px solid #09172c;
   border-radius: 50%;
-  box-shadow: 0 0 10px #10b981;
+  box-shadow: 0 0 10px #9a7118;
 }
 
 .officer-identity {
@@ -565,7 +565,7 @@
 
 .icon-success {
   background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
+  color: #d6b24c;
   border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
@@ -903,7 +903,7 @@
 .timeline-entry.badge-peer-approve .timeline-marker {
   background: rgba(16, 185, 129, 0.15);
   border-color: rgba(16, 185, 129, 0.4);
-  color: #34d399;
+  color: #d6b24c;
 }
 
 .timeline-entry.badge-user-approve .timeline-marker {
@@ -1157,7 +1157,7 @@
 
 .actor-info .material-symbols-outlined {
   font-size: 15px;
-  color: #10b981;
+  color: #9a7118;
 }
 
 .actor-info strong {

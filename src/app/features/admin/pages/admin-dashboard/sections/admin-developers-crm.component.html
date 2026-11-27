@@ -1850,7 +1850,7 @@
                           <span>{{ v.phone }}</span>
                         </a>
                         <a [href]="'https://wa.me/' + v.phone" target="_blank" rel="noopener"
-                          style="display:inline-flex;align-items:center;gap:4px;color:#16a34a;text-decoration:none;font-size:11px;">
+                          style="display:inline-flex;align-items:center;gap:4px;color:#9a7118;text-decoration:none;font-size:11px;">
                           <span class="material-symbols-outlined" style="font-size:13px;">chat</span>
                           <span>WhatsApp Dossier</span>
                         </a>
@@ -1871,12 +1871,12 @@
                     <td>
                       @if (v.status === 'called_connected') {
                       <span class="badge-role"
-                        style="background:#faf2cc;color:#166534;font-weight:700;">Connected</span>
+                        style="background:#faf2cc;color:#3d2b1f;font-weight:700;">Connected</span>
                       } @else if (v.status === 'called_unreachable') {
                       <span class="badge-role" style="background:#fef3c7;color:#92400e;font-weight:700;">Not
                         Reachable</span>
                       } @else if (v.status === 'visit_confirmed') {
-                      <span class="badge-role" style="background:#dcfce7;color:#15803d;font-weight:700;">Visit
+                      <span class="badge-role" style="background:#dcfce7;color:#3d2b1f;font-weight:700;">Visit
                         Confirmed</span>
                       } @else if (v.status && v.status.startsWith('closed')) {
                       <span class="badge-role" style="background:#fee2e2;color:#991b1b;font-weight:700;">Closed</span>
@@ -1908,7 +1908,7 @@
                         </button>
                         <button type="button" class="btn-action-icon"
                           (click)="updateVisitorStatus(v.id, 'visit_confirmed')" title="Confirm Site Visit"
-                          style="color:#15803d;">
+                          style="color:#3d2b1f;">
                           <span class="material-symbols-outlined">event_available</span>
                         </button>
                         <button type="button" class="btn-action-icon"
@@ -2088,7 +2088,7 @@
                     <div style="display:flex;flex-direction:column;gap:2px;">
                       <span class="text-xs" style="color:#3d2b1f;font-weight:600;">From: {{ b.startsAt | slice:0:10
                         }}</span>
-                      <span class="text-xs" style="color:#16a34a;font-weight:700;">Expires: {{ b.expiresAt | slice:0:10
+                      <span class="text-xs" style="color:#9a7118;font-weight:700;">Expires: {{ b.expiresAt | slice:0:10
                         }}</span>
                     </div>
                   </td>
@@ -2115,14 +2115,14 @@
                     </div>
                   </td>
                   <td>
-                    <span class="badge-role" style="background:#faf2cc;color:#166534;font-weight:700;">
+                    <span class="badge-role" style="background:#faf2cc;color:#3d2b1f;font-weight:700;">
                       Active Tier
                     </span>
                   </td>
                   <td class="td-actions">
                     <div class="action-btn-group">
                       <a [href]="'https://wa.me/' + b.userPhone" target="_blank" rel="noopener"
-                        class="btn-action-primary" style="background:#16a34a;text-decoration:none;"
+                        class="btn-action-primary" style="background:#9a7118;text-decoration:none;"
                         title="Direct WhatsApp Concierge">
                         <span class="material-symbols-outlined">chat</span>
                         <span>WhatsApp</span>

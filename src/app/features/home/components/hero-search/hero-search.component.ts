@@ -1222,7 +1222,7 @@ export interface PropertyTypeOption {
     .rera-highlight-chip {
       background: #f0fdf4;
       border-color: #bbf7d0;
-      color: #166534;
+      color: #3d2b1f;
       font-weight: 500;
       border-radius: 8px;
     }
@@ -1413,25 +1413,26 @@ export interface PropertyTypeOption {
       font-size: 13.5px;
       font-weight: 600;
       letter-spacing: 0.02em;
-      color: var(--brand-green);
-      background: #ffffff;
-      border: 2px solid var(--brand-green);
+      background: #3d2b1f;
+      border: 1px solid #3d2b1f;
+      color: #faf6ee;
       cursor: pointer;
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .btn-pill-search .search-btn-icon {
       font-size: 17px;
-      color: var(--brand-green);
+      color: #eedb72;
     }
     .btn-pill-search:hover {
-      /* background: #fef2f2; */
-      border-color: var(--brand-green);
-      color: var(--brand-green);
+      background: #2a1d15;
+      border-color: #2a1d15;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(61, 43, 31, 0.28);
       transform: translateY(-1px);
     }
     .btn-pill-search:active {
       transform: translateY(0);
-      background: var(--brand-green-subtle, #faf2cc);
+      background: #1f150f;
     }
 
     /* Desktop Base: Hide Mobile-Only Search Button & Questionnaire */

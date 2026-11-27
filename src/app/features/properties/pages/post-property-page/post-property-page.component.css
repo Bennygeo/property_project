@@ -1927,7 +1927,7 @@
 
 .draft-status-pill.saved {
   background: #faf2cc;
-  color: #166534;
+  color: #3d2b1f;
   border: 1px solid #bbf7d0;
 }
 
@@ -1972,7 +1972,7 @@
   height: 36px;
   border-radius: 10px;
   background: #dcfce7;
-  color: #166534;
+  color: #3d2b1f;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1998,7 +1998,7 @@
 
 .resume-draft-text span {
   font-size: 12px;
-  color: #166534;
+  color: #3d2b1f;
   line-height: 1.4;
 }
 
@@ -2154,7 +2154,7 @@
 }
 
 .wizard-step-node.is-completed .step-node-label {
-  color: #166534;
+  color: #3d2b1f;
   font-weight: 600;
 }
 
@@ -2489,7 +2489,7 @@
   .mobile-step-pill.is-completed {
     background: #faf2cc;
     border-color: #eedb72;
-    color: #166534;
+    color: #3d2b1f;
     font-weight: 600;
   }
 

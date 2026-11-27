@@ -661,7 +661,7 @@ export class LeadPipelineCommandCenterComponent implements OnInit {
       site_visit_scheduled: '#ea580c',
       site_visit_completed: '#ea580c',
       booking_in_progress: '#ea580c',
-      booked_converted: '#16a34a',
+      booked_converted: '#9a7118',
       lost_on_hold: '#dc2626'
     };
     return fallback[stageId] || '#64748b';
@@ -673,7 +673,7 @@ export class LeadPipelineCommandCenterComponent implements OnInit {
       sales_advisor: '#0d9488',
       property_advisor: '#7c3aed',
       operations: '#ea580c',
-      closing: '#16a34a',
+      closing: '#9a7118',
       terminal: '#dc2626'
     };
     return deptColors[department] || '#64748b';

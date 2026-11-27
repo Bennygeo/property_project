@@ -271,7 +271,7 @@
 }
 
 .card-avatar.ra {
-  background: #059669;
+  background: #9a7118;
 }
 
 .card-avatar.be {
@@ -318,7 +318,7 @@
 
 .resp-icon {
   font-size: 13px;
-  color: #10b981;
+  color: #9a7118;
 }
 
 .adm-cred-row {
@@ -341,7 +341,7 @@
 }
 
 .adm-pass-tag code {
-  color: #34d399;
+  color: #d6b24c;
   background: rgba(52, 211, 153, 0.12);
   padding: 1px 6px;
   border-radius: 4px;
@@ -381,7 +381,7 @@
 
 .security-note .material-symbols-outlined {
   font-size: 14px;
-  color: #10b981;
+  color: #9a7118;
 }
 
 .link-marketplace {
@@ -511,9 +511,9 @@
 .persona-avatar.purple { background: #7C3AED; }
 .persona-avatar.cyan { background: #0891B2; }
 .persona-avatar.indigo { background: #4F46E5; }
-.persona-avatar.emerald { background: #059669; }
+.persona-avatar.emerald { background: #9a7118; }
 .persona-avatar.amber { background: #D97706; }
-.persona-avatar.green { background: #16A34A; }
+.persona-avatar.green { background: #9a7118; }
 .persona-avatar.rose { background: #E11D48; }
 
 .persona-email {

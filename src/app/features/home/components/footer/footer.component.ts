@@ -185,7 +185,7 @@ import { RouterLink } from '@angular/router';
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #10b981;
+      background: #9a7118;
       box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
     }
     .rera-num {
@@ -241,7 +241,7 @@ import { RouterLink } from '@angular/router';
       border-radius: 9999px;
       background: rgba(16, 185, 129, 0.08);
       border: 1px solid rgba(16, 185, 129, 0.25);
-      color: #34d399;
+      color: #d6b24c;
       font-size: 12px;
       font-weight: 500;
       text-decoration: none;
@@ -256,7 +256,7 @@ import { RouterLink } from '@angular/router';
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: #10b981;
+      background: #9a7118;
     }
 
     /* Back to Top Action */

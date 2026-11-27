@@ -2207,12 +2207,12 @@ input[type="radio"] {
 .spec-pill.status-pill {
   background: #f0fdf4;
   border: none !important;
-  color: #166534;
+  color: #3d2b1f;
   font-weight: 600;
 }
 
 .spec-pill.status-pill .spec-icon {
-  color: #16a34a;
+  color: #9a7118;
 }
 
 /* Row 4: Price & Action Footer */

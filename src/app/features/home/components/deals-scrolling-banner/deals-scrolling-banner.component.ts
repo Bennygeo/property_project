@@ -462,11 +462,11 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--brand-booked, #c9a23f);
-      /* border: 1px solid var(--brand-green-border, #b08a2e); */
+      background: #9a7118;
+      border: 1px solid #d6b24c;
       color: #ffffff;
-      padding: 0.42rem 0.9rem;
-      border-radius: 3px !important;
+      padding: 0.45rem 0.95rem;
+      border-radius: 4px !important;
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.02em;
@@ -477,9 +477,9 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     }
 
     .btn-banner-action:hover {
-      background: var(--brand-green-hover, #b08a2e);
-      border-color: var(--brand-green-hover, #b08a2e);
-      box-shadow: 0 4px 12px rgba(201, 162, 63, 0.35);
+      background: #7d5a10;
+      border-color: #eedb72;
+      box-shadow: 0 4px 14px rgba(154, 113, 24, 0.4);
       transform: translateY(-1px);
     }
 
