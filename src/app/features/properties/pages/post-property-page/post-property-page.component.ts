@@ -1236,10 +1236,10 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
 
   // Sample quick presets to easily pick
   sampleImages =[
-        { label: 'Modern Villa', url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80' },
-        { label: 'Sky Penthouse', url: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80' },
-        { label: 'Architectural Mansion', url: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80' },
-        { label: 'Green Plot', url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80' }
+        { label: 'Modern Villa', url: 'assets/property-images/839796639O-1789470919182.jpg' },
+        { label: 'Sky Penthouse', url: 'assets/property-images/839796711O-1789470918952.jpg' },
+        { label: 'Architectural Mansion', url: 'assets/property-images/874395543O-1793616763614.jpg' },
+        { label: 'Green Plot', url: 'assets/property-images/874395545O-1793616736678.jpg' }
       ];
 
       // Master Layout Factsheet for Plots
@@ -1642,7 +1642,7 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
 
         if (!finalMainImageUrl) {
           // Default placeholder if none chosen
-          finalMainImageUrl = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+          finalMainImageUrl = 'assets/property-images/ei1pnrf_1732708496_533882301_optOrig.jpg';
         }
 
         // Additional gallery images (only valid server URLs)

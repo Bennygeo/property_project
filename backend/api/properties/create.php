@@ -82,7 +82,7 @@ if (empty($price)) {
 
 if (empty($mainImageUrl)) {
     // Default architectural placeholder if none provided
-    $mainImageUrl = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80';
+    $mainImageUrl = 'assets/property-images/839796639O-1789470919182.jpg';
 }
 
 $db = (new Database())->getConnection();

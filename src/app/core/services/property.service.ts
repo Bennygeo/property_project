@@ -198,10 +198,10 @@ export function getPhoneStoragePrefix(phone?: string | null): string {
 }
 
 const DEFAULT_PROPERTY_GALLERY = [
-  'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
-  'https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1200&q=80',
-  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-  'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80'
+  'assets/property-images/827321293O-1787826288853.jpg',
+  'assets/property-images/827321295O-1787826288162.jpg',
+  'assets/property-images/827321303O-1787826300267.jpg',
+  'assets/property-images/827321305O-1787826315281.jpg'
 ];
 
 function ensureMinFourPhotos(
@@ -240,7 +240,7 @@ function ensureMinFourPhotos(
 function formatShortlistApiToProperty(raw: any): Property {
   const pId = String(raw.id || raw.propertyId || '').trim();
   const rawPrice = raw.price || '0';
-  const img = raw.imageUrl || raw.main_image_url || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+  const img = raw.imageUrl || raw.main_image_url || 'assets/property-images/839796447O-1789470919145.jpg';
   return {
     id: pId,
     title: raw.title || 'Plotted Development',
@@ -1155,17 +1155,17 @@ export class PropertyService {
         }
 
         const mockImages = [
-          'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=640&q=72&fm=webp',
-          'https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=640&q=72&fm=webp',
-          'https://images.unsplash.com/photo-1524813686514-a57563d77d61?auto=format&fit=crop&w=640&q=72&fm=webp',
-          'https://images.unsplash.com/photo-1592595896551-12b371d546d5?auto=format&fit=crop&w=640&q=72&fm=webp',
-          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=640&q=72&fm=webp',
-          'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=640&q=72&fm=webp',
-          'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=640&q=72&fm=webp',
-          'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=640&q=72&fm=webp',
-          'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=640&q=72&fm=webp',
-          'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=640&q=72&fm=webp',
-          'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=640&q=72&fm=webp'
+          'assets/property-images/839796495O-1789470919174.jpg',
+          'assets/property-images/839796579O-1789470919044.jpg',
+          'assets/property-images/839796639O-1789470919182.jpg',
+          'assets/property-images/839796711O-1789470918952.jpg',
+          'assets/property-images/874395543O-1793616763614.jpg',
+          'assets/property-images/874395545O-1793616736678.jpg',
+          'assets/property-images/ei1pnrf_1732708496_533882301_optOrig.jpg',
+          'assets/property-images/ggcdcef_1732708499_533882369_optOrig.jpg',
+          'assets/property-images/mvgwws9_1787650789_825940059_optOrig.jpg',
+          'assets/property-images/olvkqee_1732708499_533882381_optOrig.jpg',
+          'assets/property-images/rgpqkam_1732708496_533882297_optOrig.jpg'
         ];
 
         if (rawList.length > 0 || !append) {

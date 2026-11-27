@@ -488,7 +488,7 @@ export class UserBehaviorService {
         priceInr: 2200000,
         locality: 'Vandalur',
         city: 'Chennai',
-        imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: 'assets/property-images/ttud6hk_1787650791_825940073_optOrig.jpg',
         actionType: 'view',
         viewedAt: new Date(Date.now() - 1000 * 60 * 20).toISOString()
       },
@@ -500,7 +500,7 @@ export class UserBehaviorService {
         priceInr: 2450000,
         locality: 'Avadi',
         city: 'Chennai',
-        imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: 'assets/property-images/xkqucqe_1785234893_804262421_optOrig.jpg',
         actionType: 'view',
         viewedAt: new Date(Date.now() - 1000 * 60 * 15).toISOString()
       },
@@ -512,7 +512,7 @@ export class UserBehaviorService {
         priceInr: 3100000,
         locality: 'Tambaram',
         city: 'Chennai',
-        imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: 'assets/property-images/xvy2jvn_1732708497_533882307_optOrig.jpg',
         actionType: 'view',
         viewedAt: new Date(Date.now() - 1000 * 60 * 10).toISOString()
       },
@@ -524,7 +524,7 @@ export class UserBehaviorService {
         priceInr: 3500000,
         locality: 'Perungalathur',
         city: 'Chennai',
-        imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: 'assets/property-images/ymbfupo_1787650787_825940045_optOrig.jpg',
         actionType: 'view',
         viewedAt: new Date(Date.now() - 1000 * 60 * 5).toISOString()
       },
@@ -536,7 +536,7 @@ export class UserBehaviorService {
         priceInr: 3350000,
         locality: 'Tambaram',
         city: 'Chennai',
-        imageUrl: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: 'assets/property-images/1hcqie3_1787650781_825939957_optOrig.jpg',
         actionType: 'view',
         viewedAt: new Date().toISOString()
       }
@@ -561,7 +561,7 @@ export class UserBehaviorService {
         priceInr: 2800000,
         locality: 'Avadi',
         city: 'Chennai',
-        imageUrl: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: 'assets/property-images/720253549O-1772376432665.jpg',
         actionType: 'view',
         viewedAt: new Date(Date.now() - 1000 * 60 * 20).toISOString()
       },
@@ -573,7 +573,7 @@ export class UserBehaviorService {
         priceInr: 3350000,
         locality: 'Tambaram',
         city: 'Chennai',
-        imageUrl: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: 'assets/property-images/720253553O-1772376432719.jpg',
         actionType: 'view',
         viewedAt: new Date(Date.now() - 1000 * 60 * 15).toISOString()
       },
@@ -585,7 +585,7 @@ export class UserBehaviorService {
         priceInr: 3800000,
         locality: 'Poonamallee',
         city: 'Chennai',
-        imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: 'assets/property-images/720253561O-1772428294265.jpg',
         actionType: 'view',
         viewedAt: new Date(Date.now() - 1000 * 60 * 10).toISOString()
       },
@@ -597,7 +597,7 @@ export class UserBehaviorService {
         priceInr: 4350000,
         locality: 'Chromepet',
         city: 'Chennai',
-        imageUrl: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: 'assets/property-images/827321291O-1787826276727.jpg',
         actionType: 'view',
         viewedAt: new Date(Date.now() - 1000 * 60 * 5).toISOString()
       },
@@ -609,7 +609,7 @@ export class UserBehaviorService {
         priceInr: 3100000,
         locality: 'Tambaram',
         city: 'Chennai',
-        imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+        imageUrl: 'assets/property-images/827321293O-1787826288853.jpg',
         actionType: 'view',
         viewedAt: new Date().toISOString()
       }

@@ -174,7 +174,7 @@ if ($method === 'GET') {
                 END AS sqft,
                 COALESCE(p.category, 'Gated CMDA Plots') AS bhkBadge,
                 'East Facing • Clear Title' AS facingOrView,
-                COALESCE(NULLIF(p.cover_image, ''), 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80') AS mainImageUrl,
+                COALESCE(NULLIF(p.cover_image, ''), 'assets/property-images/720253553O-1772376432719.jpg') AS mainImageUrl,
                 COALESCE(NULLIF(p.rera_no, ''), 'TNRERA Approved') AS reraNumber,
                 COALESCE(NULLIF(p.status, ''), 'published') AS status,
                 1 AS submittedByUserId,
@@ -729,7 +729,7 @@ if ($method === 'POST') {
     $sqft         = trim($input['sqft'] ?? '1,450 sq.ft');
     $bhkBadge     = trim($input['bhkBadge'] ?? '3 BHK');
     $facingOrView = trim($input['facingOrView'] ?? 'East Facing');
-    $mainImageUrl = trim($input['mainImageUrl'] ?? 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c');
+    $mainImageUrl = trim($input['mainImageUrl'] ?? 'assets/property-images/720253561O-1772428294265.jpg');
     $reraNumber   = trim($input['reraNumber'] ?? 'TN/29/Building/0512/2026');
     $authorId     = (int)($input['authorId'] ?? 101);
     $authorName   = trim($input['authorName'] ?? 'Admin');

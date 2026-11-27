@@ -1403,7 +1403,7 @@ if ($role === 'sales_executive') {
                 COALESCE(NULLIF(p.sqft, ''), CASE WHEN prj.min_plot_size > 0 THEN CONCAT(FORMAT(prj.min_plot_size, 0), ' sq.ft') ELSE '' END) AS sqft, 
                 COALESCE(NULLIF(p.locality_name, ''), NULLIF(prj.locality, ''), NULLIF(views.v_locality, ''), 'Locality') AS locality, 
                 COALESCE(NULLIF(p.city_name, ''), NULLIF(prj.city, ''), NULLIF(views.v_city, ''), 'Tamil Nadu') AS city, 
-                COALESCE(NULLIF(p.main_image_url, ''), NULLIF(prj.cover_image, ''), 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80') AS image,
+                COALESCE(NULLIF(p.main_image_url, ''), NULLIF(prj.cover_image, ''), 'assets/property-images/827321291O-1787826276727.jpg') AS image,
                 MAX(views.viewed_at) AS last_viewed_at
             FROM (
                 SELECT CAST(property_id AS CHAR(50)) COLLATE utf8mb4_unicode_ci AS property_id, viewed_at, '' AS v_title, '' AS v_type, '' AS v_price, '' AS v_locality, '' AS v_city FROM user_view_history WHERE user_id = :uid
@@ -1443,7 +1443,7 @@ if ($role === 'sales_executive') {
                 $prp['price'] = 'Price on Request';
             }
             if (empty($prp['image'])) {
-                $prp['image'] = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+                $prp['image'] = 'assets/property-images/827321293O-1787826288853.jpg';
             }
         }
         unset($prp);
@@ -1641,7 +1641,7 @@ if ($role === 'property_advisor') {
                 COALESCE(NULLIF(MAX(p.sqft), ''), CASE WHEN MAX(prj.min_plot_size) > 0 THEN CONCAT(FORMAT(MAX(prj.min_plot_size), 0), ' sq.ft') ELSE '' END) AS sqft,
                 COALESCE(NULLIF(MAX(p.locality_name), ''), NULLIF(MAX(prj.locality), ''), 'Locality') AS locality,
                 COALESCE(NULLIF(MAX(p.city_name), ''), NULLIF(MAX(prj.city), ''), 'Tamil Nadu') AS city,
-                COALESCE(NULLIF(MAX(p.main_image_url), ''), NULLIF(MAX(prj.cover_image), ''), 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80') AS image,
+                COALESCE(NULLIF(MAX(p.main_image_url), ''), NULLIF(MAX(prj.cover_image), ''), 'assets/property-images/827321295O-1787826288162.jpg') AS image,
                 MAX(views.viewed_at) AS last_viewed_at
             FROM (
                 SELECT CAST(property_id AS CHAR(50)) COLLATE utf8mb4_unicode_ci AS property_id, viewed_at, '' AS v_title FROM user_view_history WHERE user_id = :uid
@@ -1927,7 +1927,7 @@ if ($role === 'operations_executive') {
                 COALESCE(NULLIF(MAX(p.sqft), ''), CASE WHEN MAX(prj.min_plot_size) > 0 THEN CONCAT(FORMAT(MAX(prj.min_plot_size), 0), ' sq.ft') ELSE '' END) AS sqft,
                 COALESCE(NULLIF(MAX(p.locality_name), ''), NULLIF(MAX(prj.locality), ''), 'Locality') AS locality,
                 COALESCE(NULLIF(MAX(p.city_name), ''), NULLIF(MAX(prj.city), ''), 'Tamil Nadu') AS city,
-                COALESCE(NULLIF(MAX(p.main_image_url), ''), NULLIF(MAX(prj.cover_image), ''), 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80') AS image,
+                COALESCE(NULLIF(MAX(p.main_image_url), ''), NULLIF(MAX(prj.cover_image), ''), 'assets/property-images/827321303O-1787826300267.jpg') AS image,
                 MAX(views.viewed_at) AS last_viewed_at
             FROM (
                 SELECT CAST(property_id AS CHAR(50)) COLLATE utf8mb4_unicode_ci AS property_id, viewed_at, '' AS v_title FROM user_view_history WHERE user_id = :uid

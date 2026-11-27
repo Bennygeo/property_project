@@ -673,7 +673,7 @@ export class PropertyCardComponent {
   onImgError(event: Event): void {
     const target = event.target as HTMLImageElement;
     if (target && !target.src.includes('property-placeholder.svg')) {
-      target.src = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+      target.src = 'assets/property-images/839796447O-1789470919145.jpg';
     }
   }
 }

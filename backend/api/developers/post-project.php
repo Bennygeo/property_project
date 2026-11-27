@@ -110,7 +110,7 @@ try {
     $mainImageUrl = trim((string)($input['mainImageUrl'] ?? ''));
 
     if (empty($mainImageUrl)) {
-        $mainImageUrl = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+        $mainImageUrl = 'assets/property-images/839796495O-1789470919174.jpg';
     }
 
     // Generate unique ID directly against `projects`

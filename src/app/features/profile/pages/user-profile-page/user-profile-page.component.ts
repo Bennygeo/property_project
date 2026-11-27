@@ -476,7 +476,7 @@ export class UserProfilePageComponent implements OnInit {
             sqft: ps.sqft || '800 sq.ft (1.84 Cents)',
             bhkBadge: ps.bhkBadge || '1.84 Cents Plot',
             facingOrView: ps.facingOrView || 'West Facing',
-            imageUrl: ps.imageUrl || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+            imageUrl: ps.imageUrl || 'assets/property-images/839796495O-1789470919174.jpg',
             badges: {
               rera: 'TNRERA Approved',
               brokerage: '0% Brokerage',

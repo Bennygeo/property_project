@@ -334,7 +334,7 @@ if ($minSz > 0 && $maxSz > 0 && $minSz !== $maxSz) {
 $rawMainImg = trim((string)($prop['cover_image'] ?? ''));
 $mainImg = ($rawMainImg !== '' && (str_starts_with($rawMainImg, 'http') || str_starts_with($rawMainImg, '/')))
     ? $rawMainImg
-    : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+    : 'assets/property-images/839796711O-1789470918952.jpg';
 
 // Parse Gallery and guarantee at least 4 photos across all properties
 $allFreePhotos = Media::resolveGallery($prop['gallery'] ?? '', $mainImg, 4);
@@ -521,7 +521,7 @@ if ($devIdInt > 0 || $devNameLower !== '') {
             $dMinSz     = (int)($dr['min_plot_size'] ?? 0);
             $dMainImg   = (!empty($dr['cover_image']) && str_starts_with($dr['cover_image'], 'http'))
                 ? $dr['cover_image']
-                : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+                : 'assets/property-images/874395543O-1793616763614.jpg';
             $dGallery   = Media::resolveGallery($dr['gallery'] ?? '', $dMainImg, 1);
             $dReraNo    = trim((string)($dr['rera_no'] ?? ''));
             $dReraDet   = trim((string)($dr['rera_details'] ?? ''));

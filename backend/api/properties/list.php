@@ -469,7 +469,7 @@ $formatProjectRow = function(array $r): array {
     // Media
     $mainImg = (!empty($r['cover_image']) && str_starts_with($r['cover_image'], 'http'))
         ? $r['cover_image']
-        : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+        : 'assets/property-images/874395545O-1793616736678.jpg';
 
     // Parse gallery and guarantee at least 4 photos
     $freePhotos = Media::resolveGallery($r['gallery'] ?? '', $mainImg, 4);

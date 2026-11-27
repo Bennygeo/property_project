@@ -305,7 +305,7 @@ try {
 
             $rawCoverImage = trim((string)($item['coverImage'] ?? $item['cover_image'] ?? $item['Cover Image URL'] ?? ''));
             if (empty($rawCoverImage)) {
-                $rawCoverImage = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+                $rawCoverImage = 'assets/property-images/mvgwws9_1787650789_825940059_optOrig.jpg';
             }
             $rawInteractiveMap = trim((string)($item['interactiveMap'] ?? $item['interactive_map'] ?? $item['Interactive Map URL'] ?? 'assets/secura-masterplan-3d.html'));
             $rawAvailablePlots = (int)($item['availablePlots'] ?? $item['available_plots'] ?? $item['Available Plots'] ?? $item['totalPlots'] ?? $item['total_plots'] ?? $item['Total Plots'] ?? 0);

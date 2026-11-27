@@ -14,7 +14,7 @@ export const MOCK_50_PROPERTIES: Property[] = [
         "sqft": "4,800 sq.ft",
         "bhkBadge": "5 Bed, 6 Bath",
         "facingOrView": "West Facing • Hill Crest",
-        "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+        "imageUrl": "assets/property-images/720253549O-1772376432665.jpg",
         "badges": {
             "rera": "RERA-TS-2024-HYD-0419",
             "brokerage": "0% Direct SRO Deed",
@@ -33,7 +33,7 @@ export const MOCK_50_PROPERTIES: Property[] = [
         "isMediaUnlocked": false,
         "isShortlisted": false,
         "freePhotos": [
-            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+            "assets/property-images/720253553O-1772376432719.jpg"
         ],
         "premiumMedia": [
             {
@@ -41,7 +41,7 @@ export const MOCK_50_PROPERTIES: Property[] = [
                 "type": "video",
                 "title": "4K Architectural Walkthrough",
                 "url": "https://www.w3schools.com/html/mov_bbb.mp4",
-                "thumbnailUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+                "thumbnailUrl": "assets/property-images/720253561O-1772428294265.jpg",
                 "duration": "2:30 min",
                 "tag": "4K Video Tour"
             },
@@ -51,7 +51,7 @@ export const MOCK_50_PROPERTIES: Property[] = [
                 "title": "Cloudflare Stream 360° Drone Aerial Survey",
                 "url": "https://iframe.videodelivery.net/5d5ba37ff33a0b8d5d3c3763b71e5e85",
                 "cloudflareStreamId": "5d5ba37ff33a0b8d5d3c3763b71e5e85",
-                "thumbnailUrl": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+                "thumbnailUrl": "assets/property-images/827321291O-1787826276727.jpg",
                 "duration": "3:10 min",
                 "tag": "Drone Survey"
             }

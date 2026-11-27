@@ -131,10 +131,10 @@ export class DeveloperPortalComponent implements OnInit {
   }
 
   readonly architecturalCoverPresets = [
-    { label: 'Executive Skyline', url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80' },
-    { label: 'Modern Prestige', url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=80' },
-    { label: 'Plotted Land Corridor', url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80' },
-    { label: 'Green Gated Layout', url: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=80' }
+    { label: 'Executive Skyline', url: 'assets/property-images/874395543O-1793616763614.jpg' },
+    { label: 'Modern Prestige', url: 'assets/property-images/874395545O-1793616736678.jpg' },
+    { label: 'Plotted Land Corridor', url: 'assets/property-images/ei1pnrf_1732708496_533882301_optOrig.jpg' },
+    { label: 'Green Gated Layout', url: 'assets/property-images/ggcdcef_1732708499_533882369_optOrig.jpg' }
   ];
 
   selectCoverPreset(url: string): void {
@@ -303,7 +303,7 @@ export class DeveloperPortalComponent implements OnInit {
     reraNumber: '',
     dtcpApprovalNo: '',
     roadWidth: '40',
-    mainImageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+    mainImageUrl: 'assets/property-images/mvgwws9_1787650789_825940059_optOrig.jpg',
     description: '',
     highlightsText: '100% Clear Title Patta\nDTCP / CMDA Approved Layout\n40 Ft Wide Bitumen Access Road\nPre-Approved Bank Loans (SBI, HDFC)'
   };
@@ -324,7 +324,7 @@ export class DeveloperPortalComponent implements OnInit {
     expectedLaunch: 'Q1 2027',
     startingPrice: '₹ 38 Lakhs',
     totalUnits: '64 Plotted Sites',
-    bannerUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+    bannerUrl: 'assets/property-images/olvkqee_1732708499_533882381_optOrig.jpg',
     description: 'High-yield residential plotted layout abutting major state transport corridor.'
   };
 
@@ -627,7 +627,7 @@ export class DeveloperPortalComponent implements OnInit {
       expectedLaunch: 'Q2 2027',
       startingPrice: '₹ 42 Lakhs',
       totalUnits: '50 Plots',
-      bannerUrl: 'https://images.unsplash.com/photo-1524813686514-a57563d77d61?auto=format&fit=crop&w=1200&q=80',
+      bannerUrl: 'assets/property-images/rgpqkam_1732708496_533882297_optOrig.jpg',
       description: 'Plotted residential enclave with integrated street lights and storm water drainage.'
     };
   }

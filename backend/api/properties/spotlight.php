@@ -119,7 +119,7 @@ foreach ($rows as $r) {
 
     $mainImg = (!empty($r['cover_image']) && str_starts_with($r['cover_image'], 'http'))
         ? $r['cover_image']
-        : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+        : 'assets/property-images/mvgwws9_1787650789_825940059_optOrig.jpg';
 
     $addrParts = [];
     if (!empty($r['locality'])) $addrParts[] = $r['locality'];

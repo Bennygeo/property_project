@@ -283,7 +283,7 @@
                     @for (lp of adminDevLinkedProjects(); track lp.project_id) {
                     <div class="linked-project-row">
                       <div class="lp-thumb"
-                        [style.background-image]="'url(' + (lp.cover_image || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=300&q=80') + ')'">
+                        [style.background-image]="'url(' + (lp.cover_image || 'assets/property-images/720253561O-1772428294265.jpg') + ')'">
                       </div>
                       <div class="lp-info">
                         <span class="lp-title">{{ lp.project_name }}</span>
@@ -386,7 +386,7 @@
                     <div class="input-ctrl-wrapper">
                       <label class="modal-label">Cover Image URL</label>
                       <input type="url" [(ngModel)]="editDev.coverImageUrl"
-                        placeholder="https://images.unsplash.com/..." class="modal-input">
+                        placeholder="assets/property-images/827321291O-1787826276727.jpg" class="modal-input">
                     </div>
                     <div class="upload-btn-wrapper">
                       <label class="modal-label">&nbsp;</label>

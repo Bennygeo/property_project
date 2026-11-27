@@ -61,7 +61,7 @@ $query = "
         p.min_plot_size AS sqft,
         'Approved Plot' AS bhkBadge,
         'Direct SRO Deed' AS facingOrView,
-        COALESCE(p.cover_image, 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80') AS mainImageUrl,
+        COALESCE(p.cover_image, 'assets/property-images/ei1pnrf_1732708496_533882301_optOrig.jpg') AS mainImageUrl,
         p.rera_no AS reraNumber,
         COALESCE(p.status, 'pending_review') AS status,
         p.submitted_by AS submittedByName,

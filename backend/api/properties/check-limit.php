@@ -111,7 +111,7 @@ $basicPrice = $priceFrom > 0 ? ('Starting ' . formatBasicAmount($priceFrom)) : '
 $rawCover = trim((string)($projectRow['cover_image'] ?? ''));
 $basicCover = ($rawCover !== '' && (str_starts_with($rawCover, 'http') || str_starts_with($rawCover, '/')))
     ? $rawCover
-    : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+    : 'assets/property-images/839796579O-1789470919044.jpg';
 
 $allPhotos = Media::resolveGallery($projectRow['gallery'] ?? '', $basicCover, 4);
 $firstPhoto = $allPhotos[0] ?? $basicCover;

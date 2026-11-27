@@ -11,16 +11,37 @@ namespace Mannidam\Helpers;
 class Media
 {
     public const DEFAULT_GALLERY_POOL = [
-        'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
+        'assets/property-images/1hcqie3_1787650781_825939957_optOrig.jpg',
+        'assets/property-images/720253549O-1772376432665.jpg',
+        'assets/property-images/720253553O-1772376432719.jpg',
+        'assets/property-images/720253561O-1772428294265.jpg',
+        'assets/property-images/827321291O-1787826276727.jpg',
+        'assets/property-images/827321293O-1787826288853.jpg',
+        'assets/property-images/827321295O-1787826288162.jpg',
+        'assets/property-images/827321303O-1787826300267.jpg',
+        'assets/property-images/827321305O-1787826315281.jpg',
+        'assets/property-images/839796447O-1789470919145.jpg',
+        'assets/property-images/839796495O-1789470919174.jpg',
+        'assets/property-images/839796579O-1789470919044.jpg',
+        'assets/property-images/839796639O-1789470919182.jpg',
+        'assets/property-images/839796711O-1789470918952.jpg',
+        'assets/property-images/874395543O-1793616763614.jpg',
+        'assets/property-images/874395545O-1793616736678.jpg',
+        'assets/property-images/ei1pnrf_1732708496_533882301_optOrig.jpg',
+        'assets/property-images/ggcdcef_1732708499_533882369_optOrig.jpg',
+        'assets/property-images/mvgwws9_1787650789_825940059_optOrig.jpg',
+        'assets/property-images/olvkqee_1732708499_533882381_optOrig.jpg',
+        'assets/property-images/rgpqkam_1732708496_533882297_optOrig.jpg',
+        'assets/property-images/ttud6hk_1787650791_825940073_optOrig.jpg',
+        'assets/property-images/xkqucqe_1785234893_804262421_optOrig.jpg',
+        'assets/property-images/xvy2jvn_1732708497_533882307_optOrig.jpg',
+        'assets/property-images/ymbfupo_1787650787_825940045_optOrig.jpg',
     ];
 
     public static function isValidUrl(string $url): bool
     {
         $trimmed = trim($url);
-        return $trimmed !== '' && (str_starts_with($trimmed, 'http') || str_starts_with($trimmed, '/'));
+        return $trimmed !== '' && (str_starts_with($trimmed, 'http') || str_starts_with($trimmed, '/') || str_starts_with($trimmed, 'assets/'));
     }
 
     /**

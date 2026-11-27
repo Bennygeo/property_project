@@ -1273,7 +1273,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
   onImgError(event: Event): void {
     const target = event.target as HTMLImageElement;
     if (target && !target.src.includes('photo-1600585154340-be6161a56a0c')) {
-      target.src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80';
+      target.src = 'assets/property-images/ggcdcef_1732708499_533882369_optOrig.jpg';
     }
   }
 

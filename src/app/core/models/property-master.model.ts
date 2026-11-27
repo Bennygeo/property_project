@@ -458,7 +458,7 @@ export function createSampleMasterData(): PropertyMasterData {
     waterloggingHistory: 'No',
     contactPersonPhone: 'Mr. Kumar - 9876543210',
     whatsappNumber: '9486140936',
-    coverImage: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+    coverImage: 'assets/property-images/1hcqie3_1787650781_825939957_optOrig.jpg',
     galleryUrls: '',
     videos: '',
     droneVideos: '',

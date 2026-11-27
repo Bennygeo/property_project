@@ -209,15 +209,15 @@ export class BuilderShowcasePageComponent implements OnInit {
   });
 
   // In-page Customization form state
-  readonly defaultCoverImage = 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80';
+  readonly defaultCoverImage = 'assets/property-images/827321303O-1787826300267.jpg';
   readonly isUploadingCover = signal<boolean>(false);
   readonly isUploadingLogo = signal<boolean>(false);
 
   readonly architecturalCoverPresets = [
-    { label: 'Executive Skyline', url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80' },
-    { label: 'Modern Prestige', url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=80' },
-    { label: 'Plotted Land Corridor', url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80' },
-    { label: 'Green Gated Layout', url: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=80' }
+    { label: 'Executive Skyline', url: 'assets/property-images/827321305O-1787826315281.jpg' },
+    { label: 'Modern Prestige', url: 'assets/property-images/839796447O-1789470919145.jpg' },
+    { label: 'Plotted Land Corridor', url: 'assets/property-images/839796495O-1789470919174.jpg' },
+    { label: 'Green Gated Layout', url: 'assets/property-images/839796579O-1789470919044.jpg' }
   ];
 
   readonly mildGradientPresets = [
@@ -355,7 +355,7 @@ export class BuilderShowcasePageComponent implements OnInit {
     expectedLaunch: 'Q1 2027',
     startingPrice: '₹ 45 Lakhs',
     totalUnits: '50 Plots',
-    bannerUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+    bannerUrl: 'assets/property-images/839796639O-1789470919182.jpg',
     description: '40-ft bitumen frontage layout with individual patta and DTCP sanction.'
   };
 
@@ -607,7 +607,7 @@ export class BuilderShowcasePageComponent implements OnInit {
 
   onImgError(event: Event): void {
     const target = event.target as HTMLImageElement;
-    target.src = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+    target.src = 'assets/property-images/839796711O-1789470918952.jpg';
   }
 
   private parsePrice(priceStr?: string): number {

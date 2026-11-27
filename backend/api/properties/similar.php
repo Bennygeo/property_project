@@ -167,7 +167,7 @@ foreach ($rows as $r) {
 
     $mainImg = (!empty($r['cover_image']) && str_starts_with($r['cover_image'], 'http'))
         ? $r['cover_image']
-        : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+        : 'assets/property-images/ggcdcef_1732708499_533882369_optOrig.jpg';
     $gallery = Media::resolveGallery($r['gallery'] ?? '', $mainImg, 1);
     $imageUrl = $gallery[0] ?? $mainImg;
 

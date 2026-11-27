@@ -1245,13 +1245,13 @@ export class AdminDashboardComponent {
   readonly isLinkingProjects = signal<boolean>(false);
   readonly isLoadingLinkedProjects = signal<boolean>(false);
 
-  readonly defaultDevCoverImage = 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80';
+  readonly defaultDevCoverImage = 'assets/property-images/827321303O-1787826300267.jpg';
 
   readonly adminArchitecturalCoverPresets = [
-    { label: 'Executive Skyline', url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80' },
-    { label: 'Modern Prestige', url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=80' },
-    { label: 'Plotted Land Corridor', url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80' },
-    { label: 'Green Gated Layout', url: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=80' }
+    { label: 'Executive Skyline', url: 'assets/property-images/827321305O-1787826315281.jpg' },
+    { label: 'Modern Prestige', url: 'assets/property-images/839796447O-1789470919145.jpg' },
+    { label: 'Plotted Land Corridor', url: 'assets/property-images/839796495O-1789470919174.jpg' },
+    { label: 'Green Gated Layout', url: 'assets/property-images/839796579O-1789470919044.jpg' }
   ];
 
   readonly adminMildGradientPresets = [
@@ -2387,10 +2387,10 @@ export class AdminDashboardComponent {
 
   // Sample quick presets
   sampleImages = [
-    { label: 'Modern Villa', url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80' },
-    { label: 'Sky Penthouse', url: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80' },
-    { label: 'Architectural Mansion', url: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80' },
-    { label: 'Green Plot', url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80' }
+    { label: 'Modern Villa', url: 'assets/property-images/839796639O-1789470919182.jpg' },
+    { label: 'Sky Penthouse', url: 'assets/property-images/839796711O-1789470918952.jpg' },
+    { label: 'Architectural Mansion', url: 'assets/property-images/874395543O-1793616763614.jpg' },
+    { label: 'Green Plot', url: 'assets/property-images/874395545O-1793616736678.jpg' }
   ];
 
   // Property Type Visual Selector Definitions
@@ -2412,7 +2412,7 @@ export class AdminDashboardComponent {
     sqft: '1,760 sq.ft',
     bhkBadge: '3 BHK',
     facingOrView: 'North-East Facing',
-    mainImageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    mainImageUrl: 'assets/property-images/ei1pnrf_1732708496_533882301_optOrig.jpg',
     reraNumber: 'TN/29/Building/0811/2026',
     // Dynamic Plot & Specialized Fields
     plotApproval: 'CMDA Approved',
@@ -3447,7 +3447,7 @@ export class AdminDashboardComponent {
       sqft: '1,760 sq.ft',
       bhkBadge: '3 BHK',
       facingOrView: 'North-East Facing',
-      mainImageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+      mainImageUrl: 'assets/property-images/ggcdcef_1732708499_533882369_optOrig.jpg',
       reraNumber: 'TN/29/Building/0811/2026',
       interactiveMapUrl: 'assets/secura-masterplan-3d.html',
       plotDimensions: '40 x 60 ft',
@@ -3683,7 +3683,7 @@ export class AdminDashboardComponent {
           sqft: '1,760 sq.ft',
           bhkBadge: '3 BHK',
           facingOrView: 'North-East Facing',
-          mainImageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+          mainImageUrl: 'assets/property-images/mvgwws9_1787650789_825940059_optOrig.jpg',
           reraNumber: 'TN/29/Building/0811/2026',
           plotApproval: 'CMDA Approved',
           roadWidth: '30 Feet Road',
@@ -4248,7 +4248,7 @@ export class AdminDashboardComponent {
           const infrastructureProjects = String(getCol(64, 'infrastructureprojects', 'metroextension') || '').trim();
 
           // --- 8. Media, Digital Masterplan & Documents (projects & project_details tables) ---
-          const coverImage = String(getCol(65, 'coverimageurl', 'coverimage', 'image', 'photo') || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80').trim();
+          const coverImage = String(getCol(65, 'coverimageurl', 'coverimage', 'image', 'photo') || 'assets/property-images/olvkqee_1732708499_533882381_optOrig.jpg').trim();
           const interactiveMap = String(getCol(66, 'interactivemapurl', 'interactivemap', '3dmap') || 'assets/secura-masterplan-3d.html').trim();
           const gallery = String(getCol(67, 'galleryimageurls', 'gallery', 'galleryurls') || '').trim();
           const ytUrlRegex = /(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)[A-Za-z0-9_-]{11}[^\s,]*/i;
@@ -4612,9 +4612,9 @@ export class AdminDashboardComponent {
       'MEPZ SEZ - 10 km, Mahindra World City - 14 km',  // Employment Hubs
       'Surrounded by 1,200+ occupied independent villas', // Residential Development Surrounding
       'Kilambakkam KCBT Bus Terminus - 4.5 km, Metro Extension', // Infrastructure Projects
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80', // Cover Image URL
+      'assets/property-images/rgpqkam_1732708496_533882297_optOrig.jpg', // Cover Image URL
       'assets/secura-masterplan-3d.html',                // Interactive Map URL
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef, https://images.unsplash.com/photo-1513694203232-719a280e022f', // Gallery Image URLs
+      'assets/property-images/ttud6hk_1787650791_825940073_optOrig.jpg, assets/property-images/xkqucqe_1785234893_804262421_optOrig.jpg', // Gallery Image URLs
       'https://www.youtube.com/watch?v=sample1',        // Video URLs
       'https://www.youtube.com/watch?v=drone1',         // Drone Video URLs
       'https://onenewstory.in/p_demo_5/backend/uploads/layout_PRJ-1001.pdf', // Layout PDF URL
@@ -4688,9 +4688,9 @@ export class AdminDashboardComponent {
       'SIPCOT IT Park Siruseri - 5 km',                 // Employment Hubs
       'Surrounded by high-density IT professional communities', // Residential Development Surrounding
       'OMR Metro Line Phase 2 Extension',               // Infrastructure Projects
-      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80', // Cover Image URL
+      'assets/property-images/xvy2jvn_1732708497_533882307_optOrig.jpg', // Cover Image URL
       'assets/secura-masterplan-3d.html',                // Interactive Map URL
-      'https://images.unsplash.com/photo-1513694203232-719a280e022f, https://images.unsplash.com/photo-1500382017468-9049fed747ef', // Gallery Image URLs
+      'assets/property-images/ymbfupo_1787650787_825940045_optOrig.jpg, assets/property-images/1hcqie3_1787650781_825939957_optOrig.jpg', // Gallery Image URLs
       'https://www.youtube.com/watch?v=sample2',        // Video URLs
       'https://www.youtube.com/watch?v=drone2',         // Drone Video URLs
       'https://onenewstory.in/p_demo_5/backend/uploads/layout_PRJ-1002.pdf', // Layout PDF URL
@@ -4764,9 +4764,9 @@ export class AdminDashboardComponent {
       'Coimbatore CODISSIA & SIDCO Industrial Estate - 18 km', // Employment Hubs
       'Surrounded by luxury weekend cottages and farm houses', // Residential Development Surrounding
       'Pollachi Highway Widening',                      // Infrastructure Projects
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80', // Cover Image URL
+      'assets/property-images/720253549O-1772376432665.jpg', // Cover Image URL
       'assets/secura-masterplan-3d.html',                // Interactive Map URL
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef', // Gallery Image URLs
+      'assets/property-images/720253553O-1772376432719.jpg', // Gallery Image URLs
       'https://www.youtube.com/watch?v=sample3',        // Video URLs
       'https://www.youtube.com/watch?v=drone3',         // Drone Video URLs
       'https://onenewstory.in/p_demo_5/backend/uploads/layout_PRJ-1003.pdf', // Layout PDF URL

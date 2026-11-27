@@ -40,7 +40,7 @@ import { Property } from '../../../../core/models/property.model';
           <!-- Property Media Frame -->
           <div class="card-media-wrap">
             <img 
-              src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80" 
+              src="assets/property-images/ttud6hk_1787650791_825940073_optOrig.jpg" 
               (error)="onImgError($event)"
               alt="The Azure Horizon Beach Villa — Immediate Sale" 
               class="deal-img"
@@ -140,7 +140,7 @@ import { Property } from '../../../../core/models/property.model';
           <!-- Property Media Frame -->
           <div class="card-media-wrap">
             <img 
-              src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" 
+              src="assets/property-images/xkqucqe_1785234893_804262421_optOrig.jpg" 
               (error)="onImgError($event)"
               alt="The Pinnacle Sky Residences — Below Market Deal" 
               class="deal-img"
@@ -795,7 +795,7 @@ export class NewLaunchesSpotlightComponent {
     sqft: '3,650 sq.ft',
     bhkBadge: '4 BHK Luxury Triplex',
     facingOrView: 'Sea Breeze & Private Pool',
-    imageUrl: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: 'assets/property-images/xvy2jvn_1732708497_533882307_optOrig.jpg',
     badges: {
       rera: 'TN/RERA/0894/2024',
       brokerage: 'Immediate Mandate',
@@ -806,9 +806,9 @@ export class NewLaunchesSpotlightComponent {
     isMediaUnlocked: false,
     isShortlisted: false,
     freePhotos: [
-      'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80'
+      'assets/property-images/ymbfupo_1787650787_825940045_optOrig.jpg',
+      'assets/property-images/1hcqie3_1787650781_825939957_optOrig.jpg',
+      'assets/property-images/720253549O-1772376432665.jpg'
     ],
     premiumMedia: [
       {
@@ -816,7 +816,7 @@ export class NewLaunchesSpotlightComponent {
         type: 'video',
         title: '4K Architectural Walkthrough • The Azure Horizon Beach Villa',
         url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-        thumbnailUrl: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80',
+        thumbnailUrl: 'assets/property-images/720253553O-1772376432719.jpg',
         duration: '3:45 min',
         tag: 'Cinematic 4K Villa Tour'
       },
@@ -825,7 +825,7 @@ export class NewLaunchesSpotlightComponent {
         type: 'video',
         title: 'ECR Coastline Drone Survey & Patta Map',
         url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
-        thumbnailUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+        thumbnailUrl: 'assets/property-images/720253561O-1772428294265.jpg',
         duration: '2:10 min',
         tag: 'Aerial Beach Survey'
       }
@@ -845,7 +845,7 @@ export class NewLaunchesSpotlightComponent {
     sqft: '2,180 sq.ft',
     bhkBadge: '3.5 BHK Sky Corner Suite',
     facingOrView: 'Lake & Cityline Panoramic View',
-    imageUrl: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: 'assets/property-images/827321291O-1787826276727.jpg',
     badges: {
       rera: 'TN/RERA/1429/2024',
       brokerage: 'Instant Equity Deal',
@@ -856,9 +856,9 @@ export class NewLaunchesSpotlightComponent {
     isMediaUnlocked: false,
     isShortlisted: false,
     freePhotos: [
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80'
+      'assets/property-images/827321293O-1787826288853.jpg',
+      'assets/property-images/827321295O-1787826288162.jpg',
+      'assets/property-images/827321303O-1787826300267.jpg'
     ],
     premiumMedia: [
       {
@@ -866,7 +866,7 @@ export class NewLaunchesSpotlightComponent {
         type: 'video',
         title: '4K Sky Suite Architectural Tour • The Pinnacle',
         url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-        thumbnailUrl: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
+        thumbnailUrl: 'assets/property-images/827321305O-1787826315281.jpg',
         duration: '4:10 min',
         tag: 'Skyline 4K Tour'
       }

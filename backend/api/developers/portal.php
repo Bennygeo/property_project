@@ -165,7 +165,7 @@ try {
         $rateText = $rateVal > 0 ? ('₹ ' . number_format($rateVal, 0) . '/sq.ft') : '';
         $imgUrl = !empty($row['imageUrl'])
             ? $row['imageUrl']
-            : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+            : 'assets/property-images/839796447O-1789470919145.jpg';
 
         $projects[] = [
             'id' => $row['id'],

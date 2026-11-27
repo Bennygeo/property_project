@@ -241,7 +241,7 @@ try {
         ? trim($rawProps[0]['developer_name'])
         : ($devMaster ? $devMaster['name'] : $rawInputName);
 
-    $fallbackMainImg = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80';
+    $fallbackMainImg = 'assets/property-images/827321305O-1787826315281.jpg';
 
     $sanitizedProperties = [];
     $projectsMap = [];
