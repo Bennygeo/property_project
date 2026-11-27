@@ -356,8 +356,8 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
     /* Shimmer Skeleton Cards */
     .property-skeleton-card {
       background: #ffffff;
-      border: 1px solid #ddd6d0;
-      border-radius: 10px;
+      border: 1px solid #eee7dd !important;
+      border-radius: 6px 20px 20px 20px !important;
       overflow: hidden;
       display: flex;
       flex-direction: column;

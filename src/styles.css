@@ -188,13 +188,13 @@ app-footer {
    ========================================================================== */
 .shimmer-effect {
   background: linear-gradient(90deg,
-      #f1f5f9 0%,
-      #e2e8f0 35%,
-      #f8fafc 50%,
-      #e2e8f0 65%,
-      #f1f5f9 100%) !important;
-  background-size: 250% 100% !important;
-  animation: appGlobalShimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+      #fbf8f4 0%,
+      #f2ebd9 35%,
+      #ffffff 50%,
+      #f2ebd9 65%,
+      #fbf8f4 100%) !important;
+  background-size: 200% 100% !important;
+  animation: appGlobalShimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
 }
 
 @keyframes appGlobalShimmer {
@@ -796,7 +796,7 @@ app-search-page *:not(.property-card):not(.property-card *):not(.list-dossier-ca
 app-post-property-page *:not(.property-card):not(.property-card *):not(.form-sheet-card):not(.form-sheet-card *):not(.excel-guide-banner):not(.excel-guide-banner *):not(.type-selector-card):not(.type-selector-card *):not(.upload-dropzone):not(.upload-dropzone *):not(.ad-card-sponsored):not(.ad-card-sponsored *):not(.ad-card-seller):not(.ad-card-seller *):not(.success-modal-panel):not(.success-modal-panel *):not(.card-badge-rera):not([class*="circle"]):not([class*="avatar"]):not([type="radio"]),
 app-admin-dashboard *:not(.property-card):not(.property-card *):not(.card-badge-rera):not([class*="circle"]):not([class*="avatar"]):not([type="radio"]),
 app-admin-search-compare *:not(.property-card):not(.property-card *):not(.card-badge-rera):not([class*="circle"]):not([class*="avatar"]):not([type="radio"]) {
-  border-radius: 3px !important;
+  /* border-radius: 3px !important; */
 }
 
 app-search-page .preset-pills-row,

@@ -3645,8 +3645,8 @@ input[type="radio"] {
 
 .skeleton-card {
   background: #ffffff;
-  border-radius: 0;
-  border: 1px solid #ddd6d0;
+  border-radius: 6px 20px 20px 20px !important;
+  border: 1px solid #eee7dd !important;
   overflow: hidden;
   box-shadow: none;
 }
@@ -3721,18 +3721,23 @@ input[type="radio"] {
 
 /* Shimmer Animation */
 .shimmer-bg {
-  background: linear-gradient(90deg, #f4ede0 0%, #ddd6d0 50%, #f4ede0 100%);
-  background-size: 200% 100%;
-  animation: shimmerSweep 1.5s infinite;
+  background: linear-gradient(90deg, 
+      #fbf8f4 0%, 
+      #f2ebd9 35%, 
+      #ffffff 50%, 
+      #f2ebd9 65%, 
+      #fbf8f4 100%) !important;
+  background-size: 200% 100% !important;
+  animation: shimmerSweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
 }
 
 @keyframes shimmerSweep {
   0% {
-    background-position: -200% 0;
+    background-position: 200% 0;
   }
 
   100% {
-    background-position: 200% 0;
+    background-position: -200% 0;
   }
 }
 
@@ -3805,8 +3810,8 @@ input[type="radio"] {
   }
 
   .skeleton-card {
-    border-radius: 14px;
-    border-color: #ddd6d0;
+    border-radius: 6px 20px 20px 20px !important;
+    border-color: #eee7dd !important;
   }
 
   .skeleton-thumb-frame {
