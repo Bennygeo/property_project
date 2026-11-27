@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   background: #faf6ee;
-  color: #0f172a;
+  color: #000000;
 }
 
 .fb-container {
@@ -28,7 +28,7 @@
   align-items: center;
   gap: 0.45rem;
   font-size: 0.78rem;
-  color: #64748b;
+  color: #333333;
   margin-bottom: 0.85rem;
 
   .crumb-link {
@@ -46,7 +46,7 @@
   }
 
   .crumb-current {
-    color: #475569;
+    color: #333333;
   }
 }
 
@@ -72,7 +72,7 @@
   max-width: 72ch;
   font-size: 0.94rem;
   line-height: 1.65;
-  color: #475569;
+  color: #333333;
   margin: 0;
 }
 
@@ -114,7 +114,7 @@
   display: block;
   font-size: 0.84rem;
   font-weight: 600;
-  color: #0f172a;
+  color: #000000;
   margin-bottom: 0.55rem;
 
   .req {
@@ -123,7 +123,7 @@
 
   .opt {
     font-weight: 400;
-    color: #64748b;
+    color: #333333;
     font-size: 0.78rem;
   }
 }
@@ -140,7 +140,7 @@
   border-radius: 9999px;
   border: 1px solid #ddd6d0;
   background: #faf6ee;
-  color: #475569;
+  color: #333333;
   font-size: 0.82rem;
   font-weight: 500;
   font-family: inherit;
@@ -178,7 +178,7 @@
   border-radius: 10px;
   border: 1px solid #ddd6d0;
   background: #ffffff;
-  color: #475569;
+  color: #333333;
   font-size: 0.8rem;
   font-weight: 500;
   font-family: inherit;
@@ -188,7 +188,7 @@
 
   .cat-icon {
     font-size: 18px;
-    color: #64748b;
+    color: #333333;
     flex-shrink: 0;
   }
 
@@ -277,7 +277,7 @@
   border-radius: 9px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
-  color: #0f172a;
+  color: #000000;
   font-size: 0.88rem;
   font-family: inherit;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -312,7 +312,7 @@
 
 .char-counter {
   font-size: 0.74rem;
-  color: #64748b;
+  color: #333333;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -349,7 +349,7 @@
 
 .privacy-note {
   font-size: 0.8rem;
-  color: #64748b;
+  color: #333333;
   margin: 0;
 
   .privacy-link {
@@ -438,7 +438,7 @@
     margin: 0 auto 1.25rem;
     font-size: 0.9rem;
     line-height: 1.65;
-    color: #475569;
+    color: #333333;
   }
 
   .ref-pill {
@@ -456,7 +456,7 @@
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #64748b;
+    color: #333333;
   }
 
   .ref-code {
@@ -504,7 +504,7 @@
   .side-copy {
     font-size: 0.84rem;
     line-height: 1.6;
-    color: #475569;
+    color: #333333;
     margin: 0 0 1rem;
   }
 }
@@ -540,14 +540,14 @@
   .support-label {
     display: block;
     font-size: 0.72rem;
-    color: #64748b;
+    color: #333333;
   }
 
   .support-value {
     display: block;
     font-size: 0.83rem;
     font-weight: 600;
-    color: #0f172a;
+    color: #000000;
   }
 }
 
@@ -583,7 +583,7 @@
   strong {
     display: block;
     font-size: 0.84rem;
-    color: #0f172a;
+    color: #000000;
     margin-bottom: 2px;
   }
 
@@ -591,6 +591,6 @@
     margin: 0;
     font-size: 0.78rem;
     line-height: 1.5;
-    color: #64748b;
+    color: #333333;
   }
 }

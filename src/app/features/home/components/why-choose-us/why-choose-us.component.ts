@@ -79,7 +79,7 @@ import { RouterModule } from '@angular/router';
     .why-title {
       font-size: 1.25rem;
       font-weight: 600;
-      color: #020617;
+      color: #000000;
       letter-spacing: -0.02em;
       margin: 0 0 0.25rem 0;
       line-height: 1.3;
@@ -92,7 +92,7 @@ import { RouterModule } from '@angular/router';
 
     .why-sub {
       font-size: 13.5px;
-      color: #64748b;
+      color: #333333;
       margin: 0;
       line-height: 1.5;
     }
@@ -169,7 +169,7 @@ import { RouterModule } from '@angular/router';
     .why-col-title {
       font-size: 14px;
       font-weight: 500;
-      color: #0f172a;
+      color: #000000;
       letter-spacing: -0.01em;
       margin: 0 0 0.35rem 0;
       line-height: 1.35;
@@ -177,7 +177,7 @@ import { RouterModule } from '@angular/router';
 
     .why-col-desc {
       font-size: 13px;
-      color: #64748b;
+      color: #333333;
       margin: 0;
       line-height: 1.55;
     }

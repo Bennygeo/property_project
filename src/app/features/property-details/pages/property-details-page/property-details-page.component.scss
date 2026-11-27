@@ -237,7 +237,7 @@
   display: flex;
   flex-direction: column;
   background-color: #ffffff;
-  color: #0f172a;
+  color: #000000;
 }
 
 .btn-back-state {
@@ -313,7 +313,7 @@
 
   .preview-banner-text {
     font-size: 13px;
-    color: #475569;
+    color: #333333;
   }
 
   .btn-banner-login {
@@ -371,13 +371,13 @@
   .blur-prompt-title {
     font-size: 1rem;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     margin: 0 0 8px;
   }
 
   .blur-prompt-sub {
     font-size: 14px;
-    color: #64748b;
+    color: #333333;
     margin: 0 0 24px;
     line-height: 1.5;
   }
@@ -409,7 +409,7 @@
     flex: 1;
     padding: 11px;
     background: #ffffff;
-    color: #334155;
+    color: #333333;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     font-size: 13px;
@@ -1099,7 +1099,7 @@
 .mobile-editorial-dossier {
   display: block;
   // background: #fafaf8;
-  color: #0f172a;
+  color: #000000;
   font-family: inherit;
 }
 
@@ -1377,7 +1377,7 @@
   font-size: clamp(0.56rem, 2.2vw, 0.64rem);
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: #64748b;
+  color: #333333;
   margin-top: 4px;
   white-space: nowrap;
 }
@@ -1402,7 +1402,7 @@
   font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.32;
-  color: #0f172a;
+  color: #000000;
 }
 
 .med-ledger {
@@ -1428,12 +1428,12 @@
 }
 
 .med-ledger-key {
-  color: #64748b;
+  color: #333333;
   font-weight: 500;
 }
 
 .med-ledger-val {
-  color: #0f172a;
+  color: #000000;
   font-weight: 500;
   text-align: right;
 }
@@ -1459,7 +1459,7 @@
   margin: 0;
   font-size: 0.84rem;
   line-height: 1.5;
-  color: #475569;
+  color: #333333;
 }
 
 .med-video-card {
@@ -1615,7 +1615,7 @@
   padding: 4px 2px 6px;
   font-size: 0.86rem;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
   cursor: pointer;
 
   &.active {
@@ -1704,7 +1704,7 @@
 .med-feature-label {
   font-size: 0.72rem;
   font-weight: 500;
-  color: #1e293b;
+  color: #000000;
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1781,12 +1781,12 @@
 .med-lm-name {
   font-size: 0.84rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .med-lm-sub {
   font-size: 0.72rem;
-  color: #64748b;
+  color: #333333;
 }
 
 .med-lm-dist {
@@ -1866,7 +1866,7 @@
 .med-gmap-loc {
   font-size: 0.78rem;
   font-weight: 500;
-  color: #334155;
+  color: #333333;
 }
 
 .med-footer-section {
@@ -1884,7 +1884,7 @@
 .med-sig-title {
   font-size: 0.98rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .med-interested-block .med-heading {
@@ -2057,7 +2057,7 @@
 .med-similar-title {
   font-size: 0.86rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
@@ -2070,7 +2070,7 @@
 
 .med-similar-sub {
   font-size: 0.78rem;
-  color: #64748b;
+  color: #333333;
   margin: 2px 0 6px;
   white-space: nowrap;
   overflow: hidden;
@@ -2122,14 +2122,14 @@
 .med-plot-stat-lbl {
   font-size: 0.7rem;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
   letter-spacing: 0.03em;
 }
 
 .med-plot-stat-val {
   font-size: 0.86rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .med-plot-matrix {
@@ -2205,14 +2205,14 @@
 .med-growth-title {
   font-size: 0.86rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .med-growth-detail {
   margin: 0;
   font-size: 0.78rem;
   line-height: 1.5;
-  color: #475569;
+  color: #333333;
 }
 
 /* Developer Trust Strip */
@@ -2281,7 +2281,7 @@
 .med-dev-name {
   font-size: 0.9rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .med-dev-count-pill {
@@ -2296,7 +2296,7 @@
 
 .med-dev-sub {
   font-size: 0.74rem;
-  color: #64748b;
+  color: #333333;
 }
 
 .med-dev-portfolio-link {
@@ -2324,7 +2324,7 @@
   margin: 0 0 0.85rem;
   font-size: 0.8rem;
   line-height: 1.5;
-  color: #475569;
+  color: #333333;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -2347,7 +2347,7 @@
 
 .med-dev-stat-lbl {
   font-size: 0.7rem;
-  color: #64748b;
+  color: #333333;
   font-weight: 500;
 }
 
@@ -2391,7 +2391,7 @@
   text-align: left;
   font-size: 0.85rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   cursor: pointer;
 }
 
@@ -2418,7 +2418,7 @@
 
 .med-faq-chevron {
   font-size: 1rem;
-  color: #64748b;
+  color: #333333;
   flex-shrink: 0;
   transition: transform 0.2s ease;
 }
@@ -2427,7 +2427,7 @@
   padding: 0.65rem 1rem 0.9rem 3.25rem;
   font-size: 0.8rem;
   line-height: 1.55;
-  color: #475569;
+  color: #333333;
   border-top: 1px solid #f4ede0;
 }
 
@@ -2443,7 +2443,7 @@
   margin: 0;
   font-size: 0.84rem;
   line-height: 1.6;
-  color: #475569;
+  color: #333333;
 }
 
 .med-loc-bench-card {
@@ -2465,7 +2465,7 @@
 .med-loc-bench-title {
   font-size: 0.78rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .med-loc-bench-pill {
@@ -2495,7 +2495,7 @@
   align-items: center;
   justify-content: space-between;
   font-size: 0.74rem;
-  color: #64748b;
+  color: #333333;
   margin-bottom: 4px;
 
   strong {
@@ -2554,13 +2554,13 @@
 .med-loc-hl-title {
   font-size: 0.85rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .med-loc-hl-sub {
   font-size: 0.72rem;
   line-height: 1.4;
-  color: #64748b;
+  color: #333333;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -2584,7 +2584,7 @@
   display: block;
   font-size: 0.84rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   margin-bottom: 0.6rem;
 }
 
@@ -2602,7 +2602,7 @@
     gap: 8px;
     font-size: 0.8rem;
     line-height: 1.45;
-    color: #334155;
+    color: #333333;
   }
 }
 
@@ -2645,14 +2645,14 @@
   display: block;
   font-size: 0.7rem;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
   margin-bottom: 2px;
 }
 
 .med-loc-transit-name {
   font-size: 0.84rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .med-loc-caption {
@@ -2686,7 +2686,7 @@
     padding: 14px 22px;
     box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
     text-decoration: none;
-    color: #0f172a;
+    color: #000000;
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 
     &:not(.is-static):hover {
@@ -2729,7 +2729,7 @@
   .dsh-bridge-dev-name {
     font-size: 0.94rem;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     line-height: 1.25;
   }
 
@@ -3097,7 +3097,7 @@
   .hanu-title {
     font-size: 15px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     line-height: 1.25;
     margin: 0 0 0.65rem 0;
     letter-spacing: -0.02em;
@@ -3112,7 +3112,7 @@
     padding: 4px 8px;
     margin-bottom: 0.85rem;
     font-size: 13px;
-    color: #334155;
+    color: #333333;
     text-decoration: none;
     cursor: pointer;
     box-shadow: none !important;
@@ -3139,7 +3139,7 @@
     }
 
     .builder-by-label {
-      color: #64748b;
+      color: #333333;
       font-size: 11px;
       font-weight: 500;
       text-transform: uppercase;
@@ -3147,7 +3147,7 @@
     }
 
     .builder-name-text {
-      color: #0f172a;
+      color: #000000;
       font-weight: 500;
     }
 
@@ -3182,7 +3182,7 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 13.5px;
-    color: #64748b;
+    color: #333333;
     flex-wrap: wrap;
 
     .material-symbols-outlined {
@@ -3193,7 +3193,7 @@
 
   .hanu-loc-text {
     font-weight: 500;
-    color: #1e293b;
+    color: #000000;
   }
 
   .hanu-dot {
@@ -3241,7 +3241,7 @@
 .hanu-main-price {
   font-size: 16px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
@@ -3249,7 +3249,7 @@
 .hanu-unit-price {
   font-size: 13.5px;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
 }
 
 .header-actions-deck {
@@ -3300,7 +3300,7 @@
   gap: 5px;
   padding: 9px 8px;
   background: #f4ede0;
-  color: #334155;
+  color: #333333;
   border: none;
   border-radius: 6px;
   font-size: 12.5px;
@@ -3312,7 +3312,7 @@
 
   &:hover {
     background: #ddd6d0;
-    color: #0f172a;
+    color: #000000;
   }
 
   &.comparing {
@@ -4209,14 +4209,14 @@
   .maint-title {
     font-size: 1rem;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     margin: 0;
     letter-spacing: -0.01em;
   }
 
   .maint-subtitle {
     font-size: 0.85rem;
-    color: #475569;
+    color: #333333;
     line-height: 1.45;
     margin: 0;
     max-width: 640px;
@@ -4243,7 +4243,7 @@
     gap: 8px;
     font-size: 13px;
     font-weight: 400;
-    color: #1e293b;
+    color: #000000;
     background: transparent;
     padding: 0;
     border: none;
@@ -4383,7 +4383,7 @@
     h2 {
       font-size: 14px;
       font-weight: 500;
-      color: #0f172a;
+      color: #000000;
       margin: 0;
       letter-spacing: -0.01em;
     }
@@ -4391,7 +4391,7 @@
 
   .hanu-card-subtitle {
     font-size: 13px;
-    color: #64748b;
+    color: #333333;
     margin: 2px 0 0;
   }
 
@@ -4408,7 +4408,7 @@
     background: #faf6ee;
     border: 1px solid #cbd5e1;
     border-radius: 0;
-    color: #0f172a;
+    color: #000000;
     font-size: 11px;
     font-weight: 500;
     margin-left: auto;
@@ -4463,7 +4463,7 @@
       }
 
       .infra-main-title {
-        color: #0f172a !important;
+        color: #000000 !important;
       }
     }
 
@@ -4557,7 +4557,7 @@
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.06em;
-    color: #64748b;
+    color: #333333;
     text-transform: uppercase;
     line-height: 1.3;
   }
@@ -4565,7 +4565,7 @@
   .infra-main-title {
     font-size: 14px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     margin: 0;
     line-height: 1.4;
     word-break: break-word;
@@ -4606,13 +4606,13 @@
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.08em;
-    color: #64748b;
+    color: #333333;
     text-transform: uppercase;
   }
 
   .additional-text {
     font-size: 13px;
-    color: #1e293b;
+    color: #000000;
     font-weight: 500;
     margin: 0;
     line-height: 1.45;
@@ -4676,7 +4676,7 @@
   .spec-label {
     font-size: 11.5px;
     font-weight: 500;
-    color: #64748b;
+    color: #333333;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 0;
@@ -4686,7 +4686,7 @@
   .spec-value {
     font-size: 14px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     text-align: right;
   }
 
@@ -4706,7 +4706,7 @@
     border-radius: 0;
     font-size: 11px;
     font-weight: 500;
-    color: #1e293b;
+    color: #000000;
   }
 }
 
@@ -4761,7 +4761,7 @@
     p {
       font-size: 13.5px;
       line-height: 1.6;
-      color: #334155;
+      color: #333333;
       margin: 0 0 12px 0;
     }
   }
@@ -4778,7 +4778,7 @@
     gap: 5px;
     font-size: 11.5px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     background: #faf6ee;
     border: 1px solid #ddd6d0;
     padding: 4px 8px;
@@ -4914,14 +4914,14 @@
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #64748b;
+    color: #333333;
     line-height: 1.3;
   }
 
   .transit-name {
     font-size: 14px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     margin: 0;
     line-height: 1.4;
     word-break: break-word;
@@ -5029,13 +5029,13 @@
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #64748b;
+    color: #333333;
   }
 
   .developer-title {
     font-size: 14px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     line-height: 1.35;
     margin: 0;
     word-break: break-word;
@@ -5118,7 +5118,7 @@
     box-sizing: border-box;
     padding: 4px 0;
     background: transparent;
-    color: #0f172a;
+    color: #000000;
     border: none;
     border-radius: 0;
     text-decoration: none;
@@ -5162,7 +5162,7 @@
   .wa-heading {
     font-size: 13.5px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     line-height: 1.25;
   }
 
@@ -5171,7 +5171,7 @@
     align-items: center;
     gap: 5px;
     font-size: 11px;
-    color: #64748b;
+    color: #333333;
     font-weight: 500;
   }
 
@@ -5203,7 +5203,7 @@
   .similar-heading {
     font-size: 13px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
@@ -5263,7 +5263,7 @@
   .sim-title {
     font-size: 12.5px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     margin: 2px 0;
     white-space: nowrap;
     overflow: hidden;
@@ -5279,11 +5279,11 @@
 
   .sim-price {
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
   }
 
   .sim-sqft {
-    color: #64748b;
+    color: #333333;
   }
 }
 
@@ -5324,7 +5324,7 @@
     border-radius: 6px !important;
     border: none !important;
     background: #f4ede0;
-    color: #64748b;
+    color: #333333;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -5334,7 +5334,7 @@
 
     &:hover {
       background: #ddd6d0;
-      color: #0f172a;
+      color: #000000;
     }
 
     span {
@@ -5345,7 +5345,7 @@
   .sv-title {
     font-size: 16px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     line-height: 1.3;
     margin: 0 0 0.5rem 0;
     letter-spacing: -0.01em;
@@ -5353,7 +5353,7 @@
 
   .sv-subtitle {
     font-size: 13.5px;
-    color: #64748b;
+    color: #333333;
     line-height: 1.5;
     margin: 0 0 1.25rem 0;
   }
@@ -5388,7 +5388,7 @@
   .sv-prop-title {
     font-size: 13.5px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -5400,7 +5400,7 @@
     align-items: center;
     gap: 3px;
     font-size: 12px;
-    color: #64748b;
+    color: #333333;
 
     span.material-symbols-outlined {
       font-size: 14px;
@@ -5418,12 +5418,12 @@
   .sv-price {
     font-size: 13.5px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
   }
 
   .sv-rate {
     font-size: 12px;
-    color: #64748b;
+    color: #333333;
   }
 
   .sv-form-grid {
@@ -5445,7 +5445,7 @@
     label {
       font-size: 11px;
       font-weight: 500;
-      color: #475569;
+      color: #333333;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       display: flex;
@@ -5465,7 +5465,7 @@
     border: none !important;
     border-radius: 6px !important;
     font-size: 13px;
-    color: #0f172a;
+    color: #000000;
     outline: none;
     background: #f4ede0;
     box-shadow: none !important;
@@ -5492,7 +5492,7 @@
     border-radius: 6px !important;
     font-size: 13px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     outline: none;
     background: #f4ede0;
     box-shadow: none !important;
@@ -5530,7 +5530,7 @@
     border-radius: 6px !important;
     font-size: 13px;
     font-weight: 500;
-    color: #0f172a;
+    color: #000000;
     outline: none;
     background: #f4ede0;
     box-shadow: none !important;
@@ -5549,7 +5549,7 @@
 
     option {
       background: #ffffff;
-      color: #0f172a;
+      color: #000000;
       padding: 8px;
     }
   }
@@ -5583,7 +5583,7 @@
   .sv-quick-chip {
     padding: 3px 9px;
     background: #f4ede0;
-    color: #64748b;
+    color: #333333;
     font-size: 11px;
     font-weight: 500;
     border: none !important;
@@ -5595,7 +5595,7 @@
 
     &:hover {
       background: #ddd6d0;
-      color: #0f172a;
+      color: #000000;
     }
 
     &.active {
@@ -5664,7 +5664,7 @@
     background: transparent;
     border: none !important;
     border-radius: 6px !important;
-    color: #64748b;
+    color: #333333;
     font-size: 12.5px;
     font-weight: 500;
     cursor: pointer;
@@ -5674,7 +5674,7 @@
     box-shadow: none !important;
 
     &:hover {
-      color: #0f172a;
+      color: #000000;
       text-decoration: underline;
     }
   }
@@ -6070,7 +6070,7 @@
       border-radius: 6px;
       border: 1px solid #ddd6d0;
       background: #faf6ee;
-      color: #334155;
+      color: #333333;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -6123,14 +6123,14 @@
     .mob-ctx-price {
       font-size: 15px;
       font-weight: 500;
-      color: #0f172a;
+      color: #000000;
       letter-spacing: -0.02em;
     }
 
     .mob-ctx-rate {
       font-size: 12px;
       font-weight: 500;
-      color: #64748b;
+      color: #333333;
     }
   }
 
@@ -6472,7 +6472,7 @@
         font-size: 13px !important;
         font-weight: 500 !important;
         line-height: 1.3 !important;
-        color: #0f172a !important;
+        color: #000000 !important;
       }
     }
 
@@ -6567,7 +6567,7 @@
     .spec-label {
       font-size: 11px !important;
       font-weight: 500 !important;
-      color: #64748b !important;
+      color: #333333 !important;
       line-height: 1.35 !important;
       flex-shrink: 1 !important;
       white-space: normal !important;
@@ -6598,7 +6598,7 @@
     padding: 0 !important;
     font-size: 11.5px !important;
     font-weight: 500 !important;
-    color: #0f172a !important;
+    color: #000000 !important;
 
     &:not(:last-child)::after {
       content: "•";
@@ -6765,7 +6765,7 @@
     .mob-dock-sub {
       font-size: 0.68rem;
       font-weight: 500;
-      color: #64748b;
+      color: #333333;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -6842,7 +6842,7 @@
     .teaser-para {
       font-size: 13px;
       line-height: 1.75;
-      color: #334155;
+      color: #333333;
       margin: 0 0 1.15rem 0;
     }
   }
@@ -6885,7 +6885,7 @@
   .medium-paywall-subheading {
     font-size: 14px;
     font-weight: 400;
-    color: #475569;
+    color: #333333;
     margin: 0 0 2rem 0;
     line-height: 1.4;
 
@@ -6908,7 +6908,7 @@
       align-items: flex-start;
       gap: 10px;
       font-size: 13px;
-      color: #334155;
+      color: #333333;
       line-height: 1.45;
 
       .medium-check {

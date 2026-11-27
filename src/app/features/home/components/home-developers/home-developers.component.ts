@@ -280,7 +280,7 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
       width: 100%;
       font-size: 12.5px;
       font-weight: 600;
-      color: #0f172a;
+      color: #000000;
       line-height: 1.35;
       margin: 0 0 4px 0;
       white-space: nowrap;
@@ -295,18 +295,18 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
       gap: 4px;
       font-size: 11.5px;
       font-weight: 500;
-      color: #64748b;
+      color: #333333;
       line-height: 1;
     }
 
     .metric-icon {
       font-size: 13px;
-      color: #64748b;
+      color: #333333;
     }
 
     .project-count-num {
       font-size: 11.5px;
-      color: #64748b;
+      color: #333333;
     }
 
     /* Shimmer Skeleton Styles */

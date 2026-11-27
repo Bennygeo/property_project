@@ -537,7 +537,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       margin: 0;
       font-size: 20px;
       font-weight: 800;
-      color: #0f172a;
+      color: #000000;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -546,7 +546,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .title-sub {
       font-size: 14px;
       font-weight: 500;
-      color: #64748b;
+      color: #333333;
     }
 
     .header-right-controls {
@@ -609,7 +609,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .toggle-label {
       font-size: 12px;
       font-weight: 700;
-      color: #334155;
+      color: #333333;
       display: flex;
       align-items: center;
       gap: 4px;
@@ -621,7 +621,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 4px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      color: #475569;
+      color: #333333;
       padding: 6px 12px;
       border-radius: 0;
       font-size: 12px;
@@ -641,7 +641,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .btn-modal-close {
       background: transparent;
       border: 1px solid #ddd6d0;
-      color: #64748b;
+      color: #333333;
       cursor: pointer;
       width: 34px;
       height: 34px;
@@ -653,7 +653,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .btn-modal-close:hover {
       background: #f4ede0;
-      color: #0f172a;
+      color: #000000;
     }
 
     /* SCROLLABLE BODY */
@@ -715,7 +715,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .left-indicator {
       background: #f4ede0;
-      color: #334155;
+      color: #333333;
       border: 1px solid #cbd5e1;
     }
 
@@ -814,13 +814,13 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .hero-price {
       font-size: 20px;
       font-weight: 800;
-      color: #0f172a;
+      color: #000000;
     }
 
     .hero-rate {
       font-size: 12px;
       font-weight: 600;
-      color: #64748b;
+      color: #333333;
     }
 
     .hero-title {
@@ -831,7 +831,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .hero-title a {
-      color: #0f172a;
+      color: #000000;
       text-decoration: none;
     }
 
@@ -845,7 +845,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       align-items: center;
       gap: 4px;
       font-size: 12px;
-      color: #475569;
+      color: #333333;
     }
 
     .loc-ic {
@@ -971,7 +971,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #64748b;
+      color: #333333;
     }
 
     .empty-slot-icon {
@@ -982,13 +982,13 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       margin: 0;
       font-size: 15px;
       font-weight: 700;
-      color: #1e293b;
+      color: #000000;
     }
 
     .empty-slot-desc {
       margin: 0;
       font-size: 12px;
-      color: #64748b;
+      color: #333333;
       line-height: 1.5;
     }
 
@@ -1047,7 +1047,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       margin: 0;
       font-size: 15px;
       font-weight: 800;
-      color: #0f172a;
+      color: #000000;
     }
 
     .diff-count-badge {
@@ -1087,7 +1087,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .diff-card-title {
       font-size: 12px;
       font-weight: 700;
-      color: #0f172a;
+      color: #000000;
     }
 
     .diff-advantage-badge {
@@ -1107,7 +1107,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .badge-left {
       background: #f4ede0;
-      color: #334155;
+      color: #333333;
       border: 1px solid #cbd5e1;
     }
 
@@ -1120,7 +1120,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .diff-card-summary {
       margin: 0;
       font-size: 12px;
-      color: #475569;
+      color: #333333;
       line-height: 1.4;
     }
 
@@ -1204,7 +1204,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       padding: 12px 16px;
       width: 32%;
       font-weight: 700;
-      color: #475569;
+      color: #333333;
       text-transform: uppercase;
       font-size: 11px;
       letter-spacing: 0.6px;
@@ -1214,7 +1214,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       padding: 12px 16px;
       width: 34%;
       font-weight: 700;
-      color: #0f172a;
+      color: #000000;
     }
 
     .th-content {
@@ -1265,7 +1265,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .spec-icon {
       font-size: 18px;
-      color: #64748b;
+      color: #333333;
       flex-shrink: 0;
     }
 
@@ -1276,7 +1276,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .spec-label-title {
       font-weight: 700;
-      color: #1e293b;
+      color: #000000;
     }
 
     .spec-category-tag {
@@ -1299,7 +1299,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .td-value {
       padding: 12px 16px;
       vertical-align: middle;
-      color: #334155;
+      color: #333333;
     }
 
     .val-container {
@@ -1311,7 +1311,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .value-text {
       font-weight: 600;
-      color: #1e293b;
+      color: #000000;
     }
 
     .has-advantage {
@@ -1352,7 +1352,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      color: #64748b;
+      color: #333333;
     }
 
     .footer-left-info .material-symbols-outlined {
@@ -1425,7 +1425,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       margin: 0;
       font-size: 16px;
       font-weight: 700;
-      color: #0f172a;
+      color: #000000;
     }
 
     .modal-plan-quota-badge {
@@ -1490,7 +1490,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .btn-upgrade-close {
       background: #ffffff;
       border: 1px solid #ddd6d0;
-      color: #64748b;
+      color: #333333;
       width: 32px;
       height: 32px;
       border-radius: 50%;
@@ -1531,14 +1531,14 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       margin: 0 0 8px;
       font-size: 19px;
       font-weight: 800;
-      color: #0f172a;
+      color: #000000;
       line-height: 1.3;
     }
 
     .upgrade-modal-desc {
       margin: 0 0 18px;
       font-size: 13.5px;
-      color: #475569;
+      color: #333333;
       line-height: 1.55;
     }
 
@@ -1579,12 +1579,12 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .tier-name {
       font-size: 14px;
       font-weight: 700;
-      color: #0f172a;
+      color: #000000;
     }
 
     .tier-sub {
       font-size: 11.5px;
-      color: #64748b;
+      color: #333333;
     }
 
     .tier-row-right {
@@ -1598,7 +1598,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       padding: 4px 8px;
       border-radius: 6px;
       background: #ddd6d0;
-      color: #1e293b;
+      color: #000000;
       font-size: 11.5px;
       font-weight: 700;
     }
@@ -1611,7 +1611,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .tier-price {
       font-size: 14px;
       font-weight: 800;
-      color: #0f172a;
+      color: #000000;
       min-width: 58px;
       text-align: right;
     }
@@ -1653,7 +1653,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       border-radius: 10px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
-      color: #1e293b;
+      color: #000000;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;

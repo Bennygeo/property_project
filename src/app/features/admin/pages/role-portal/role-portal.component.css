@@ -9,7 +9,7 @@
   max-width: 100vw;
   background-color: #faf6ee;
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #0F172A;
+  color: #000000;
   position: relative;
   overflow-x: hidden !important;
   box-sizing: border-box;
@@ -139,7 +139,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #64748B;
+  color: #333333;
   padding: 0.2rem 0.5rem;
   margin-bottom: 1px;
 }
@@ -341,7 +341,7 @@
   border-radius: 8px;
   background: #f4ede0;
   border: 1px solid #ddd6d0;
-  color: #475569;
+  color: #333333;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -357,7 +357,7 @@
 }
 
 .bc-root {
-  color: #64748B;
+  color: #333333;
   font-weight: 500;
 }
 
@@ -366,7 +366,7 @@
 }
 
 .bc-current {
-  color: #0F172A;
+  color: #000000;
   font-weight: 600;
 }
 
@@ -387,7 +387,7 @@
   gap: 4px;
   font-size: 11px;
   font-weight: 700;
-  color: #64748B;
+  color: #333333;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -403,7 +403,7 @@
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
-  color: #0F172A;
+  color: #000000;
   padding: 2px 6px;
   outline: none;
   cursor: pointer;
@@ -433,7 +433,7 @@
   border-radius: 8px;
   padding: 0 42px 0 38px;
   font-size: 13px;
-  color: #0F172A;
+  color: #000000;
   outline: none;
   transition: all 0.15s ease;
 }
@@ -489,7 +489,7 @@
   border-radius: 8px;
   background: #faf6ee;
   border: 1px solid #ddd6d0;
-  color: #475569;
+  color: #333333;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -528,7 +528,7 @@
 .pill-name {
   font-size: 12.5px;
   font-weight: 600;
-  color: #334155;
+  color: #333333;
 }
 
 /* 3. SCROLLABLE BODY */
@@ -686,14 +686,14 @@
   font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
-  color: #64748B;
+  color: #333333;
   letter-spacing: 0.04em;
 }
 
 .kpi-val {
   font-size: 22px;
   font-weight: 700;
-  color: #0F172A;
+  color: #000000;
   line-height: 1.2;
 }
 
@@ -723,13 +723,13 @@
 .header-text h3 {
   font-size: 15px;
   font-weight: 700;
-  color: #0F172A;
+  color: #000000;
   margin: 0 0 2px;
 }
 
 .header-text p {
   font-size: 12px;
-  color: #64748B;
+  color: #333333;
   margin: 0;
 }
 
@@ -758,7 +758,7 @@
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  color: #64748B;
+  color: #333333;
   letter-spacing: 0.04em;
   border-bottom: 1px solid #ddd6d0;
   white-space: nowrap;
@@ -805,12 +805,12 @@
 
 .user-main-name {
   font-weight: 600;
-  color: #0F172A;
+  color: #000000;
 }
 
 .user-sub-email {
   font-size: 11.5px;
-  color: #64748B;
+  color: #333333;
 }
 
 .stage-tag {
@@ -831,7 +831,7 @@
   font-size: 11px;
   font-weight: 600;
   background: #f4ede0;
-  color: #475569;
+  color: #333333;
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -919,12 +919,12 @@
 
 .budget-val {
   font-weight: 700;
-  color: #0F172A;
+  color: #000000;
 }
 
 .risk-sub {
   font-size: 11px;
-  color: #64748B;
+  color: #333333;
 }
 
 .status-pill {
@@ -953,23 +953,23 @@
 .visit-id {
   font-size: 10.5px;
   font-weight: 700;
-  color: #64748B;
+  color: #333333;
 }
 
 .visit-prop-title {
   font-weight: 600;
-  color: #0F172A;
+  color: #000000;
 }
 
 .date-time-pill {
   font-size: 11.5px;
-  color: #334155;
+  color: #333333;
   font-weight: 500;
 }
 
 .field-rep-text {
   font-size: 12px;
-  color: #64748B;
+  color: #333333;
 }
 
 .marker-check-tag {
@@ -987,7 +987,7 @@
   background: #f4ede0;
   padding: 2px 5px;
   border-radius: 4px;
-  color: #1E293B;
+  color: #000000;
 }
 
 .confirmed-tag {
@@ -1003,17 +1003,17 @@
   font-family: monospace;
   font-size: 11.5px;
   font-weight: 600;
-  color: #64748B;
+  color: #333333;
 }
 
 .client-name {
   font-weight: 600;
-  color: #0F172A;
+  color: #000000;
 }
 
 .txn-type {
   font-size: 12px;
-  color: #475569;
+  color: #333333;
 }
 
 .amount-rupee {
@@ -1024,26 +1024,26 @@
 .method-tag {
   font-size: 11px;
   background: #f4ede0;
-  color: #475569;
+  color: #333333;
   padding: 2px 6px;
   border-radius: 4px;
 }
 
 .date-sub {
   font-size: 11.5px;
-  color: #64748B;
+  color: #333333;
 }
 
 .grid-name {
   font-weight: 600;
-  color: #0F172A;
+  color: #000000;
 }
 
 .district-badge {
   font-size: 11px;
   font-weight: 600;
   background: #f4ede0;
-  color: #334155;
+  color: #333333;
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -1119,7 +1119,7 @@
   border-radius: 8px;
   border: none;
   background: transparent;
-  color: #64748B;
+  color: #333333;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -1127,7 +1127,7 @@
 }
 
 .pipeline-tab-pill:hover {
-  color: #0F172A;
+  color: #000000;
   background: rgba(255, 255, 255, 0.6);
 }
 
@@ -1152,7 +1152,7 @@
   padding: 2px 7px;
   border-radius: 12px;
   background: #ddd6d0;
-  color: #475569;
+  color: #333333;
   min-width: 20px;
   text-align: center;
   transition: all 0.15s ease;
@@ -1195,13 +1195,13 @@
   gap: 4px;
   font-size: 12px;
   font-weight: 700;
-  color: #334155;
+  color: #333333;
   margin-right: 4px;
 }
 
 .filter-toolbar-label .material-symbols-outlined {
   font-size: 16px;
-  color: #64748B;
+  color: #333333;
 }
 
 .date-chip-btn {
@@ -1211,14 +1211,14 @@
   padding: 4px 11px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .date-chip-btn:hover {
   border-color: #94A3B8;
-  color: #0F172A;
+  color: #000000;
   background: #f4ede0;
 }
 
@@ -1246,7 +1246,7 @@
   gap: 4px;
   font-size: 11px;
   font-weight: 600;
-  color: #64748B;
+  color: #333333;
 }
 
 .date-input-group input[type="date"] {
@@ -1255,7 +1255,7 @@
   padding: 2px 6px;
   font-size: 11px;
   font-family: inherit;
-  color: #0F172A;
+  color: #000000;
   outline: none;
 }
 
@@ -1268,7 +1268,7 @@
   border: none;
   font-size: 11px;
   font-weight: 600;
-  color: #64748B;
+  color: #333333;
   padding: 2px 8px;
   border-radius: 4px;
   cursor: pointer;
@@ -1276,7 +1276,7 @@
 
 .btn-clear-date-filter:hover {
   background: #ddd6d0;
-  color: #0F172A;
+  color: #000000;
 }
 
 .filter-pills-row {
@@ -1293,14 +1293,14 @@
   padding: 4px 10px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .filter-pill-btn:hover {
   background: #ddd6d0;
-  color: #0F172A;
+  color: #000000;
 }
 
 .filter-pill-btn.active {
@@ -1328,12 +1328,12 @@
 .activity-date {
   font-size: 12px;
   font-weight: 600;
-  color: #0F172A;
+  color: #000000;
 }
 
 .activity-time {
   font-size: 11px;
-  color: #64748B;
+  color: #333333;
 }
 
 .activity-tag {
@@ -1361,7 +1361,7 @@
   border-radius: 6px;
   border: 1px solid #CBD5E1;
   background: #FFFFFF;
-  color: #0F172A;
+  color: #000000;
   outline: none;
   cursor: pointer;
 }
@@ -1434,7 +1434,7 @@
   resize: vertical;
   background: #FAFAFA;
   font-family: inherit;
-  color: #1E293B;
+  color: #000000;
   transition: border-color 0.15s ease;
 }
 
@@ -1451,7 +1451,7 @@
   gap: 4px;
   background: #f4ede0;
   border: 1px solid #CBD5E1;
-  color: #334155;
+  color: #333333;
   font-size: 10.5px;
   font-weight: 600;
   padding: 2px 8px;
@@ -1485,7 +1485,7 @@
   border-radius: 6px;
   border: 1px solid #CBD5E1;
   background: #FFFFFF;
-  color: #0F172A;
+  color: #000000;
   outline: none;
   cursor: pointer;
 }
@@ -1542,7 +1542,7 @@
 .notes-quote {
   font-size: 12px;
   font-style: italic;
-  color: #334155;
+  color: #333333;
   line-height: 1.4;
   margin: 0;
 }
@@ -1562,7 +1562,7 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  color: #64748B;
+  color: #333333;
 }
 
 .empty-state-box .material-symbols-outlined {
@@ -1573,13 +1573,13 @@
 .empty-state-box h4 {
   font-size: 14px;
   font-weight: 700;
-  color: #334155;
+  color: #333333;
   margin: 0;
 }
 
 .empty-state-box p {
   font-size: 12.5px;
-  color: #64748B;
+  color: #333333;
   margin: 0;
   max-width: 380px;
 }
@@ -1647,13 +1647,13 @@
 .modal-title {
   font-size: 16px;
   font-weight: 700;
-  color: #0F172A;
+  color: #000000;
   margin: 0;
 }
 
 .modal-subhead {
   font-size: 12px;
-  color: #64748B;
+  color: #333333;
   margin: 2px 0 0 0;
 }
 
@@ -1666,14 +1666,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #64748B;
+  color: #333333;
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
 .modal-close-btn:hover {
   background: #ddd6d0;
-  color: #0F172A;
+  color: #000000;
 }
 
 .modal-body {
@@ -1741,7 +1741,7 @@
 .prop-title {
   font-size: 13.5px;
   font-weight: 700;
-  color: #0F172A;
+  color: #000000;
   margin: 0 0 4px 0;
   line-height: 1.3;
   display: -webkit-box;
@@ -1755,7 +1755,7 @@
   align-items: center;
   gap: 4px;
   font-size: 11px;
-  color: #64748B;
+  color: #333333;
   margin-bottom: 8px;
 }
 
@@ -1781,12 +1781,12 @@
 .metric-val {
   font-size: 12.5px;
   font-weight: 700;
-  color: #0F172A;
+  color: #000000;
 }
 
 .metric-sub {
   font-size: 10px;
-  color: #64748B;
+  color: #333333;
 }
 
 .prop-telemetry-row {
@@ -1832,7 +1832,7 @@
   border-radius: 6px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #0F172A;
+  color: #000000;
   text-decoration: none;
   transition: all 0.15s ease;
 }
@@ -1850,7 +1850,7 @@
 .modal-empty-state {
   text-align: center;
   padding: 2.5rem 1rem;
-  color: #64748B;
+  color: #333333;
 }
 
 .modal-empty-state .material-symbols-outlined {
@@ -1861,7 +1861,7 @@
 .modal-empty-state h4 {
   font-size: 15px;
   font-weight: 700;
-  color: #334155;
+  color: #333333;
   margin: 8px 0 4px 0;
 }
 
@@ -1888,7 +1888,7 @@
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #334155;
+  color: #333333;
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -1993,7 +1993,7 @@
 
 .advisor-transfer-meta {
   font-size: 10.5px;
-  color: #64748B;
+  color: #333333;
   margin-top: 2px;
 }
 
@@ -2053,7 +2053,7 @@
   width: 100%;
   font-size: 11px;
   font-family: inherit;
-  color: #0F172A;
+  color: #000000;
   padding: 2px 0;
   background: transparent;
 }
@@ -2081,7 +2081,7 @@
   padding: 2px 4px;
   font-size: 11px;
   font-weight: 600;
-  color: #0F172A;
+  color: #000000;
   background: #FFFFFF;
   outline: none;
 }
@@ -2092,13 +2092,13 @@
 
 .budget-sep {
   font-size: 11px;
-  color: #64748B;
+  color: #333333;
 }
 
 .budget-unit {
   font-size: 10px;
   font-weight: 600;
-  color: #64748B;
+  color: #333333;
   margin-left: auto;
 }
 
@@ -2193,7 +2193,7 @@
   resize: vertical;
   background: #FFFFFF;
   font-family: inherit;
-  color: #0F172A;
+  color: #000000;
   line-height: 1.4;
   box-sizing: border-box;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -2214,7 +2214,7 @@
 .chip-quick-note {
   background: #f4ede0;
   border: 1px solid #ddd6d0;
-  color: #475569;
+  color: #333333;
   font-size: 10px;
   font-weight: 600;
   padding: 2px 6px;
@@ -2242,7 +2242,7 @@
   gap: 3px;
   background: #faf6ee;
   border: 1px solid #ddd6d0;
-  color: #475569;
+  color: #333333;
   font-size: 10.5px;
   font-weight: 600;
   padding: 3px 8px;
@@ -2253,7 +2253,7 @@
 
 .btn-history-pill:hover {
   background: #ddd6d0;
-  color: #0F172A;
+  color: #000000;
 }
 
 .btn-history-pill .material-symbols-outlined {
@@ -2351,7 +2351,7 @@
 
 .visit-date-sub {
   font-size: 10px;
-  color: #64748B;
+  color: #333333;
   font-weight: 600;
 }
 
@@ -2434,7 +2434,7 @@
 .modal-section-heading {
   font-size: 13px;
   font-weight: 700;
-  color: #0F172A;
+  color: #000000;
   margin: 0;
 }
 
@@ -2498,7 +2498,7 @@
 
 .modal-muted-empty {
   font-size: 12px;
-  color: #64748B;
+  color: #333333;
   margin: 0;
   padding: 10px;
   background: #faf6ee;
@@ -2541,13 +2541,13 @@
 .viewed-rec-row strong,
 .catalog-pick-info strong {
   font-size: 12.5px;
-  color: #0F172A;
+  color: #000000;
 }
 
 .rec-sub,
 .catalog-pick-info span {
   font-size: 11px;
-  color: #64748B;
+  color: #333333;
 }
 
 .already-shortlisted-tag {
@@ -2626,7 +2626,7 @@
 .form-field label {
   font-size: 11.5px;
   font-weight: 700;
-  color: #334155;
+  color: #333333;
 }
 
 .modal-form-control {
@@ -2637,7 +2637,7 @@
   padding: 7px 10px;
   font-size: 12.5px;
   font-family: inherit;
-  color: #0F172A;
+  color: #000000;
   background: #FFFFFF;
   outline: none;
 }
@@ -2685,13 +2685,13 @@
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
-  color: #64748B;
+  color: #333333;
   margin-bottom: 3px;
 }
 
 .hs-text {
   font-size: 12px;
-  color: #0F172A;
+  color: #000000;
   margin: 0;
   line-height: 1.4;
 }
@@ -2748,7 +2748,7 @@
 .timeline-stage {
   font-size: 11px;
   font-weight: 700;
-  color: #334155;
+  color: #333333;
 }
 
 .timeline-time {
@@ -2759,14 +2759,14 @@
 
 .timeline-note {
   font-size: 12px;
-  color: #0F172A;
+  color: #000000;
   margin: 0 0 4px 0;
   line-height: 1.4;
 }
 
 .timeline-actor {
   font-size: 10.5px;
-  color: #64748B;
+  color: #333333;
   font-weight: 600;
 }
 
@@ -2835,7 +2835,7 @@
 
 .ops-loc-sub {
   font-size: 10.5px;
-  color: #64748B;
+  color: #333333;
   margin-top: 2px;
 }
 
@@ -2893,7 +2893,7 @@
   padding: 3px 6px;
   font-size: 11px;
   font-family: inherit;
-  color: #0F172A;
+  color: #000000;
   background: #FFFFFF;
   outline: none;
 }
@@ -3000,7 +3000,7 @@
 
 .brief-box p {
   margin: 0;
-  color: #334155;
+  color: #333333;
   line-height: 1.35;
 }
 
@@ -3009,14 +3009,14 @@
   font-size: 9px;
   font-weight: 800;
   text-transform: uppercase;
-  color: #64748B;
+  color: #333333;
   margin-bottom: 1px;
 }
 
 .ops-req-meta {
   font-size: 10.5px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
 }
 
 .ops-notes-input:focus {
@@ -3104,7 +3104,7 @@
   border-radius: 7px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #0F172A;
+  color: #000000;
   background: #FFFFFF;
   outline: none;
   cursor: pointer;
@@ -3129,7 +3129,7 @@
 
 .assigned-owner-pill.unassigned {
   background: #f4ede0;
-  color: #64748B;
+  color: #333333;
   border-color: #CBD5E1;
 }
 

@@ -120,7 +120,7 @@
                     </span>
                   </td>
                   <td>
-                    <span class="text-xs text-muted" style="color:#475569;font-size:12px;">{{ dev.corporateOffice ||
+                    <span class="text-xs text-muted" style="color: #333333;font-size:12px;">{{ dev.corporateOffice ||
                       'Chennai, Tamil Nadu' }}</span>
                   </td>
                   <td>
@@ -133,7 +133,7 @@
                     </span>
                   </td>
                   <td>
-                    <div style="display:flex;flex-direction:column;font-size:11px;color:#64748b;">
+                    <div style="display:flex;flex-direction:column;font-size:11px;color: #333333;">
                       <span>Est. {{ dev.establishedYear || '2016' }}</span>
                       <span>{{ dev.projectCount }} Delivered</span>
                     </div>
@@ -216,7 +216,7 @@
                         style="display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:#faf6ee;padding:4px 8px;border-radius:6px;border:1px solid #ddd6d0;">
                         <img [src]="editDev.logoUrl" alt="Logo preview"
                           style="width:32px;height:32px;object-fit:contain;background:#fff;border-radius:4px;border:1px solid #cbd5e1;padding:2px;">
-                        <span style="font-size:11px;color:#334155;font-weight:600;">Active Logo</span>
+                        <span style="font-size:11px;color: #333333;font-weight:600;">Active Logo</span>
                         <button type="button" (click)="editDev.logoUrl = ''" title="Remove logo"
                           style="background:transparent;border:none;cursor:pointer;color:#ef4444;display:flex;align-items:center;">
                           <span class="material-symbols-outlined" style="font-size:16px;">close</span>
@@ -1881,18 +1881,18 @@
                       } @else if (v.status && v.status.startsWith('closed')) {
                       <span class="badge-role" style="background:#fee2e2;color:#991b1b;font-weight:700;">Closed</span>
                       } @else {
-                      <span class="badge-role" style="background:#f4ede0;color:#475569;font-weight:700;">New Lead</span>
+                      <span class="badge-role" style="background:#f4ede0;color: #333333;font-weight:700;">New Lead</span>
                       }
                     </td>
                     <td>
-                      <span class="text-xs" style="font-weight:600;color:#334155;">{{ v.callDuration || '00:00'
+                      <span class="text-xs" style="font-weight:600;color: #333333;">{{ v.callDuration || '00:00'
                         }}</span>
                     </td>
                     <td>
                       <div style="display:flex;flex-direction:column;gap:2px;">
                         <span class="text-xs" style="font-weight:600;color:#3d2b1f;">{{ v.executiveName || 'Unassigned'
                           }}</span>
-                        <span class="text-xs" style="color:#64748b;max-width:260px;line-height:1.3;">{{ v.notes ||
+                        <span class="text-xs" style="color: #333333;max-width:260px;line-height:1.3;">{{ v.notes ||
                           'Direct inquiry' }}</span>
                         @if (v.closeReason) {
                         <span class="text-xs" style="color:#b91c1c;font-weight:600;">Reason: {{ v.closeReason }}</span>
@@ -1921,7 +1921,7 @@
                   </tr>
                   } @empty {
                   <tr>
-                    <td colspan="8" style="text-align:center;padding:3rem 1rem;color:#64748b;">
+                    <td colspan="8" style="text-align:center;padding:3rem 1rem;color: #333333;">
                       <span class="material-symbols-outlined"
                         style="font-size:36px;color:#94a3b8;display:block;margin-bottom:8px;">phone_disabled</span>
                       <strong style="color:#3d2b1f;font-size:14px;">No visitor call inquiries yet</strong>
@@ -2049,7 +2049,7 @@
                         <span>{{ b.userPhone }}</span>
                       </a>
                       <a [href]="'mailto:' + b.userEmail"
-                        style="display:inline-flex;align-items:center;gap:4px;color:#64748b;text-decoration:none;font-size:11px;">
+                        style="display:inline-flex;align-items:center;gap:4px;color: #333333;text-decoration:none;font-size:11px;">
                         <span class="material-symbols-outlined" style="font-size:13px;">mail</span>
                         <span>{{ b.userEmail }}</span>
                       </a>
@@ -2072,7 +2072,7 @@
                       🚀 Smart Buyer (5 Projects)
                     </span>
                     } @else {
-                    <span class="badge-role" style="background:#f4ede0;color:#475569;">
+                    <span class="badge-role" style="background:#f4ede0;color: #333333;">
                       Free Explorer (2 Projects)
                     </span>
                     }
@@ -2096,7 +2096,7 @@
                     <div style="display:flex;flex-direction:column;gap:3px;min-width:110px;">
                       <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;">
                         <span>{{ b.viewsUsed || 0 }} / {{ b.viewLimit || 5 }}</span>
-                        <span style="color:#64748b;">{{ ((b.viewsUsed || 0) / (b.viewLimit || 5) * 100) | number:'1.0-0'
+                        <span style="color: #333333;">{{ ((b.viewsUsed || 0) / (b.viewLimit || 5) * 100) | number:'1.0-0'
                           }}%</span>
                       </div>
                       <div style="height:6px;background:#ddd6d0;border-radius:4px;overflow:hidden;">
@@ -2108,9 +2108,9 @@
                   </td>
                   <td>
                     <div style="display:flex;flex-direction:column;gap:2px;font-size:12px;">
-                      <span style="color:#334155;"><strong>{{ b.advisoryUsed || 0 }}/{{ b.advisoryLimit || 0 }}</strong>
+                      <span style="color: #333333;"><strong>{{ b.advisoryUsed || 0 }}/{{ b.advisoryLimit || 0 }}</strong>
                         Advisory Calls</span>
-                      <span style="color:#334155;"><strong>{{ b.visitsUsed || 0 }}/{{ b.visitLimit || 0 }}</strong> Site
+                      <span style="color: #333333;"><strong>{{ b.visitsUsed || 0 }}/{{ b.visitLimit || 0 }}</strong> Site
                         Escorts</span>
                     </div>
                   </td>
@@ -2136,7 +2136,7 @@
                 </tr>
                 } @empty {
                 <tr>
-                  <td colspan="9" style="text-align:center;padding:3rem 1rem;color:#64748b;">
+                  <td colspan="9" style="text-align:center;padding:3rem 1rem;color: #333333;">
                     <span class="material-symbols-outlined"
                       style="font-size:36px;color:#94a3b8;display:block;margin-bottom:8px;">workspace_premium</span>
                     <strong style="color:#3d2b1f;font-size:14px;">No active paid subscribers yet</strong>

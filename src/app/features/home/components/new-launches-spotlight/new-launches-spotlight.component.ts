@@ -299,7 +299,7 @@ import { Property } from '../../../../core/models/property.model';
     .deals-heading {
       font-size: 1.5rem;
       font-weight: 600;
-      color: #0f172a;
+      color: #000000;
       letter-spacing: -0.02em;
       margin-bottom: 0.625rem;
       line-height: 1.25;
@@ -311,7 +311,7 @@ import { Property } from '../../../../core/models/property.model';
     }
     .deals-subtext {
       font-size: 0.9375rem;
-      color: #64748b;
+      color: #333333;
       line-height: 1.55;
       margin: 0;
     }
@@ -487,7 +487,7 @@ import { Property } from '../../../../core/models/property.model';
     .badge-cat {
       font-size: 11px;
       font-weight: 600;
-      color: #0f172a;
+      color: #000000;
       background: #f4ede0;
       padding: 2px 8px;
       border-radius: 4px;
@@ -519,7 +519,7 @@ import { Property } from '../../../../core/models/property.model';
     .deal-title {
       font-size: 1.25rem;
       font-weight: 600;
-      color: #0f172a;
+      color: #000000;
       letter-spacing: -0.015em;
       margin-bottom: 0.35rem;
       line-height: 1.3;
@@ -530,16 +530,16 @@ import { Property } from '../../../../core/models/property.model';
       gap: 6px;
       font-size: 12.5px;
       font-weight: 600;
-      color: #475569;
+      color: #333333;
       margin-bottom: 0.75rem;
     }
     .spec-icon {
       font-size: 18px;
-      color: #64748b;
+      color: #333333;
     }
     .deal-narrative {
       font-size: 12.5px;
-      color: #64748b;
+      color: #333333;
       line-height: 1.5;
       margin-bottom: 1.125rem;
       flex: 1;
@@ -647,7 +647,7 @@ import { Property } from '../../../../core/models/property.model';
     .metric-pill {
       font-size: 11px;
       font-weight: 600;
-      color: #475569;
+      color: #333333;
       background: #f4ede0;
       padding: 3px 9px;
       border-radius: 6px;
@@ -748,7 +748,7 @@ import { Property } from '../../../../core/models/property.model';
       align-items: center;
       gap: 6px;
       background: #ffffff;
-      color: #0f172a;
+      color: #000000;
       font-size: 12.5px;
       font-weight: 600;
       padding: 0.625rem 1.125rem;

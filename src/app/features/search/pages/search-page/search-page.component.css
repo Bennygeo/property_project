@@ -178,14 +178,14 @@ input[type="radio"] {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #64748b;
+  color: #333333;
   line-height: 1.1;
 }
 
 .district-trigger-value {
   font-size: 13.5px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -209,7 +209,7 @@ input[type="radio"] {
 
 .district-clear-mini:hover {
   background: #ddd6d0;
-  color: #0f172a;
+  color: #000000;
 }
 
 .district-clear-mini span {
@@ -218,7 +218,7 @@ input[type="radio"] {
 
 .district-arrow-icon {
   font-size: 20px;
-  color: #64748b;
+  color: #333333;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease;
   flex-shrink: 0;
 }
@@ -313,13 +313,13 @@ input[type="radio"] {
 .dist-header-title {
   font-size: 14px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .dist-header-sub {
   font-size: 11.5px;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
 }
 
 .dist-header-badge {
@@ -361,7 +361,7 @@ input[type="radio"] {
 
 .btn-close-dropdown:hover {
   background: #ddd6d0;
-  color: #0f172a;
+  color: #000000;
 }
 
 .btn-close-dropdown span {
@@ -391,7 +391,7 @@ input[type="radio"] {
   outline: none;
   font-size: 13px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   font-family: inherit;
 }
 
@@ -415,7 +415,7 @@ input[type="radio"] {
 
 .dist-search-clear:hover {
   background: #f4ede0;
-  color: #0f172a;
+  color: #000000;
 }
 
 .dist-search-clear span {
@@ -500,12 +500,12 @@ input[type="radio"] {
 .all-banner-title {
   font-size: 13.5px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .all-banner-sub {
   font-size: 11.5px;
-  color: #64748b;
+  color: #333333;
 }
 
 .all-banner-right {
@@ -544,7 +544,7 @@ input[type="radio"] {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: #0f172a;
+  color: #000000;
 }
 
 .group-title {
@@ -620,7 +620,7 @@ input[type="radio"] {
 .hub-name {
   font-size: 13px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   flex: 1;
   white-space: nowrap;
   overflow: hidden;
@@ -648,7 +648,7 @@ input[type="radio"] {
 .hub-count-pill {
   font-size: 12px;
   font-weight: 500;
-  color: #475569;
+  color: #333333;
   background: #f4ede0;
   padding: 1px 6px;
   border-radius: 0;
@@ -691,7 +691,7 @@ input[type="radio"] {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: #0f172a;
+  color: #000000;
 }
 
 .clusters-header-icon {
@@ -760,7 +760,7 @@ input[type="radio"] {
   font-size: 10px;
   font-weight: 500;
   background: #ddd6d0;
-  color: #475569;
+  color: #333333;
   padding: 1px 5px;
   border-radius: 0;
 }
@@ -805,7 +805,7 @@ input[type="radio"] {
 .dist-compact-name {
   font-size: 13px;
   font-weight: 500;
-  color: #1e293b;
+  color: #000000;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -833,7 +833,7 @@ input[type="radio"] {
 .dist-count-chip {
   font-size: 10px;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid #ddd6d0;
   padding: 1px 5px;
@@ -871,7 +871,7 @@ input[type="radio"] {
 .district-empty-results p {
   font-size: 13px;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
   margin: 0;
 }
 
@@ -891,7 +891,7 @@ input[type="radio"] {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #475569;
+  color: #333333;
 }
 
 .footer-info-icon {
@@ -900,7 +900,7 @@ input[type="radio"] {
 }
 
 .footer-selected-info strong {
-  color: #0f172a;
+  color: #000000;
 }
 
 .footer-btn-actions {
@@ -915,7 +915,7 @@ input[type="radio"] {
   gap: 4px;
   background: transparent;
   border: 1px solid #cbd5e1;
-  color: #475569;
+  color: #333333;
   font-size: 11.5px;
   font-weight: 500;
   padding: 5px 10px;
@@ -1117,7 +1117,7 @@ input[type="radio"] {
 
 .preset-chip span {
   font-size: 14px;
-  color: #64748b;
+  color: #333333;
   transition: color 0.18s ease;
 }
 
@@ -1380,7 +1380,7 @@ input[type="radio"] {
   border: none;
   border-bottom: 1px solid #edf2f7;
   background: #ffffff;
-  color: #334155;
+  color: #333333;
   font-size: 13px;
   font-weight: 300;
   cursor: pointer;
@@ -1404,7 +1404,7 @@ input[type="radio"] {
 
 .chip-icon {
   font-size: 16px;
-  color: #64748b;
+  color: #333333;
   flex-shrink: 0;
 }
 
@@ -1426,7 +1426,7 @@ input[type="radio"] {
   border-radius: 0 !important;
   border: none;
   background: #ffffff;
-  color: #334155;
+  color: #333333;
   font-size: 13px;
   font-weight: 300;
   cursor: pointer;
@@ -2123,7 +2123,7 @@ input[type="radio"] {
 
 .list-builder-chip .chip-icon {
   font-size: 13px;
-  color: #64748b;
+  color: #333333;
 }
 
 .list-builder-chip .chip-arrow {
@@ -2137,7 +2137,7 @@ input[type="radio"] {
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  color: #64748b;
+  color: #333333;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2194,14 +2194,14 @@ input[type="radio"] {
   padding: 3px 8px;
   font-size: 11px;
   font-weight: 500;
-  color: #334155;
+  color: #333333;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .spec-pill .spec-icon {
   font-size: 14px;
-  color: #64748b;
+  color: #333333;
 }
 
 .spec-pill.status-pill {
@@ -2235,14 +2235,14 @@ input[type="radio"] {
 .list-main-price {
   font-size: 15px !important;
   font-weight: 600 !important;
-  color: #0f172a;
+  color: #000000;
   letter-spacing: -0.01em;
 }
 
 .list-unit-price {
   font-size: 11.5px;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
 }
 
 .list-actions-row {
@@ -2284,7 +2284,7 @@ input[type="radio"] {
   border-radius: 6px !important;
   background: #faf6ee;
   border: none !important;
-  color: #64748b;
+  color: #333333;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2418,7 +2418,7 @@ input[type="radio"] {
   text-decoration: none;
   background: #faf6ee;
   border-color: #ddd6d0;
-  color: #475569;
+  color: #333333;
 }
 
 .list-builder-row.non-clickable:hover {
@@ -2427,7 +2427,7 @@ input[type="radio"] {
 }
 
 .list-builder-row.non-clickable .list-builder-icon {
-  color: #64748b;
+  color: #333333;
 }
 
 .list-builder-icon {
@@ -2660,7 +2660,7 @@ input[type="radio"] {
   border-radius: 0;
   border: 1px solid #cbd5e1;
   background: #faf6ee;
-  color: #334155;
+  color: #333333;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -2784,20 +2784,20 @@ input[type="radio"] {
 .no-items-title {
   font-size: 1rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   margin: 0 0 0.35rem 0;
   letter-spacing: -0.01em;
 }
 
 .no-items-desc {
   font-size: 13.5px;
-  color: #475569;
+  color: #333333;
   line-height: 1.55;
   margin: 0;
 }
 
 .no-items-desc strong {
-  color: #0f172a;
+  color: #000000;
 }
 
 .no-items-actions {
@@ -2825,13 +2825,13 @@ input[type="radio"] {
 .btn-clear-search-action {
   background: #faf6ee;
   border: 1px solid #cbd5e1;
-  color: #334155;
+  color: #333333;
 }
 
 .btn-clear-search-action:hover {
   background: #f4ede0;
   border-color: #94a3b8;
-  color: #0f172a;
+  color: #000000;
 }
 
 .btn-reset-filters-action {
@@ -3070,13 +3070,13 @@ input[type="radio"] {
 .alert-bold {
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
+  color: #000000;
 }
 
 .alert-desc {
   margin: 0;
   font-size: 13px;
-  color: #64748b;
+  color: #333333;
 }
 
 .btn-search-signin {
@@ -3171,7 +3171,7 @@ input[type="radio"] {
 .ad-label {
   font-size: 11px;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -3276,19 +3276,19 @@ input[type="radio"] {
 .ad-price {
   font-size: 1.25rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   letter-spacing: -0.02em;
 }
 
 .ad-price small {
   font-size: 11px;
   font-weight: 400;
-  color: #64748b;
+  color: #333333;
 }
 
 .ad-rate {
   font-size: 11.5px;
-  color: #64748b;
+  color: #333333;
   font-weight: 400;
   font-family: ui-monospace, monospace;
 }
@@ -3296,7 +3296,7 @@ input[type="radio"] {
 .ad-title {
   font-size: 13.5px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   cursor: pointer;
   line-height: 1.35;
   margin: 0;
@@ -3309,7 +3309,7 @@ input[type="radio"] {
 
 .ad-locality {
   font-size: 11.5px;
-  color: #64748b;
+  color: #333333;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -3331,7 +3331,7 @@ input[type="radio"] {
   align-items: center;
   gap: 6px;
   font-size: 11.5px;
-  color: #475569;
+  color: #333333;
   font-weight: 400;
 }
 
@@ -3623,7 +3623,7 @@ input[type="radio"] {
   border-radius: 0;
   font-size: 13.5px;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
 }
 
 .all-loaded-badge span.material-symbols-outlined {
@@ -3761,7 +3761,7 @@ input[type="radio"] {
   border: 1px solid #ddd6d0;
   border-radius: 10px;
   font-size: 0.85rem;
-  color: #475569;
+  color: #333333;
 }
 
 .shimmer-status-dot {
@@ -3788,7 +3788,7 @@ input[type="radio"] {
 }
 
 .shimmer-status-text strong {
-  color: #0f172a;
+  color: #000000;
   font-weight: 700;
 }
 
@@ -3881,7 +3881,7 @@ input[type="radio"] {
 
 .loader-sub-text {
   font-size: 11.5px;
-  color: #64748b;
+  color: #333333;
 }
 
 .loader-pulsing-dots {
@@ -4153,7 +4153,7 @@ input[type="radio"] {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #475569;
+  color: #333333;
 }
 
 .sugg-header-tag {
@@ -4169,7 +4169,7 @@ input[type="radio"] {
 .btn-clear-history {
   background: transparent;
   border: 1px solid #cbd5e1;
-  color: #64748b;
+  color: #333333;
   font-size: 10px;
   font-weight: 600;
   padding: 2px 8px;
@@ -4219,7 +4219,7 @@ input[type="radio"] {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #475569;
+  color: #333333;
 }
 
 .suggestion-icon-wrap[data-type="locality"] {
@@ -4281,7 +4281,7 @@ input[type="radio"] {
 .suggestion-label {
   font-size: 12.5px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4289,7 +4289,7 @@ input[type="radio"] {
 
 .suggestion-sub {
   font-size: 10.5px;
-  color: #64748b;
+  color: #333333;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4383,7 +4383,7 @@ input[type="radio"] {
 }
 
 .builder-search-clear:hover {
-  color: #0f172a;
+  color: #000000;
 }
 
 .builders-chips-stack {
@@ -4417,7 +4417,7 @@ input[type="radio"] {
   border: none;
   border-left: 2px solid transparent;
   background: transparent;
-  color: #334155;
+  color: #333333;
   font-size: 12px;
   cursor: pointer;
   text-align: left;
@@ -4461,7 +4461,7 @@ input[type="radio"] {
 .builder-pill-total {
   font-size: 10px;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
   background: #f4ede0;
   border: none;
   padding: 1px 5px;
@@ -4562,7 +4562,7 @@ input[type="radio"] {
 .ssb-label {
   font-size: 10.5px;
   font-weight: 600;
-  color: #64748b;
+  color: #333333;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -4618,7 +4618,7 @@ input[type="radio"] {
   height: 34px;
   border: none;
   background: transparent;
-  color: #334155;
+  color: #333333;
   cursor: pointer;
   padding: 0;
   border-radius: 50%;
@@ -4715,7 +4715,7 @@ input[type="radio"] {
   font-family: 'Montserrat', sans-serif;
   font-size: 14px;
   font-weight: 500;
-  color: #334155;
+  color: #333333;
   appearance: none;
   -webkit-appearance: none;
   outline: none;
@@ -4732,7 +4732,7 @@ input[type="radio"] {
   top: 50%;
   transform: translateY(-50%);
   font-size: 20px;
-  color: #64748b;
+  color: #333333;
   pointer-events: none;
 }
 
@@ -4744,7 +4744,7 @@ input[type="radio"] {
 .nb-section-label {
   font-size: 13px;
   font-weight: 700;
-  color: #475569;
+  color: #333333;
   margin-bottom: 10px;
 }
 
@@ -4772,7 +4772,7 @@ input[type="radio"] {
   font-family: 'Montserrat', sans-serif;
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -4826,7 +4826,7 @@ input[type="radio"] {
   font-family: 'Montserrat', sans-serif;
   font-size: 13px;
   font-weight: 500;
-  color: #1e293b;
+  color: #000000;
 }
 
 .nb-text-input::placeholder {
@@ -4853,7 +4853,7 @@ input[type="radio"] {
   border: none;
   border-left: 1px solid #cbd5e1;
   background: transparent;
-  color: #475569;
+  color: #333333;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -4900,7 +4900,7 @@ input[type="radio"] {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #64748b;
+  color: #333333;
 }
 
 .nb-suggest-row {
@@ -4932,7 +4932,7 @@ input[type="radio"] {
 .nb-s-title {
   font-size: 13px;
   font-weight: 600;
-  color: #1e293b;
+  color: #000000;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4940,7 +4940,7 @@ input[type="radio"] {
 
 .nb-s-sub {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -5016,7 +5016,7 @@ input[type="radio"] {
 .nb-checkbox-text {
   font-size: 12.5px;
   font-weight: 500;
-  color: #475569;
+  color: #333333;
 }
 
 .nb-offer-badge {
@@ -5048,7 +5048,7 @@ input[type="radio"] {
   border: 1px solid #f4ede0;
   border-radius: 4px;
   background: #faf6ee;
-  color: #475569;
+  color: #333333;
   font-family: 'Montserrat', sans-serif;
   font-size: 12.5px;
   font-weight: 500;
@@ -5143,7 +5143,7 @@ input[type="radio"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #1e293b;
+    color: #000000;
     text-decoration: none;
     flex-shrink: 0;
     background: #fff;
@@ -5187,7 +5187,7 @@ input[type="radio"] {
   .mrs-location-title {
     font-size: 12.5px;
     font-weight: 700;
-    color: #0f172a;
+    color: #000000;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -5196,7 +5196,7 @@ input[type="radio"] {
   .mrs-sub-meta {
     font-size: 10.5px;
     font-weight: 500;
-    color: #64748b;
+    color: #333333;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -5205,7 +5205,7 @@ input[type="radio"] {
 
   .mrs-edit-icon {
     font-size: 16px;
-    color: #64748b;
+    color: #333333;
     flex-shrink: 0;
   }
 

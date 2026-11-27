@@ -364,7 +364,7 @@
 
           <!-- 2. Unique Visitors -->
           <div class="kpi-card" title="Distinct unique visitors tracked by IP and device fingerprint">
-            <div class="kpi-icon-box peer" style="background:#f4ede0;color:#475569;">
+            <div class="kpi-icon-box peer" style="background:#f4ede0;color: #333333;">
               <span class="material-symbols-outlined">fingerprint</span>
             </div>
             <div class="kpi-details">
@@ -849,7 +849,7 @@
                       style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                       <label class="field-label" style="margin: 0;">Developer / Promoter Name *</label>
                       @if (adminDevelopers().length > 0) {
-                      <span style="font-size: 11px; color: #64748b; font-weight: 500;">
+                      <span style="font-size: 11px; color: #333333; font-weight: 500;">
                         {{ adminDevelopers().length }} registered builders
                       </span>
                       }
@@ -864,7 +864,7 @@
                     <div class="developer-suggestions-dropdown"
                       style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12); max-height: 260px; overflow-y: auto;">
                       <div
-                        style="padding: 6px 12px; background: #faf6ee; border-bottom: 1px solid #ddd6d0; font-size: 11px; font-weight: 600; color: #475569; display: flex; justify-content: space-between;">
+                        style="padding: 6px 12px; background: #faf6ee; border-bottom: 1px solid #ddd6d0; font-size: 11px; font-weight: 600; color: #333333; display: flex; justify-content: space-between;">
                         <span>SELECT VERIFIED DEVELOPER TO AUTO-FILL</span>
                         <span>{{ matchingAdminDevelopers().length }} matches</span>
                       </div>
@@ -873,7 +873,7 @@
                         style="padding: 10px 12px; border-bottom: 1px solid #f4ede0; cursor: pointer; transition: background 0.15s ease;"
                         onmouseover="this.style.background='#f4ede0'" onmouseout="this.style.background='#ffffff'">
                         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                          <span style="font-size: 13px; font-weight: 600; color: #0f172a;">{{ dev.name }}</span>
+                          <span style="font-size: 13px; font-weight: 600; color: #000000;">{{ dev.name }}</span>
                           @if (dev.projectCount) {
                           <span
                             style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; font-weight: 600;">
@@ -882,7 +882,7 @@
                           }
                         </div>
                         <div
-                          style="display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 11px; color: #64748b;">
+                          style="display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 11px; color: #333333;">
                           @if (dev.reraNumber) {
                           <span
                             style="display: inline-flex; align-items: center; gap: 2px; color: #3d2b1f; font-weight: 500;">
@@ -1161,7 +1161,7 @@
                     <label class="field-label">
                       Plot No.
                       <span class="auto-calc-tag"
-                        style="background:#f4ede0;color:#64748b;border-color:#cbd5e1;">Optional</span>
+                        style="background:#f4ede0;color: #333333;border-color:#cbd5e1;">Optional</span>
                     </label>
                     <input type="text" class="field-input font-bold" [(ngModel)]="adminMaster.plotNo" name="admPlotNo"
                       placeholder="e.g. A-12 (Optional)" />
@@ -1252,7 +1252,7 @@
                     <label class="field-label">
                       Price per sq.ft (₹)
                       <span class="auto-calc-tag"
-                        style="background:#f4ede0;color:#64748b;border-color:#cbd5e1;">Optional</span>
+                        style="background:#f4ede0;color: #333333;border-color:#cbd5e1;">Optional</span>
                     </label>
                     <input type="number" class="field-input" [(ngModel)]="adminMaster.pricePerSqft"
                       name="admPricePerSqft" (ngModelChange)="onAdminPricePerSqftChange()"
@@ -2962,7 +2962,7 @@
                 style="padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease;">
                 <span>All Visits</span>
                 <span
-                  style="margin-left: 6px; background: #ddd6d0; color: #334155; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 600;">{{
+                  style="margin-left: 6px; background: #ddd6d0; color: #333333; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 600;">{{
                   siteVisitsStats().total }}</span>
               </button>
               <button type="button" class="subtab-btn" [class.active]="siteVisitStatusFilter() === 'requested'"
@@ -3074,23 +3074,23 @@
               <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                 <div style="display: flex; align-items: center; gap: 4px;">
                   <button type="button" (click)="prevCalendarMonth()" class="btn-cal-nav"
-                    style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #334155; transition: all 0.15s ease;"
+                    style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #333333; transition: all 0.15s ease;"
                     title="Previous Month">
                     <span class="material-symbols-outlined" style="font-size: 20px;">chevron_left</span>
                   </button>
                   <button type="button" (click)="nextCalendarMonth()" class="btn-cal-nav"
-                    style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #334155; transition: all 0.15s ease;"
+                    style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #333333; transition: all 0.15s ease;"
                     title="Next Month">
                     <span class="material-symbols-outlined" style="font-size: 20px;">chevron_right</span>
                   </button>
                 </div>
 
                 <div style="display: flex; align-items: baseline; gap: 8px;">
-                  <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #0f172a; min-width: 180px;">
+                  <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #000000; min-width: 180px;">
                     {{ calendarMonthYearLabel() }}
                   </h3>
                   <button type="button" (click)="goToCalendarToday()"
-                    style="padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 5px; border: 1px solid #cbd5e1; background: #faf6ee; color: #0f172a; cursor: pointer;">
+                    style="padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 5px; border: 1px solid #cbd5e1; background: #faf6ee; color: #000000; cursor: pointer;">
                     Jump to Today
                   </button>
                 </div>
@@ -3106,10 +3106,10 @@
 
               <!-- Right: Month Summary Badges -->
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <span style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">{{
+                <span style="font-size: 11px; font-weight: 700; color: #333333; text-transform: uppercase;">{{
                   calendarMonthStats().monthLabel }}:</span>
                 <span
-                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #f4ede0; color: #0f172a; font-weight: 700; border: 1px solid #ddd6d0;">
+                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #f4ede0; color: #000000; font-weight: 700; border: 1px solid #ddd6d0;">
                   {{ calendarMonthStats().total }} Scheduled
                 </span>
                 @if (calendarMonthStats().requested > 0) {
@@ -3137,25 +3137,25 @@
             <div class="calendar-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;">
               <!-- Weekday Headers -->
               <div class="weekday-header"
-                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #64748b; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
+                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #333333; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
                 Sun</div>
               <div class="weekday-header"
-                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #64748b; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
+                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #333333; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
                 Mon</div>
               <div class="weekday-header"
-                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #64748b; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
+                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #333333; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
                 Tue</div>
               <div class="weekday-header"
-                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #64748b; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
+                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #333333; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
                 Wed</div>
               <div class="weekday-header"
-                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #64748b; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
+                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #333333; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
                 Thu</div>
               <div class="weekday-header"
-                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #64748b; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
+                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #333333; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
                 Fri</div>
               <div class="weekday-header"
-                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #64748b; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
+                style="text-align: center; font-size: 11.5px; font-weight: 700; color: #333333; padding: 8px 0; background: #faf6ee; border-radius: 6px; text-transform: uppercase;">
                 Sat</div>
 
               <!-- Day Cells -->
@@ -3203,15 +3203,15 @@
                   <!-- Mini Plot Preview Snippets -->
                   @for (v of day.visits.slice(0, 2); track v.id) {
                   <div
-                    style="font-size: 10px; background: #faf6ee; border: 1px solid #ddd6d0; border-radius: 4px; padding: 2px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #334155;"
+                    style="font-size: 10px; background: #faf6ee; border: 1px solid #ddd6d0; border-radius: 4px; padding: 2px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #333333;"
                     [title]="v.property_title + ' • ' + (v.user_name || 'Buyer #' + v.user_id)">
-                    <span style="font-weight: 700; color: #0f172a;">{{ v.status === 'confirmed' ? '✓' : '•' }}</span>
+                    <span style="font-weight: 700; color: #000000;">{{ v.status === 'confirmed' ? '✓' : '•' }}</span>
                     {{ v.property_title }}
                   </div>
                   }
 
                   @if (day.count > 2) {
-                  <span style="font-size: 9.5px; color: #64748b; font-weight: 600; text-align: right;">
+                  <span style="font-size: 9.5px; color: #333333; font-weight: 600; text-align: right;">
                     +{{ day.count - 2 }} more
                   </span>
                   }
@@ -3236,7 +3236,7 @@
                 style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
                 <div>
                   <h4
-                    style="margin: 0; font-size: 16px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                    style="margin: 0; font-size: 16px; font-weight: 700; color: #000000; display: flex; align-items: center; gap: 8px;">
                     <span class="material-symbols-outlined"
                       style="color: #ea580c; font-size: 22px;">event_available</span>
                     <span>
@@ -3244,7 +3244,7 @@
                       'Appointments Inspector' }}
                     </span>
                   </h4>
-                  <p style="margin: 3px 0 0 0; font-size: 12.5px; color: #64748b;">
+                  <p style="margin: 3px 0 0 0; font-size: 12.5px; color: #333333;">
                     {{ calendarSelectedDate() ? selectedDateVisits().length + ' site visit(s) scheduled for this date' :
                     'Click on any highlighted date in the calendar above to view buyer contacts and assign executives.'
                     }}
@@ -3254,7 +3254,7 @@
                 @if (calendarSelectedDate()) {
                 <div style="display: flex; gap: 8px; align-items: center;">
                   <button type="button" (click)="clearCalendarDateSelection()"
-                    style="padding: 6px 12px; font-size: 12px; border: 1px solid #cbd5e1; background: #ffffff; border-radius: 6px; cursor: pointer; color: #475569;">
+                    style="padding: 6px 12px; font-size: 12px; border: 1px solid #cbd5e1; background: #ffffff; border-radius: 6px; cursor: pointer; color: #333333;">
                     Show All Dates
                   </button>
                   <button type="button" (click)="siteVisitViewMode.set('table')"
@@ -3276,7 +3276,7 @@
                   <!-- Card Header: ID & Status -->
                   <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span class="font-mono text-muted"
-                      style="font-weight: 700; color: #64748b; font-size: 12px;">VISIT-{{ v.id }}</span>
+                      style="font-weight: 700; color: #333333; font-size: 12px;">VISIT-{{ v.id }}</span>
                     <span class="status-chip" [class.status-confirmed]="v.status === 'confirmed'"
                       [class.status-requested]="v.status === 'requested'"
                       [class.status-completed]="v.status === 'completed'"
@@ -3288,7 +3288,7 @@
 
                   <!-- Buyer Details -->
                   <div>
-                    <strong style="color: #0f172a; font-size: 14px; display: block;">{{ v.user_name || 'Buyer #' +
+                    <strong style="color: #000000; font-size: 14px; display: block;">{{ v.user_name || 'Buyer #' +
                       v.user_id }}</strong>
                     <div style="display: flex; align-items: center; gap: 10px; margin-top: 4px;">
                       <a [href]="'tel:' + v.user_phone"
@@ -3307,28 +3307,28 @@
                   <!-- Property & Location -->
                   <div style="background: #faf6ee; padding: 8px 10px; border-radius: 6px; border: 1px solid #f4ede0;">
                     <a [routerLink]="['/property', v.property_id]"
-                      style="color: #0f172a; font-weight: 600; font-size: 13px; text-decoration: none; display: block;">
+                      style="color: #000000; font-weight: 600; font-size: 13px; text-decoration: none; display: block;">
                       {{ v.property_title }}
                     </a>
                     <span
-                      style="font-size: 11px; color: #64748b; display: flex; align-items: center; gap: 3px; margin-top: 2px;">
+                      style="font-size: 11px; color: #333333; display: flex; align-items: center; gap: 3px; margin-top: 2px;">
                       <span class="material-symbols-outlined" style="font-size: 13px;">location_on</span>
                       {{ v.locality }}
                     </span>
                   </div>
 
                   <!-- Appointment Slot & Escort Info -->
-                  <div style="font-size: 12px; color: #334155; display: flex; flex-direction: column; gap: 4px;">
+                  <div style="font-size: 12px; color: #333333; display: flex; flex-direction: column; gap: 4px;">
                     <div style="display: flex; align-items: center; gap: 5px;">
                       <span class="material-symbols-outlined" style="font-size: 15px; color: #ea580c;">schedule</span>
                       <span style="font-weight: 600;">{{ v.visit_slot }}</span>
                     </div>
                     <div style="display: flex; align-items: center; gap: 5px;">
-                      <span class="material-symbols-outlined" style="font-size: 15px; color: #64748b;">commute</span>
+                      <span class="material-symbols-outlined" style="font-size: 15px; color: #333333;">commute</span>
                       <span>Pickup: <strong>{{ v.pickup_location || 'Koyambedu Metro Station, Gate 2' }}</strong></span>
                     </div>
                     <div style="display: flex; align-items: center; gap: 5px;">
-                      <span class="material-symbols-outlined" style="font-size: 15px; color: #64748b;">badge</span>
+                      <span class="material-symbols-outlined" style="font-size: 15px; color: #333333;">badge</span>
                       <span>Field Escort: <strong>{{ v.assigned_executive_name || 'Unassigned' }}</strong></span>
                     </div>
                   </div>
@@ -3371,7 +3371,7 @@
               </div>
               } @else {
               <div
-                style="background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 24px; text-align: center; color: #64748b;">
+                style="background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 24px; text-align: center; color: #333333;">
                 <span class="material-symbols-outlined" style="font-size: 32px; color: #94a3b8;">event_busy</span>
                 <p style="margin: 6px 0 0 0; font-size: 13px;">No site visits scheduled for {{
                   formatSelectedDateLong(calendarSelectedDate()) }}.</p>
@@ -3386,14 +3386,14 @@
                     <span class="material-symbols-outlined" style="font-size: 22px;">touch_app</span>
                   </div>
                   <div>
-                    <strong style="color: #0f172a; font-size: 13.5px; display: block;">Interactive Site Visit Calendar
+                    <strong style="color: #000000; font-size: 13.5px; display: block;">Interactive Site Visit Calendar
                       Ready</strong>
-                    <span style="font-size: 12px; color: #64748b;">Each date displays the exact count of scheduled
+                    <span style="font-size: 12px; color: #333333;">Each date displays the exact count of scheduled
                       visits. Click any date cell above to inspect buyers and manage field vehicle escorts.</span>
                   </div>
                 </div>
                 <button type="button" (click)="goToCalendarToday()"
-                  style="padding: 6px 14px; font-size: 12px; font-weight: 600; border: 1px solid #cbd5e1; background: #faf6ee; border-radius: 6px; cursor: pointer; color: #0f172a;">
+                  style="padding: 6px 14px; font-size: 12px; font-weight: 600; border: 1px solid #cbd5e1; background: #faf6ee; border-radius: 6px; cursor: pointer; color: #000000;">
                   Inspect Today
                 </button>
               </div>
@@ -3424,11 +3424,11 @@
               <tbody>
                 @for (v of dedicatedSiteVisits(); track v.id) {
                 <tr>
-                  <td><span class="font-mono text-muted" style="font-weight: 600; color: #64748b;">VISIT-{{ v.id
+                  <td><span class="font-mono text-muted" style="font-weight: 600; color: #333333;">VISIT-{{ v.id
                       }}</span></td>
                   <td>
                     <div class="user-meta-sub">
-                      <strong style="color: #0f172a; display: block;">{{ v.user_name || 'Buyer #' + v.user_id
+                      <strong style="color: #000000; display: block;">{{ v.user_name || 'Buyer #' + v.user_id
                         }}</strong>
                       <div style="display: flex; align-items: center; gap: 8px; margin-top: 2px;">
                         <a [href]="'tel:' + v.user_phone" class="text-muted-xs"
@@ -3448,11 +3448,11 @@
                   <td>
                     <div class="prop-meta-cell">
                       <a [routerLink]="['/property', v.property_id]" class="prop-link-bold"
-                        style="color: #0f172a; font-weight: 600; text-decoration: none;">
+                        style="color: #000000; font-weight: 600; text-decoration: none;">
                         {{ v.property_title }}
                       </a>
                       <span class="text-muted-xs"
-                        style="display: flex; align-items: center; gap: 3px; color: #64748b; font-size: 11px; margin-top: 2px;">
+                        style="display: flex; align-items: center; gap: 3px; color: #333333; font-size: 11px; margin-top: 2px;">
                         <span class="material-symbols-outlined"
                           style="font-size: 13px; color: #94a3b8;">location_on</span>
                         {{ v.locality }}
@@ -3462,19 +3462,19 @@
                   <td>
                     <div class="slot-cell">
                       <span class="font-bold"
-                        style="display: flex; align-items: center; gap: 4px; color: #0f172a; font-size: 13px;">
+                        style="display: flex; align-items: center; gap: 4px; color: #000000; font-size: 13px;">
                         <span class="material-symbols-outlined"
                           style="font-size: 14px; color: #ea580c;">calendar_today</span>
                         {{ v.visit_date }}
                       </span>
-                      <span class="text-muted-xs" style="color: #64748b; font-size: 11px; margin-left: 18px;">{{
+                      <span class="text-muted-xs" style="color: #333333; font-size: 11px; margin-left: 18px;">{{
                         v.visit_slot }}</span>
                     </div>
                   </td>
                   <td>
                     <span class="pickup-text"
-                      style="font-size: 12px; color: #334155; display: inline-flex; align-items: center; gap: 4px;">
-                      <span class="material-symbols-outlined" style="font-size: 14px; color: #64748b;">commute</span>
+                      style="font-size: 12px; color: #333333; display: inline-flex; align-items: center; gap: 4px;">
+                      <span class="material-symbols-outlined" style="font-size: 14px; color: #333333;">commute</span>
                       {{ v.pickup_location || 'Koyambedu Metro Station, Gate 2' }}
                     </span>
                   </td>
@@ -3482,7 +3482,7 @@
                     <div class="exec-cell">
                       @if (v.assigned_executive_name) {
                       <span class="exec-name-bold"
-                        style="font-weight: 600; color: #0f172a; font-size: 12px; display: block;">{{
+                        style="font-weight: 600; color: #000000; font-size: 12px; display: block;">{{
                         v.assigned_executive_name }}</span>
                       <a [href]="'tel:' + v.assigned_executive_phone" class="exec-phone-sub"
                         style="font-size: 11px; color: #0284c7; text-decoration: none; display: inline-flex; align-items: center; gap: 2px;">
@@ -3553,12 +3553,12 @@
             style="background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 48px 24px; text-align: center;">
             <span class="material-symbols-outlined"
               style="font-size: 48px; color: #94a3b8; display: block; margin-bottom: 8px;">event_busy</span>
-            <h3 style="font-size: 16px; font-weight: 600; color: #0f172a; margin: 0 0 4px 0;">No Site Visits Found</h3>
-            <p style="font-size: 13px; color: #64748b; margin: 0 0 16px 0;">No site visits match status filter "{{
+            <h3 style="font-size: 16px; font-weight: 600; color: #000000; margin: 0 0 4px 0;">No Site Visits Found</h3>
+            <p style="font-size: 13px; color: #333333; margin: 0 0 16px 0;">No site visits match status filter "{{
               siteVisitStatusFilter() }}" or search term "{{ siteVisitSearchQuery() }}".</p>
             <button type="button"
               (click)="siteVisitStatusFilter.set('all'); siteVisitSearchQuery.set(''); clearCalendarDateSelection()"
-              style="padding: 8px 16px; background: #f4ede0; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; cursor: pointer;">
+              style="padding: 8px 16px; background: #f4ede0; color: #000000; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; cursor: pointer;">
               Reset Filters
             </button>
           </div>

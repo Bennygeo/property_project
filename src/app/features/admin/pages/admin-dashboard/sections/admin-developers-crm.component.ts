@@ -110,7 +110,7 @@ export interface AdminDevelopersCrmComponent extends AdminDashboardComponent { }
     .section-lead-text {
       margin: 0;
       font-size: 12px;
-      color: #64748b;
+      color: #333333;
       line-height: 1.45;
     }
     .admin-modal-footer {
@@ -125,7 +125,7 @@ export interface AdminDevelopersCrmComponent extends AdminDashboardComponent { }
     .btn-modal-cancel {
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      color: #475569;
+      color: #333333;
       padding: 8px 16px;
       border-radius: 6px;
       font-size: 12.5px;

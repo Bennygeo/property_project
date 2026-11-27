@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   background: #faf6ee;
-  color: #0f172a;
+  color: #000000;
 }
 
 .terms-container {
@@ -28,7 +28,7 @@
   align-items: center;
   gap: 0.45rem;
   font-size: 0.78rem;
-  color: #64748b;
+  color: #333333;
   margin-bottom: 0.9rem;
 
   .crumb-link {
@@ -46,7 +46,7 @@
   }
 
   .crumb-current {
-    color: #475569;
+    color: #333333;
   }
 }
 
@@ -84,7 +84,7 @@
   background: #faf6ee;
   border: 1px solid #ddd6d0;
   font-size: 0.76rem;
-  color: #475569;
+  color: #333333;
 
   .meta-icon {
     font-size: 15px;
@@ -96,11 +96,11 @@
   max-width: 78ch;
   font-size: 0.95rem;
   line-height: 1.7;
-  color: #475569;
+  color: #333333;
   margin: 0 0 1.5rem;
 
   strong {
-    color: #0f172a;
+    color: #000000;
     font-weight: 600;
   }
 }
@@ -159,13 +159,13 @@
   .hl-title {
     font-size: 0.85rem;
     font-weight: 600;
-    color: #0f172a;
+    color: #000000;
   }
 
   .hl-desc {
     font-size: 0.78rem;
     line-height: 1.45;
-    color: #64748b;
+    color: #333333;
   }
 }
 
@@ -207,7 +207,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #64748b;
+  color: #333333;
   padding: 0 0.4rem 0.65rem;
   border-bottom: 1px solid #f4ede0;
   margin-bottom: 0.5rem;
@@ -238,7 +238,7 @@
   border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
-  color: #475569;
+  color: #333333;
   font-size: 0.8rem;
   font-family: inherit;
   cursor: pointer;
@@ -328,7 +328,7 @@
   p {
     font-size: 0.9rem;
     line-height: 1.7;
-    color: #475569;
+    color: #333333;
     margin: 0 0 0.75rem;
 
     &:last-child {
@@ -336,7 +336,7 @@
     }
 
     strong {
-      color: #0f172a;
+      color: #000000;
       font-weight: 600;
     }
   }
@@ -344,7 +344,7 @@
   ul {
     margin: 0.35rem 0 0.75rem;
     padding-left: 1.25rem;
-    color: #475569;
+    color: #333333;
     font-size: 0.9rem;
     line-height: 1.7;
 
@@ -357,7 +357,7 @@
     }
 
     strong {
-      color: #0f172a;
+      color: #000000;
       font-weight: 600;
     }
   }
@@ -393,12 +393,12 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #64748b;
+  color: #333333;
 }
 
 .contact-value {
   font-size: 0.88rem;
-  color: #0f172a;
+  color: #000000;
   font-weight: 500;
 }
 

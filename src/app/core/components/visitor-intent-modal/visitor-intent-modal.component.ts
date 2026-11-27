@@ -115,7 +115,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
     .modal-heading {
       font-size: 1.12rem;
       font-weight: 600;
-      color: #0f172a;
+      color: #000000;
       letter-spacing: -0.02em;
       margin: 0;
       line-height: 1.25;
@@ -123,7 +123,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
 
     .modal-subheading {
       font-size: 13px;
-      color: #64748b;
+      color: #333333;
       margin: 0;
       line-height: 1.4;
     }
@@ -137,7 +137,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #64748b;
+      color: #333333;
       cursor: pointer;
       font-size: 18px;
       line-height: 1;
@@ -148,7 +148,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
 
     .btn-close-modal:hover {
       background: #f4ede0;
-      color: #0f172a;
+      color: #000000;
       border-color: #cbd5e1;
     }
 
@@ -237,7 +237,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
     .purpose-title {
       font-size: 0.84rem;
       font-weight: 500;
-      color: #0f172a;
+      color: #000000;
       margin: 0;
       letter-spacing: -0.01em;
       line-height: 1.25;
@@ -249,7 +249,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
 
     .purpose-tagline {
       font-size: 12px;
-      color: #64748b;
+      color: #333333;
       margin: 0;
       line-height: 1.4;
     }
@@ -270,7 +270,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
       border: none;
       font-size: 12px;
       font-weight: 500;
-      color: #64748b;
+      color: #333333;
       cursor: pointer;
       padding: 5px 8px;
       border-radius: 6px;
@@ -278,7 +278,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
     }
 
     .btn-skip:hover {
-      color: #0f172a;
+      color: #000000;
     }
 
     .btn-continue {

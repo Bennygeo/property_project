@@ -43,13 +43,13 @@
   margin: 0;
   font-size: 17px;
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
 }
 
 .la-header-title p {
   margin: 2px 0 0 0;
   font-size: 12.5px;
-  color: #64748b;
+  color: #333333;
 }
 
 .la-header-actions {
@@ -104,7 +104,7 @@
   align-items: center;
   gap: 6px;
   background: #faf6ee;
-  color: #334155;
+  color: #333333;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 7px 12px;
@@ -116,7 +116,7 @@
 
 .btn-la-outline:hover {
   background: #f4ede0;
-  color: #0f172a;
+  color: #000000;
 }
 
 .btn-la-icon {
@@ -125,7 +125,7 @@
   border-radius: 8px;
   background: #faf6ee;
   border: 1px solid #cbd5e1;
-  color: #475569;
+  color: #333333;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -134,7 +134,7 @@
 
 .btn-la-icon:hover {
   background: #f4ede0;
-  color: #0f172a;
+  color: #000000;
 }
 
 .btn-la-primary .material-symbols-outlined,
@@ -194,7 +194,7 @@
   border-radius: 5px;
 }
 
-.wl-badge.neutral { background: #f4ede0; color: #334155; }
+.wl-badge.neutral { background: #f4ede0; color: #333333; }
 .wl-badge.sales { background: #eff6ff; color: #1d4ed8; }
 .wl-badge.advisor { background: #f2ece6; color: #3d2b1f; }
 .wl-badge.ops { background: #fff7ed; color: #c2410c; }
@@ -202,7 +202,7 @@
 .wl-big-num {
   font-size: 22px;
   font-weight: 800;
-  color: #0f172a;
+  color: #000000;
 }
 
 .wl-hint {
@@ -236,7 +236,7 @@
   padding: 4px 10px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #1e293b;
+  color: #000000;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -304,7 +304,7 @@
   padding: 5px 11px;
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
   cursor: pointer;
 }
 
@@ -320,7 +320,7 @@
   padding: 1px 6px;
   border-radius: 10px;
   background: #f4ede0;
-  color: #334155;
+  color: #333333;
 }
 
 .la-tab-pill.active .tab-cnt {
@@ -373,7 +373,7 @@
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #0f172a;
+  color: #000000;
   background: #ffffff;
   outline: none;
 }
@@ -385,7 +385,7 @@
   padding: 6px 11px;
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
   cursor: pointer;
 }
 
@@ -430,7 +430,7 @@
   background: #ffffff;
   font-size: 12px;
   font-weight: 600;
-  color: #0f172a;
+  color: #000000;
 }
 
 .bulk-select.staff {
@@ -460,7 +460,7 @@
   padding: 5px 10px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
   cursor: pointer;
 }
 
@@ -507,7 +507,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #64748b;
+  color: #333333;
 }
 
 .la-table td {
@@ -566,7 +566,7 @@
 }
 
 .lead-name-line strong {
-  color: #0f172a;
+  color: #000000;
   font-size: 13px;
 }
 
@@ -608,7 +608,7 @@
 
 .lead-email-sub {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
 }
 
 .lead-activity-tags {
@@ -656,19 +656,19 @@
 .stage-step {
   font-size: 10px;
   font-weight: 800;
-  color: #64748b;
+  color: #333333;
 }
 
 .stage-name {
   font-size: 11.5px;
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
 }
 
 .req-line {
   font-size: 11.5px;
   font-weight: 600;
-  color: #334155;
+  color: #333333;
 }
 
 .req-budget {
@@ -691,7 +691,7 @@
   border: 1px solid #cbd5e1;
   font-size: 12px;
   font-weight: 600;
-  color: #0f172a;
+  color: #000000;
   background: #ffffff;
   outline: none;
   cursor: pointer;
@@ -702,7 +702,7 @@
 .assign-select.ops:not(.unassigned) { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
 
 .assign-select.unassigned {
-  color: #64748b;
+  color: #333333;
   background: #faf6ee;
 }
 
@@ -746,7 +746,7 @@
   font-weight: 800;
   text-transform: uppercase;
   background: #ddd6d0;
-  color: #334155;
+  color: #333333;
   padding: 1px 4px;
   border-radius: 3px;
   flex-shrink: 0;
@@ -754,7 +754,7 @@
 
 .note-snippet {
   font-size: 10.5px;
-  color: #475569;
+  color: #333333;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -789,7 +789,7 @@
 }
 
 .la-empty-state {
-  color: #64748b;
+  color: #333333;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -804,7 +804,7 @@
 .la-empty-state h4 {
   margin: 0;
   font-size: 14px;
-  color: #334155;
+  color: #333333;
 }
 
 .la-empty-state p {
@@ -822,7 +822,7 @@
   gap: 1rem;
   flex-wrap: wrap;
   font-size: 12px;
-  color: #475569;
+  color: #333333;
 }
 
 .pag-controls {
@@ -858,7 +858,7 @@
   border-radius: 5px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #334155;
+  color: #333333;
   cursor: pointer;
 }
 
@@ -914,19 +914,19 @@
   margin: 0;
   font-size: 15.5px;
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
 }
 
 .la-modal-header p {
   margin: 3px 0 0 0;
   font-size: 12px;
-  color: #64748b;
+  color: #333333;
 }
 
 .la-modal-close {
   background: none;
   border: none;
-  color: #64748b;
+  color: #333333;
   cursor: pointer;
   padding: 4px;
   border-radius: 6px;
@@ -934,7 +934,7 @@
 
 .la-modal-close:hover {
   background: #ddd6d0;
-  color: #0f172a;
+  color: #000000;
 }
 
 .la-modal-body {
@@ -973,7 +973,7 @@
 .m-field label {
   font-size: 11.5px;
   font-weight: 700;
-  color: #334155;
+  color: #333333;
 }
 
 .m-control {
@@ -984,7 +984,7 @@
   padding: 7px 10px;
   font-size: 12.5px;
   font-family: inherit;
-  color: #0f172a;
+  color: #000000;
   background: #ffffff;
   outline: none;
 }
@@ -999,7 +999,7 @@
   gap: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #334155;
+  color: #333333;
   cursor: pointer;
 }
 
@@ -1014,7 +1014,7 @@
   margin: 0 0 0.6rem 0;
   font-size: 12px;
   font-weight: 700;
-  color: #334155;
+  color: #333333;
 }
 
 .mh-list {
@@ -1041,7 +1041,7 @@
 }
 
 .mh-note {
-  color: #0f172a;
+  color: #000000;
 }
 
 .mh-meta {

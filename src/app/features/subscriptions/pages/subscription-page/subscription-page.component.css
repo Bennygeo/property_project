@@ -576,11 +576,11 @@
 }
 
 .plan-card.plan-explorer .plan-name {
-  color: #0f172a;
+  color: #000000;
 }
 
 .plan-card.plan-explorer .plan-price {
-  color: #0f172a;
+  color: #000000;
 }
 
 .plan-card.plan-explorer .plan-quotas-box {
@@ -589,15 +589,15 @@
 }
 
 .plan-card.plan-explorer .quota-icon {
-  color: #64748b;
+  color: #333333;
 }
 
 .plan-card.plan-explorer .quota-text strong {
-  color: #0f172a;
+  color: #000000;
 }
 
 .plan-card.plan-explorer .check-icon {
-  color: #64748b;
+  color: #333333;
 }
 
 .plan-card.plan-explorer .btn-plan-cta {
@@ -851,7 +851,7 @@
 
 .plan-card.is-downgrade-disabled .btn-plan-cta.downgrade-cta {
   background: #ddd6d0 !important;
-  color: #64748b !important;
+  color: #333333 !important;
   border: 1px solid #cbd5e1 !important;
   box-shadow: none !important;
   cursor: not-allowed !important;
@@ -924,7 +924,7 @@
 .plan-tag.downgrade-tag {
   background: rgba(100, 116, 139, 0.12);
   border: 1px solid rgba(100, 116, 139, 0.25);
-  color: #475569;
+  color: #333333;
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -1100,7 +1100,7 @@
 
 .btn-plan-cta.downgrade-cta {
   background: #ddd6d0;
-  color: #64748b;
+  color: #333333;
   border: 1px solid #cbd5e1;
   box-shadow: none;
   opacity: 0.9;
@@ -1734,7 +1734,7 @@
 
 .rzp-user-icon {
   font-size: 20px;
-  color: #64748b;
+  color: #333333;
 }
 
 .rzp-user-text {
@@ -1745,12 +1745,12 @@
 .rzp-user-name {
   font-size: 12px;
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
 }
 
 .rzp-user-contact {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
 }
 
 .rzp-verified-pill {
@@ -1820,7 +1820,7 @@
 
 .rzp-method-btn .material-symbols-outlined {
   font-size: 20px;
-  color: #64748b;
+  color: #333333;
 }
 
 .rzp-method-btn.active .material-symbols-outlined {
@@ -1835,12 +1835,12 @@
 .rzp-method-label {
   font-size: 13px;
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
 }
 
 .rzp-method-hint {
   font-size: 10px;
-  color: #64748b;
+  color: #333333;
 }
 
 /* Viewport & Tab Content */
@@ -1871,13 +1871,13 @@
 .rzp-tab-title {
   font-size: 13px;
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
   margin: 0;
 }
 
 .rzp-tab-desc {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
   margin: 0;
 }
 
@@ -1891,7 +1891,7 @@
 .rzp-input-label {
   font-size: 11px;
   font-weight: 700;
-  color: #475569;
+  color: #333333;
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -1908,7 +1908,7 @@
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   font-size: 13px;
-  color: #0f172a;
+  color: #000000;
   font-family: inherit;
   transition: border-color 0.15s ease;
 }
@@ -1926,14 +1926,14 @@
   border: 1px solid #ddd6d0;
   font-size: 9px;
   font-weight: 800;
-  color: #64748b;
+  color: #333333;
   padding: 2px 6px;
   border-radius: 4px;
 }
 
 .rzp-input-help {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
 }
 
 .rzp-input-help code {
@@ -1968,7 +1968,7 @@
   border-radius: 8px;
   font-size: 10px;
   font-weight: 700;
-  color: #475569;
+  color: #333333;
   background: #faf6ee;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -2017,7 +2017,7 @@
 
 .rzp-bank-card .material-symbols-outlined {
   font-size: 18px;
-  color: #64748b;
+  color: #333333;
 }
 
 .rzp-bank-card.selected .material-symbols-outlined {
@@ -2027,7 +2027,7 @@
 .bank-name {
   font-size: 11px;
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
   flex: 1;
 }
 
@@ -2071,7 +2071,7 @@
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
 }
 
 .rzp-footer-security .material-symbols-outlined {
@@ -2088,7 +2088,7 @@
 .rzp-btn-fail {
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  color: #64748b;
+  color: #333333;
   font-size: 12px;
   font-weight: 600;
   padding: 8px 14px;
@@ -2299,7 +2299,7 @@
   font-size: 13.5px;
   font-weight: 400;
   line-height: 1.65;
-  color: #475569;
+  color: #333333;
   margin: 0;
   position: relative;
   z-index: 2;

@@ -420,7 +420,7 @@ import { LocationService } from '../../../../core/services/location.service';
       background: #fff;
       border: 1px solid #ddd6d0;
       border-radius: 9999px;
-      color: #1e293b;
+      color: #000000;
       cursor: pointer;
       text-decoration: none;
       transition: all 0.15s ease;
@@ -460,7 +460,7 @@ import { LocationService } from '../../../../core/services/location.service';
       .loc-district-name {
         font-size: 12.5px;
         font-weight: 700;
-        color: #0f172a;
+        color: #000000;
         max-width: 95px;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -473,7 +473,7 @@ import { LocationService } from '../../../../core/services/location.service';
 
       .loc-caret {
         font-size: 16px;
-        color: #64748b;
+        color: #333333;
         margin-left: -2px;
       }
 
@@ -754,7 +754,7 @@ import { LocationService } from '../../../../core/services/location.service';
     .shortlist-count {
       padding: 1px 6px;
       background: #ddd6d0;
-      color: #0f172a;
+      color: #000000;
       font-size: 10px;
       font-weight: 600;
       border-radius: 9999px;

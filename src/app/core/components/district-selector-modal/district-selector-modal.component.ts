@@ -277,7 +277,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
     .district-count-pill {
       padding: 3px 9px;
       background: #f4ede0;
-      color: #475569;
+      color: #333333;
       border-radius: 9999px;
       font-size: 11px;
       font-weight: 600;
@@ -285,7 +285,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
 
     .district-modal-subtitle {
       font-size: 13px;
-      color: #64748b;
+      color: #333333;
       line-height: 1.45;
       margin: 0;
       max-width: 540px;
@@ -300,14 +300,14 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       border-radius: 50%;
       border: 1px solid #ddd6d0;
       background: #ffffff;
-      color: #64748b;
+      color: #333333;
       cursor: pointer;
       transition: all 0.15s ease;
       flex-shrink: 0;
 
       &:hover {
         background: #f4ede0;
-        color: #0f172a;
+        color: #000000;
         border-color: #cbd5e1;
       }
 
@@ -377,7 +377,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       background: #faf6ee;
       border: 1.5px dashed #cbd5e1;
       border-radius: 10px;
-      color: #334155;
+      color: #333333;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -431,7 +431,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       height: 44px;
       padding: 0 42px 0 42px;
       font-size: 13.5px;
-      color: #0f172a;
+      color: #000000;
       background: #faf6ee;
       border: 1.5px solid #ddd6d0;
       border-radius: 10px;
@@ -458,7 +458,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       border-radius: 50%;
       border: none;
       background: #ddd6d0;
-      color: #475569;
+      color: #333333;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -484,7 +484,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       display: block;
       font-size: 11.5px;
       font-weight: 600;
-      color: #64748b;
+      color: #333333;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-bottom: 0.45rem;
@@ -506,14 +506,14 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       border-radius: 6px;
       font-size: 12px;
       font-weight: 500;
-      color: #334155;
+      color: #333333;
       cursor: pointer;
       transition: all 0.15s ease;
 
       &:hover {
         background: #faf6ee;
         border-color: #cbd5e1;
-        color: #0f172a;
+        color: #000000;
       }
 
       &.active {
@@ -645,14 +645,14 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
     .district-title {
       font-size: 13px;
       font-weight: 600;
-      color: #1e293b;
+      color: #000000;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .district-alt {
       font-size: 11px;
-      color: #64748b;
+      color: #333333;
       font-weight: 400;
       white-space: nowrap;
       overflow: hidden;
@@ -674,7 +674,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       font-size: 10.5px;
       font-weight: 500;
       background: #f4ede0;
-      color: #475569;
+      color: #333333;
       flex-shrink: 0;
       white-space: nowrap;
 
@@ -719,13 +719,13 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
     .empty-title {
       font-size: 14px;
       font-weight: 600;
-      color: #1e293b;
+      color: #000000;
       margin: 0 0 0.25rem 0;
     }
 
     .empty-desc {
       font-size: 12px;
-      color: #64748b;
+      color: #333333;
       margin: 0 0 1rem 0;
     }
 
@@ -761,7 +761,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: #475569;
+      color: #333333;
       min-width: 0;
       overflow: hidden;
 
@@ -778,7 +778,7 @@ import { LocationService, TamilNaduDistrict } from '../../services/location.serv
       }
 
       strong {
-        color: #0f172a;
+        color: #000000;
       }
     }
 

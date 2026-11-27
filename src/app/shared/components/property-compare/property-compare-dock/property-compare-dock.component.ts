@@ -319,7 +319,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .empty-icon {
       font-size: 24px;
-      color: #64748b;
+      color: #333333;
       flex-shrink: 0;
     }
 
@@ -337,7 +337,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .empty-sub {
       font-size: 11px;
-      color: #64748b;
+      color: #333333;
     }
 
     .dock-actions-group {

@@ -185,7 +185,7 @@ export interface PropertyTypeOption {
                           <span>Recent Search History</span>
                           <div style="display:flex;align-items:center;gap:8px;">
                             <button type="button" (click)="clearSearchHistory($event)"
-                              style="background:transparent;border:1px solid #d2c6be;color:#5c4536;font-size:10px;font-weight:600;padding:1px 7px;cursor:pointer;text-transform:uppercase;">
+                              style="background:transparent;border:1px solid #d2c6be;color: #333333;font-size:10px;font-weight:600;padding:1px 7px;cursor:pointer;text-transform:uppercase;">
                               Clear History
                             </button>
                             <span class="suggest-tag">History</span>
@@ -991,7 +991,7 @@ export interface PropertyTypeOption {
       font-size: 13.5px;
       font-weight: 500;
       line-height: 1;
-      color: #334155;
+      color: #333333;
       text-decoration: none;
       border: none;
       background: #ffffff;
@@ -1034,7 +1034,7 @@ export interface PropertyTypeOption {
 
     .buy-sell-tab-btn.btn-post-link {
       background: #ffffff;
-      color: #334155;
+      color: #333333;
     }
 
     .tab-badge-free {
@@ -1086,12 +1086,12 @@ export interface PropertyTypeOption {
     .badge-main-text {
       font-size: 12.5px;
       font-weight: 500;
-      color: #1e293b;
+      color: #000000;
       letter-spacing: -0.01em;
     }
     .badge-arrow-icon {
       font-size: 14px;
-      color: #94a3b8;
+      color: #333333;
       transition: transform 0.2s ease, color 0.2s ease;
     }
     .badge-hero-verified:hover .badge-arrow-icon {
@@ -1144,7 +1144,7 @@ export interface PropertyTypeOption {
       font-family: 'Montserrat', sans-serif;
       font-size: 1.2rem;
       font-weight: 500;
-      color: #0f172a;
+      color: #000000;
       letter-spacing: -0.02em;
       margin: 0 0 0.65rem 0;
       line-height: 1.25;
@@ -1163,7 +1163,7 @@ export interface PropertyTypeOption {
     }
     .hero-subline {
       font-family: 'Montserrat', sans-serif;
-      color: #475569;
+      color: #333333;
       font-size: 14px;
       margin-top: 0.65rem;
       margin-bottom: 1.25rem;
@@ -1195,7 +1195,7 @@ export interface PropertyTypeOption {
       font-family: 'Montserrat', sans-serif;
       font-size: 12.5px;
       font-weight: 500;
-      color: #334155;
+      color: #333333;
       box-shadow: none;
     }
 
@@ -1301,7 +1301,7 @@ export interface PropertyTypeOption {
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #333333;
       margin-bottom: 0.1rem;
       white-space: nowrap;
     }
@@ -1313,19 +1313,19 @@ export interface PropertyTypeOption {
       outline: none;
       font-size: 0.88rem;
       font-weight: 600;
-      color: #0f172a;
+      color: #000000;
       font-family: inherit;
       padding: 0;
     }
     .pill-input-text::placeholder {
-      color: #94a3b8;
+      color: #333333;
       font-weight: 400;
     }
 
     .segment-value {
       font-size: 0.88rem;
       font-weight: 500;
-      color: #0f172a;
+      color: #000000;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1333,7 +1333,7 @@ export interface PropertyTypeOption {
 
     .chevron-icon {
       font-size: 1.15rem;
-      color: #94a3b8;
+      color: #333333;
       margin-left: 0.35rem;
       transition: transform 0.2s ease;
       flex-shrink: 0;
@@ -1360,7 +1360,7 @@ export interface PropertyTypeOption {
     .btn-pill-clear {
       background: transparent;
       border: none;
-      color: #94a3b8;
+      color: #333333;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1369,7 +1369,7 @@ export interface PropertyTypeOption {
       margin-right: 0.25rem;
     }
     .btn-pill-clear:hover {
-      color: #0f172a;
+      color: #000000;
     }
     .clear-cross {
       font-size: 1.15rem;
@@ -1471,12 +1471,12 @@ export interface PropertyTypeOption {
         box-sizing: border-box;
         text-decoration: none;
         box-shadow: none;
-        color: #64748b;
+        color: #333333;
         transition: all 0.2s ease;
       }
       .buy-sell-tab-btn .tab-icon {
         font-size: 18px;
-        color: #64748b;
+        color: #333333;
         flex-shrink: 0;
         transition: color 0.15s ease;
       }
@@ -1495,21 +1495,21 @@ export interface PropertyTypeOption {
         background: transparent;
         border: none;
         border-bottom: 3.5px solid transparent;
-        color: #64748b;
+        color: #333333;
         box-shadow: none;
       }
       .buy-sell-tab-btn:not(.active) .tab-icon {
-        color: #64748b;
+        color: #333333;
       }
       .buy-sell-tab-btn.btn-post-link {
         background: transparent;
         border: none;
         border-bottom: 3.5px solid transparent;
-        color: #64748b;
+        color: #333333;
         box-shadow: none;
       }
       .buy-sell-tab-btn.btn-post-link .tab-icon {
-        color: #64748b;
+        color: #333333;
       }
 
       /* Hide Desktop Segments on Mobile */
@@ -1564,7 +1564,7 @@ export interface PropertyTypeOption {
         font-size: 0.68rem;
         font-weight: 600;
         letter-spacing: 0.04em;
-        color: #64748b;
+        color: #333333;
         text-transform: uppercase;
         margin-bottom: 2px;
         line-height: 1;
@@ -1572,7 +1572,7 @@ export interface PropertyTypeOption {
       .pill-segment.segment-locality .pill-input-text {
         font-size: 14.5px;
         height: 25px;
-        color: #0f172a;
+        color: #000000;
         font-weight: 500;
         line-height: 25px;
       }
@@ -1647,7 +1647,7 @@ export interface PropertyTypeOption {
         height: 34px;
         border: none;
         background: transparent;
-        color: #334155;
+        color: #333333;
         cursor: pointer;
         padding: 0;
         border-radius: 50%;
@@ -1687,7 +1687,7 @@ export interface PropertyTypeOption {
         font-family: 'Montserrat', sans-serif;
         font-size: 14px;
         font-weight: 500;
-        color: #94a3b8;
+        color: #333333;
         text-decoration: none;
         position: relative;
         cursor: pointer;
@@ -1726,7 +1726,7 @@ export interface PropertyTypeOption {
         font-family: 'Montserrat', sans-serif;
         font-size: 14px;
         font-weight: 500;
-        color: #334155;
+        color: #333333;
         appearance: none;
         -webkit-appearance: none;
         outline: none;
@@ -1741,7 +1741,7 @@ export interface PropertyTypeOption {
         top: 50%;
         transform: translateY(-50%);
         font-size: 20px;
-        color: #64748b;
+        color: #333333;
         pointer-events: none;
       }
 
@@ -1752,7 +1752,7 @@ export interface PropertyTypeOption {
       .nb-section-label {
         font-size: 13px;
         font-weight: 700;
-        color: #475569;
+        color: #333333;
         margin-bottom: 10px;
       }
 
@@ -1779,7 +1779,7 @@ export interface PropertyTypeOption {
         font-family: 'Montserrat', sans-serif;
         font-size: 13px;
         font-weight: 600;
-        color: #475569;
+        color: #333333;
         cursor: pointer;
         transition: all 0.15s ease;
       }
@@ -1813,7 +1813,7 @@ export interface PropertyTypeOption {
       }
       .nb-input-search-icon {
         font-size: 20px;
-        color: #94a3b8;
+        color: #333333;
         margin-right: 8px;
         flex-shrink: 0;
       }
@@ -1827,16 +1827,16 @@ export interface PropertyTypeOption {
         font-family: 'Montserrat', sans-serif;
         font-size: 13px;
         font-weight: 500;
-        color: #1e293b;
+        color: #000000;
       }
       .nb-text-input::placeholder {
-        color: #94a3b8;
+        color: #333333;
         font-weight: 400;
       }
       .nb-input-clear-btn {
         border: none;
         background: transparent;
-        color: #94a3b8;
+        color: #333333;
         font-size: 18px;
         padding: 0 6px;
         cursor: pointer;
@@ -1851,7 +1851,7 @@ export interface PropertyTypeOption {
         border: none;
         border-left: 1px solid #cbd5e1;
         background: transparent;
-        color: #475569;
+        color: #333333;
         cursor: pointer;
         flex-shrink: 0;
       }
@@ -1889,7 +1889,7 @@ export interface PropertyTypeOption {
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: #64748b;
+        color: #333333;
       }
       .nb-suggest-row {
         display: flex;
@@ -1916,14 +1916,14 @@ export interface PropertyTypeOption {
       .nb-s-title {
         font-size: 13px;
         font-weight: 600;
-        color: #1e293b;
+        color: #000000;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
       .nb-s-sub {
         font-size: 11px;
-        color: #64748b;
+        color: #333333;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -1992,7 +1992,7 @@ export interface PropertyTypeOption {
       .nb-checkbox-text {
         font-size: 12.5px;
         font-weight: 500;
-        color: #475569;
+        color: #333333;
       }
       .nb-offer-badge {
         background: #e11d48;
@@ -2021,7 +2021,7 @@ export interface PropertyTypeOption {
         border: 1px solid #f4ede0;
         border-radius: 4px;
         background: #faf6ee;
-        color: #475569;
+        color: #333333;
         font-family: 'Montserrat', sans-serif;
         font-size: 12.5px;
         font-weight: 500;
@@ -2347,7 +2347,7 @@ export interface PropertyTypeOption {
     }
     .arrow-icon {
       font-size: 18px;
-      color: #94a3b8;
+      color: #333333;
       flex-shrink: 0;
       transition: transform 0.15s;
     }
@@ -2366,7 +2366,7 @@ export interface PropertyTypeOption {
     }
     .suggest-empty-state .empty-icon {
       font-size: 28px;
-      color: #94a3b8;
+      color: #333333;
       flex-shrink: 0;
     }
     .empty-texts {
@@ -2595,7 +2595,7 @@ export interface PropertyTypeOption {
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #64748b;
+      color: #333333;
     }
     .custom-slider-section.is-active .slider-label,
     .mobile-slider-box.is-active .slider-label {
@@ -2682,7 +2682,7 @@ export interface PropertyTypeOption {
       justify-content: space-between;
       align-items: center;
       font-size: 9.5px;
-      color: #64748b;
+      color: #333333;
       font-weight: 500;
       padding: 0 1px;
     }

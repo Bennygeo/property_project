@@ -41,7 +41,7 @@
   flex-direction: column;
   background-color: #faf6ee;
   font-family: var(--font-sans);
-  color: #0f172a;
+  color: #000000;
 }
 
 /* ==========================================
@@ -202,13 +202,13 @@
 .sheet-title {
   font-size: 1.1rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   margin: 0 0 4px 0;
 }
 
 .sheet-sub {
   font-size: 13px;
-  color: #64748b;
+  color: #333333;
   margin: 0;
   font-weight: 400;
 }
@@ -242,7 +242,7 @@
   gap: 8px;
   font-size: 13.5px;
   font-weight: 500;
-  color: #1e293b;
+  color: #000000;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin: 0;
@@ -255,7 +255,7 @@
 
 .section-subtext {
   font-size: 13px;
-  color: #64748b;
+  color: #333333;
   margin: -0.25rem 0 0.5rem 0;
   line-height: 1.5;
   font-weight: 400;
@@ -318,7 +318,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #475569;
+  color: #333333;
   transition: all 0.2s ease;
 }
 
@@ -340,7 +340,7 @@
 .type-title {
   font-size: 12px;
   font-weight: 400;
-  color: #0f172a;
+  color: #000000;
   line-height: 1.25;
 }
 
@@ -351,7 +351,7 @@
 
 .type-desc {
   font-size: 10px;
-  color: #64748b;
+  color: #333333;
   line-height: 1.2;
 }
 
@@ -400,7 +400,7 @@
 .input-label {
   font-size: 12px;
   font-weight: 400;
-  color: #334155;
+  color: #333333;
 }
 
 .form-input,
@@ -409,7 +409,7 @@
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 13px;
-  color: #0f172a;
+  color: #000000;
   font-family: inherit;
   background: #ffffff;
   transition: all 0.15s ease;
@@ -424,7 +424,7 @@
 
 .field-hint {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
   font-weight: 400;
 }
 
@@ -480,7 +480,7 @@
   border-radius: 9px;
   border: none;
   background: transparent;
-  color: #64748b;
+  color: #333333;
   font-size: 13px;
   font-weight: 400;
   cursor: pointer;
@@ -490,12 +490,12 @@
 
 .media-tab-btn .material-symbols-outlined {
   font-size: 18px;
-  color: #64748b;
+  color: #333333;
   transition: color 0.15s ease;
 }
 
 .media-tab-btn:hover {
-  color: #0f172a;
+  color: #000000;
 }
 
 .media-tab-btn.active {
@@ -592,13 +592,13 @@
 .dropzone-title {
   font-size: 15px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   margin: 0 0 4px 0;
 }
 
 .dropzone-desc {
   font-size: 13px;
-  color: #64748b;
+  color: #333333;
   margin: 0 0 1rem 0;
   font-weight: 400;
 }
@@ -630,7 +630,7 @@
 .spec-chip {
   font-size: 11px;
   font-weight: 400;
-  color: #64748b;
+  color: #333333;
   background: rgba(255, 255, 255, 0.85);
   padding: 3px 8px;
   border-radius: 6px;
@@ -689,12 +689,12 @@
 .gallery-title {
   font-size: 13px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .gallery-hint {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
   font-weight: 400;
 }
 
@@ -841,7 +841,7 @@
 .img-filename {
   font-size: 11px;
   font-weight: 400;
-  color: #0f172a;
+  color: #000000;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -849,7 +849,7 @@
 
 .img-filesize {
   font-size: 10px;
-  color: #64748b;
+  color: #333333;
 }
 
 .img-card-actions {
@@ -861,7 +861,7 @@
   width: 100%;
   background: #faf6ee;
   border: 1px solid #cbd5e1;
-  color: #334155;
+  color: #333333;
   font-size: 11px;
   font-weight: 400;
   padding: 4px 8px;
@@ -938,12 +938,12 @@
 .add-tile-label {
   font-size: 12px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .add-tile-sub {
   font-size: 10px;
-  color: #64748b;
+  color: #333333;
 }
 
 /* URL Input Field Styling */
@@ -957,7 +957,7 @@
   position: absolute;
   left: 12px;
   font-size: 18px;
-  color: #64748b;
+  color: #333333;
   pointer-events: none;
 }
 
@@ -974,7 +974,7 @@
 .preview-box-label {
   font-size: 11px;
   font-weight: 400;
-  color: #64748b;
+  color: #333333;
   text-transform: uppercase;
 }
 
@@ -1170,7 +1170,7 @@
 
 .callout-desc {
   font-size: 12px;
-  color: #334155;
+  color: #333333;
   margin: 0;
   line-height: 1.5;
   font-weight: 400;
@@ -1186,7 +1186,7 @@
 }
 
 .btn-cancel-post {
-  color: #64748b;
+  color: #333333;
   text-decoration: none;
   font-size: 13px;
   font-weight: 400;
@@ -1197,7 +1197,7 @@
 
 .btn-cancel-post:hover {
   background: #f4ede0;
-  color: #0f172a;
+  color: #000000;
 }
 
 .btn-execute-post {
@@ -1287,13 +1287,13 @@
 .modal-title {
   font-size: 1.35rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   margin: 0 0 6px 0;
 }
 
 .modal-sub {
   font-size: 13px;
-  color: #64748b;
+  color: #333333;
   margin: 0 0 1.25rem 0;
   line-height: 1.5;
   font-weight: 400;
@@ -1320,13 +1320,13 @@
 }
 
 .s-k {
-  color: #64748b;
+  color: #333333;
   font-weight: 400;
 }
 
 .s-v {
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
 }
 
 .status-chip.pending {
@@ -1375,7 +1375,7 @@
 }
 
 .btn-secondary-action {
-  color: #64748b;
+  color: #333333;
   text-decoration: none;
   font-size: 12px;
   font-weight: 400;
@@ -1384,7 +1384,7 @@
 }
 
 .btn-secondary-action:hover {
-  color: #0f172a;
+  color: #000000;
 }
 
 /* ==========================================================================
@@ -1455,7 +1455,7 @@
 .ad-label {
   font-size: 11px;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -1560,14 +1560,14 @@
 .ad-price {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
   letter-spacing: -0.02em;
 }
 
 .ad-price small {
   font-size: 11px;
   font-weight: 400;
-  color: #64748b;
+  color: #333333;
 }
 
 .ad-rate {
@@ -1583,7 +1583,7 @@
 .ad-title {
   font-size: 13.5px;
   font-weight: 500;
-  color: #0f172a;
+  color: #000000;
   cursor: pointer;
   line-height: 1.35;
   margin: 0;
@@ -1596,7 +1596,7 @@
 
 .ad-locality {
   font-size: 11.5px;
-  color: #64748b;
+  color: #333333;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -1624,7 +1624,7 @@
   align-items: center;
   gap: 6px;
   font-size: 11.5px;
-  color: #475569;
+  color: #333333;
   font-weight: 400;
 }
 
@@ -1841,13 +1841,13 @@
   padding: 3px 8px;
   background: #f4ede0;
   border: 1px solid #cbd5e1;
-  color: #475569;
+  color: #333333;
   border-radius: 4px;
 }
 
 .auto-calc-field {
   background: #faf6ee !important;
-  color: #0f172a !important;
+  color: #000000 !important;
   font-weight: 600 !important;
   border-color: #cbd5e1 !important;
   cursor: default;
@@ -1880,7 +1880,7 @@
   right: 8px;
   font-size: 11px;
   font-weight: 600;
-  color: #64748b;
+  color: #333333;
   background: #ddd6d0;
   padding: 3px 8px;
   border-radius: 6px;
@@ -1921,7 +1921,7 @@
 
 .draft-status-pill.saving {
   background: #f4ede0;
-  color: #475569;
+  color: #333333;
   border: 1px solid #cbd5e1;
 }
 
@@ -2034,7 +2034,7 @@
 
 .btn-resume-discard {
   background: #ffffff;
-  color: #475569;
+  color: #333333;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 7px 12px;
@@ -2046,7 +2046,7 @@
 
 .btn-resume-discard:hover {
   background: #faf6ee;
-  color: #0f172a;
+  color: #000000;
 }
 
 /* Interactive 7-Stage Stepper Container */
@@ -2099,7 +2099,7 @@
   font-size: 12.5px;
   font-weight: 600;
   background: #ffffff;
-  color: #64748b;
+  color: #333333;
   border: 2px solid #cbd5e1;
   transition: all 0.2s ease;
 }
@@ -2142,14 +2142,14 @@
 .step-node-label {
   font-size: 11px;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
   text-align: center;
   line-height: 1.25;
   max-width: 86px;
 }
 
 .wizard-step-node.is-active .step-node-label {
-  color: #0f172a;
+  color: #000000;
   font-weight: 700;
 }
 
@@ -2237,13 +2237,13 @@
 
 .btn-wizard-prev {
   background: #faf6ee;
-  color: #334155;
+  color: #333333;
   border: 1px solid #cbd5e1;
 }
 
 .btn-wizard-prev:hover {
   background: #f4ede0;
-  color: #0f172a;
+  color: #000000;
 }
 
 .btn-save-draft {
@@ -2307,7 +2307,7 @@
   width: 100%;
   padding: 10px 14px;
   background: #faf6ee;
-  color: #475569;
+  color: #333333;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 13px;
@@ -2318,7 +2318,7 @@
 
 .btn-leave-secondary:hover {
   background: #f4ede0;
-  color: #0f172a;
+  color: #000000;
 }
 
 /* ==========================================================================
@@ -2397,7 +2397,7 @@
   .mobile-stage-name {
     font-size: 13px;
     font-weight: 600;
-    color: #0f172a;
+    color: #000000;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2448,7 +2448,7 @@
     border-radius: 999px;
     background: #ffffff;
     border: 1px solid #cbd5e1;
-    color: #475569;
+    color: #333333;
     font-size: 11.5px;
     font-weight: 500;
     white-space: nowrap;
@@ -2467,7 +2467,7 @@
     font-size: 10.5px;
     font-weight: 700;
     background: #f4ede0;
-    color: #475569;
+    color: #333333;
   }
 
   .mobile-pill-indicator .material-symbols-outlined {

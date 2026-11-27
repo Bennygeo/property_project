@@ -44,7 +44,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       gap: 0.75rem;
       padding: 0.875rem 1rem;
       background: #ffffff;
-      color: #0f172a;
+      color: #000000;
       border-radius: 8px;
       box-shadow: none !important;
       border: 1px solid rgba(61, 43, 31, 0.35);
@@ -94,12 +94,12 @@ import { NotificationService } from '../../../../core/services/notification.serv
     .toast-title {
       font-size: 0.8125rem;
       font-weight: 600;
-      color: #0f172a;
+      color: #000000;
       line-height: 1.3;
     }
     .toast-message {
       font-size: 0.75rem;
-      color: #475569;
+      color: #333333;
       margin-top: 0.15rem;
       line-height: 1.4;
     }
@@ -116,7 +116,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       transition: color 0.15s, background-color 0.15s;
     }
     .toast-close:hover {
-      color: #0f172a;
+      color: #000000;
       background: #f4ede0;
     }
     .toast-close span {

@@ -17,7 +17,7 @@
   box-shadow: 0 10px 30px rgba(61, 43, 31, 0.08);
   border: 1px solid #ddd6d0;
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #0F172A;
+  color: #000000;
   margin: 1.5rem 0 2.5rem 0;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -95,7 +95,7 @@
 .brand-project {
   font-size: 17px;
   font-weight: 600;
-  color: #1E293B;
+  color: #000000;
   letter-spacing: -0.01em;
 }
 
@@ -129,7 +129,7 @@
 
 .search-icon {
   font-size: 18px;
-  color: #64748B;
+  color: #333333;
 }
 
 .plot-search-bar input {
@@ -137,7 +137,7 @@
   background: transparent;
   outline: none;
   font-size: 13px;
-  color: #0F172A;
+  color: #000000;
   width: 100%;
 }
 
@@ -178,7 +178,7 @@
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
@@ -218,7 +218,7 @@
   font-size: 11px;
   font-weight: 700;
   border-radius: 14px;
-  color: #64748B;
+  color: #333333;
   transition: all 0.15s ease;
 }
 
@@ -262,7 +262,7 @@
   justify-content: center;
   border: 1px solid #ddd6d0;
   background: #faf6ee;
-  color: #475569;
+  color: #333333;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -355,7 +355,7 @@
   position: absolute;
   font-size: 9px;
   font-weight: 800;
-  color: #64748B;
+  color: #333333;
   line-height: 1;
 }
 
@@ -394,7 +394,7 @@
   gap: 6px;
   font-size: 12px;
   font-weight: 600;
-  color: #334155;
+  color: #333333;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -456,7 +456,7 @@
   border-radius: 6px;
   font-size: 13px;
   font-weight: 700;
-  color: #64748B;
+  color: #333333;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -491,7 +491,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #334155;
+  color: #333333;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -554,7 +554,7 @@
 }
 
 .pin-badge-status.available { background: #c9a23f; color: #FFFFFF; }
-.pin-badge-status.reserved { background: #D5B357; color: #1E293B; }
+.pin-badge-status.reserved { background: #D5B357; color: #000000; }
 .pin-badge-status.sold { background: #C76F56; color: #FFFFFF; }
 
 .pin-badge-pointer {
@@ -637,14 +637,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #64748B;
+  color: #333333;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .btn-close-panel:hover {
   background: #ddd6d0;
-  color: #0F172A;
+  color: #000000;
 }
 
 .panel-status-row {
@@ -691,7 +691,7 @@
   font-size: 11px;
   font-weight: 600;
   background: #f4ede0;
-  color: #475569;
+  color: #333333;
   padding: 4px 9px;
   border-radius: 6px;
 }
@@ -715,7 +715,7 @@
   display: block;
   font-size: 11px;
   font-weight: 600;
-  color: #64748B;
+  color: #333333;
 }
 
 .metric-val {
@@ -743,11 +743,11 @@
 }
 
 .spec-label {
-  color: #64748B;
+  color: #333333;
 }
 
 .spec-val {
-  color: #0F172A;
+  color: #000000;
   font-weight: 600;
   text-align: right;
 }
@@ -845,7 +845,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #475569;
+  color: #333333;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(0,0,0,0.06);
   transition: all 0.15s ease;
@@ -902,7 +902,7 @@
 .thumb-caption {
   font-size: 11px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
   text-align: center;
   white-space: nowrap;
 }

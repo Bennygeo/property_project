@@ -134,7 +134,7 @@
 .input-icon {
   position: absolute;
   left: 12px;
-  color: #64748b;
+  color: #333333;
   font-size: 20px;
 }
 
@@ -158,7 +158,7 @@
 
 .field-hint {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
 }
 
 .field-hint code {
@@ -376,7 +376,7 @@
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
 }
 
 .security-note .material-symbols-outlined {
@@ -518,7 +518,7 @@
 
 .persona-email {
   font-size: 10.5px;
-  color: #64748B;
+  color: #333333;
   font-family: monospace;
 }
 
@@ -540,7 +540,7 @@
   display: flex;
   align-items: center;
   text-align: center;
-  color: #64748b;
+  color: #333333;
   font-size: 11px;
 }
 

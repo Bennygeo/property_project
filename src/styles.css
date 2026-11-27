@@ -46,13 +46,13 @@
   --hairline-dark: #3d2b1f;
 
   /* Typographic Hierarchy */
-  --text-slate-950: #2a1d15;
-  --text-slate-900: #3d2b1f;
-  --text-slate-800: #4a3528;
-  --text-slate-700: #5c4536;
-  --text-slate-600: #6e5747;
-  --text-slate-500: #856d5c;
-  --text-slate-400: #a69080;
+  --text-slate-950: #000000;
+  --text-slate-900: #000000;
+  --text-slate-800: #000000;
+  --text-slate-700: #333333;
+  --text-slate-600: #333333;
+  --text-slate-500: #333333;
+  --text-slate-400: #333333;
   --text-slate-300: #d6c7b2;
 
   /* Semantics */
@@ -87,7 +87,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  color: var(--text-slate-900);
+  color: #000000;
   background-color: var(--surface-canvas);
   line-height: 1.6;
   min-height: 100%;

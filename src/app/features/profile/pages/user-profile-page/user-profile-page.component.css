@@ -2517,7 +2517,7 @@ input:checked+.toggle-slider:before {
 
 .credit-total {
   font-size: 12px;
-  color: #64748b;
+  color: #333333;
   font-weight: 500;
 }
 
@@ -2538,7 +2538,7 @@ input:checked+.toggle-slider:before {
 
 .credit-footer-note {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
   line-height: 1.3;
 }
 
@@ -2632,7 +2632,7 @@ input:checked+.toggle-slider:before {
   font-size: 11px;
   font-weight: 700;
   font-family: monospace;
-  color: #475569;
+  color: #333333;
   background: #f4ede0;
   padding: 3px 8px;
   border-radius: 4px;
@@ -2709,7 +2709,7 @@ input:checked+.toggle-slider:before {
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  color: #64748b;
+  color: #333333;
 }
 
 .item-locality .material-symbols-outlined {
@@ -2732,7 +2732,7 @@ input:checked+.toggle-slider:before {
 
 .meta-label {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
   font-weight: 500;
   display: block;
   margin-bottom: 3px;
@@ -2837,7 +2837,7 @@ input:checked+.toggle-slider:before {
   padding: 8px 12px;
   border-radius: 4px;
   font-size: 12px;
-  color: #334155;
+  color: #333333;
   line-height: 1.4;
 }
 
@@ -2897,7 +2897,7 @@ input:checked+.toggle-slider:before {
 
 .advisor-role {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
   display: block;
 }
 
@@ -2913,7 +2913,7 @@ input:checked+.toggle-slider:before {
   align-items: center;
   gap: 5px;
   font-size: 12px;
-  color: #475569;
+  color: #333333;
   font-weight: 500;
   background: #faf6ee;
   padding: 4px 8px;
@@ -2950,7 +2950,7 @@ input:checked+.toggle-slider:before {
 
 .panel-text {
   font-size: 12px;
-  color: #334155;
+  color: #333333;
   line-height: 1.5;
   margin: 0;
 }
@@ -2999,13 +2999,13 @@ input:checked+.toggle-slider:before {
 
 .rec-locality {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
   margin-bottom: 4px;
 }
 
 .rec-reason {
   font-size: 11px;
-  color: #334155;
+  color: #333333;
 }
 
 .btn-download-dossier {
@@ -3080,7 +3080,7 @@ input:checked+.toggle-slider:before {
 }
 
 .chip-k {
-  color: #64748b;
+  color: #333333;
   font-weight: 500;
 }
 
@@ -3105,7 +3105,7 @@ input:checked+.toggle-slider:before {
   padding: 4px 8px;
   border-radius: 4px;
   background: #f4ede0;
-  color: #64748b;
+  color: #333333;
   border: 1px solid #ddd6d0;
 }
 
@@ -3124,7 +3124,7 @@ input:checked+.toggle-slider:before {
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
 }
 
 .last-notified-time .material-symbols-outlined {
@@ -3171,7 +3171,7 @@ input:checked+.toggle-slider:before {
   gap: 5px;
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
   background: #faf6ee;
   border: 1px solid #ddd6d0;
   padding: 4px 8px;
@@ -3201,7 +3201,7 @@ input:checked+.toggle-slider:before {
 
 .f-lbl {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
 }
 
 .f-val {
@@ -3233,7 +3233,7 @@ input:checked+.toggle-slider:before {
   height: 28px;
   border-radius: 6px;
   background: #ddd6d0;
-  color: #64748b;
+  color: #333333;
   font-size: 12px;
   font-weight: 700;
   display: flex;
@@ -3245,7 +3245,7 @@ input:checked+.toggle-slider:before {
 .step-label {
   font-size: 11px;
   font-weight: 600;
-  color: #64748b;
+  color: #333333;
   white-space: nowrap;
 }
 
@@ -3686,21 +3686,21 @@ input:checked+.toggle-slider:before {
 }
 
 .kicker-purple {
-  color: #334155;
+  color: #333333;
 }
 
 .title-purple {
-  color: #1e293b;
+  color: #000000;
 }
 
 .count-purple {
-  color: #0f172a;
+  color: #000000;
   font-size: 1.02rem;
 }
 
 .icon-purple {
   background: rgba(51, 65, 85, 0.12);
-  color: #334155;
+  color: #333333;
 }
 
 .track-purple {
@@ -3712,13 +3712,13 @@ input:checked+.toggle-slider:before {
 }
 
 .text-purple {
-  color: #334155;
+  color: #333333;
 }
 
 .tip-purple {
   background: #f4ede0;
   border: 1px solid #cbd5e1;
-  color: #334155;
+  color: #333333;
 }
 
 /* INVOICES SECTION */

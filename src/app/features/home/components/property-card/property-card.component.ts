@@ -417,7 +417,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .property-title {
       font-size: 13px;
       font-weight: 600;
-      color: #0f172a;
+      color: #000000;
       line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -451,7 +451,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .main-price {
       font-size: 13px;
       font-weight: 500;
-      color: #0f172a;
+      color: #000000;
     }
 
     .unit-price {
@@ -467,7 +467,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 5px;
       font-size: 14px;
       font-weight: 400;
-      color: #64748b;
+      color: #333333;
       background: none !important;
       border: none !important;
       padding: 0 !important;
@@ -482,13 +482,13 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .card-builder-icon {
       font-size: 16px;
       flex-shrink: 0;
-      color: #64748b;
+      color: #333333;
     }
 
     .card-builder-text {
       font-size: 13px;
       font-weight: 400;
-      color: #64748b;
+      color: #333333;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -497,7 +497,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     /* Plot Address Row - Clean Text, Zero Inner Box, 14px Font Size */
     .plot-address-row,
     .locality-row {
-      color: #64748b;
+      color: #333333;
       font-size: 14px;
       font-weight: 400;
       display: flex;
@@ -517,7 +517,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .locality-text {
       font-size: 12px;
       font-weight: 400;
-      color: #64748b;
+      color: #333333;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;

@@ -162,7 +162,7 @@ import { RouterLink } from '@angular/router';
     }
     .brand-caption {
       font-size: 10px;
-      color: #64748b;
+      color: #333333;
       font-weight: 500;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -193,10 +193,10 @@ import { RouterLink } from '@angular/router';
       font-weight: 600;
     }
     .rera-sep {
-      color: #475569;
+      color: #333333;
     }
     .rera-authority {
-      color: #64748b;
+      color: #333333;
     }
 
     /* Inline Nav Links */
@@ -226,7 +226,7 @@ import { RouterLink } from '@angular/router';
     }
     .icon-xs {
       font-size: 14px;
-      color: #64748b;
+      color: #333333;
     }
     .phone-link:hover .icon-xs {
       color: #ffffff;
@@ -333,7 +333,7 @@ import { RouterLink } from '@angular/router';
       flex-direction: column;
       gap: 0.65rem;
       font-size: 11px;
-      color: #475569;
+      color: #333333;
     }
     @media (min-width: 640px) {
       .footer-legal-bar {
@@ -349,13 +349,13 @@ import { RouterLink } from '@angular/router';
       flex-wrap: wrap;
     }
     .copyright-notice {
-      color: #64748b;
+      color: #333333;
     }
     .legal-tagline {
-      color: #475569;
+      color: #333333;
     }
     .dot-divider {
-      color: #334155;
+      color: #333333;
     }
 
     .legal-right {

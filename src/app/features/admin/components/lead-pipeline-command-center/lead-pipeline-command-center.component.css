@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  color: #0f172a;
+  color: #000000;
   font-family: inherit;
   padding: 4px 0 32px 0;
 }
@@ -57,7 +57,7 @@
 .crm-title {
   font-size: 22px;
   font-weight: 800;
-  color: #0f172a;
+  color: #000000;
   margin: 0;
   letter-spacing: -0.4px;
 }
@@ -68,7 +68,7 @@
   gap: 4px;
   background: #f4ede0;
   border: 1px solid #ddd6d0;
-  color: #475569;
+  color: #333333;
   font-size: 11px;
   font-weight: 700;
   padding: 2px 8px;
@@ -84,7 +84,7 @@
 
 .crm-subtitle {
   font-size: 13px;
-  color: #64748b;
+  color: #333333;
   margin: 2px 0 0 0;
   font-weight: 500;
 }
@@ -114,7 +114,7 @@
   border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
-  color: #475569;
+  color: #333333;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -127,7 +127,7 @@
 }
 
 .top-view-btn:hover {
-  color: #0f172a;
+  color: #000000;
   background: rgba(255, 255, 255, 0.6);
 }
 
@@ -140,7 +140,7 @@
 
 .top-view-count {
   background: #ddd6d0;
-  color: #334155;
+  color: #333333;
   font-size: 11px;
   font-weight: 800;
   padding: 1px 7px;
@@ -167,7 +167,7 @@
   padding: 8px 14px;
   font-size: 13px;
   font-weight: 600;
-  color: #1e293b;
+  color: #000000;
   cursor: pointer;
   transition: all 0.15s ease;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -180,12 +180,12 @@
 
 .ic-cal {
   font-size: 17px;
-  color: #64748b;
+  color: #333333;
 }
 
 .ic-arrow {
   font-size: 20px;
-  color: #64748b;
+  color: #333333;
 }
 
 .date-dropdown-menu {
@@ -211,7 +211,7 @@
   padding: 8px 12px;
   font-size: 13px;
   font-weight: 500;
-  color: #334155;
+  color: #333333;
   background: transparent;
   border: none;
   border-radius: 6px;
@@ -221,7 +221,7 @@
 
 .dropdown-item:hover {
   background: #f4ede0;
-  color: #0f172a;
+  color: #000000;
 }
 
 .dropdown-item.selected {
@@ -365,7 +365,7 @@
 .kpi-metric-label {
   font-size: 12px;
   font-weight: 600;
-  color: #64748b;
+  color: #333333;
   line-height: 1.2;
 }
 
@@ -379,7 +379,7 @@
 .kpi-metric-hero {
   font-size: 22px;
   font-weight: 800;
-  color: #0f172a;
+  color: #000000;
   letter-spacing: -0.5px;
   line-height: 1;
 }
@@ -445,12 +445,12 @@
 .stages-section-title {
   font-size: 16px;
   font-weight: 800;
-  color: #0f172a;
+  color: #000000;
   margin: 0;
 }
 
 .stages-count-muted {
-  color: #64748b;
+  color: #333333;
   font-weight: 600;
 }
 
@@ -470,7 +470,7 @@
   gap: 6px;
   border: 1px solid transparent;
   background: transparent;
-  color: #64748b;
+  color: #333333;
   font-size: 12px;
   font-weight: 700;
   padding: 5px 14px;
@@ -484,7 +484,7 @@
 }
 
 .view-pill-btn:hover {
-  color: #0f172a;
+  color: #000000;
   background: #faf6ee;
 }
 
@@ -674,7 +674,7 @@
 
 .stage-type-icon {
   font-size: 19px;
-  color: #475569;
+  color: #333333;
 }
 
 .stage-type-icon.icon-closing {
@@ -692,7 +692,7 @@
 .stage-name {
   font-size: 13px;
   font-weight: 800;
-  color: #0f172a;
+  color: #000000;
   margin: 0 0 6px 0;
   line-height: 1.3;
   min-height: 34px;
@@ -705,7 +705,7 @@
 
 .stage-card.is-current .stage-name {
   font-size: 13.5px;
-  color: #0f172a;
+  color: #000000;
 }
 
 .stage-dept-row {
@@ -744,7 +744,7 @@
 .stage-hero-num {
   font-size: 24px;
   font-weight: 800;
-  color: #0f172a;
+  color: #000000;
   line-height: 1;
   letter-spacing: -0.5px;
 }
@@ -758,7 +758,7 @@
 .stage-hero-sub {
   font-size: 11px;
   font-weight: 600;
-  color: #64748b;
+  color: #333333;
   line-height: 1;
 }
 
@@ -915,7 +915,7 @@
 .inspector-title {
   font-size: 16px;
   font-weight: 800;
-  color: #0f172a;
+  color: #000000;
   margin: 0;
   line-height: 1.25;
 }
@@ -961,7 +961,7 @@
 
 .inspector-desc {
   font-size: 12px;
-  color: #64748b;
+  color: #333333;
   margin: 2px 0 0 0;
   line-height: 1.45;
 }
@@ -992,7 +992,7 @@
 }
 
 .text-slate {
-  color: #0f172a;
+  color: #000000;
 }
 
 .text-orange {
@@ -1002,13 +1002,13 @@
 .stat-lbl-bold {
   font-size: 11px;
   font-weight: 700;
-  color: #64748b;
+  color: #333333;
 }
 
 .stat-lbl-sub {
   font-size: 11px;
   font-weight: 500;
-  color: #64748b;
+  color: #333333;
   line-height: 1.2;
 }
 
@@ -1027,7 +1027,7 @@
 
 .stat-drop-percent {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
   font-weight: 600;
 }
 
@@ -1043,7 +1043,7 @@
 .trend-col-title {
   font-size: 11.5px;
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
   margin: 0;
 }
 
@@ -1153,7 +1153,7 @@
 }
 
 .reason-text {
-  color: #475569;
+  color: #333333;
   font-weight: 500;
   flex: 1;
   white-space: nowrap;
@@ -1164,7 +1164,7 @@
 
 .reason-count {
   font-weight: 800;
-  color: #0f172a;
+  color: #000000;
 }
 
 .no-drops-msg {
@@ -1189,7 +1189,7 @@
   gap: 4px;
   font-size: 11.5px;
   font-weight: 700;
-  color: #475569;
+  color: #333333;
   margin: 0;
 }
 
@@ -1226,7 +1226,7 @@
   gap: 6px;
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  color: #334155;
+  color: #333333;
   border-radius: 8px;
   padding: 7px 12px;
   font-size: 12px;
@@ -1237,7 +1237,7 @@
 
 .btn-secondary-action:hover {
   background: #faf6ee;
-  color: #0f172a;
+  color: #000000;
   border-color: #94a3b8;
 }
 
@@ -1278,7 +1278,7 @@
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  color: #64748b;
+  color: #333333;
   letter-spacing: 0.5px;
 }
 
@@ -1290,7 +1290,7 @@
 .preset-pill {
   background: #faf6ee;
   border: 1px solid #cbd5e1;
-  color: #334155;
+  color: #333333;
   font-size: 11px;
   font-weight: 600;
   padding: 4px 10px;
@@ -1301,7 +1301,7 @@
 
 .preset-pill:hover {
   background: #ddd6d0;
-  color: #0f172a;
+  color: #000000;
 }
 
 .preset-pill.active {
@@ -1347,7 +1347,7 @@
   padding: 8px 16px;
   border: none;
   background: transparent;
-  color: #475569;
+  color: #333333;
   font-size: 13px;
   font-weight: 600;
   border-radius: 8px;
@@ -1356,12 +1356,12 @@
 }
 
 .tab-btn:hover {
-  color: #0f172a;
+  color: #000000;
 }
 
 .tab-btn.active {
   background: #ffffff;
-  color: #0f172a;
+  color: #000000;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
@@ -1371,7 +1371,7 @@
 
 .tab-count-badge {
   background: #f4ede0;
-  color: #475569;
+  color: #333333;
   font-size: 11px;
   font-weight: 700;
   padding: 2px 7px;
@@ -1435,7 +1435,7 @@
 
 .search-ic {
   font-size: 18px;
-  color: #64748b;
+  color: #333333;
 }
 
 .search-input {
@@ -1443,7 +1443,7 @@
   background: transparent;
   outline: none;
   font-size: 13px;
-  color: #1e293b;
+  color: #000000;
   width: 100%;
 }
 
@@ -1468,7 +1468,7 @@
   gap: 6px;
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
 }
 
 .date-input {
@@ -1504,7 +1504,7 @@
   gap: 4px;
   background: #f4ede0;
   border: 1px solid #cbd5e1;
-  color: #475569;
+  color: #333333;
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 12px;
@@ -1689,7 +1689,7 @@
 .buyer-name {
   font-size: 15px;
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
   margin: 0;
 }
 
@@ -1701,7 +1701,7 @@
 
 .phone-num {
   font-size: 12px;
-  color: #64748b;
+  color: #333333;
   display: flex;
   align-items: center;
   gap: 2px;
@@ -1713,7 +1713,7 @@
   padding: 1px 6px;
   border-radius: 4px;
   background: #f4ede0;
-  color: #475569;
+  color: #333333;
 }
 
 .plan-tag.smart_buyer {
@@ -1755,7 +1755,7 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
-  color: #1e293b;
+  color: #000000;
   white-space: nowrap;
 }
 
@@ -1800,7 +1800,7 @@
 
 .exit-notes-desc {
   margin: 2px 0 0 0;
-  color: #475569;
+  color: #333333;
   font-style: italic;
   font-size: 11px;
 }
@@ -1866,13 +1866,13 @@
 }
 
 .spec-lbl {
-  color: #64748b;
+  color: #333333;
   font-weight: 600;
   min-width: 100px;
 }
 
 .spec-val {
-  color: #1e293b;
+  color: #000000;
   font-weight: 500;
 }
 
@@ -1897,7 +1897,7 @@
   gap: 4px;
   font-size: 11px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
   background: #faf6ee;
   border: 1px solid #ddd6d0;
   padding: 2px 8px;
@@ -1935,7 +1935,7 @@
   gap: 4px;
   background: #f4ede0;
   border: 1px solid #cbd5e1;
-  color: #1e293b;
+  color: #000000;
   padding: 6px 10px;
   border-radius: 8px;
   font-size: 12px;
@@ -2145,7 +2145,7 @@
 .section-title-row h4 {
   font-size: 14px;
   font-weight: 700;
-  color: #1e293b;
+  color: #000000;
   margin: 0;
 }
 
@@ -2208,11 +2208,11 @@
 
 .node-dept {
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
 }
 
 .node-author {
-  color: #64748b;
+  color: #333333;
 }
 
 .node-date {
@@ -2222,7 +2222,7 @@
 
 .node-notes {
   font-size: 12px;
-  color: #334155;
+  color: #333333;
   margin: 0;
 }
 
@@ -2266,7 +2266,7 @@
 .prop-title {
   font-size: 12px;
   font-weight: 700;
-  color: #1e293b;
+  color: #000000;
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -2282,7 +2282,7 @@
 
 .prop-loc {
   font-size: 10px;
-  color: #64748b;
+  color: #333333;
 }
 
 .empty-note {
@@ -2381,7 +2381,7 @@
 
 .modal-instruction {
   font-size: 13px;
-  color: #475569;
+  color: #333333;
   line-height: 1.5;
   margin: 0;
 }
@@ -2395,7 +2395,7 @@
 .form-label {
   font-size: 12px;
   font-weight: 700;
-  color: #1e293b;
+  color: #000000;
 }
 
 .chips-selector-grid {
@@ -2407,7 +2407,7 @@
 .chip-btn {
   background: #f4ede0;
   border: 1px solid #cbd5e1;
-  color: #475569;
+  color: #333333;
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 12px;
@@ -2435,7 +2435,7 @@
   border-radius: 8px;
   padding: 8px 12px;
   font-size: 13px;
-  color: #0f172a;
+  color: #000000;
   outline: none;
   font-family: inherit;
   box-sizing: border-box;
@@ -2467,7 +2467,7 @@
 .btn-cancel {
   background: transparent;
   border: 1px solid #cbd5e1;
-  color: #475569;
+  color: #333333;
   padding: 8px 16px;
   border-radius: 8px;
   font-size: 13px;
@@ -2555,7 +2555,7 @@
 
 .pipeline-matrix-table thead th {
   background: #faf6ee;
-  color: #475569;
+  color: #333333;
   font-weight: 700;
   font-size: 11px;
   text-transform: uppercase;
@@ -2635,7 +2635,7 @@
 
 .step-badge-no {
   background: #ddd6d0;
-  color: #334155;
+  color: #333333;
   font-size: 10px;
   font-weight: 800;
   width: 18px;
@@ -2752,7 +2752,7 @@ thead th.sticky-actions {
 
 .lead-name {
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
   font-size: 13px;
 }
 
@@ -2768,7 +2768,7 @@ thead th.sticky-actions {
   border-radius: 4px;
   text-transform: uppercase;
   background: #f4ede0;
-  color: #475569;
+  color: #333333;
 }
 
 .matrix-plan-tag.smart_buyer,
@@ -2788,7 +2788,7 @@ thead th.sticky-actions {
   align-items: center;
   gap: 8px;
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
 }
 
 .lead-phone {
@@ -3021,12 +3021,12 @@ thead th.sticky-actions {
 
 .shortlist-title {
   font-size: 12px;
-  color: #0f172a;
+  color: #000000;
 }
 
 .shortlist-date {
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
 }
 
 .stat-dept-chip {
@@ -3076,7 +3076,7 @@ thead th.sticky-actions {
 .stage-select-field label {
   font-size: 12px;
   font-weight: 700;
-  color: #475569;
+  color: #333333;
   white-space: nowrap;
 }
 
@@ -3085,7 +3085,7 @@ thead th.sticky-actions {
   background: transparent;
   font-size: 12.5px;
   font-weight: 600;
-  color: #0f172a;
+  color: #000000;
   outline: none;
   cursor: pointer;
   min-width: 170px;
@@ -3123,7 +3123,7 @@ thead th.sticky-actions {
 .matrix-section-heading {
   font-size: 15px;
   font-weight: 800;
-  color: #0f172a;
+  color: #000000;
   margin: 0;
 }
 
@@ -3142,7 +3142,7 @@ thead th.sticky-actions {
   gap: 8px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
 }
 
 .page-size-select {
@@ -3152,7 +3152,7 @@ thead th.sticky-actions {
   padding: 4px 10px;
   font-size: 12.5px;
   font-weight: 700;
-  color: #0f172a;
+  color: #000000;
   cursor: pointer;
 }
 
@@ -3204,7 +3204,7 @@ thead th.sticky-actions {
 
 .chip-intent {
   background: #f4ede0;
-  color: #334155;
+  color: #333333;
 }
 
 .detail-exit-line {
@@ -3227,7 +3227,7 @@ thead th.sticky-actions {
 
 .detail-notes-line {
   font-size: 11.5px;
-  color: #475569;
+  color: #333333;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3239,7 +3239,7 @@ thead th.sticky-actions {
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
 }
 
 .tel-sep {
@@ -3251,7 +3251,7 @@ thead th.sticky-actions {
   align-items: center;
   gap: 4px;
   font-size: 11px;
-  color: #64748b;
+  color: #333333;
   max-width: 190px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3279,7 +3279,7 @@ thead th.sticky-actions {
   flex-wrap: wrap;
   gap: 8px;
   font-size: 12.5px;
-  color: #475569;
+  color: #333333;
 }
 
 .pagination-sep {
@@ -3304,7 +3304,7 @@ thead th.sticky-actions {
   border-radius: 8px;
   border: 1px solid #ddd6d0;
   background: #ffffff;
-  color: #334155;
+  color: #333333;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -3315,7 +3315,7 @@ thead th.sticky-actions {
 .page-num-btn:hover:not(.active) {
   background: #faf6ee;
   border-color: #94a3b8;
-  color: #0f172a;
+  color: #000000;
 }
 
 .page-nav-btn:disabled {

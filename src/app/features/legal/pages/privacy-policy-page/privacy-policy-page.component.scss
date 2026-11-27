@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   background: #faf6ee;
-  color: #0f172a;
+  color: #000000;
 }
 
 .legal-container {
@@ -28,7 +28,7 @@
   align-items: center;
   gap: 0.45rem;
   font-size: 0.78rem;
-  color: #64748b;
+  color: #333333;
   margin-bottom: 0.9rem;
 
   .crumb-link {
@@ -46,7 +46,7 @@
   }
 
   .crumb-current {
-    color: #475569;
+    color: #333333;
   }
 }
 
@@ -84,7 +84,7 @@
   background: #faf6ee;
   border: 1px solid #ddd6d0;
   font-size: 0.76rem;
-  color: #475569;
+  color: #333333;
 
   .meta-icon {
     font-size: 15px;
@@ -96,7 +96,7 @@
   max-width: 78ch;
   font-size: 0.95rem;
   line-height: 1.7;
-  color: #475569;
+  color: #333333;
   margin: 0 0 1.5rem;
 }
 
@@ -144,13 +144,13 @@
   .hl-title {
     font-size: 0.85rem;
     font-weight: 600;
-    color: #0f172a;
+    color: #000000;
   }
 
   .hl-desc {
     font-size: 0.78rem;
     line-height: 1.45;
-    color: #64748b;
+    color: #333333;
   }
 }
 
@@ -192,7 +192,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #64748b;
+  color: #333333;
   padding: 0 0.4rem 0.65rem;
   border-bottom: 1px solid #f4ede0;
   margin-bottom: 0.5rem;
@@ -223,7 +223,7 @@
   border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
-  color: #475569;
+  color: #333333;
   font-size: 0.8rem;
   font-family: inherit;
   cursor: pointer;
@@ -313,14 +313,14 @@
   h3 {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #1e293b;
+    color: #000000;
     margin: 1rem 0 0.45rem;
   }
 
   p {
     font-size: 0.9rem;
     line-height: 1.7;
-    color: #475569;
+    color: #333333;
     margin: 0 0 0.75rem;
 
     &:last-child {
@@ -331,7 +331,7 @@
   ul {
     margin: 0.35rem 0 0.75rem;
     padding-left: 1.25rem;
-    color: #475569;
+    color: #333333;
     font-size: 0.9rem;
     line-height: 1.7;
 
@@ -344,7 +344,7 @@
     }
 
     strong {
-      color: #0f172a;
+      color: #000000;
       font-weight: 600;
     }
   }
@@ -356,7 +356,7 @@
   border-left: 3px solid #6e5546;
   border-radius: 0 8px 8px 0;
   font-size: 0.85rem !important;
-  color: #475569;
+  color: #333333;
 }
 
 /* Grievance Officer Card */
@@ -392,12 +392,12 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #64748b;
+  color: #333333;
 }
 
 .grievance-value {
   font-size: 0.9rem;
-  color: #0f172a;
+  color: #000000;
   font-weight: 500;
 }
 
@@ -421,7 +421,7 @@
   border-top: 1px solid #ddd6d0;
   font-size: 0.84rem;
   line-height: 1.5;
-  color: #475569;
+  color: #333333;
 
   .sla-icon {
     font-size: 18px;
@@ -431,6 +431,6 @@
   }
 
   strong {
-    color: #0f172a;
+    color: #000000;
   }
 }

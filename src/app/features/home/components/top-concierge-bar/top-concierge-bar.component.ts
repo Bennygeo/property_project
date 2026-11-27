@@ -79,7 +79,7 @@ import { VisitorPurposeService } from '../../../../core/services/visitor-purpose
       color: #94a3b8;
     }
     .divider {
-      color: #334155;
+      color: #333333;
     }
     .bar-right {
       display: flex;

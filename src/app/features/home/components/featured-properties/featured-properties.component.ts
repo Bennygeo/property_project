@@ -190,7 +190,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #333333;
     }
 
     .badge-dot {
@@ -244,7 +244,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
 
     .meta-count {
       font-size: 13px;
-      color: #64748b;
+      color: #333333;
       font-weight: 500;
       padding: 0.3rem 0.75rem;
       background: #faf6ee;
@@ -302,7 +302,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       padding: 0.45rem 1rem;
       font-size: 13px;
       font-weight: 500;
-      color: #475569;
+      color: #333333;
       background: #ffffff;
       border: none;
       border-right: 1px solid #ccc;
@@ -416,7 +416,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       height: 48px;
       border-radius: 50%;
       background: #f4ede0;
-      color: #64748b;
+      color: #333333;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -429,13 +429,13 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
     .empty-title {
       font-size: 1.1rem;
       font-weight: 600;
-      color: #0f172a;
+      color: #000000;
       margin: 0;
     }
 
     .empty-desc {
       font-size: 0.875rem;
-      color: #64748b;
+      color: #333333;
       max-width: 26rem;
       margin: 0;
       line-height: 1.5;
@@ -610,7 +610,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       gap: 6px;
       padding: 9px 16px;
       background: #faf6ee;
-      color: #334155;
+      color: #333333;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 13px;
@@ -620,7 +620,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
 
       &:hover {
         background: #f4ede0;
-        color: #0f172a;
+        color: #000000;
       }
 
       .material-symbols-outlined {

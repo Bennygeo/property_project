@@ -381,7 +381,7 @@ import { Property } from '../../../../core/models/property.model';
       z-index: 99999;
       display: flex;
       background: #ffffff;
-      color: #0f172a;
+      color: #000000;
       overflow: hidden;
       font-family: inherit;
       animation: chatgptFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -436,7 +436,7 @@ import { Property } from '../../../../core/models/property.model';
       background: #ffffff;
       border: 1px solid #e5e7eb;
       border-radius: 8px;
-      color: #0f172a;
+      color: #000000;
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
@@ -464,13 +464,13 @@ import { Property } from '../../../../core/models/property.model';
       border-radius: 8px;
       background: transparent;
       border: 1px solid transparent;
-      color: #64748b;
+      color: #333333;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .btn-sidebar-icon:hover {
       background: #f4ede0;
-      color: #0f172a;
+      color: #000000;
     }
 
     .sidebar-history-scroll {
@@ -495,7 +495,7 @@ import { Property } from '../../../../core/models/property.model';
       gap: 10px;
       padding: 9px 10px;
       border-radius: 8px;
-      color: #334155;
+      color: #333333;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
@@ -505,11 +505,11 @@ import { Property } from '../../../../core/models/property.model';
     }
     .history-item:hover {
       background: #f4ede0;
-      color: #0f172a;
+      color: #000000;
     }
     .history-item.active {
       background: #ddd6d0;
-      color: #0f172a;
+      color: #000000;
       font-weight: 600;
     }
     .history-icon {
@@ -560,7 +560,7 @@ import { Property } from '../../../../core/models/property.model';
       border-radius: 8px;
       border: 1px solid #ddd6d0;
       background: #ffffff;
-      color: #0f172a;
+      color: #000000;
       cursor: pointer;
       transition: all 0.15s ease;
       text-align: left;
@@ -581,7 +581,7 @@ import { Property } from '../../../../core/models/property.model';
     }
     .back-sub {
       font-size: 11px;
-      color: #64748b;
+      color: #333333;
     }
 
     /* --------------------------------------------------------------------------
@@ -624,13 +624,13 @@ import { Property } from '../../../../core/models/property.model';
       border-radius: 8px;
       border: 1px solid #ddd6d0;
       background: #ffffff;
-      color: #475569;
+      color: #333333;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .btn-topbar-sidebar-toggle:hover {
       background: #f4ede0;
-      color: #0f172a;
+      color: #000000;
     }
     .model-selector-pill {
       display: inline-flex;
@@ -646,7 +646,7 @@ import { Property } from '../../../../core/models/property.model';
     .model-title {
       font-size: 13.5px;
       font-weight: 700;
-      color: #0f172a;
+      color: #000000;
     }
     .model-badge {
       font-size: 11px;
@@ -748,13 +748,13 @@ import { Property } from '../../../../core/models/property.model';
     .greeting-title {
       font-size: 1.75rem;
       font-weight: 700;
-      color: #0f172a;
+      color: #000000;
       letter-spacing: -0.025em;
       margin: 0 0 0.6rem;
     }
     .greeting-subtitle {
       font-size: 0.95rem;
-      color: #64748b;
+      color: #333333;
       line-height: 1.6;
       margin: 0 0 2rem;
     }
@@ -799,11 +799,11 @@ import { Property } from '../../../../core/models/property.model';
     .starter-card-title {
       font-size: 13.5px;
       font-weight: 700;
-      color: #0f172a;
+      color: #000000;
     }
     .starter-card-desc {
       font-size: 12px;
-      color: #64748b;
+      color: #333333;
       line-height: 1.4;
     }
     .starter-icon {
@@ -864,7 +864,7 @@ import { Property } from '../../../../core/models/property.model';
     .turn-sender-header {
       font-size: 12px;
       font-weight: 700;
-      color: #64748b;
+      color: #333333;
       letter-spacing: -0.01em;
     }
 
@@ -882,7 +882,7 @@ import { Property } from '../../../../core/models/property.model';
     .assistant-bubble {
       background: #faf6ee;
       border: 1px solid #ddd6d0;
-      color: #0f172a;
+      color: #000000;
       border-top-left-radius: 4px;
     }
     .formatted-text {
@@ -953,12 +953,12 @@ import { Property } from '../../../../core/models/property.model';
     .prop-card-price {
       font-size: 14px;
       font-weight: 700;
-      color: #0f172a;
+      color: #000000;
     }
     .prop-card-title {
       font-size: 13px;
       font-weight: 600;
-      color: #334155;
+      color: #333333;
       margin: 0;
       white-space: nowrap;
       overflow: hidden;
@@ -969,7 +969,7 @@ import { Property } from '../../../../core/models/property.model';
       align-items: center;
       gap: 3px;
       font-size: 11.5px;
-      color: #64748b;
+      color: #333333;
     }
     .pin-icon {
       font-size: 14px;
@@ -1019,7 +1019,7 @@ import { Property } from '../../../../core/models/property.model';
       border-radius: 9999px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      color: #334155;
+      color: #333333;
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
@@ -1027,12 +1027,12 @@ import { Property } from '../../../../core/models/property.model';
     }
     .followup-chip-pill:hover {
       background: #f4ede0;
-      color: #0f172a;
+      color: #000000;
       border-color: #94a3b8;
     }
     .followup-chip-pill span {
       font-size: 14px;
-      color: #64748b;
+      color: #333333;
     }
 
     /* Typing Indicator */
@@ -1103,7 +1103,7 @@ import { Property } from '../../../../core/models/property.model';
       border-radius: 9999px;
       background: #ffffff;
       border: 1px solid #ddd6d0;
-      color: #475569;
+      color: #333333;
       font-size: 12px;
       font-weight: 500;
       white-space: nowrap;
@@ -1113,7 +1113,7 @@ import { Property } from '../../../../core/models/property.model';
     }
     .quick-pill-button:hover {
       background: #faf6ee;
-      color: #0f172a;
+      color: #000000;
       border-color: #cbd5e1;
     }
 
@@ -1145,7 +1145,7 @@ import { Property } from '../../../../core/models/property.model';
       font-family: inherit;
       font-size: 14.5px;
       line-height: 1.5;
-      color: #0f172a;
+      color: #000000;
       resize: none;
       padding: 8px 0;
       max-height: 160px;
@@ -1317,7 +1317,7 @@ export class AiChatModalComponent implements OnInit, AfterViewChecked {
   formatMarkdown(text: string): string {
     if (!text) return '';
     return text
-      .replace(/^### (.*$)/gim, '<h4 style="font-size:14px;font-weight:700;color:#0f172a;margin:4px 0 6px;">$1</h4>')
+      .replace(/^### (.*$)/gim, '<h4 style="font-size:14px;font-weight:700;color: #000000;margin:4px 0 6px;">$1</h4>')
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.*?)\*/g, '<em>$1</em>')
       .replace(/\n\n/g, '<br/><br/>')

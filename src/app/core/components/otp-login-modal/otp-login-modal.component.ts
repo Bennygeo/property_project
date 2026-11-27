@@ -193,13 +193,13 @@ import { NotificationService } from '../../services/notification.service';
     .modal-title {
       font-size: 1.25rem;
       font-weight: 600;
-      color: #0f172a;
+      color: #000000;
       margin: 0;
       letter-spacing: -0.01em;
     }
     .modal-subtitle {
       font-size: 0.8125rem;
-      color: #64748b;
+      color: #333333;
       margin-top: 0.25rem;
       margin-bottom: 0;
       line-height: 1.4;
@@ -231,7 +231,7 @@ import { NotificationService } from '../../services/notification.service';
     }
     .btn-close:hover {
       background: #f4ede0;
-      color: #0f172a;
+      color: #000000;
     }
     .btn-close span {
       font-size: 20px;
@@ -247,7 +247,7 @@ import { NotificationService } from '../../services/notification.service';
       background: #faf6ee;
       border: 1px solid #ddd6d0;
       font-size: 0.75rem;
-      color: #475569;
+      color: #333333;
       font-weight: 500;
     }
     .notice-icon {
@@ -280,7 +280,7 @@ import { NotificationService } from '../../services/notification.service';
       padding: 0 0.875rem;
       font-weight: 600;
       font-size: 0.9375rem;
-      color: #475569;
+      color: #333333;
       background: #faf6ee;
       height: 100%;
       display: flex;
@@ -296,7 +296,7 @@ import { NotificationService } from '../../services/notification.service';
       font-size: 1rem;
       font-weight: 600;
       letter-spacing: 0.04em;
-      color: #0f172a;
+      color: #000000;
     }
     .phone-input::placeholder {
       font-weight: 400;
@@ -348,7 +348,7 @@ import { NotificationService } from '../../services/notification.service';
       text-align: center;
       font-size: 1.5rem;
       font-weight: 600;
-      color: #0f172a;
+      color: #000000;
       background: #ffffff;
       outline: none;
       transition: all 0.15s ease;
@@ -374,7 +374,7 @@ import { NotificationService } from '../../services/notification.service';
       font-size: 0.75rem;
     }
     .countdown-text {
-      color: #64748b;
+      color: #333333;
     }
     .btn-resend {
       background: none;

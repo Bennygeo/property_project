@@ -76,14 +76,14 @@
   margin: 0;
   font-size: 19px;
   font-weight: 600;
-  color: #0f172a;
+  color: #000000;
   letter-spacing: -0.01em;
 }
 
 .masterplan-sub {
   margin: 2px 0 0 0;
   font-size: 13px;
-  color: #64748b;
+  color: #333333;
 }
 
 .topbar-controls {
@@ -104,7 +104,7 @@
   padding: 0.4rem 0.85rem;
   font-size: 12px;
   font-weight: 600;
-  color: #334155;
+  color: #333333;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
@@ -113,7 +113,7 @@
 .btn-control-toggle:hover {
   background: #f4ede0;
   border-color: #94a3b8;
-  color: #0f172a;
+  color: #000000;
 }
 
 .btn-control-toggle.active {
@@ -140,7 +140,7 @@
 .unit-label {
   font-size: 11px;
   font-weight: 600;
-  color: #64748b;
+  color: #333333;
   padding: 0 6px;
   text-transform: uppercase;
 }
@@ -151,7 +151,7 @@
   padding: 4px 10px;
   font-size: 11px;
   font-weight: 600;
-  color: #64748b;
+  color: #333333;
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.15s;
@@ -179,14 +179,14 @@
   padding: 4px 12px;
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
+  color: #333333;
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .chip-btn:hover {
   background: #f4ede0;
-  color: #0f172a;
+  color: #000000;
 }
 
 .chip-btn.active {
@@ -559,7 +559,7 @@
 .strip-label {
   font-size: 12px;
   font-weight: 600;
-  color: #64748b;
+  color: #333333;
   text-transform: uppercase;
 }
 
@@ -576,7 +576,7 @@
   font-weight: 600;
   border: 1px solid #cbd5e1;
   background: #faf6ee;
-  color: #334155;
+  color: #333333;
   cursor: pointer;
   transition: all 0.15s;
 }
