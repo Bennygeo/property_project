@@ -351,6 +351,12 @@ export class SearchPageComponent implements OnInit {
   // Multi-Level Locality / Area Tag Signals (NoBroker Style)
   readonly selectedLocalities = signal<string[]>([]);
   readonly rawSearchInput = signal<string>('');
+  readonly headerStickySearchDisplayValue = computed(() => {
+    const raw = this.rawSearchInput().trim();
+    if (raw) return raw;
+    const locs = this.selectedLocalities();
+    return locs.length > 0 ? locs.join(', ') : '';
+  });
   readonly liveDbSuggestions = signal<SearchSuggestion[]>([]);
   readonly googlePlacesSuggestions = signal<SearchSuggestion[]>([]);
   readonly userSearchHistory = signal<SearchSuggestion[]>([]);
@@ -1312,6 +1318,43 @@ export class SearchPageComponent implements OnInit {
     setTimeout(() => {
       this.isSuggestionsOpen.set(false);
     }, 280);
+  }
+
+  onHeaderStickySearchSubmit(query: string): void {
+    const val = (query || '').trim();
+    if (!val) {
+      this.clearSearchQuery();
+      return;
+    }
+
+    const matchedDev = this.buildersList().find(
+      b => b.name && b.name.toLowerCase() === val.toLowerCase()
+    );
+    if (matchedDev) {
+      const count = matchedDev.projectCount ?? matchedDev.propertyCount ?? 0;
+      this.selectSuggestion({
+        label: matchedDev.name,
+        sub: count > 0 ? `Developer • ${count} Projects` : 'Developer • View Profile',
+        type: 'developer',
+        icon: 'apartment',
+        query: matchedDev.name
+      });
+      return;
+    }
+
+    const currentJoined = this.selectedLocalities().join(', ');
+    if (val === currentJoined) {
+      this.displayedCount.set(20);
+      this.fetchFilteredFromApi();
+    } else {
+      this.addLocalityTag(val);
+    }
+
+    if (typeof window !== 'undefined') {
+      const workspaceEl = document.querySelector('.search-workspace');
+      const top = workspaceEl ? workspaceEl.getBoundingClientRect().top + window.scrollY - 76 : 0;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
   }
 
   onSearchKeydown(event: KeyboardEvent): void {

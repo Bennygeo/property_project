@@ -3,7 +3,11 @@
   <app-top-concierge-bar />
 
   <!-- Navigation Header -->
-  <app-header />
+  <app-header
+    stickySearchMode="search"
+    [searchValue]="headerStickySearchDisplayValue()"
+    (stickySearchSubmit)="onHeaderStickySearchSubmit($event)"
+    (stickySearchClear)="clearSearchQuery()" />
 
   <!-- Compact Sticky Mobile Results Summary Bar (Mobile Only - Replaces Redundant Search & Filter Forms) -->
   <div class="mobile-results-summary-bar">

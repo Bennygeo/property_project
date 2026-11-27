@@ -1,4 +1,4 @@
-import { Component, inject, signal, HostListener, OnInit, OnDestroy, NgZone } from '@angular/core';
+import { Component, inject, signal, HostListener, OnInit, OnDestroy, OnChanges, SimpleChanges, NgZone, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { PropertyService } from '../../../../core/services/property.service';
@@ -14,7 +14,7 @@ import { LocationService } from '../../../../core/services/location.service';
     '[class.drawer-open]': 'isMobileMenuOpen()'
   },
   template: `
-    <header class="main-header" [class.is-scrolled]="isScrolled()">
+    <header class="main-header" [class.is-scrolled]="isScrolled()" [class.has-sticky-search]="showStickySearch()">
       <div class="max-w-content header-inner">
         <!-- Brand & City Switcher -->
         <div class="header-brand-group">
@@ -42,13 +42,62 @@ import { LocationService } from '../../../../core/services/location.service';
           </button>
         </div>
 
-        <!-- Navigation Links -->
-        <nav class="nav-links">
-          <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Gated CMDA Plots' }">Plots &amp; Land</a>
-          <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Commercial Spaces' }">Commercial</a>
-          <a class="nav-link" routerLink="/developers">Developers</a>
-          <a class="nav-link" routerLink="/subscriptions">Membership Plans</a>
-        </nav>
+        <!-- Navigation Links OR Scroll-Activated Sticky Search Bar (Desktop) -->
+        @if (showStickySearch()) {
+          <div class="header-sticky-search desktop-sticky-search" (click)="$event.stopPropagation()">
+            <span class="material-symbols-outlined hss-icon">search</span>
+            <input
+              type="text"
+              class="hss-input"
+              [value]="headerSearchText()"
+              (input)="onHeaderSearchInput($any($event.target).value)"
+              (focus)="onHeaderSearchFocus()"
+              (keydown.enter)="onHeaderSearchSubmit($event)"
+              autocomplete="off"
+              [placeholder]="getHeaderSearchPlaceholder()"
+              aria-label="Search locality, city, builder, or project">
+            @if (headerSearchText()) {
+              <button
+                type="button"
+                class="hss-clear-btn"
+                (click)="clearHeaderSearch($event)"
+                aria-label="Clear search">
+                <span class="material-symbols-outlined">close</span>
+              </button>
+            }
+            <button
+              type="button"
+              class="hss-submit-btn"
+              (click)="onHeaderSearchSubmit($event)">
+              Search
+            </button>
+
+            @if (isHeaderSuggestOpen() && headerSuggestions().length > 0) {
+              <div class="hss-dropdown">
+                <ul class="hss-suggest-list">
+                  @for (item of headerSuggestions(); track (item.query || item.label) + $index) {
+                    <li class="hss-suggest-item" (mousedown)="onHeaderSuggestionSelect(item)">
+                      <span class="material-symbols-outlined hss-sugg-icon">{{ item.icon || (item.type === 'developer' ? 'apartment' : 'location_on') }}</span>
+                      <div class="hss-sugg-texts">
+                        <span class="hss-sugg-label">{{ item.label }}</span>
+                        @if (item.sub) {
+                          <span class="hss-sugg-sub">{{ item.sub }}</span>
+                        }
+                      </div>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        } @else {
+          <nav class="nav-links">
+            <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Gated CMDA Plots' }">Plots &amp; Land</a>
+            <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Commercial Spaces' }">Commercial</a>
+            <a class="nav-link" routerLink="/developers">Developers</a>
+            <a class="nav-link" routerLink="/subscriptions">Membership Plans</a>
+          </nav>
+        }
 
         <!-- Right Actions -->
         <div class="header-actions">
@@ -141,6 +190,61 @@ import { LocationService } from '../../../../core/services/location.service';
           </button>
         </div>
       </div>
+
+      <!-- Compact Mobile / Tablet Sticky Search Bar (appears on scroll) -->
+      @if (showStickySearch()) {
+        <div class="header-mobile-sticky-search" [class.hide-on-mobile-search]="stickySearchMode === 'search'" (click)="$event.stopPropagation()">
+          <div class="max-w-content">
+            <div class="header-sticky-search mobile-sticky-search-inner">
+              <span class="material-symbols-outlined hss-icon">search</span>
+              <input
+                type="text"
+                class="hss-input"
+                [value]="headerSearchText()"
+                (input)="onHeaderSearchInput($any($event.target).value)"
+                (focus)="onHeaderSearchFocus()"
+                (keydown.enter)="onHeaderSearchSubmit($event)"
+                autocomplete="off"
+                [placeholder]="getHeaderSearchPlaceholder()"
+                aria-label="Search locality, city, builder, or project">
+              @if (headerSearchText()) {
+                <button
+                  type="button"
+                  class="hss-clear-btn"
+                  (click)="clearHeaderSearch($event)"
+                  aria-label="Clear search">
+                  <span class="material-symbols-outlined">close</span>
+                </button>
+              }
+              <button
+                type="button"
+                class="hss-submit-icon-btn"
+                (click)="onHeaderSearchSubmit($event)"
+                aria-label="Search">
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+
+              @if (isHeaderSuggestOpen() && headerSuggestions().length > 0) {
+                <div class="hss-dropdown">
+                  <ul class="hss-suggest-list">
+                    @for (item of headerSuggestions(); track (item.query || item.label) + $index) {
+                      <li class="hss-suggest-item" (mousedown)="onHeaderSuggestionSelect(item)">
+                        <span class="material-symbols-outlined hss-sugg-icon">{{ item.icon || (item.type === 'developer' ? 'apartment' : 'location_on') }}</span>
+                        <div class="hss-sugg-texts">
+                          <span class="hss-sugg-label">{{ item.label }}</span>
+                          @if (item.sub) {
+                            <span class="hss-sugg-sub">{{ item.sub }}</span>
+                          }
+                        </div>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
     </header>
 
     <!-- Mobile Navigation Drawer (mounted outside header to prevent backdrop-filter trap) -->
@@ -684,6 +788,191 @@ import { LocationService } from '../../../../core/services/location.service';
       color: var(--brand-red);
       font-weight: 600;
       border-bottom-color: var(--brand-red);
+    }
+
+    /* Scroll-Activated Sticky Search Bar inside Header */
+    .header-sticky-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      background: #ffffff;
+      border: 1.5px solid #3d2b1f;
+      border-radius: 9999px;
+      padding: 3px 4px 3px 14px;
+      position: relative;
+      box-sizing: border-box;
+      animation: hssSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes hssSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .desktop-sticky-search {
+      display: none;
+      flex: 1;
+      max-width: 540px;
+      min-width: 240px;
+    }
+    @media (min-width: 1024px) {
+      .desktop-sticky-search {
+        display: flex;
+      }
+    }
+    .hss-icon {
+      font-size: 18px;
+      color: #6e5546;
+      flex-shrink: 0;
+    }
+    .hss-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 500;
+      color: #000000;
+      font-family: inherit;
+    }
+    .hss-input::placeholder {
+      color: #78716c;
+      font-weight: 400;
+    }
+    .hss-clear-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: #f2ece6;
+      color: #3d2b1f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: background 0.15s ease;
+    }
+    .hss-clear-btn:hover {
+      background: #e5ddd4;
+    }
+    .hss-clear-btn .material-symbols-outlined {
+      font-size: 15px;
+    }
+    .hss-submit-btn {
+      height: 34px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 9999px;
+      background: #3d2b1f;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+      font-family: inherit;
+    }
+    .hss-submit-btn:hover {
+      background: #2b1e15;
+    }
+    .hss-submit-icon-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: #3d2b1f;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .hss-submit-icon-btn .material-symbols-outlined {
+      font-size: 17px;
+    }
+    .hss-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid #ddd6d0;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(61, 43, 31, 0.14);
+      z-index: 1200;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .hss-suggest-list {
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+    }
+    .hss-suggest-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .hss-suggest-item:hover {
+      background: #faf6ee;
+    }
+    .hss-sugg-icon {
+      font-size: 18px;
+      color: #9a7118;
+      flex-shrink: 0;
+    }
+    .hss-sugg-texts {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .hss-sugg-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #000000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hss-sugg-sub {
+      font-size: 11.5px;
+      color: #57534e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-mobile-sticky-search {
+      display: block;
+      padding: 0 0 10px;
+      background: #ffffff;
+    }
+    .mobile-sticky-search-inner {
+      width: 100%;
+      height: 40px;
+    }
+    @media (min-width: 1024px) {
+      .header-mobile-sticky-search {
+        display: none;
+      }
+    }
+    @media (max-width: 768px) {
+      .header-mobile-sticky-search.hide-on-mobile-search {
+        display: none;
+      }
     }
     .header-actions {
       display: flex;
@@ -1411,16 +1700,26 @@ import { LocationService } from '../../../../core/services/location.service';
     }
   `]
 })
-export class HeaderComponent implements OnInit, OnDestroy {
+export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
   private readonly router = inject(Router);
   private readonly ngZone = inject(NgZone);
   readonly propertyService = inject(PropertyService);
   readonly notificationService = inject(NotificationService);
   readonly locationService = inject(LocationService);
 
+  @Input() stickySearchMode: 'none' | 'home' | 'search' = 'none';
+  @Input() searchValue: string = '';
+  @Output() stickySearchSubmit = new EventEmitter<string>();
+  @Output() stickySearchClear = new EventEmitter<void>();
+
   readonly isCityDropdownOpen = signal<boolean>(false);
   readonly isMobileMenuOpen = signal<boolean>(false);
   readonly isScrolled = signal<boolean>(false);
+  readonly showStickySearch = signal<boolean>(false);
+  readonly headerSearchText = signal<string>('');
+  readonly isHeaderSuggestOpen = signal<boolean>(false);
+  readonly headerSuggestions = signal<any[]>([]);
+  private headerSuggestDebounce: any = null;
   private readonly boundScrollHandler = () => this.checkScroll();
   private drawerOpenedAt = 0;
 
@@ -1433,8 +1732,17 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['searchValue'] && this.stickySearchMode === 'search') {
+      this.headerSearchText.set(this.searchValue || '');
+    }
+  }
+
   ngOnDestroy(): void {
     this.setBodyScroll(true);
+    if (this.headerSuggestDebounce) {
+      clearTimeout(this.headerSuggestDebounce);
+    }
     if (typeof window !== 'undefined') {
       window.removeEventListener('scroll', this.boundScrollHandler);
     }
@@ -1447,6 +1755,132 @@ export class HeaderComponent implements OnInit, OnDestroy {
       if (this.isScrolled() !== next) {
         this.ngZone.run(() => this.isScrolled.set(next));
       }
+
+      if (this.stickySearchMode !== 'none') {
+        const selector = this.stickySearchMode === 'home' ? '.search-pill-wrapper' : '.search-omnibox-row';
+        const targetEl = document.querySelector(selector);
+        const shouldShow = targetEl
+          ? targetEl.getBoundingClientRect().bottom <= 68
+          : scrollY > (this.stickySearchMode === 'home' ? 340 : 120);
+
+        if (this.showStickySearch() !== shouldShow) {
+          this.ngZone.run(() => {
+            this.showStickySearch.set(shouldShow);
+            if (shouldShow) {
+              if (this.stickySearchMode === 'home' && !this.headerSearchText()) {
+                this.headerSearchText.set(this.propertyService.searchQuery() || '');
+              } else if (this.stickySearchMode === 'search') {
+                this.headerSearchText.set(this.searchValue || '');
+              }
+            } else {
+              this.isHeaderSuggestOpen.set(false);
+            }
+          });
+        }
+      } else if (this.showStickySearch()) {
+        this.ngZone.run(() => {
+          this.showStickySearch.set(false);
+          this.isHeaderSuggestOpen.set(false);
+        });
+      }
+    }
+  }
+
+  getHeaderSearchPlaceholder(): string {
+    const dist = this.locationService.selectedDistrict();
+    return dist
+      ? `Search localities in ${dist}...`
+      : 'Search locality, city, builder, or project...';
+  }
+
+  onHeaderSearchInput(val: string): void {
+    this.headerSearchText.set(val);
+    this.isHeaderSuggestOpen.set(true);
+
+    if (this.headerSuggestDebounce) {
+      clearTimeout(this.headerSuggestDebounce);
+    }
+
+    this.headerSuggestDebounce = setTimeout(() => {
+      const trimmed = val.trim();
+      const dist = this.locationService.selectedDistrict();
+
+      this.propertyService.fetchSuggestions(trimmed, dist).subscribe(dbItems => {
+        const merged = [...(dbItems || [])];
+        if (trimmed.length >= 2) {
+          this.propertyService.fetchGooglePlaces(trimmed, dist).subscribe(places => {
+            const seen = new Set(merged.map(i => (i.query || i.label || '').toLowerCase()));
+            for (const p of places || []) {
+              const key = (p.query || p.label || '').toLowerCase();
+              if (key && !seen.has(key)) {
+                seen.add(key);
+                merged.push(p);
+              }
+            }
+            this.headerSuggestions.set(merged.slice(0, 8));
+          });
+        } else {
+          this.headerSuggestions.set(merged.slice(0, 8));
+        }
+      });
+    }, 220);
+  }
+
+  onHeaderSearchFocus(): void {
+    this.isHeaderSuggestOpen.set(true);
+    const trimmed = this.headerSearchText().trim();
+    const dist = this.locationService.selectedDistrict();
+    this.propertyService.fetchSuggestions(trimmed, dist).subscribe(dbItems => {
+      this.headerSuggestions.set((dbItems || []).slice(0, 8));
+    });
+  }
+
+  onHeaderSearchSubmit(event?: Event): void {
+    event?.preventDefault();
+    this.isHeaderSuggestOpen.set(false);
+    const q = this.headerSearchText().trim();
+    if (this.stickySearchMode === 'search') {
+      this.stickySearchSubmit.emit(q);
+    } else {
+      this.propertyService.searchQuery.set(q);
+      this.router.navigate(['/search'], {
+        queryParams: {
+          q: q || null,
+          district: this.locationService.selectedDistrict() || null
+        }
+      });
+    }
+  }
+
+  onHeaderSuggestionSelect(item: any): void {
+    this.isHeaderSuggestOpen.set(false);
+    if (item?.type === 'developer') {
+      this.router.navigate(['/builder', item.query || item.label]);
+      return;
+    }
+    const q = (item?.query || item?.label || '').trim();
+    this.headerSearchText.set(q);
+    if (this.stickySearchMode === 'search') {
+      this.stickySearchSubmit.emit(q);
+    } else {
+      this.propertyService.searchQuery.set(q);
+      this.router.navigate(['/search'], {
+        queryParams: {
+          q: q || null,
+          district: this.locationService.selectedDistrict() || null
+        }
+      });
+    }
+  }
+
+  clearHeaderSearch(event?: Event): void {
+    event?.stopPropagation();
+    this.headerSearchText.set('');
+    this.headerSuggestions.set([]);
+    if (this.stickySearchMode === 'search') {
+      this.stickySearchClear.emit();
+    } else {
+      this.propertyService.searchQuery.set('');
     }
   }
 
@@ -1564,12 +1998,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
   onDocumentClick(): void {
     this.isCityDropdownOpen.set(false);
     this.isUserMenuOpen.set(false);
+    this.isHeaderSuggestOpen.set(false);
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
     this.isCityDropdownOpen.set(false);
     this.isUserMenuOpen.set(false);
+    this.isHeaderSuggestOpen.set(false);
     this.closeMobileMenu();
   }
 
