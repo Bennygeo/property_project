@@ -2238,15 +2238,11 @@
   min-width: 0;
 }
 
-.med-dev-avatar,
-.med-dev-logo-img {
+.med-dev-avatar {
   width: 64px;
   height: 64px;
   border-radius: 14px;
   flex-shrink: 0;
-}
-
-.med-dev-avatar {
   background: #0f3b4a;
   color: #ffffff;
   font-size: 1rem;
@@ -2257,8 +2253,12 @@
 }
 
 .med-dev-logo-img {
+  width: 88px;
+  height: 60px;
+  border-radius: 12px;
+  flex-shrink: 0;
   object-fit: contain;
-  padding: 4px;
+  padding: 6px 8px;
   border: 1px solid #e2e8f0;
   background: #ffffff;
 }
@@ -2599,7 +2599,7 @@
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     line-height: 1.45;
     color: #334155;
   }
@@ -2661,7 +2661,96 @@
   color: #94a3b8;
 }
 
+.dsh-bridge-dev-wrap {
+  display: none;
+}
+
 @media (min-width: 1024px) {
+  .dsh-bridge-dev-wrap {
+    display: block;
+    max-width: 1160px;
+    margin: -38px auto 0;
+    padding: 0 1.5rem 1.25rem;
+    position: relative;
+    z-index: 6;
+  }
+
+  .dsh-bridge-dev-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 22px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+    text-decoration: none;
+    color: #0f172a;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+
+    &:not(.is-static):hover {
+      transform: translateY(-2px);
+      border-color: #5e8f72;
+      box-shadow: 0 18px 40px rgba(15, 59, 74, 0.14);
+    }
+  }
+
+  .dsh-bridge-dev-logo {
+    height: 48px;
+    max-width: 150px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .dsh-bridge-dev-sep {
+    width: 1px;
+    height: 34px;
+    background: #e2e8f0;
+    flex-shrink: 0;
+  }
+
+  .dsh-bridge-dev-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .dsh-bridge-dev-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: #5e8f72;
+    font-weight: 500;
+  }
+
+  .dsh-bridge-dev-name {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #0f172a;
+    line-height: 1.25;
+  }
+
+  .dsh-bridge-dev-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #0f3b4a;
+    font-size: 0.76rem;
+    font-weight: 500;
+    flex-shrink: 0;
+
+    .material-symbols-outlined {
+      font-size: 15px;
+      color: #5e8f72;
+    }
+  }
+
   .med-hero-stage {
     display: none;
   }
@@ -2723,6 +2812,18 @@
       line-height: 1.18;
       opacity: 0.3;
       margin-bottom: 0;
+    }
+  }
+
+  .med-split-tour--reverse {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+
+    .med-split-left {
+      order: 2;
+    }
+
+    .med-split-right {
+      order: 1;
     }
   }
 
@@ -2828,11 +2929,14 @@
   }
 
   .med-plot-stats-row {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 0.85rem;
   }
 
   .med-plot-matrix {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.85rem;
   }
 
   .med-growth-grid {
@@ -2844,10 +2948,15 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .med-dev-avatar,
-  .med-dev-logo-img {
+  .med-dev-avatar {
     width: 72px;
     height: 72px;
+  }
+
+  .med-dev-logo-img {
+    width: 104px;
+    height: 68px;
+    padding: 6px 10px;
   }
 
   .med-loc-top-split {

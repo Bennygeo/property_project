@@ -66,6 +66,7 @@ $stmt = $db->prepare("
         pd.drone_videos,
         pd.layout_pdf,
         pd.brochure,
+        pd.developer_logo,
         d.id AS dev_id,
         d.name AS dev_name,
         d.established_year AS dev_est_year,
@@ -542,6 +543,10 @@ if ($devIdInt > 0 || $devNameLower !== '') {
     }
 }
 
+$resolvedDevLogo = !empty($prop['developer_logo'])
+    ? trim((string)$prop['developer_logo'])
+    : (!empty($prop['dev_logo']) ? trim((string)$prop['dev_logo']) : null);
+
 $developer = !empty($devDisplayName) ? [
     'name'              => $devDisplayName,
     'establishedYear'   => $prop['dev_est_year'] ?? '2015',
@@ -550,7 +555,7 @@ $developer = !empty($devDisplayName) ? [
     'onTimeTrack'       => $prop['dev_on_time'] ?? '98%',
     'corporateOffice'   => $prop['dev_office'] ?? ($prop['city'] . ', Tamil Nadu'),
     'aboutText'         => $prop['dev_about'] ?? 'Premier layout and plotted development builder with verified approvals and clear titles.',
-    'logoUrl'           => $prop['dev_logo'] ?? null
+    'logoUrl'           => $resolvedDevLogo
 ] : null;
 
 // Live Locality / District Price Benchmark from projects table
@@ -784,6 +789,7 @@ $response = [
     'developer_id'           => $prop['developer_id'],
     'developerName'          => !empty($prop['developer_name']) ? $prop['developer_name'] : ($prop['dev_name'] ?? $prop['submitted_by'] ?? ''),
     'developer_name'         => !empty($prop['developer_name']) ? $prop['developer_name'] : ($prop['dev_name'] ?? $prop['submitted_by'] ?? ''),
+    'developerLogo'          => $resolvedDevLogo,
     'district'               => $prop['district'],
     'city'                   => $prop['city'],
     'cityName'               => $prop['city'],

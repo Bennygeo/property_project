@@ -406,6 +406,37 @@
     </div>
   </section>
 
+  <!-- BRIDGE DEVELOPER LOGO CARD (BETWEEN HERO HEADER & DOSSIER BODY) -->
+  @if (getDeveloperDisplayName(prop); as devName) {
+  @if (prop.developerLogo || prop.developer?.logoUrl; as devLogoUrl) {
+  <div class="dsh-bridge-dev-wrap">
+    @if ((prop.developerProjectsCount || 0) > 1) {
+    <a [routerLink]="['/builder', devName]" class="dsh-bridge-dev-card" title="Explore developer portfolio">
+      <img [src]="devLogoUrl" [alt]="devName" class="dsh-bridge-dev-logo" loading="eager">
+      <span class="dsh-bridge-dev-sep" aria-hidden="true"></span>
+      <span class="dsh-bridge-dev-meta">
+        <span class="dsh-bridge-dev-eyebrow">DEVELOPED BY</span>
+        <strong class="dsh-bridge-dev-name">{{ devName }}</strong>
+      </span>
+      <span class="dsh-bridge-dev-cta">
+        <span>View {{ prop.developerProjectsCount }} Projects</span>
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </span>
+    </a>
+    } @else {
+    <div class="dsh-bridge-dev-card is-static">
+      <img [src]="devLogoUrl" [alt]="devName" class="dsh-bridge-dev-logo" loading="eager">
+      <span class="dsh-bridge-dev-sep" aria-hidden="true"></span>
+      <span class="dsh-bridge-dev-meta">
+        <span class="dsh-bridge-dev-eyebrow">DEVELOPED BY</span>
+        <strong class="dsh-bridge-dev-name">{{ devName }}</strong>
+      </span>
+    </div>
+    }
+  </div>
+  }
+  }
+
   <!-- QUIET-LUXURY EDITORIAL DOSSIER (MOBILE + DESKTOP) -->
   <article class="mobile-editorial-dossier" [class.is-guest-blurred]="isBlockedForGuest()">
     <!-- 1. INSTAGRAM STATUS HERO GALLERY (NO CIRCLE THEME) -->
@@ -614,42 +645,48 @@
 
     <!-- 4B. PLOT SIZES & DIMENSIONS MATRIX -->
     <section class="med-section">
-      <span class="med-eyebrow">PLOT CONFIGURATIONS</span>
-      <h2 class="med-heading">Plot Sizes &amp; Dimensions</h2>
+      <div class="med-split-tour med-split-tour--reverse">
+        <div class="med-split-left">
+          <span class="med-eyebrow">PLOT CONFIGURATIONS</span>
+          <h2 class="med-heading">Plot Sizes &amp; Dimensions</h2>
+        </div>
 
-      <div class="med-plot-stats-row">
-        <div class="med-plot-stat">
-          <span class="med-plot-stat-lbl">Total Plots</span>
-          <strong class="med-plot-stat-val">{{ (prop.totalPlots && prop.totalPlots > 0) ? prop.totalPlots : 'Approved
-            Layout' }}</strong>
-        </div>
-        <div class="med-plot-stat">
-          <span class="med-plot-stat-lbl">Units Sold</span>
-          <strong class="med-plot-stat-val">{{ getUnitsSoldLabel(prop) }}</strong>
-        </div>
-        <div class="med-plot-stat">
-          <span class="med-plot-stat-lbl">Road Width</span>
-          <strong class="med-plot-stat-val">{{ cleanInfraText(prop.roadWidth, '30–40 ft Road') }}</strong>
-        </div>
-        <div class="med-plot-stat">
-          <span class="med-plot-stat-lbl">Dimensions</span>
-          <strong class="med-plot-stat-val">{{ cleanInfraText(prop.dimensions, prop.facingOrView || 'Standard')
-            }}</strong>
-        </div>
-      </div>
+        <div class="med-split-right">
+          <div class="med-plot-stats-row">
+            <div class="med-plot-stat">
+              <span class="med-plot-stat-lbl">Total Plots</span>
+              <strong class="med-plot-stat-val">{{ (prop.totalPlots && prop.totalPlots > 0) ? prop.totalPlots : 'Approved
+                Layout' }}</strong>
+            </div>
+            <div class="med-plot-stat">
+              <span class="med-plot-stat-lbl">Units Sold</span>
+              <strong class="med-plot-stat-val">{{ getUnitsSoldLabel(prop) }}</strong>
+            </div>
+            <div class="med-plot-stat">
+              <span class="med-plot-stat-lbl">Road Width</span>
+              <strong class="med-plot-stat-val">{{ cleanInfraText(prop.roadWidth, '30–40 ft Road') }}</strong>
+            </div>
+            <div class="med-plot-stat">
+              <span class="med-plot-stat-lbl">Dimensions</span>
+              <strong class="med-plot-stat-val">{{ cleanInfraText(prop.dimensions, prop.facingOrView || 'Standard')
+                }}</strong>
+            </div>
+          </div>
 
-      @if (plotSizeMatrix().length > 0) {
-      <div class="med-plot-matrix">
-        @for (sz of plotSizeMatrix(); track sz.sizeLabel) {
-        <div class="med-size-chip">
-          <strong class="med-size-val">{{ sz.sizeLabel }}</strong>
-          @if (sz.estPrice) {
-          <span class="med-size-price">Est. {{ sz.estPrice }}</span>
+          @if (plotSizeMatrix().length > 0) {
+          <div class="med-plot-matrix">
+            @for (sz of plotSizeMatrix(); track sz.sizeLabel) {
+            <div class="med-size-chip">
+              <strong class="med-size-val">{{ sz.sizeLabel }}</strong>
+              @if (sz.estPrice) {
+              <span class="med-size-price">Est. {{ sz.estPrice }}</span>
+              }
+            </div>
+            }
+          </div>
           }
         </div>
-        }
       </div>
-      }
     </section>
 
     <!-- 5. TOUR — YOUTUBE VIDEO -->
@@ -1204,8 +1241,8 @@
       </div>
     </section>
 
-    <!-- 7C. DEVELOPER PROFILE SHOWCASE (SHOWN WHEN DEVELOPER HAS > 1 PROJECT) -->
-    @if ((prop.developerProjectsCount || 0) > 1 && getDeveloperDisplayName(prop); as devName) {
+    <!-- 7C. DEVELOPER PROFILE SHOWCASE (SHOWN WHEN DEVELOPER HAS > 1 PROJECT OR LOGO) -->
+    @if (((prop.developerProjectsCount || 0) > 1 || prop.developerLogo || prop.developer?.logoUrl) && getDeveloperDisplayName(prop); as devName) {
     <section class="med-section">
       <span class="med-eyebrow">DEVELOPER TRACK RECORD</span>
       <h2 class="med-heading">Built &amp; Delivered By</h2>
@@ -1213,8 +1250,8 @@
       <div class="med-dev-card">
         <div class="med-dev-head">
           <div class="med-dev-identity">
-            @if (prop.developer?.logoUrl) {
-            <img [src]="prop.developer?.logoUrl" [alt]="devName" class="med-dev-logo-img" loading="lazy">
+            @if (prop.developerLogo || prop.developer?.logoUrl; as devLogoUrl) {
+            <img [src]="devLogoUrl" [alt]="devName" class="med-dev-logo-img" loading="lazy">
             } @else {
             <span class="med-dev-avatar" aria-hidden="true">{{ getDeveloperInitials(devName) }}</span>
             }

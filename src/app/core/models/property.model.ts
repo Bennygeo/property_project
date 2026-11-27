@@ -187,6 +187,7 @@ export interface Property {
   plotNo?: string;
   areaLocation?: string;
   developerName?: string;
+  developerLogo?: string | null;
   projectName?: string;
   villageLocality?: string;
   district?: string;
