@@ -889,7 +889,7 @@
 
 .inspector-step-avatar.avatar-closing {
   background: #f0fdf4;
-  border-color: #bbf7d0;
+  border-color: #c9a23f;
   color: #9a7118;
 }
 
@@ -1518,7 +1518,7 @@
   align-items: center;
   gap: 6px;
   background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  border: 1px solid #c9a23f;
   color: #3d2b1f;
   padding: 7px 14px;
   border-radius: 8px;

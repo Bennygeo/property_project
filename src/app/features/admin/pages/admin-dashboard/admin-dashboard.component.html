@@ -911,7 +911,7 @@
                         style="font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px;"
                         [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f0fdf4') : '#fef2f2'"
                         [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#3d2b1f') : '#b91c1c'"
-                        [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #bbf7d0') : '1px solid #fecaca'">
+                        [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #c9a23f') : '1px solid #fecaca'">
                         <span class="material-symbols-outlined" style="font-size: 13px;">{{ rVal.isValid ? 'verified' :
                           'error' }}</span>
                         <span>{{ rVal.badgeText }}</span>
@@ -2059,7 +2059,7 @@
                     style="font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px;"
                     [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f0fdf4') : '#fef2f2'"
                     [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#3d2b1f') : '#b91c1c'"
-                    [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #bbf7d0') : '1px solid #fecaca'">
+                    [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #c9a23f') : '1px solid #fecaca'">
                     <span class="material-symbols-outlined" style="font-size: 13px;">{{ rVal.isValid ? 'verified' :
                       'error' }}</span>
                     <span>{{ rVal.badgeText }}</span>
@@ -3120,7 +3120,7 @@
                 }
                 @if (calendarMonthStats().confirmed > 0) {
                 <span
-                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #dcfce7; color: #3d2b1f; font-weight: 700; border: 1px solid #bbf7d0;">
+                  style="font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #dcfce7; color: #3d2b1f; font-weight: 700; border: 1px solid #c9a23f;">
                   {{ calendarMonthStats().confirmed }} Confirmed
                 </span>
                 }

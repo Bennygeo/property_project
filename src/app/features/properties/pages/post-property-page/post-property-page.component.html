@@ -243,7 +243,7 @@
                   style="font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px;"
                   [style.background]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#e0f2fe' : '#f0fdf4') : '#fef2f2'"
                   [style.color]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '#0369a1' : '#3d2b1f') : '#b91c1c'"
-                  [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #bbf7d0') : '1px solid #fecaca'">
+                  [style.border]="rVal.isValid ? (rVal.isExemptOrUnderProcess ? '1px solid #bae6fd' : '1px solid #c9a23f') : '1px solid #fecaca'">
                   <span class="material-symbols-outlined" style="font-size: 13px;">{{ rVal.isValid ? 'verified' :
                     'error' }}</span>
                   <span>{{ rVal.badgeText }}</span>
@@ -508,7 +508,7 @@
                 <div class="locality-suggestions-dropdown"
                   style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12); max-height: 240px; overflow-y: auto;">
                   <div
-                    style="padding: 6px 12px; background: #f0fdf4; border-bottom: 1px solid #bbf7d0; font-size: 11px; font-weight: 600; color: #3d2b1f; display: flex; justify-content: space-between;">
+                    style="padding: 6px 12px; background: #f0fdf4; border-bottom: 1px solid #c9a23f; font-size: 11px; font-weight: 600; color: #3d2b1f; display: flex; justify-content: space-between;">
                     <span>AREAS IN PIN {{ master.pincode }}</span>
                     <span>{{ filteredPincodeAreas().length }} options</span>
                   </div>
@@ -607,7 +607,7 @@
               <div class="locality-suggestions-dropdown"
                 style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12); max-height: 240px; overflow-y: auto;">
                 <div
-                  style="padding: 6px 12px; background: #f0fdf4; border-bottom: 1px solid #bbf7d0; font-size: 11px; font-weight: 600; color: #3d2b1f; display: flex; justify-content: space-between;">
+                  style="padding: 6px 12px; background: #f0fdf4; border-bottom: 1px solid #c9a23f; font-size: 11px; font-weight: 600; color: #3d2b1f; display: flex; justify-content: space-between;">
                   <span>VILLAGES / LOCALITIES IN PIN {{ master.pincode }}</span>
                   <span>{{ filteredPincodeVillages().length }} options</span>
                 </div>

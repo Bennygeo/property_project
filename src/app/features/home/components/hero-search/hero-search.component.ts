@@ -1221,7 +1221,7 @@ export interface PropertyTypeOption {
 
     .rera-highlight-chip {
       background: #f0fdf4;
-      border-color: #bbf7d0;
+      border-color: #c9a23f;
       color: #3d2b1f;
       font-weight: 500;
       border-radius: 8px;
