@@ -8,7 +8,8 @@
     [searchValue]="headerStickySearchDisplayValue()"
     (stickySearchSubmit)="onHeaderStickySearchSubmit($event)"
     (stickySearchClear)="clearSearchQuery()"
-    (stickyModeChange)="onHeaderStickyModeChange($event)" />
+    (stickyModeChange)="onHeaderStickyModeChange($event)"
+    (mobileSearchFocus)="openDedicatedMobileSearch()" />
 
   <!-- Compact Sticky Mobile Results Summary Bar (Mobile Only - Replaces Redundant Search & Filter Forms) -->
   <div class="mobile-results-summary-bar">

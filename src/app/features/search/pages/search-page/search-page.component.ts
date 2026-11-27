@@ -1032,6 +1032,9 @@ export class SearchPageComponent implements OnInit {
       if (params['city']) {
         this.selectedCity.set(params['city']);
       }
+      if (params['openMobileSearch'] === '1' && typeof window !== 'undefined' && window.innerWidth <= 768) {
+        this.openDedicatedMobileSearch();
+      }
       if (params['type']) {
         this.selectedType.set(params['type']);
       }

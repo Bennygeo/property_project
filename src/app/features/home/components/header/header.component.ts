@@ -48,7 +48,7 @@ import { LocationService } from '../../../../core/services/location.service';
               class="hss-input"
               [value]="headerSearchText()"
               (input)="onHeaderSearchInput($any($event.target).value)"
-              (focus)="onHeaderSearchFocus()"
+              (focus)="onHeaderSearchFocus($event)"
               (keydown.enter)="onHeaderSearchSubmit($event)"
               autocomplete="off"
               [placeholder]="getHeaderSearchPlaceholder()"
@@ -958,6 +958,7 @@ import { LocationService } from '../../../../core/services/location.service';
         height: 38px;
         padding: 3px 4px 3px 2px;
         gap: 4px;
+        margin: 0 6px 0 6px;
       }
       .hss-mode-btn {
         height: 30px;
@@ -1678,10 +1679,10 @@ import { LocationService } from '../../../../core/services/location.service';
     }
     .drawer-footer-tagline {
       font-size: 10px;
-      font-weight: 500;
+      font-weight: 400;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: rgba(250, 246, 238, 0.72);
+      color: rgba(250, 246, 238, 0.4);
     }
     @media (max-width: 1023px) {
       .main-header {
@@ -1724,6 +1725,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
   @Output() stickySearchSubmit = new EventEmitter<string>();
   @Output() stickySearchClear = new EventEmitter<void>();
   @Output() stickyModeChange = new EventEmitter<'buy' | 'commercial'>();
+  @Output() mobileSearchFocus = new EventEmitter<void>();
 
   readonly isCityDropdownOpen = signal<boolean>(false);
   readonly isMobileMenuOpen = signal<boolean>(false);
@@ -1861,7 +1863,23 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
     }, 220);
   }
 
-  onHeaderSearchFocus(): void {
+  onHeaderSearchFocus(event?: FocusEvent): void {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      (event?.target as HTMLInputElement | null)?.blur();
+      this.isHeaderSuggestOpen.set(false);
+      this.isHeaderModeDropdownOpen.set(false);
+      if (this.mobileSearchFocus.observed) {
+        this.mobileSearchFocus.emit();
+      } else {
+        this.router.navigate(['/search'], {
+          queryParams: {
+            openMobileSearch: '1',
+            type: this.headerSearchMode() === 'commercial' ? 'Commercial Spaces' : null
+          }
+        });
+      }
+      return;
+    }
     this.isHeaderSuggestOpen.set(true);
     const trimmed = this.headerSearchText().trim();
     const dist = this.locationService.selectedDistrict();
