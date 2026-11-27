@@ -1868,7 +1868,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
       (event?.target as HTMLInputElement | null)?.blur();
       this.isHeaderSuggestOpen.set(false);
       this.isHeaderModeDropdownOpen.set(false);
-      if (this.mobileSearchFocus.observed) {
+      if (this.stickySearchMode === 'search' && this.mobileSearchFocus.observed) {
         this.mobileSearchFocus.emit();
       } else {
         this.router.navigate(['/search'], {

@@ -1034,6 +1034,12 @@ export class SearchPageComponent implements OnInit {
       }
       if (params['openMobileSearch'] === '1' && typeof window !== 'undefined' && window.innerWidth <= 768) {
         this.openDedicatedMobileSearch();
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: { openMobileSearch: null },
+          queryParamsHandling: 'merge',
+          replaceUrl: true
+        });
       }
       if (params['type']) {
         this.selectedType.set(params['type']);

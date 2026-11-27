@@ -37,11 +37,11 @@ import { AiChatModalComponent } from '../../components/ai-chat-modal/ai-chat-mod
       <app-top-concierge-bar />
 
       <!-- Main Sticky Navigation Header -->
-      <app-header stickySearchMode="home" (mobileSearchFocus)="heroSearch.openDedicatedMobileSearch()" />
+      <app-header stickySearchMode="home" />
 
       <main class="page-main">
         <!-- Hero Search Console (Above-the-fold critical render) -->
-        <app-hero-search #heroSearch />
+        <app-hero-search />
 
         <!-- Recently Added Sites (Deferred until viewport approach) -->
         @defer (on viewport) {
