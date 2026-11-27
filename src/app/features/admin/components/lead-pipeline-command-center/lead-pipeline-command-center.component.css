@@ -66,8 +66,8 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #f4ede0;
+  border: 1px solid #e7decb;
   color: #475569;
   font-size: 11px;
   font-weight: 700;
@@ -99,8 +99,8 @@
 .top-view-switcher {
   display: inline-flex;
   align-items: center;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #f4ede0;
+  border: 1px solid #e7decb;
   border-radius: 10px;
   padding: 3px;
   gap: 3px;
@@ -139,7 +139,7 @@
 }
 
 .top-view-count {
-  background: #e2e8f0;
+  background: #e7decb;
   color: #334155;
   font-size: 11px;
   font-weight: 800;
@@ -174,7 +174,7 @@
 }
 
 .date-dropdown-trigger:hover {
-  background: #f8fafc;
+  background: #faf6ee;
   border-color: #94a3b8;
 }
 
@@ -193,7 +193,7 @@
   top: calc(100% + 6px);
   right: 0;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 10px;
   box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.12);
   z-index: 50;
@@ -220,7 +220,7 @@
 }
 
 .dropdown-item:hover {
-  background: #f1f5f9;
+  background: #f4ede0;
   color: #0f172a;
 }
 
@@ -282,7 +282,7 @@
 
 .kpi-metric-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 12px;
   padding: 16px 18px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
@@ -457,7 +457,7 @@
 .stages-view-toggle {
   display: inline-flex;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 10px;
   padding: 3px;
   gap: 2px;
@@ -485,7 +485,7 @@
 
 .view-pill-btn:hover {
   color: #0f172a;
-  background: #f8fafc;
+  background: #faf6ee;
 }
 
 .view-pill-btn.active {
@@ -554,7 +554,7 @@
   min-width: 0;
   min-height: 156px;
   background: #ffffff;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #e7decb;
   border-radius: 14px;
   padding: 14px 13px 13px 13px;
   cursor: pointer;
@@ -789,7 +789,7 @@
 .milestone-closing {
   background: #dcfce7;
   color: #15803d;
-  border: 1px solid #86efac;
+  border: 1px solid #eedb72;
 }
 
 .milestone-terminal {
@@ -839,7 +839,7 @@
    ========================================================================= */
 .stage-inspector-banner {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 14px;
   padding: 18px 22px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -853,7 +853,7 @@
 
 .inspector-divider {
   width: 1px;
-  background: #f1f5f9;
+  background: #f4ede0;
   flex-shrink: 0;
 }
 
@@ -1236,7 +1236,7 @@
 }
 
 .btn-secondary-action:hover {
-  background: #f8fafc;
+  background: #faf6ee;
   color: #0f172a;
   border-color: #94a3b8;
 }
@@ -1249,7 +1249,7 @@
   flex-direction: column;
   gap: 12px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 12px;
   padding: 14px 16px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
@@ -1268,7 +1268,7 @@
   gap: 8px;
   flex-wrap: wrap;
   padding-top: 10px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f4ede0;
 }
 
 .presets-label {
@@ -1288,7 +1288,7 @@
 }
 
 .preset-pill {
-  background: #f8fafc;
+  background: #faf6ee;
   border: 1px solid #cbd5e1;
   color: #334155;
   font-size: 11px;
@@ -1300,7 +1300,7 @@
 }
 
 .preset-pill:hover {
-  background: #e2e8f0;
+  background: #e7decb;
   color: #0f172a;
 }
 
@@ -1335,7 +1335,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: #e2e8f0;
+  background: #e7decb;
   padding: 4px;
   border-radius: 10px;
 }
@@ -1370,7 +1370,7 @@
 }
 
 .tab-count-badge {
-  background: #f1f5f9;
+  background: #f4ede0;
   color: #475569;
   font-size: 11px;
   font-weight: 700;
@@ -1425,7 +1425,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #f8fafc;
+  background: #faf6ee;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 6px 12px;
@@ -1502,7 +1502,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #f1f5f9;
+  background: #f4ede0;
   border: 1px solid #cbd5e1;
   color: #475569;
   padding: 6px 12px;
@@ -1532,7 +1532,7 @@
 
 .btn-export-secondary:hover:not(:disabled) {
   background: #dcfce7;
-  border-color: #86efac;
+  border-color: #eedb72;
   color: #166534;
 }
 
@@ -1593,7 +1593,7 @@
   justify-content: center;
   gap: 12px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 14px;
   padding: 60px 20px;
   text-align: center;
@@ -1602,7 +1602,7 @@
 .spinner {
   width: 32px;
   height: 32px;
-  border: 3px solid #e2e8f0;
+  border: 3px solid #e7decb;
   border-top-color: #059669;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -1627,7 +1627,7 @@
 
 .lead-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 12px;
   padding: 18px;
   display: flex;
@@ -1712,7 +1712,7 @@
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 4px;
-  background: #f1f5f9;
+  background: #f4ede0;
   color: #475569;
 }
 
@@ -1821,7 +1821,7 @@
 
 /* Won alert banner */
 .won-deal-alert-box {
-  background: #ecfdf5;
+  background: #faf2cc;
   border: 1px solid #a7f3d0;
   border-radius: 8px;
   padding: 10px 12px;
@@ -1888,7 +1888,7 @@
   align-items: center;
   gap: 8px;
   padding-top: 6px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f4ede0;
 }
 
 .tel-badge {
@@ -1898,8 +1898,8 @@
   font-size: 11px;
   font-weight: 600;
   color: #475569;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border: 1px solid #e7decb;
   padding: 2px 8px;
   border-radius: 6px;
 }
@@ -1910,7 +1910,7 @@
   gap: 8px;
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f4ede0;
 }
 
 .btn-inspect-lead {
@@ -1933,7 +1933,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #f1f5f9;
+  background: #f4ede0;
   border: 1px solid #cbd5e1;
   color: #1e293b;
   padding: 6px 10px;
@@ -1962,7 +1962,7 @@
   align-items: center;
   justify-content: center;
   background: #dcfce7;
-  border: 1px solid #86efac;
+  border: 1px solid #eedb72;
   color: #16a34a;
   width: 32px;
   height: 32px;
@@ -2094,7 +2094,7 @@
   gap: 8px;
   flex-wrap: wrap;
   padding-bottom: 16px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7decb;
 }
 
 .btn-drawer-action {
@@ -2153,7 +2153,7 @@
 .history-timeline {
   display: flex;
   flex-direction: column;
-  border-left: 2px solid #e2e8f0;
+  border-left: 2px solid #e7decb;
   margin-left: 10px;
   padding-left: 16px;
   gap: 16px;
@@ -2190,8 +2190,8 @@
 }
 
 .node-content {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border: 1px solid #e7decb;
   border-radius: 8px;
   padding: 10px 12px;
   display: flex;
@@ -2244,8 +2244,8 @@
 .drawer-prop-card {
   display: flex;
   gap: 8px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border: 1px solid #e7decb;
   border-radius: 8px;
   padding: 6px;
   align-items: center;
@@ -2405,7 +2405,7 @@
 }
 
 .chip-btn {
-  background: #f1f5f9;
+  background: #f4ede0;
   border: 1px solid #cbd5e1;
   color: #475569;
   padding: 6px 12px;
@@ -2417,7 +2417,7 @@
 }
 
 .chip-btn:hover {
-  background: #e2e8f0;
+  background: #e7decb;
 }
 
 .chip-btn.selected {
@@ -2460,8 +2460,8 @@
   justify-content: flex-end;
   gap: 10px;
   padding: 16px 24px;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border-top: 1px solid #e7decb;
 }
 
 .btn-cancel {
@@ -2534,7 +2534,7 @@
    ========================================================================= */
 .matrix-table-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.05);
@@ -2554,14 +2554,14 @@
 }
 
 .pipeline-matrix-table thead th {
-  background: #f8fafc;
+  background: #faf6ee;
   color: #475569;
   font-weight: 700;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   padding: 12px 14px;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid #e7decb;
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -2634,7 +2634,7 @@
 }
 
 .step-badge-no {
-  background: #e2e8f0;
+  background: #e7decb;
   color: #334155;
   font-size: 10px;
   font-weight: 800;
@@ -2672,7 +2672,7 @@
 
 thead th.sticky-col {
   z-index: 3;
-  background: #f8fafc;
+  background: #faf6ee;
 }
 
 .sticky-actions {
@@ -2685,7 +2685,7 @@ thead th.sticky-col {
 
 thead th.sticky-actions {
   z-index: 3;
-  background: #f8fafc;
+  background: #faf6ee;
 }
 
 .matrix-row {
@@ -2693,12 +2693,12 @@ thead th.sticky-actions {
 }
 
 .matrix-row:hover {
-  background: #f8fafc;
+  background: #faf6ee;
 }
 
 .matrix-row:hover .sticky-col,
 .matrix-row:hover .sticky-actions {
-  background: #f8fafc;
+  background: #faf6ee;
 }
 
 .matrix-row.row-won {
@@ -2711,7 +2711,7 @@ thead th.sticky-actions {
 
 .pipeline-matrix-table tbody td {
   padding: 12px 14px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f4ede0;
   vertical-align: middle;
 }
 
@@ -2767,7 +2767,7 @@ thead th.sticky-actions {
   padding: 2px 6px;
   border-radius: 4px;
   text-transform: uppercase;
-  background: #f1f5f9;
+  background: #f4ede0;
   color: #475569;
 }
 
@@ -3001,8 +3001,8 @@ thead th.sticky-actions {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border: 1px solid #e7decb;
   border-radius: 8px;
   padding: 10px 12px;
 }
@@ -3067,8 +3067,8 @@ thead th.sticky-actions {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border: 1px solid #e7decb;
   border-radius: 8px;
   padding: 6px 10px;
 }
@@ -3103,7 +3103,7 @@ thead th.sticky-actions {
   flex-wrap: wrap;
   gap: 12px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-bottom: none;
   border-radius: 12px 12px 0 0;
   padding: 12px 16px;
@@ -3198,12 +3198,12 @@ thead th.sticky-actions {
 }
 
 .chip-budget {
-  background: #ecfdf5;
+  background: #faf2cc;
   color: #047857;
 }
 
 .chip-intent {
-  background: #f1f5f9;
+  background: #f4ede0;
   color: #334155;
 }
 
@@ -3266,7 +3266,7 @@ thead th.sticky-actions {
   flex-wrap: wrap;
   gap: 12px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 12px;
   padding: 12px 16px;
   margin-top: 14px;
@@ -3302,7 +3302,7 @@ thead th.sticky-actions {
   height: 34px;
   padding: 0 10px;
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   background: #ffffff;
   color: #334155;
   font-size: 12.5px;
@@ -3313,7 +3313,7 @@ thead th.sticky-actions {
 
 .page-nav-btn:hover:not(:disabled),
 .page-num-btn:hover:not(.active) {
-  background: #f8fafc;
+  background: #faf6ee;
   border-color: #94a3b8;
   color: #0f172a;
 }

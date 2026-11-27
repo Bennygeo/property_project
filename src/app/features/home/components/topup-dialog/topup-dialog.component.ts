@@ -163,7 +163,7 @@ import { PricingPack } from '../../../../core/models/pricing-pack.model';
       transition: all 0.15s;
     }
     .close-btn:hover {
-      background: #f1f5f9;
+      background: #f4ede0;
       color: var(--text-slate-950);
     }
     .dialog-body {
@@ -279,12 +279,12 @@ import { PricingPack } from '../../../../core/models/pricing-pack.model';
       justify-content: center;
       gap: 0.5rem;
       transition: all 0.15s;
-      background: #f1f5f9;
+      background: #f4ede0;
       color: var(--text-slate-900);
       border: 1px solid var(--hairline-border);
     }
     .pack-buy-btn:hover:not(:disabled) {
-      background: #e2e8f0;
+      background: #e7decb;
     }
     .pack-buy-btn.btn-primary {
       background: var(--brand-red);
@@ -300,7 +300,7 @@ import { PricingPack } from '../../../../core/models/pricing-pack.model';
     }
     /* Custom Recharge Box */
     .custom-recharge-box {
-      background: #f8fafc;
+      background: #faf6ee;
       border: 1.5px dashed #cbd5e1;
       border-radius: 0.75rem;
       padding: 1rem 1.25rem;

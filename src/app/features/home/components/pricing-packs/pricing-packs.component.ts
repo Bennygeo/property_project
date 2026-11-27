@@ -150,7 +150,7 @@ import { PricingPack } from '../../../../core/models/pricing-pack.model';
     .pricing-section {
       padding-top: 2.25rem;
       padding-bottom: 2.25rem;
-      background: #f8fafc;
+      background: #faf6ee;
       border-top: 1px solid var(--hairline-border);
       border-bottom: 1px solid var(--hairline-border);
     }
@@ -271,7 +271,7 @@ import { PricingPack } from '../../../../core/models/pricing-pack.model';
     .pack-pts-pill {
       padding: 0.125rem 0.625rem;
       border-radius: 9999px;
-      background: #f1f5f9;
+      background: #f4ede0;
       color: var(--text-slate-700);
       font-family: ui-monospace, monospace;
       font-size: 11px;
@@ -334,7 +334,7 @@ import { PricingPack } from '../../../../core/models/pricing-pack.model';
       font-size: 12px;
       color: var(--text-slate-700);
       padding-top: 1rem;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid #f4ede0;
     }
     .feature-item {
       display: flex;
@@ -355,7 +355,7 @@ import { PricingPack } from '../../../../core/models/pricing-pack.model';
       width: 100%;
       padding: 0.875rem 1rem;
       border-radius: 0.75rem;
-      background: #f1f5f9;
+      background: #f4ede0;
       color: var(--text-slate-900);
       font-weight: 600;
       font-size: 12px;
@@ -366,7 +366,7 @@ import { PricingPack } from '../../../../core/models/pricing-pack.model';
       transition: all 0.15s;
     }
     .btn-buy-pack:hover {
-      background: #e2e8f0;
+      background: #e7decb;
     }
     .btn-featured {
       background: var(--brand-red);

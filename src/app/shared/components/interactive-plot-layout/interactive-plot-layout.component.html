@@ -132,7 +132,7 @@
 
             <!-- Sidewalk Concrete Bevel Gradient -->
             <linearGradient id="curbBevel" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#e2e8f0"/>
+              <stop offset="0%" stop-color="#e7decb"/>
               <stop offset="35%" stop-color="#cbd5e1"/>
               <stop offset="100%" stop-color="#94a3b8"/>
             </linearGradient>
@@ -273,7 +273,7 @@
           <g class="vehicles-layer" filter="url(#carShadow)">
             <!-- Modern White SUV parked on curb near Plot 247 -->
             <g transform="translate(420, 252)">
-              <rect x="0" y="0" width="38" height="18" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+              <rect x="0" y="0" width="38" height="18" rx="4" fill="#faf6ee" stroke="#cbd5e1" stroke-width="0.8"/>
               <rect x="7" y="2" width="22" height="14" rx="3" fill="#1e293b"/>
               <rect x="9" y="3" width="18" height="12" rx="2" fill="#38bdf8" opacity="0.7"/>
               <rect x="3" y="1" width="3" height="3" fill="#fbbf24"/>
@@ -313,12 +313,12 @@
 
           <!-- 5. 3D NORTH ARCHITECTURAL COMPASS (Top Left) -->
           <g class="compass-rose" transform="translate(65, 55)">
-            <circle cx="0" cy="0" r="22" fill="#0f172a" opacity="0.85" stroke="#e2e8f0" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="22" fill="#0f172a" opacity="0.85" stroke="#e7decb" stroke-width="1.5"/>
             <!-- North Needle (Red) -->
             <polygon points="0,-16 4,0 0,4 -4,0" fill="#ef4444"/>
             <!-- South Needle (Silver) -->
             <polygon points="0,16 4,0 0,-4 -4,0" fill="#cbd5e1"/>
-            <text x="0" y="-19" fill="#f8fafc" font-size="9" font-weight="900" text-anchor="middle">N</text>
+            <text x="0" y="-19" fill="#faf6ee" font-size="9" font-weight="900" text-anchor="middle">N</text>
             <circle cx="0" cy="0" r="2" fill="#ffffff"/>
           </g>
 
@@ -553,7 +553,7 @@
             <g class="masterplan-parcels-layer">
               @for (plot of filteredPlots(); track plot.id) {
                 <g class="plot-parcel-group" [class.plot-parcel-selected]="selectedPlot()?.id === plot.id" (click)="selectPlot(plot)" style="cursor: pointer;">
-                  <rect [attr.x]="(plot.u !== undefined ? plot.u * 960 : 480 + plot.x * 5.6) - 10" [attr.y]="(plot.v !== undefined ? plot.v * 640 : 320 + plot.y * 5.2) - 7" width="20" height="14" rx="2.5" [attr.fill]="isPlotActive(plot) ? 'rgba(250, 204, 21, 0.75)' : (plot.status === 'available' ? 'rgba(94, 143, 114, 0.55)' : (plot.status === 'reserved' ? 'rgba(234, 179, 8, 0.55)' : 'rgba(199, 111, 86, 0.45)'))" [attr.stroke]="isPlotActive(plot) ? '#facc15' : (plot.status === 'available' ? '#4ade80' : '#ef4444')" stroke-width="1.5" />
+                  <rect [attr.x]="(plot.u !== undefined ? plot.u * 960 : 480 + plot.x * 5.6) - 10" [attr.y]="(plot.v !== undefined ? plot.v * 640 : 320 + plot.y * 5.2) - 7" width="20" height="14" rx="2.5" [attr.fill]="isPlotActive(plot) ? 'rgba(250, 204, 21, 0.75)' : (plot.status === 'available' ? 'rgba(201, 162, 63, 0.55)' : (plot.status === 'reserved' ? 'rgba(234, 179, 8, 0.55)' : 'rgba(199, 111, 86, 0.45)'))" [attr.stroke]="isPlotActive(plot) ? '#facc15' : (plot.status === 'available' ? '#4ade80' : '#ef4444')" stroke-width="1.5" />
                   <circle [attr.cx]="plot.u !== undefined ? plot.u * 960 : 480 + plot.x * 5.6" [attr.cy]="plot.v !== undefined ? plot.v * 640 : 320 + plot.y * 5.2" r="7" [attr.fill]="isPlotActive(plot) ? '#facc15' : '#0f172a'" stroke="#ffffff" stroke-width="1" />
                   <text [attr.x]="plot.u !== undefined ? plot.u * 960 : 480 + plot.x * 5.6" [attr.y]="(plot.v !== undefined ? plot.v * 640 : 320 + plot.y * 5.2) + 2.5" text-anchor="middle" [attr.fill]="isPlotActive(plot) ? '#0f172a' : '#ffffff'" font-size="6.5" font-weight="bold">{{ plot.plotNo }}</text>
                 </g>

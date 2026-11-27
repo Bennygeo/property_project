@@ -174,7 +174,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       font-size: 10px;
       font-weight: 600;
       color: #cbd5e1;
-      background: rgba(94, 143, 114, 0.22);
+      background: rgba(201, 162, 63, 0.22);
       border: 1px solid rgba(114, 169, 135, 0.35);
       padding: 1px 6px;
       border-radius: 999px;
@@ -242,12 +242,12 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .left-tag {
-      background: #5e8f72;
+      background: #c9a23f;
       color: #ffffff;
     }
 
     .right-tag {
-      background: #497259;
+      background: #b08a2e;
       color: #ffffff;
     }
 
@@ -261,7 +261,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .slot-title {
       font-size: 12px;
       font-weight: 600;
-      color: #f1f5f9;
+      color: #f4ede0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -351,7 +351,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(135deg, #5e8f72 0%, #497259 100%);
+      background: linear-gradient(135deg, #c9a23f 0%, #b08a2e 100%);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 9px 16px;
@@ -359,15 +359,15 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(94, 143, 114, 0.35);
+      box-shadow: 0 4px 14px rgba(201, 162, 63, 0.35);
       transition: all 0.2s ease;
       white-space: nowrap;
     }
 
     .btn-dock-compare:hover {
-      background: linear-gradient(135deg, #497259 0%, #2c4938 100%);
+      background: linear-gradient(135deg, #b08a2e 0%, #7a5e1c 100%);
       transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(94, 143, 114, 0.45);
+      box-shadow: 0 6px 18px rgba(201, 162, 63, 0.45);
     }
 
     .btn-dock-compare.is-waiting,
@@ -382,7 +382,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .btn-dock-compare.pulse-active {
-      box-shadow: 0 0 0 3px rgba(94, 143, 114, 0.35), 0 4px 14px rgba(94, 143, 114, 0.35);
+      box-shadow: 0 0 0 3px rgba(201, 162, 63, 0.35), 0 4px 14px rgba(201, 162, 63, 0.35);
     }
 
     .btn-dock-compare .material-symbols-outlined {

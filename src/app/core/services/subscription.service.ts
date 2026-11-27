@@ -783,7 +783,7 @@ export class SubscriptionService {
           contact: user?.phone || '+91 94441 00000'
         },
         theme: {
-          color: '#5e8f72' // PRD Theme color
+          color: '#c9a23f' // PRD Theme color
         },
         modal: {
           ondismiss: () => {

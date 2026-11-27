@@ -52,7 +52,7 @@ import { RouterModule } from '@angular/router';
       padding-top: 2.25rem;
       padding-bottom: 2.5rem;
       background: #ffffff;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid #e7decb;
     }
     @media (min-width: 768px) {
       .why-section {
@@ -103,7 +103,7 @@ import { RouterModule } from '@angular/router';
       gap: 4px;
       font-size: 13px;
       font-weight: 600;
-      color: #0f3b4a;
+      color: #3d2b1f;
       text-decoration: none;
       white-space: nowrap;
       width: fit-content;
@@ -112,7 +112,7 @@ import { RouterModule } from '@angular/router';
       transition: border-color 0.15s ease;
     }
     .why-cta:hover {
-      border-bottom-color: #0f3b4a;
+      border-bottom-color: #3d2b1f;
     }
     .why-cta-arrow {
       font-size: 16px;
@@ -135,7 +135,7 @@ import { RouterModule } from '@angular/router';
 
     .why-col {
       padding: 1.15rem 0;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid #f4ede0;
     }
     .why-col:first-child {
       padding-top: 0.25rem;
@@ -145,7 +145,7 @@ import { RouterModule } from '@angular/router';
     @media (min-width: 768px) {
       .why-col {
         border-top: none;
-        border-left: 1px solid #e2e8f0;
+        border-left: 1px solid #e7decb;
         padding: 0.25rem 1.75rem;
       }
       .why-col:first-child {
@@ -161,7 +161,7 @@ import { RouterModule } from '@angular/router';
     .why-icon {
       display: block;
       font-size: 20px;
-      color: #0f3b4a;
+      color: #3d2b1f;
       margin-bottom: 0.65rem;
       font-variation-settings: 'wght' 350;
     }

@@ -198,14 +198,14 @@
               <div class="developer-suggestions-dropdown"
                 style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12); max-height: 260px; overflow-y: auto;">
                 <div
-                  style="padding: 6px 12px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 11px; font-weight: 600; color: #475569; display: flex; justify-content: space-between;">
+                  style="padding: 6px 12px; background: #faf6ee; border-bottom: 1px solid #e7decb; font-size: 11px; font-weight: 600; color: #475569; display: flex; justify-content: space-between;">
                   <span>SELECT DEVELOPER TO AUTO-FILL</span>
                   <span>{{ matchingDevelopers().length }} matches</span>
                 </div>
                 @for (dev of matchingDevelopers(); track dev.id || dev.name) {
                 <div class="dev-suggestion-item" (mousedown)="selectDeveloper(dev)"
-                  style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.15s ease;"
-                  onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#ffffff'">
+                  style="padding: 10px 12px; border-bottom: 1px solid #f4ede0; cursor: pointer; transition: background 0.15s ease;"
+                  onmouseover="this.style.background='#f4ede0'" onmouseout="this.style.background='#ffffff'">
                   <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
                     <span style="font-size: 13px; font-weight: 600; color: #0f172a;">{{ dev.name }}</span>
                     @if (dev.projectCount) {
@@ -514,7 +514,7 @@
                   </div>
                   @for (loc of filteredPincodeAreas(); track loc) {
                   <div class="locality-suggestion-item" (mousedown)="selectAreaOption(loc)"
-                    style="padding: 9px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.15s ease; display: flex; justify-content: space-between; align-items: center;"
+                    style="padding: 9px 12px; border-bottom: 1px solid #f4ede0; cursor: pointer; transition: background 0.15s ease; display: flex; justify-content: space-between; align-items: center;"
                     onmouseover="this.style.background='#f0fdf4'" onmouseout="this.style.background='#ffffff'">
                     <span style="font-size: 13px; font-weight: 600; color: #0f172a;">{{ loc }}</span>
                     <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; font-weight: 500;">
@@ -537,14 +537,14 @@
                 <div class="locality-suggestions-dropdown"
                   style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12); max-height: 240px; overflow-y: auto;">
                   <div
-                    style="padding: 6px 12px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 11px; font-weight: 600; color: #475569; display: flex; justify-content: space-between;">
+                    style="padding: 6px 12px; background: #faf6ee; border-bottom: 1px solid #e7decb; font-size: 11px; font-weight: 600; color: #475569; display: flex; justify-content: space-between;">
                     <span>SELECT AREA TO AUTO-FILL</span>
                     <span>{{ localitySuggestions().length }} matches</span>
                   </div>
                   @for (loc of localitySuggestions(); track (loc.locality + '|' + loc.district)) {
                   <div class="locality-suggestion-item" (mousedown)="selectLocalitySuggestion(loc)"
-                    style="padding: 9px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.15s ease;"
-                    onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#ffffff'">
+                    style="padding: 9px 12px; border-bottom: 1px solid #f4ede0; cursor: pointer; transition: background 0.15s ease;"
+                    onmouseover="this.style.background='#f4ede0'" onmouseout="this.style.background='#ffffff'">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                       <span style="font-size: 13px; font-weight: 600; color: #0f172a;">{{ loc.locality }}</span>
                       @if (loc.pincode) {
@@ -573,12 +573,12 @@
                 <span style="font-size: 10px; font-weight: 600; color: #64748b; text-transform: uppercase;">PIN Options:</span>
                 @for (loc of pincodeSuggestedLocalities().slice(0, 8); track loc) {
                 <button type="button" (click)="selectAreaOption(loc)"
-                  style="border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #0f172a; cursor: pointer; transition: all 0.15s ease;"
-                  [style.background]="master.areaLocation === loc ? '#dcfce7' : '#f8fafc'"
-                  [style.borderColor]="master.areaLocation === loc ? '#86efac' : '#cbd5e1'"
+                  style="border: 1px solid #cbd5e1; background: #faf6ee; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #0f172a; cursor: pointer; transition: all 0.15s ease;"
+                  [style.background]="master.areaLocation === loc ? '#dcfce7' : '#faf6ee'"
+                  [style.borderColor]="master.areaLocation === loc ? '#eedb72' : '#cbd5e1'"
                   [style.fontWeight]="master.areaLocation === loc ? '600' : 'normal'"
                   onmouseover="this.style.background='#e0f2fe';this.style.borderColor='#7dd3fc'"
-                  onmouseout="this.style.background='#f8fafc';this.style.borderColor='#cbd5e1'">
+                  onmouseout="this.style.background='#faf6ee';this.style.borderColor='#cbd5e1'">
                   {{ master.areaLocation === loc ? '✔ ' + loc : '+ ' + loc }}
                 </button>
                 }
@@ -613,7 +613,7 @@
                 </div>
                 @for (loc of filteredPincodeVillages(); track loc) {
                 <div class="locality-suggestion-item" (mousedown)="selectVillageOption(loc)"
-                  style="padding: 9px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.15s ease; display: flex; justify-content: space-between; align-items: center;"
+                  style="padding: 9px 12px; border-bottom: 1px solid #f4ede0; cursor: pointer; transition: background 0.15s ease; display: flex; justify-content: space-between; align-items: center;"
                   onmouseover="this.style.background='#f0fdf4'" onmouseout="this.style.background='#ffffff'">
                   <span style="font-size: 13px; font-weight: 600; color: #0f172a;">{{ loc }}</span>
                   <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; font-weight: 500;">
@@ -630,12 +630,12 @@
                 <span style="font-size: 10px; font-weight: 600; color: #64748b; text-transform: uppercase;">PIN Options:</span>
                 @for (loc of pincodeSuggestedLocalities().slice(0, 8); track loc) {
                 <button type="button" (click)="selectVillageOption(loc)"
-                  style="border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #0f172a; cursor: pointer; transition: all 0.15s ease;"
-                  [style.background]="master.villageLocality === loc ? '#dcfce7' : '#f8fafc'"
-                  [style.borderColor]="master.villageLocality === loc ? '#86efac' : '#cbd5e1'"
+                  style="border: 1px solid #cbd5e1; background: #faf6ee; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #0f172a; cursor: pointer; transition: all 0.15s ease;"
+                  [style.background]="master.villageLocality === loc ? '#dcfce7' : '#faf6ee'"
+                  [style.borderColor]="master.villageLocality === loc ? '#eedb72' : '#cbd5e1'"
                   [style.fontWeight]="master.villageLocality === loc ? '600' : 'normal'"
                   onmouseover="this.style.background='#e0f2fe';this.style.borderColor='#7dd3fc'"
-                  onmouseout="this.style.background='#f8fafc';this.style.borderColor='#cbd5e1'">
+                  onmouseout="this.style.background='#faf6ee';this.style.borderColor='#cbd5e1'">
                   {{ master.villageLocality === loc ? '✔ ' + loc : '+ ' + loc }}
                 </button>
                 }
@@ -697,7 +697,7 @@
                       <label class="input-label">
                         Plot / Unit No.
                         <span class="auto-calc-tag"
-                          style="background:#f1f5f9;color:#64748b;border-color:#cbd5e1;">Optional</span>
+                          style="background:#f4ede0;color:#64748b;border-color:#cbd5e1;">Optional</span>
                       </label>
                       <input type="text" class="form-input font-bold" [(ngModel)]="master.plotNo" name="plotNo"
                         placeholder="e.g. A-12 (Optional)" />
@@ -827,7 +827,7 @@
                       <label class="input-label">
                         Price per sq.ft (₹)
                         <span class="auto-calc-tag"
-                          style="background:#f1f5f9;color:#64748b;border-color:#cbd5e1;">Optional</span>
+                          style="background:#f4ede0;color:#64748b;border-color:#cbd5e1;">Optional</span>
                       </label>
                       <input type="number" class="form-input" [(ngModel)]="master.pricePerSqft" name="pricePerSqft"
                         (ngModelChange)="onPricePerSqftChange()" placeholder="e.g. 3200 (Optional)" />

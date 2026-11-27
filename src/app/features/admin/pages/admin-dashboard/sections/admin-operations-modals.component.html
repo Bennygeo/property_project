@@ -6,7 +6,7 @@
 
           <!-- Header Banner -->
           <div class="workspace-header-banner"
-            style="background: linear-gradient(135deg, #0f3b4a 0%, #1e3a5f 60%, #134e4a 100%);">
+            style="background: linear-gradient(135deg, #3d2b1f 0%, #1e3a5f 60%, #134e4a 100%);">
             <div class="banner-title-block">
               <div class="banner-icon-box" style="background: rgba(255,255,255,0.18); color: #ffffff;">
                 <span class="material-symbols-outlined">tune</span>
@@ -41,21 +41,21 @@
           <div class="workspace-actions-bar" style="margin-top: 1.25rem;">
             <div class="action-bar-left">
               <span
-                style="font-size: 13px; font-weight: 700; color: #0f3b4a; display: inline-flex; align-items: center; gap: 6px;">
-                <span class="material-symbols-outlined" style="font-size: 18px; color: #5e8f72;">verified_user</span>
+                style="font-size: 13px; font-weight: 700; color: #3d2b1f; display: inline-flex; align-items: center; gap: 6px;">
+                <span class="material-symbols-outlined" style="font-size: 18px; color: #c9a23f;">verified_user</span>
                 Live Catalog Governance: Changes deploy instantly to public /subscriptions page &amp; Razorpay Checkout
               </span>
             </div>
             <div class="action-bar-right" style="display: flex; gap: 8px;">
               <button type="button" class="btn-refresh-plans" (click)="loadSubscriptionPlans()"
                 [disabled]="isPlansLoading()"
-                style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; color: #0f3b4a; font-size: 13px; font-weight: 600; cursor: pointer;">
+                style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; color: #3d2b1f; font-size: 13px; font-weight: 600; cursor: pointer;">
                 <span class="material-symbols-outlined" [class.spin]="isPlansLoading()"
                   style="font-size: 16px;">refresh</span>
                 <span>Refresh From DB</span>
               </button>
               <a routerLink="/subscriptions" target="_blank"
-                style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 6px; background: #0f3b4a; color: #ffffff; font-size: 13px; font-weight: 600; text-decoration: none;">
+                style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 6px; background: #3d2b1f; color: #ffffff; font-size: 13px; font-weight: 600; text-decoration: none;">
                 <span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
                 <span>Preview Public Plans</span>
               </a>
@@ -73,8 +73,8 @@
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
                 <span
                   style="font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.5px;"
-                  [style.background]="plan.id === 'explorer' ? '#f1f5f9' : (plan.id === 'smart_buyer' ? '#e5f7ec' : (plan.id === 'priority_buyer' ? '#e1eff2' : '#f7f0d8'))"
-                  [style.color]="plan.id === 'explorer' ? '#334155' : (plan.id === 'smart_buyer' ? '#2c4938' : (plan.id === 'priority_buyer' ? '#0f3b4a' : '#6e5719'))">
+                  [style.background]="plan.id === 'explorer' ? '#f4ede0' : (plan.id === 'smart_buyer' ? '#faf2cc' : (plan.id === 'priority_buyer' ? '#e1eff2' : '#f7f0d8'))"
+                  [style.color]="plan.id === 'explorer' ? '#334155' : (plan.id === 'smart_buyer' ? '#7a5e1c' : (plan.id === 'priority_buyer' ? '#3d2b1f' : '#6e5719'))">
                   {{ plan.badgeText || (plan.priceInr === 0 ? 'Free Forever' : 'Standard Tier') }}
                 </span>
                 <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600;"
@@ -86,19 +86,19 @@
               </div>
 
               <!-- Name & Pricing -->
-              <h3 style="font-size: 16px; font-weight: 700; color: #0f3b4a; margin: 0 0 0.25rem 0;">{{ plan.name }}</h3>
+              <h3 style="font-size: 16px; font-weight: 700; color: #3d2b1f; margin: 0 0 0.25rem 0;">{{ plan.name }}</h3>
               <p style="font-size: 12px; color: #64748b; line-height: 1.4; margin: 0 0 1rem 0; min-height: 34px;">{{
                 plan.description }}</p>
 
               <div
-                style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.85rem; margin-bottom: 1rem;">
+                style="background: #faf6ee; border: 1px solid #e7decb; border-radius: 8px; padding: 0.85rem; margin-bottom: 1rem;">
                 <div style="display: flex; align-items: baseline; gap: 6px;">
-                  <span style="font-size: 18px; font-weight: 800; color: #0f3b4a;">₹{{ plan.priceInr | number:'1.0-0'
+                  <span style="font-size: 18px; font-weight: 800; color: #3d2b1f;">₹{{ plan.priceInr | number:'1.0-0'
                     }}</span>
                   <span style="font-size: 12px; color: #64748b; font-weight: 500;">/ {{ plan.durationDays }} Days
                     Validity</span>
                 </div>
-                <div style="font-size: 11px; color: #5e8f72; font-weight: 600; margin-top: 3px;">
+                <div style="font-size: 11px; color: #c9a23f; font-weight: 600; margin-top: 3px;">
                   {{ plan.priceInr > 0 ? '+ 18% GST Applicable (Automatic Tax Invoice)' : 'Zero Charges, Instant Access'
                   }}
                 </div>
@@ -111,21 +111,21 @@
               </div>
               <div
                 style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; margin-bottom: 1rem;">
-                <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px;">
+                <div style="background: #ffffff; border: 1px solid #e7decb; border-radius: 6px; padding: 6px 8px;">
                   <span style="color: #64748b; display: block; font-size: 10px;">Project Views</span>
-                  <strong style="color: #0f3b4a; font-size: 13px;">{{ plan.projectViewLimit }}</strong>
+                  <strong style="color: #3d2b1f; font-size: 13px;">{{ plan.projectViewLimit }}</strong>
                 </div>
-                <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px;">
+                <div style="background: #ffffff; border: 1px solid #e7decb; border-radius: 6px; padding: 6px 8px;">
                   <span style="color: #64748b; display: block; font-size: 10px;">Comparisons</span>
-                  <strong style="color: #0f3b4a; font-size: 13px;">{{ plan.comparisonLimit }}</strong>
+                  <strong style="color: #3d2b1f; font-size: 13px;">{{ plan.comparisonLimit }}</strong>
                 </div>
-                <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px;">
+                <div style="background: #ffffff; border: 1px solid #e7decb; border-radius: 6px; padding: 6px 8px;">
                   <span style="color: #64748b; display: block; font-size: 10px;">Advisories</span>
-                  <strong style="color: #0f3b4a; font-size: 13px;">{{ plan.advisorySessionLimit }}</strong>
+                  <strong style="color: #3d2b1f; font-size: 13px;">{{ plan.advisorySessionLimit }}</strong>
                 </div>
-                <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px;">
+                <div style="background: #ffffff; border: 1px solid #e7decb; border-radius: 6px; padding: 6px 8px;">
                   <span style="color: #64748b; display: block; font-size: 10px;">Site Visits</span>
-                  <strong style="color: #0f3b4a; font-size: 13px;">{{ plan.siteVisitLimit }}</strong>
+                  <strong style="color: #3d2b1f; font-size: 13px;">{{ plan.siteVisitLimit }}</strong>
                 </div>
               </div>
 
@@ -140,7 +140,7 @@
                 <li
                   style="font-size: 12px; color: #334155; display: flex; align-items: flex-start; gap: 6px; line-height: 1.35;">
                   <span class="material-symbols-outlined"
-                    style="font-size: 15px; color: #5e8f72; flex-shrink: 0; margin-top: 1px;">check_circle</span>
+                    style="font-size: 15px; color: #c9a23f; flex-shrink: 0; margin-top: 1px;">check_circle</span>
                   <span>{{ feat }}</span>
                 </li>
                 }
@@ -153,8 +153,8 @@
 
               <!-- Subscriber Stats Pill -->
               <div
-                style="display: flex; align-items: center; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid #f1f5f9; margin-bottom: 0.85rem; font-size: 12px;">
-                <span style="color: #64748b;">Subscribers: <strong style="color: #0f3b4a;">{{ plan.activeSubscribers ||
+                style="display: flex; align-items: center; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid #f4ede0; margin-bottom: 0.85rem; font-size: 12px;">
+                <span style="color: #64748b;">Subscribers: <strong style="color: #3d2b1f;">{{ plan.activeSubscribers ||
                     0 }}</strong></span>
                 <span style="color: #64748b;">Revenue: <strong style="color: #15803d;">₹{{ (plan.totalRevenueInr || 0) |
                     number:'1.0-0' }}</strong></span>
@@ -163,13 +163,13 @@
               <!-- Card Action Buttons -->
               <div style="display: flex; gap: 8px; margin-top: auto;">
                 <button type="button" (click)="openEditPlanModal(plan)"
-                  style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; background: #0f3b4a; color: #ffffff; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                  style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; background: #3d2b1f; color: #ffffff; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
                   <span class="material-symbols-outlined" style="font-size: 16px;">edit</span>
                   <span>Edit Plan &amp; Quotas</span>
                 </button>
                 <button type="button" (click)="togglePlanStatus(plan)"
                   [title]="plan.isActive ? 'Deactivate Tier' : 'Activate Tier'"
-                  style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 34px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; color: #64748b; cursor: pointer;">
+                  style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 34px; background: #faf6ee; border: 1px solid #cbd5e1; border-radius: 6px; color: #64748b; cursor: pointer;">
                   <span class="material-symbols-outlined" style="font-size: 18px;">{{ plan.isActive ? 'toggle_on' :
                     'toggle_off' }}</span>
                 </button>
@@ -189,17 +189,17 @@
 
               <!-- Modal Header -->
               <div
-                style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; background: #f8fafc;">
+                style="padding: 1.25rem 1.5rem; border-bottom: 1px solid #e7decb; display: flex; align-items: center; justify-content: space-between; background: #faf6ee;">
                 <div style="display: flex; align-items: center; gap: 10px;">
                   <div
-                    style="width: 36px; height: 36px; border-radius: 8px; background: #e1eff2; color: #0f3b4a; display: flex; align-items: center; justify-content: center;">
+                    style="width: 36px; height: 36px; border-radius: 8px; background: #e1eff2; color: #3d2b1f; display: flex; align-items: center; justify-content: center;">
                     <span class="material-symbols-outlined">tune</span>
                   </div>
                   <div>
-                    <h3 style="font-size: 15px; font-weight: 700; color: #0f3b4a; margin: 0;">Customize Plan: {{
+                    <h3 style="font-size: 15px; font-weight: 700; color: #3d2b1f; margin: 0;">Customize Plan: {{
                       editingPlan()?.name }}</h3>
                     <span style="font-size: 12px; color: #64748b;">Plan ID: <code
-                        style="background: #e2e8f0; padding: 1px 4px; border-radius: 4px;">{{ editingPlan()?.id }}</code></span>
+                        style="background: #e7decb; padding: 1px 4px; border-radius: 4px;">{{ editingPlan()?.id }}</code></span>
                   </div>
                 </div>
                 <button type="button" (click)="closeEditPlanModal()"
@@ -214,7 +214,7 @@
                 <!-- Section 1: Basic Metadata -->
                 <div>
                   <h4
-                    style="font-size: 13px; font-weight: 700; color: #0f3b4a; margin: 0 0 0.75rem 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                    style="font-size: 13px; font-weight: 700; color: #3d2b1f; margin: 0 0 0.75rem 0; text-transform: uppercase; letter-spacing: 0.5px;">
                     1. Plan Identity &amp; Pricing
                   </h4>
                   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
@@ -258,7 +258,7 @@
                       <input type="checkbox" id="modalPlanActive" [(ngModel)]="editingPlan()!.isActive"
                         style="width: 16px; height: 16px;" />
                       <label for="modalPlanActive"
-                        style="font-size: 13px; font-weight: 600; color: #0f3b4a; cursor: pointer;">Tier Active on Live
+                        style="font-size: 13px; font-weight: 600; color: #3d2b1f; cursor: pointer;">Tier Active on Live
                         Site</label>
                     </div>
                   </div>
@@ -274,9 +274,9 @@
                 </div>
 
                 <!-- Section 2: Entitlement Quotas -->
-                <div style="border-top: 1px solid #f1f5f9; padding-top: 1rem;">
+                <div style="border-top: 1px solid #f4ede0; padding-top: 1rem;">
                   <h4
-                    style="font-size: 13px; font-weight: 700; color: #0f3b4a; margin: 0 0 0.75rem 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                    style="font-size: 13px; font-weight: 700; color: #3d2b1f; margin: 0 0 0.75rem 0; text-transform: uppercase; letter-spacing: 0.5px;">
                     2. Real-Time Entitlement Quotas
                   </h4>
                   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
@@ -312,21 +312,21 @@
 
                   <!-- Boolean Feature Flags -->
                   <div
-                    style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; background: #f8fafc; padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; background: #faf6ee; padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid #e7decb;">
                     <label
-                      style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #0f3b4a; cursor: pointer;">
+                      style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #3d2b1f; cursor: pointer;">
                       <input type="checkbox" [(ngModel)]="editingPlan()!.hasLocationReport"
                         style="width: 16px; height: 16px;" />
                       <span>Location &amp; Corridor Growth Report</span>
                     </label>
                     <label
-                      style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #0f3b4a; cursor: pointer;">
+                      style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #3d2b1f; cursor: pointer;">
                       <input type="checkbox" [(ngModel)]="editingPlan()!.hasDedicatedAdvisor"
                         style="width: 16px; height: 16px;" />
                       <span>Dedicated Property Advisor</span>
                     </label>
                     <label
-                      style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #0f3b4a; cursor: pointer;">
+                      style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #3d2b1f; cursor: pointer;">
                       <input type="checkbox" [(ngModel)]="editingPlan()!.hasPriorityAdvisor"
                         style="width: 16px; height: 16px;" />
                       <span>Priority Advisor Direct Line</span>
@@ -335,9 +335,9 @@
                 </div>
 
                 <!-- Section 3: Feature Bullets Management -->
-                <div style="border-top: 1px solid #f1f5f9; padding-top: 1rem;">
+                <div style="border-top: 1px solid #f4ede0; padding-top: 1rem;">
                   <h4
-                    style="font-size: 13px; font-weight: 700; color: #0f3b4a; margin: 0 0 0.75rem 0; text-transform: uppercase; letter-spacing: 0.5px;">
+                    style="font-size: 13px; font-weight: 700; color: #3d2b1f; margin: 0 0 0.75rem 0; text-transform: uppercase; letter-spacing: 0.5px;">
                     3. Included Entitlements Checklist
                   </h4>
 
@@ -346,7 +346,7 @@
                       placeholder="Type new entitlement bullet (e.g. 50 Detailed Project Views)..."
                       style="flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;" />
                     <button type="button" (click)="addFeatureBullet()"
-                      style="display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; background: #5e8f72; color: #ffffff; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;">
+                      style="display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; background: #c9a23f; color: #ffffff; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;">
                       <span class="material-symbols-outlined" style="font-size: 16px;">add</span>
                       <span>Add Bullet</span>
                     </button>
@@ -356,10 +356,10 @@
                     style="display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; padding-right: 4px;">
                     @for (feat of editingPlan()!.features; track feat; let fIdx = $index) {
                     <div
-                      style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 10px;">
+                      style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #faf6ee; border: 1px solid #e7decb; border-radius: 6px; padding: 6px 10px;">
                       <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
                         <span class="material-symbols-outlined"
-                          style="font-size: 16px; color: #5e8f72;">check_circle</span>
+                          style="font-size: 16px; color: #c9a23f;">check_circle</span>
                         <input type="text" [(ngModel)]="editingPlan()!.features[fIdx]"
                           style="flex: 1; border: none; background: transparent; font-size: 12px; color: #0f172a; outline: none;" />
                       </div>
@@ -376,13 +376,13 @@
 
               <!-- Modal Actions Footer -->
               <div
-                style="padding: 1.25rem 1.5rem; border-top: 1px solid #e2e8f0; background: #f8fafc; display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
+                style="padding: 1.25rem 1.5rem; border-top: 1px solid #e7decb; background: #faf6ee; display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
                 <button type="button" (click)="closeEditPlanModal()"
                   style="padding: 8px 16px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; font-weight: 600; color: #64748b; cursor: pointer;">
                   Cancel
                 </button>
                 <button type="button" (click)="savePlanChanges()" [disabled]="isSavingPlan()"
-                  style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 20px; background: #0f3b4a; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; color: #ffffff; cursor: pointer;">
+                  style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 20px; background: #3d2b1f; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; color: #ffffff; cursor: pointer;">
                   @if (isSavingPlan()) {
                   <span class="material-symbols-outlined spin" style="font-size: 16px;">progress_activity</span>
                   <span>Deploying to Database...</span>
@@ -406,7 +406,7 @@
         @if (activeTab() === 'whatsapp_messages') {
         <section class="tab-pane-section whatsapp-messages-pane">
           <div class="workspace-header-banner"
-            style="background: linear-gradient(135deg, #0f3b4a 0%, #14532d 60%, #166534 100%);">
+            style="background: linear-gradient(135deg, #3d2b1f 0%, #14532d 60%, #166534 100%);">
             <div class="banner-title-block">
               <div class="banner-icon-box" style="background: rgba(255,255,255,0.18); color: #ffffff;">
                 <span class="material-symbols-outlined">chat</span>
@@ -449,7 +449,7 @@
 
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <button type="button" (click)="isWhatsappSettingsOpen.set(!isWhatsappSettingsOpen())"
-                style="display:inline-flex;align-items:center;gap:6px;background:#0f3b4a;color:#ffffff;border:1px solid #1e5567;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s ease;"
+                style="display:inline-flex;align-items:center;gap:6px;background:#3d2b1f;color:#ffffff;border:1px solid #1e5567;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s ease;"
                 title="Configure Meta Cloud API, business number & free agent auto-reply">
                 <span class="material-symbols-outlined" style="font-size:16px;color:#38bdf8;">tune</span>
                 <span>WhatsApp &amp; Free Agent Settings</span>
@@ -490,16 +490,16 @@
           <!-- DEDICATED WHATSAPP CONFIGURATION & FREE AGENT AUTO-REPLY PANEL -->
           @if (isWhatsappSettingsOpen()) {
           <div class="whatsapp-config-card"
-            style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+            style="background:#ffffff;border:1px solid #e7decb;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,0,0,0.05);">
             <div
-              style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9;padding-bottom:14px;margin-bottom:16px;">
+              style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f4ede0;padding-bottom:14px;margin-bottom:16px;">
               <div style="display:flex;align-items:center;gap:10px;">
                 <div
                   style="width:36px;height:36px;background:#e0f2fe;color:#0284c7;border-radius:6px;display:flex;align-items:center;justify-content:center;">
                   <span class="material-symbols-outlined" style="font-size:22px;">tune</span>
                 </div>
                 <div>
-                  <h3 style="margin:0;font-size:16px;font-weight:700;color:#0f3b4a;">WhatsApp Business Number &amp; Free
+                  <h3 style="margin:0;font-size:16px;font-weight:700;color:#3d2b1f;">WhatsApp Business Number &amp; Free
                     Agent Auto-Reply Engine</h3>
                   <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Configure the marketplace contact number and
                     activate automated AI conversational agents.</p>
@@ -514,10 +514,10 @@
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(360px, 1fr));gap:20px;">
               <!-- SECTION 1: BUSINESS WHATSAPP NUMBER -->
-              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;">
+              <div style="background:#faf6ee;border:1px solid #e7decb;border-radius:8px;padding:16px;">
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
                   <span class="material-symbols-outlined" style="color:#16a34a;font-size:20px;">phone_iphone</span>
-                  <h4 style="margin:0;font-size:14px;font-weight:700;color:#0f3b4a;">1. Marketplace WhatsApp Number</h4>
+                  <h4 style="margin:0;font-size:14px;font-weight:700;color:#3d2b1f;">1. Marketplace WhatsApp Number</h4>
                 </div>
 
                 <div style="margin-bottom:12px;">
@@ -526,9 +526,9 @@
                     Code &amp; Mobile Number *</label>
                   <div style="display:flex;gap:8px;">
                     <input type="text" [(ngModel)]="whatsappConfig().whatsapp_country_code" placeholder="91"
-                      style="width:70px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;font-weight:600;color:#0f3b4a;background:#fff;" />
+                      style="width:70px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;font-weight:600;color:#3d2b1f;background:#fff;" />
                     <input type="text" [(ngModel)]="whatsappConfig().whatsapp_number" placeholder="9486140936"
-                      style="flex:1;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;font-weight:600;color:#0f3b4a;background:#fff;" />
+                      style="flex:1;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;font-weight:600;color:#3d2b1f;background:#fff;" />
                   </div>
                   <span style="font-size:11px;color:#64748b;display:block;margin-top:4px;">Direct international format:
                     +{{ whatsappConfig().whatsapp_country_code }} {{ whatsappConfig().whatsapp_number }}</span>
@@ -540,11 +540,11 @@
                     Display Name</label>
                   <input type="text" [(ngModel)]="whatsappConfig().whatsapp_display_name"
                     placeholder="Find a Plot Concierge Desk"
-                    style="width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;color:#0f3b4a;background:#fff;" />
+                    style="width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;color:#3d2b1f;background:#fff;" />
                 </div>
 
                 <div
-                  style="background:#e5f7ec;border:1px solid #bbf7d0;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
+                  style="background:#faf2cc;border:1px solid #bbf7d0;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
                   <span style="font-size:11px;font-weight:700;color:#166534;display:block;margin-bottom:3px;">Live
                     WhatsApp Click-to-Chat Preview:</span>
                   <a [href]="'https://wa.me/' + whatsappConfig().whatsapp_country_code + whatsappConfig().whatsapp_number"
@@ -555,18 +555,18 @@
                 </div>
 
                 <button type="button" (click)="saveWhatsappSettings()" [disabled]="isSavingWhatsappSettings()"
-                  style="display:inline-flex;align-items:center;gap:6px;background:#0f3b4a;color:#ffffff;border:none;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">
+                  style="display:inline-flex;align-items:center;gap:6px;background:#3d2b1f;color:#ffffff;border:none;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">
                   <span class="material-symbols-outlined" style="font-size:16px;">save</span>
                   <span>{{ isSavingWhatsappSettings() ? 'Saving...' : 'Save WhatsApp Number' }}</span>
                 </button>
               </div>
 
               <!-- SECTION 2: FREE AGENT AUTO-REPLY ENGINE -->
-              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;">
+              <div style="background:#faf6ee;border:1px solid #e7decb;border-radius:8px;padding:16px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
                   <div style="display:flex;align-items:center;gap:8px;">
-                    <span class="material-symbols-outlined" style="color:#5e8f72;font-size:20px;">smart_toy</span>
-                    <h4 style="margin:0;font-size:14px;font-weight:700;color:#0f3b4a;">2. Free Agent Auto-Reply System
+                    <span class="material-symbols-outlined" style="color:#c9a23f;font-size:20px;">smart_toy</span>
+                    <h4 style="margin:0;font-size:14px;font-weight:700;color:#3d2b1f;">2. Free Agent Auto-Reply System
                     </h4>
                   </div>
                   <label
@@ -585,7 +585,7 @@
                     style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;text-transform:uppercase;">Select
                     Free Agent Persona *</label>
                   <select [(ngModel)]="whatsappConfig().whatsapp_auto_reply_agent"
-                    style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;color:#0f3b4a;background:#fff;">
+                    style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;color:#3d2b1f;background:#fff;">
                     <option value="cadastral_concierge">🏛️ Cadastral &amp; Legal Concierge (DTCP/RERA, Patta
                       verification)</option>
                     <option value="investment_advisor">📈 Land Investment &amp; ROI Advisor (Valuation, 5-yr
@@ -601,7 +601,7 @@
                     style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;text-transform:uppercase;">Free
                     AI Inference Engine *</label>
                   <select [(ngModel)]="whatsappConfig().whatsapp_free_agent_model"
-                    style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;color:#0f3b4a;background:#fff;">
+                    style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;color:#3d2b1f;background:#fff;">
                     <option value="local_real_estate_ai">🤖 Local Real Estate Agent AI (Deterministic, 0ms, 100% Free,
                       Zero Key)</option>
                     <option value="pollinations_free">🌐 Pollinations Free LLM (Conversational Open-Source AI, No API
@@ -613,9 +613,9 @@
 
                 <!-- Live Test Agent Sandbox -->
                 <div
-                  style="background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
+                  style="background:#ffffff;border:1px solid #e7decb;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                    <span style="font-size:11px;font-weight:700;color:#0f3b4a;">Interactive Free Agent Test:</span>
+                    <span style="font-size:11px;font-weight:700;color:#3d2b1f;">Interactive Free Agent Test:</span>
                     <button type="button" (click)="testFreeAgentAutoReply()" [disabled]="isGeneratingTestReply()"
                       style="display:inline-flex;align-items:center;gap:4px;background:#e0f2fe;color:#0369a1;border:none;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">
                       <span class="material-symbols-outlined" style="font-size:13px;">play_arrow</span>
@@ -656,13 +656,13 @@
                     </div>
                     <div>
                       <div style="display:flex; align-items:center; gap:8px;">
-                        <h4 style="margin:0; font-size:14px; font-weight:700; color:#0f3b4a;">3. Meta WhatsApp Business
+                        <h4 style="margin:0; font-size:14px; font-weight:700; color:#3d2b1f;">3. Meta WhatsApp Business
                           Cloud API (Official Architecture 1)</h4>
                         <span
                           style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:4px; text-transform:uppercase; letter-spacing:0.5px;"
                           [style.background]="metaWhatsappConfig().isLive ? '#dcfce7' : '#fef3c7'"
                           [style.color]="metaWhatsappConfig().isLive ? '#15803d' : '#b45309'"
-                          [style.border]="metaWhatsappConfig().isLive ? '1px solid #86efac' : '1px solid #fde68a'">
+                          [style.border]="metaWhatsappConfig().isLive ? '1px solid #eedb72' : '1px solid #fde68a'">
                           {{ metaWhatsappConfig().isLive ? '● Live Connected' : '○ Setup Required' }}
                         </span>
                       </div>
@@ -678,10 +678,10 @@
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
 
                   <!-- LEFT: Webhook Callback Settings (Configure in Meta Developer Dashboard) -->
-                  <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:14px;">
+                  <div style="background:#faf6ee; border:1px solid #e7decb; border-radius:6px; padding:14px;">
                     <div style="display:flex; align-items:center; gap:6px; margin-bottom:10px;">
                       <span class="material-symbols-outlined" style="font-size:18px; color:#0284c7;">webhook</span>
-                      <h5 style="margin:0; font-size:12px; font-weight:700; color:#0f3b4a; text-transform:uppercase;">
+                      <h5 style="margin:0; font-size:12px; font-weight:700; color:#3d2b1f; text-transform:uppercase;">
                         Meta App Webhook Setup (Copy to Meta)</h5>
                     </div>
                     <p style="margin:0 0 10px; font-size:11px; color:#64748b; line-height:1.4;">
@@ -696,11 +696,11 @@
                         URL</label>
                       <div style="display:flex; gap:6px; align-items:center;">
                         <input type="text" readonly [value]="metaWhatsappConfig().webhookUrl"
-                          style="flex:1; padding:7px 10px; font-size:11px; font-family:monospace; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; color:#0f3b4a;" />
+                          style="flex:1; padding:7px 10px; font-size:11px; font-family:monospace; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; color:#3d2b1f;" />
                         <button type="button"
                           (click)="copyToClipboard(metaWhatsappConfig().webhookUrl, 'Webhook Callback URL')"
                           title="Copy Webhook URL"
-                          style="padding:7px 10px; background:#0f3b4a; color:#ffffff; border:none; border-radius:6px; font-size:11px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                          style="padding:7px 10px; background:#3d2b1f; color:#ffffff; border:none; border-radius:6px; font-size:11px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
                           <span class="material-symbols-outlined" style="font-size:14px;">content_copy</span>
                           <span>Copy</span>
                         </button>
@@ -714,11 +714,11 @@
                         Token</label>
                       <div style="display:flex; gap:6px; align-items:center;">
                         <input type="text" [(ngModel)]="metaWhatsappConfig().verifyToken"
-                          style="flex:1; padding:7px 10px; font-size:11px; font-family:monospace; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; color:#0f3b4a;" />
+                          style="flex:1; padding:7px 10px; font-size:11px; font-family:monospace; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; color:#3d2b1f;" />
                         <button type="button"
                           (click)="copyToClipboard(metaWhatsappConfig().verifyToken, 'Verify Token')"
                           title="Copy Verify Token"
-                          style="padding:7px 10px; background:#0f3b4a; color:#ffffff; border:none; border-radius:6px; font-size:11px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                          style="padding:7px 10px; background:#3d2b1f; color:#ffffff; border:none; border-radius:6px; font-size:11px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
                           <span class="material-symbols-outlined" style="font-size:14px;">content_copy</span>
                           <span>Copy</span>
                         </button>
@@ -734,10 +734,10 @@
                   </div>
 
                   <!-- RIGHT: API Credentials & Live Verification -->
-                  <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:14px;">
+                  <div style="background:#faf6ee; border:1px solid #e7decb; border-radius:6px; padding:14px;">
                     <div style="display:flex; align-items:center; gap:6px; margin-bottom:10px;">
                       <span class="material-symbols-outlined" style="font-size:18px; color:#16a34a;">key</span>
-                      <h5 style="margin:0; font-size:12px; font-weight:700; color:#0f3b4a; text-transform:uppercase;">
+                      <h5 style="margin:0; font-size:12px; font-weight:700; color:#3d2b1f; text-transform:uppercase;">
                         Meta Cloud API Credentials (Paste Here)</h5>
                     </div>
 
@@ -748,14 +748,14 @@
                           Number ID *</label>
                         <input type="text" [(ngModel)]="metaWhatsappConfig().phoneNumberId"
                           placeholder="e.g. 104859602938471"
-                          style="width:100%; box-sizing:border-box; padding:7px 10px; font-size:12px; font-family:monospace; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; color:#0f3b4a;" />
+                          style="width:100%; box-sizing:border-box; padding:7px 10px; font-size:12px; font-family:monospace; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; color:#3d2b1f;" />
                       </div>
                       <div>
                         <label
                           style="display:block; font-size:10px; font-weight:700; color:#475569; margin-bottom:3px; text-transform:uppercase;">WhatsApp
                           Business Account (WABA) ID</label>
                         <input type="text" [(ngModel)]="metaWhatsappConfig().wabaId" placeholder="e.g. 103948572019485"
-                          style="width:100%; box-sizing:border-box; padding:7px 10px; font-size:12px; font-family:monospace; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; color:#0f3b4a;" />
+                          style="width:100%; box-sizing:border-box; padding:7px 10px; font-size:12px; font-family:monospace; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; color:#3d2b1f;" />
                       </div>
                     </div>
 
@@ -773,9 +773,9 @@
                         <input [type]="showMetaToken() ? 'text' : 'password'"
                           [(ngModel)]="metaWhatsappConfig().accessToken"
                           placeholder="EAAG... (Paste permanent System User token with whatsapp_business_messaging permission)"
-                          style="flex:1; padding:7px 10px; font-size:11px; font-family:monospace; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; color:#0f3b4a;" />
+                          style="flex:1; padding:7px 10px; font-size:11px; font-family:monospace; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; color:#3d2b1f;" />
                         <button type="button" (click)="showMetaToken.set(!showMetaToken())"
-                          style="padding:7px 10px; background:#e2e8f0; color:#334155; border:none; border-radius:6px; font-size:11px; cursor:pointer;"
+                          style="padding:7px 10px; background:#e7decb; color:#334155; border:none; border-radius:6px; font-size:11px; cursor:pointer;"
                           title="Toggle token visibility">
                           <span class="material-symbols-outlined" style="font-size:15px;">{{ showMetaToken() ?
                             'visibility_off' : 'visibility' }}</span>
@@ -789,7 +789,7 @@
                     <!-- Action & Test Buttons -->
                     <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px;">
                       <button type="button" (click)="saveMetaWhatsappSettings()" [disabled]="isSavingMetaConfig()"
-                        style="display:inline-flex; align-items:center; gap:6px; background:#0f3b4a; color:#ffffff; border:none; padding:8px 14px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">
+                        style="display:inline-flex; align-items:center; gap:6px; background:#3d2b1f; color:#ffffff; border:none; padding:8px 14px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">
                         <span class="material-symbols-outlined" style="font-size:15px;">save</span>
                         <span>{{ isSavingMetaConfig() ? 'Saving...' : 'Save Meta API Config' }}</span>
                       </button>
@@ -806,7 +806,7 @@
                     <div style="margin-top:10px; padding:8px 12px; border-radius:6px; font-size:11px; line-height:1.4;"
                       [style.background]="metaApiTestResult().startsWith('Success') ? '#dcfce7' : '#fee2e2'"
                       [style.color]="metaApiTestResult().startsWith('Success') ? '#15803d' : '#b91c1c'"
-                      [style.border]="metaApiTestResult().startsWith('Success') ? '1px solid #86efac' : '1px solid #fca5a5'">
+                      [style.border]="metaApiTestResult().startsWith('Success') ? '1px solid #eedb72' : '1px solid #fca5a5'">
                       {{ metaApiTestResult() }}
                     </div>
                     }
@@ -840,7 +840,7 @@
                         {{ m.contactName?.charAt(0) || 'L' }}
                       </div>
                       <div>
-                        <span class="user-cell-name" style="font-weight:700;color:#0f3b4a;">{{ m.contactName }}</span>
+                        <span class="user-cell-name" style="font-weight:700;color:#3d2b1f;">{{ m.contactName }}</span>
                         <span class="user-cell-id">MSG #{{ m.id }} · {{ m.createdAt | slice:0:16 }}</span>
                       </div>
                     </div>
@@ -848,23 +848,23 @@
                   <td>
                     <div class="contact-cell">
                       <a [href]="'https://wa.me/' + m.contactPhone" target="_blank" rel="noopener"
-                        style="display:inline-flex;align-items:center;gap:5px;background:#e5f7ec;color:#15803d;padding:4px 10px;border-radius:6px;text-decoration:none;font-weight:700;font-size:13px;"
+                        style="display:inline-flex;align-items:center;gap:5px;background:#faf2cc;color:#15803d;padding:4px 10px;border-radius:6px;text-decoration:none;font-weight:700;font-size:13px;"
                         title="Open live WhatsApp chat">
                         <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
                         <span>{{ m.contactPhone }}</span>
                       </a>
                       <a [href]="'tel:' + m.contactPhone"
                         style="display:inline-flex;align-items:center;gap:4px;color:#64748b;text-decoration:none;font-size:11px;margin-top:2px;">
-                        <span class="material-symbols-outlined" style="font-size:13px;color:#5e8f72;">call</span>
+                        <span class="material-symbols-outlined" style="font-size:13px;color:#c9a23f;">call</span>
                         <span>Call Phone</span>
                       </a>
                     </div>
                   </td>
                   <td>
                     <div style="display:flex;flex-direction:column;">
-                      <span style="font-weight:600;color:#0f3b4a;">{{ m.propertyTitle || 'Project Reference' }}</span>
+                      <span style="font-weight:600;color:#3d2b1f;">{{ m.propertyTitle || 'Project Reference' }}</span>
                       <a [routerLink]="['/property', m.propertyId]" target="_blank" class="text-xs"
-                        style="color:#5e8f72;text-decoration:none;font-weight:600;">
+                        style="color:#c9a23f;text-decoration:none;font-weight:600;">
                         {{ m.propertyId }} · {{ m.localityName || 'Chennai' }} ↗
                       </a>
                       @if (m.price) {
@@ -875,7 +875,7 @@
                   <td>
                     <div style="max-width:380px;line-height:1.4;">
                       <p class="text-xs"
-                        style="color:#1e293b;margin:0 0 6px 0;font-style:italic;background:#f8fafc;padding:8px 10px;border-left:3px solid #64748b;border-radius:4px;">
+                        style="color:#1e293b;margin:0 0 6px 0;font-style:italic;background:#faf6ee;padding:8px 10px;border-left:3px solid #64748b;border-radius:4px;">
                         "{{ m.message }}"
                       </p>
                       @if (m.autoReplyText) {
@@ -899,7 +899,7 @@
                       </div>
                       } @else {
                       <button type="button" (click)="generateLeadReply(m)"
-                        style="display:inline-flex;align-items:center;gap:4px;background:#f8fafc;border:1px solid #cbd5e1;color:#0f3b4a;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;">
+                        style="display:inline-flex;align-items:center;gap:4px;background:#faf6ee;border:1px solid #cbd5e1;color:#3d2b1f;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;">
                         <span class="material-symbols-outlined" style="font-size:14px;color:#16a34a;">smart_toy</span>
                         <span>Generate AI Reply</span>
                       </button>
@@ -908,7 +908,7 @@
                   </td>
                   <td>
                     @if (m.status === 'completed') {
-                    <span class="badge-role" style="background:#e5f7ec;color:#166534;font-weight:700;">Completed</span>
+                    <span class="badge-role" style="background:#faf2cc;color:#166534;font-weight:700;">Completed</span>
                     } @else if (m.status === 'contacted') {
                     <span class="badge-role" style="background:#e0f2fe;color:#0369a1;font-weight:700;">Contacted</span>
                     } @else {
@@ -919,7 +919,7 @@
                   <td class="td-actions">
                     <div class="action-btn-group">
                       <button type="button" class="btn-action-primary" (click)="openConversationThread(m)"
-                        style="background:#0f3b4a;color:#ffffff;display:inline-flex;align-items:center;gap:4px;"
+                        style="background:#3d2b1f;color:#ffffff;display:inline-flex;align-items:center;gap:4px;"
                         title="View entire two-way WhatsApp conversation log">
                         <span class="material-symbols-outlined" style="font-size:15px;">forum</span>
                         <span>Chat Log ({{ m.chatCount || 1 }})</span>
@@ -944,7 +944,7 @@
                   <td colspan="6" style="text-align:center;padding:3rem 1rem;color:#64748b;">
                     <span class="material-symbols-outlined"
                       style="font-size:36px;color:#94a3b8;display:block;margin-bottom:8px;">chat_bubble_outline</span>
-                    <strong style="color:#0f3b4a;font-size:14px;">No WhatsApp inquiries logged yet</strong>
+                    <strong style="color:#3d2b1f;font-size:14px;">No WhatsApp inquiries logged yet</strong>
                     <p style="font-size:12px;margin:4px 0 16px;color:#94a3b8;">When visitors inquire about properties
                       via WhatsApp, their message records will appear here.</p>
                     <button type="button" (click)="createTestWhatsAppRequest()"
@@ -973,7 +973,7 @@
 
             <!-- Chat Header -->
             <div
-              style="background:linear-gradient(135deg, #0f3b4a 0%, #14532d 60%, #166534 100%);color:#ffffff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+              style="background:linear-gradient(135deg, #3d2b1f 0%, #14532d 60%, #166534 100%);color:#ffffff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
               <div style="display:flex;align-items:center;gap:12px;">
                 <div
                   style="width:42px;height:42px;background:#dcfce7;color:#166534;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;">
@@ -1026,14 +1026,14 @@
               @if (isChatThreadLoading()) {
               <div style="text-align:center;padding:3rem 1rem;color:#64748b;">
                 <span class="material-symbols-outlined"
-                  style="font-size:32px;animation:spin 1s linear infinite;color:#0f3b4a;">sync</span>
+                  style="font-size:32px;animation:spin 1s linear infinite;color:#3d2b1f;">sync</span>
                 <p style="font-size:13px;margin-top:6px;">Loading conversation logs from database...</p>
               </div>
               } @else if (chatThreadMessages().length === 0) {
               <div
-                style="text-align:center;padding:3rem 1rem;background:#fff;border-radius:8px;border:1px solid #e2e8f0;">
+                style="text-align:center;padding:3rem 1rem;background:#fff;border-radius:8px;border:1px solid #e7decb;">
                 <span class="material-symbols-outlined" style="font-size:36px;color:#94a3b8;">chat_bubble_outline</span>
-                <p style="font-size:13px;font-weight:700;color:#0f3b4a;margin:6px 0 2px;">No logged chat messages yet
+                <p style="font-size:13px;font-weight:700;color:#3d2b1f;margin:6px 0 2px;">No logged chat messages yet
                 </p>
                 <p style="font-size:12px;color:#64748b;margin:0 0 12px;">When {{ selectedChatLead()?.contactName ||
                   'this contact' }} sends a message via WhatsApp, incoming and outgoing messages will appear here in
@@ -1073,7 +1073,7 @@
                   </span>
                   <span style="font-size:10px;color:#64748b;">{{ msg.createdAt | slice:11:16 }} ✓✓</span>
                 </div>
-                <p style="font-size:13px;color:#0f3b4a;margin:0;line-height:1.45;white-space:pre-line;">{{
+                <p style="font-size:13px;color:#3d2b1f;margin:0;line-height:1.45;white-space:pre-line;">{{
                   msg.messageText }}</p>
               </div>
               }
@@ -1081,7 +1081,7 @@
               <!-- SENDER: FREE AI AGENT CONCIERGE -->
               @if (msg.senderType === 'ai_agent') {
               <div
-                style="align-self:flex-end;max-width:80%;background:#ecfdf5;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #059669;border-left:2px solid #10b981;">
+                style="align-self:flex-end;max-width:80%;background:#faf2cc;border-radius:8px 8px 2px 8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);border-right:3px solid #059669;border-left:2px solid #10b981;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;">
                   <span
                     style="font-size:11px;font-weight:800;color:#047857;display:inline-flex;align-items:center;gap:4px;">
@@ -1100,10 +1100,10 @@
 
             <!-- Chat Input & Direct Actions Area -->
             <div
-              style="background:#ffffff;border-top:1px solid #e2e8f0;padding:12px 18px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+              style="background:#ffffff;border-top:1px solid #e7decb;padding:12px 18px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
               <textarea [(ngModel)]="adminChatReplyInput" rows="2"
                 placeholder="Type message reply to send from Admin (9486140936), or click 'Draft with Free AI Agent'..."
-                style="width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;resize:none;color:#0f3b4a;line-height:1.4;"></textarea>
+                style="width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;resize:none;color:#3d2b1f;line-height:1.4;"></textarea>
 
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                 <button type="button" (click)="draftWithAiAgent()"
@@ -1124,7 +1124,7 @@
 
                   <button type="button" (click)="sendAdminChatReply(false)"
                     [disabled]="isSendingAdminReply() || !adminChatReplyInput().trim()"
-                    style="display:inline-flex;align-items:center;gap:5px;background:#0f3b4a;color:#ffffff;border:none;padding:7px 16px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;"
+                    style="display:inline-flex;align-items:center;gap:5px;background:#3d2b1f;color:#ffffff;border:none;padding:7px 16px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;"
                     title="Send and log as Admin 9486140936">
                     <span class="material-symbols-outlined" style="font-size:16px;">send</span>
                     <span>{{ isSendingAdminReply() ? 'Sending...' : 'Send as Admin (9486140936)' }}</span>

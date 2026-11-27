@@ -253,10 +253,10 @@ import { NotificationService } from '../../../../core/services/notification.serv
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #f8fafc;
+      background: #faf6ee;
       padding: 6px 14px;
       border-radius: 9999px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       align-self: flex-start;
     }
     @media (min-width: 768px) {
@@ -328,7 +328,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       font-size: 10px;
       padding: 1px 6px;
       border-radius: 4px;
-      background: #f1f5f9;
+      background: #f4ede0;
       color: #047857;
       font-family: ui-monospace, monospace;
       font-weight: 600;
@@ -355,7 +355,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       font-size: 11px;
       font-weight: 600;
       color: var(--text-slate-500);
-      background: #f8fafc;
+      background: #faf6ee;
       padding: 6px 12px;
       border-radius: 6px;
       margin-bottom: 0.625rem;
@@ -386,7 +386,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       width: 100%;
       overflow-x: auto;
       border-radius: 0.75rem;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #e7decb;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
       background: #ffffff;
     }
@@ -398,13 +398,13 @@ import { NotificationService } from '../../../../core/services/notification.serv
       min-width: 780px;
     }
     thead tr {
-      background: #f8fafc;
+      background: #faf6ee;
       color: var(--text-slate-700);
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       font-weight: 600;
-      border-bottom: 1.5px solid #e2e8f0;
+      border-bottom: 1.5px solid #e7decb;
     }
     th {
       padding: 0.875rem 1rem;
@@ -421,7 +421,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       border-bottom: none;
     }
     tbody tr:hover {
-      background: #f8fafc;
+      background: #faf6ee;
     }
     td {
       padding: 0.875rem 1rem;
@@ -446,9 +446,9 @@ import { NotificationService } from '../../../../core/services/notification.serv
       border-radius: 6px;
       font-size: 11px;
       font-weight: 600;
-      background: #f1f5f9;
+      background: #f4ede0;
       color: var(--text-slate-700);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       letter-spacing: 0.02em;
     }
     .td-rate {

@@ -166,7 +166,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       flex-direction: column;
       gap: 1rem;
       padding-bottom: 1.5rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f4ede0;
     }
     @media (min-width: 768px) {
       .section-header-row {
@@ -247,8 +247,8 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       color: #64748b;
       font-weight: 500;
       padding: 0.3rem 0.75rem;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #faf6ee;
+      border: 1px solid #e7decb;
       border-radius: 9999px;
     }
 
@@ -265,7 +265,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
     }
 
     .meta-link:hover {
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     .link-arrow {
@@ -356,7 +356,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
     /* Shimmer Skeleton Cards */
     .property-skeleton-card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       border-radius: 10px;
       overflow: hidden;
       display: flex;
@@ -400,7 +400,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
     .empty-results-box {
       margin-top: 2rem;
       background: #fafafa;
-      border: 1px dashed #e2e8f0;
+      border: 1px dashed #e7decb;
       border-radius: 12px;
       padding: 3rem 1.5rem;
       text-align: center;
@@ -415,7 +415,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: #f1f5f9;
+      background: #f4ede0;
       color: #64748b;
       display: flex;
       align-items: center;
@@ -574,7 +574,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       align-items: center;
       gap: 0.5rem;
       background: #ffffff;
-      color: #0f3b4a;
+      color: #3d2b1f;
       font-size: 14px;
       font-weight: 600;
       padding: 0.55rem 1.2rem;
@@ -609,7 +609,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       align-items: center;
       gap: 6px;
       padding: 9px 16px;
-      background: #f8fafc;
+      background: #faf6ee;
       color: #334155;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
@@ -619,7 +619,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       transition: all 0.15s ease;
 
       &:hover {
-        background: #f1f5f9;
+        background: #f4ede0;
         color: #0f172a;
       }
 

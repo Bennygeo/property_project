@@ -81,8 +81,8 @@ import { Component } from '@angular/core';
       gap: 0.875rem;
       padding: 0.75rem;
       border-radius: 0.75rem;
-      background: #f8fafc;
-      border: 1px solid #f1f5f9;
+      background: #faf6ee;
+      border: 1px solid #f4ede0;
       transition: all 0.15s;
     }
     .prop-item:hover {

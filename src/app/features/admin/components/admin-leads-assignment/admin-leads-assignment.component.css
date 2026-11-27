@@ -7,7 +7,7 @@
 /* Header Bar */
 .la-header-bar {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 12px;
   padding: 1.15rem 1.35rem;
   display: flex;
@@ -84,7 +84,7 @@
   gap: 6px;
   background: #f0fdf4;
   color: #15803d;
-  border: 1px solid #86efac;
+  border: 1px solid #eedb72;
   border-radius: 8px;
   padding: 8px 14px;
   font-size: 13px;
@@ -103,7 +103,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #f8fafc;
+  background: #faf6ee;
   color: #334155;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
@@ -115,7 +115,7 @@
 }
 
 .btn-la-outline:hover {
-  background: #f1f5f9;
+  background: #f4ede0;
   color: #0f172a;
 }
 
@@ -123,7 +123,7 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #f8fafc;
+  background: #faf6ee;
   border: 1px solid #cbd5e1;
   color: #475569;
   display: inline-flex;
@@ -133,7 +133,7 @@
 }
 
 .btn-la-icon:hover {
-  background: #f1f5f9;
+  background: #f4ede0;
   color: #0f172a;
 }
 
@@ -166,7 +166,7 @@
 
 .wl-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 12px;
   padding: 0.9rem 1rem;
   display: flex;
@@ -194,9 +194,9 @@
   border-radius: 5px;
 }
 
-.wl-badge.neutral { background: #f1f5f9; color: #334155; }
+.wl-badge.neutral { background: #f4ede0; color: #334155; }
 .wl-badge.sales { background: #eff6ff; color: #1d4ed8; }
-.wl-badge.advisor { background: #ecfdf5; color: #047857; }
+.wl-badge.advisor { background: #faf2cc; color: #047857; }
 .wl-badge.ops { background: #fff7ed; color: #c2410c; }
 
 .wl-big-num {
@@ -230,7 +230,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #f8fafc;
+  background: #faf6ee;
   border: 1px solid #cbd5e1;
   border-radius: 20px;
   padding: 4px 10px;
@@ -242,7 +242,7 @@
 }
 
 .staff-chip-btn:hover {
-  background: #f1f5f9;
+  background: #f4ede0;
   border-color: #94a3b8;
 }
 
@@ -274,14 +274,14 @@
 /* Main Card */
 .la-table-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 12px;
   overflow: hidden;
 }
 
 .la-toolbar-top {
   padding: 0.9rem 1.25rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7decb;
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
@@ -319,7 +319,7 @@
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 10px;
-  background: #f1f5f9;
+  background: #f4ede0;
   color: #334155;
 }
 
@@ -379,7 +379,7 @@
 }
 
 .btn-clear-filters {
-  background: #f1f5f9;
+  background: #f4ede0;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 6px 11px;
@@ -392,7 +392,7 @@
 /* Bulk Assignment Bar */
 .la-bulk-bar {
   padding: 0.7rem 1.25rem;
-  background: #ecfdf5;
+  background: #faf2cc;
   border-bottom: 1px solid #a7f3d0;
   display: flex;
   align-items: center;
@@ -425,7 +425,7 @@
 
 .bulk-select {
   padding: 5px 8px;
-  border: 1px solid #6ee7b7;
+  border: 1px solid #eedb72;
   border-radius: 6px;
   background: #ffffff;
   font-size: 12px;
@@ -499,8 +499,8 @@
 }
 
 .la-table th {
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border-bottom: 1px solid #e7decb;
   padding: 0.7rem 0.85rem;
   text-align: left;
   font-size: 11px;
@@ -512,7 +512,7 @@
 
 .la-table td {
   padding: 0.8rem 0.85rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f4ede0;
   vertical-align: top;
 }
 
@@ -626,7 +626,7 @@
 }
 
 .mini-tag.views { background: #eef2ff; color: #4338ca; }
-.mini-tag.shortlist { background: #ecfdf5; color: #047857; }
+.mini-tag.shortlist { background: #faf2cc; color: #047857; }
 .mini-tag.visits { background: #fff7ed; color: #c2410c; }
 
 /* Stage Column */
@@ -640,8 +640,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border: 1px solid #e7decb;
   border-left-width: 3px;
   padding: 3px 8px;
   border-radius: 5px;
@@ -698,12 +698,12 @@
 }
 
 .assign-select.sales:not(.unassigned) { border-color: #93c5fd; background: #eff6ff; color: #1e40af; }
-.assign-select.advisor:not(.unassigned) { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+.assign-select.advisor:not(.unassigned) { border-color: #eedb72; background: #faf2cc; color: #065f46; }
 .assign-select.ops:not(.unassigned) { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
 
 .assign-select.unassigned {
   color: #64748b;
-  background: #f8fafc;
+  background: #faf6ee;
 }
 
 .assigned-indicator {
@@ -734,8 +734,8 @@
   align-items: center;
   gap: 4px;
   max-width: 175px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border: 1px solid #e7decb;
   border-radius: 5px;
   padding: 3px 6px;
   text-align: left;
@@ -745,7 +745,7 @@
   font-size: 9px;
   font-weight: 800;
   text-transform: uppercase;
-  background: #e2e8f0;
+  background: #e7decb;
   color: #334155;
   padding: 1px 4px;
   border-radius: 3px;
@@ -814,7 +814,7 @@
 
 .la-pagination-bar {
   padding: 0.75rem 1.25rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #e7decb;
   background: #fafafa;
   display: flex;
   align-items: center;
@@ -902,7 +902,7 @@
 
 .la-modal-header {
   padding: 1.1rem 1.4rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7decb;
   background: #fafafa;
   display: flex;
   align-items: flex-start;
@@ -933,7 +933,7 @@
 }
 
 .la-modal-close:hover {
-  background: #e2e8f0;
+  background: #e7decb;
   color: #0f172a;
 }
 
@@ -1004,8 +1004,8 @@
 }
 
 .modal-history-preview {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border: 1px solid #e7decb;
   border-radius: 8px;
   padding: 0.85rem 1rem;
 }
@@ -1029,7 +1029,7 @@
   gap: 2px;
   padding: 6px 8px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 6px;
   font-size: 11.5px;
 }
@@ -1051,7 +1051,7 @@
 
 .la-modal-footer {
   padding: 0.9rem 1.4rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #e7decb;
   background: #fafafa;
   display: flex;
   justify-content: flex-end;

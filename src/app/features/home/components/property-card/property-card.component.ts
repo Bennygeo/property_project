@@ -171,7 +171,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .property-card:hover {
-      border-color: rgba(15, 59, 74, 0.3);
+      border-color: rgba(61, 43, 31, 0.3);
     }
 
     /* Media Frame - 3px Top Radius */
@@ -183,7 +183,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       max-height: 200px;
       flex-shrink: 0;
       overflow: hidden;
-      background: #f1f5f9;
+      background: #f4ede0;
       cursor: pointer;
       border-radius: 6px 20px 0 0 !important;
     }
@@ -256,7 +256,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .badge-in-compare {
-      background: var(--brand-teal, #0f3b4a);
+      background: var(--brand-teal, #3d2b1f);
       color: #ffffff;
       font-size: 11px;
       font-weight: 600;
@@ -272,7 +272,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 4px;
       padding: 3px 7px;
       border-radius: 3px;
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       color: #ffffff;
       font-size: 11px;
       font-weight: 600;
@@ -284,7 +284,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 4px;
       padding: 3px 7px;
       border-radius: 3px;
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       color: #ffffff;
       font-size: 11px;
       font-weight: 600;
@@ -436,7 +436,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .property-card:hover .title-link,
     .title-link:hover {
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     /* Price Row - Bold Price, 14px Font Size */

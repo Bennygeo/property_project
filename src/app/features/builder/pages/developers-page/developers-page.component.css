@@ -2,7 +2,7 @@
 
 :host {
   display: block;
-  background-color: #f8fafc;
+  background-color: #faf6ee;
   min-height: 100vh;
   color: #0f172a;
 }
@@ -92,7 +92,7 @@
   width: 100%;
   height: 38px;
   padding: 0 2rem 0 2.25rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 8px;
   background: #ffffff;
   font-size: 0.8125rem;
@@ -139,7 +139,7 @@
   appearance: none;
   height: 38px;
   padding: 0 2rem 0 0.75rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 8px;
   background: #ffffff;
   font-size: 0.8125rem;
@@ -171,7 +171,7 @@
   height: 38px;
   padding: 0 0.875rem;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 8px;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -197,7 +197,7 @@
   display: flex;
   align-items: center;
   gap: 0.875rem;
-  background: #0f3b4a11;
+  background: #3d2b1f11;
   border-radius: 8px;
   padding: 14px 18px;
   margin-bottom: 1.5rem;
@@ -254,7 +254,7 @@
 .loading-spinner {
   width: 34px;
   height: 34px;
-  border: 3px solid #e2e8f0;
+  border: 3px solid #e7decb;
   border-top-color: #0066ff;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -274,7 +274,7 @@
 
 .empty-state {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 8px;
   padding: 3rem 2rem;
   text-align: center;
@@ -286,7 +286,7 @@
 .empty-icon-box {
   width: 52px;
   height: 52px;
-  background: #f1f5f9;
+  background: #f4ede0;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -432,7 +432,7 @@
   align-items: center;
   gap: 0.4rem;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   color: #0f172a;
   padding: 0.625rem 1.375rem;
   border-radius: 8px;
@@ -444,7 +444,7 @@
 }
 
 .load-more-btn:hover {
-  background: #f1f5f9;
+  background: #f4ede0;
   border-color: #0066ff;
   color: #0066ff;
   box-shadow: none !important;

@@ -651,7 +651,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
         // 8. Forest Pine
         base: '#133834',
         orbLeft: '#2dd4bf',
-        orbRight: '#86efac',
+        orbRight: '#eedb72',
         starTint: '#fef3c7'
       }
     ];

@@ -333,7 +333,7 @@ import { Property } from '../../../../core/models/property.model';
     .deal-card {
       background: #ffffff;
       border-radius: 1.25rem;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #e7decb;
       overflow: hidden;
       box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 6px -2px rgba(15, 23, 42, 0.02);
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -367,7 +367,7 @@ import { Property } from '../../../../core/models/property.model';
       color: #9f1239;
     }
     .ribbon-discount {
-      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      background: linear-gradient(135deg, #faf2cc 0%, #d1fae5 100%);
       border-bottom: 1px solid #a7f3d0;
       color: #065f46;
     }
@@ -435,7 +435,7 @@ import { Property } from '../../../../core/models/property.model';
     }
     .chip-verified {
       background: rgba(15, 23, 42, 0.85);
-      color: #f8fafc;
+      color: #faf6ee;
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
     .chip-emerald {
@@ -488,7 +488,7 @@ import { Property } from '../../../../core/models/property.model';
       font-size: 11px;
       font-weight: 600;
       color: #0f172a;
-      background: #f1f5f9;
+      background: #f4ede0;
       padding: 2px 8px;
       border-radius: 4px;
     }
@@ -547,8 +547,8 @@ import { Property } from '../../../../core/models/property.model';
 
     /* Price Analysis Matrix */
     .price-matrix {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #faf6ee;
+      border: 1px solid #e7decb;
       border-radius: 0.75rem;
       padding: 0.875rem 1rem;
       display: flex;
@@ -648,7 +648,7 @@ import { Property } from '../../../../core/models/property.model';
       font-size: 11px;
       font-weight: 600;
       color: #475569;
-      background: #f1f5f9;
+      background: #f4ede0;
       padding: 3px 9px;
       border-radius: 6px;
     }
@@ -735,7 +735,7 @@ import { Property } from '../../../../core/models/property.model';
       gap: 8px;
       font-size: 12px;
       font-weight: 600;
-      color: #e2e8f0;
+      color: #e7decb;
     }
     .trust-icon {
       font-size: 18px;
@@ -758,7 +758,7 @@ import { Property } from '../../../../core/models/property.model';
       white-space: nowrap;
     }
     .btn-browse-all:hover {
-      background: #f1f5f9;
+      background: #f4ede0;
       transform: translateX(2px);
     }
     .btn-browse-all span.material-symbols-outlined {

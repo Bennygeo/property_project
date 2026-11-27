@@ -205,8 +205,8 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       background: linear-gradient(
         90deg,
         rgba(226, 232, 240, 0.25) 0%,
-        var(--hairline-border, #e2e8f0) 10%,
-        var(--hairline-border, #e2e8f0) 90%,
+        var(--hairline-border, #e7decb) 10%,
+        var(--hairline-border, #e7decb) 90%,
         rgba(226, 232, 240, 0.25) 100%
       );
     }
@@ -226,7 +226,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 0.75rem;
       margin-bottom: 1.5rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f4ede0;
     }
     @media (min-width: 768px) {
       .section-header-row {
@@ -250,7 +250,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       margin-bottom: 2px;
     }
 
@@ -258,20 +258,20 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--brand-green, #5e8f72);
-      box-shadow: 0 0 0 0 rgba(94, 143, 114, 0.7);
+      background: var(--brand-green, #c9a23f);
+      box-shadow: 0 0 0 0 rgba(201, 162, 63, 0.7);
       animation: livePulse 1.8s infinite;
     }
 
     @keyframes livePulse {
       0% {
-        box-shadow: 0 0 0 0 rgba(94, 143, 114, 0.7);
+        box-shadow: 0 0 0 0 rgba(201, 162, 63, 0.7);
       }
       70% {
-        box-shadow: 0 0 0 7px rgba(94, 143, 114, 0);
+        box-shadow: 0 0 0 7px rgba(201, 162, 63, 0);
       }
       100% {
-        box-shadow: 0 0 0 0 rgba(94, 143, 114, 0);
+        box-shadow: 0 0 0 0 rgba(201, 162, 63, 0);
       }
     }
 
@@ -319,7 +319,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 6px;
       font-size: 13.5px;
       font-weight: 500;
-      color: var(--brand-teal, #0f3b4a);
+      color: var(--brand-teal, #3d2b1f);
       text-decoration: none;
       transition: color 0.15s ease, transform 0.15s ease;
       cursor: pointer;
@@ -327,7 +327,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .meta-link:hover {
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       transform: translateX(2px);
     }
 
@@ -397,7 +397,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       z-index: 2;
       background: linear-gradient(
         180deg, 
-        rgba(15, 59, 74, 0.72) 0%, 
+        rgba(61, 43, 31, 0.72) 0%, 
         rgba(15, 23, 42, 0.38) 32%, 
         rgba(15, 23, 42, 0.82) 65%, 
         rgba(2, 6, 23, 0.98) 100%
@@ -409,7 +409,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       .recent-site-card:hover .recent-site-overlay {
         background: linear-gradient(
           180deg, 
-          rgba(15, 59, 74, 0.6) 0%, 
+          rgba(61, 43, 31, 0.6) 0%, 
           rgba(15, 23, 42, 0.28) 32%, 
           rgba(15, 23, 42, 0.88) 65%, 
           rgba(2, 6, 23, 0.98) 100%
@@ -464,7 +464,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: var(--brand-sold, #5e8f72);
+      background: var(--brand-sold, #c9a23f);
       color: #ffffff;
       padding: 4px 10px;
       border-radius: 3px !important;
@@ -483,7 +483,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: #0f3b4a;
+      background: #3d2b1f;
       color: #ffffff;
       padding: 4px 9px;
       border-radius: 3px !important;
@@ -528,7 +528,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       width: 38px;
       height: 38px;
       border-radius: 50% !important;
-      background: rgba(15, 59, 74, 0.65);
+      background: rgba(61, 43, 31, 0.65);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 255, 255, 0.25);
@@ -546,7 +546,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       .btn-action-icon {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        background: rgba(15, 59, 74, 0.88) !important;
+        background: rgba(61, 43, 31, 0.88) !important;
         transition: none !important;
       }
     }
@@ -554,7 +554,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     @media (hover: hover) and (pointer: fine) {
       .btn-action-icon:hover {
         background: rgba(255, 255, 255, 0.95);
-        color: var(--brand-teal, #0f3b4a);
+        color: var(--brand-teal, #3d2b1f);
         transform: scale(1.08);
       }
 
@@ -564,9 +564,9 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .btn-action-compare.is-comparing {
-      color: #0f3b4a;
+      color: #3d2b1f;
       background: rgba(255, 255, 255, 0.95);
-      border-color: #5e8f72;
+      border-color: #c9a23f;
     }
 
     .btn-action-fav.is-shortlisted {
@@ -624,7 +624,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .site-price {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--brand-green-subtle, #e5f7ec);
+      color: var(--brand-green-subtle, #faf2cc);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
     }
 
@@ -636,7 +636,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .site-unit-price {
       font-size: 13.5px;
       font-weight: 600;
-      color: var(--surface-slate-100, #f1f5f9);
+      color: var(--surface-slate-100, #f4ede0);
     }
 
     .site-sqft {
@@ -651,12 +651,12 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 6px;
       font-size: 13px;
       font-weight: 400;
-      color: var(--surface-slate-200, #e2e8f0);
+      color: var(--surface-slate-200, #e7decb);
     }
 
     .builder-icon {
       font-size: 15px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     /* Address Row */
@@ -671,7 +671,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .address-icon {
       font-size: 15px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       flex-shrink: 0;
     }
 
@@ -698,20 +698,20 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       gap: 5px;
       font-size: 12px;
       font-weight: 500;
-      color: var(--surface-slate-200, #e2e8f0);
+      color: var(--surface-slate-200, #e7decb);
     }
 
     .helper-icon {
       font-size: 16px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     .btn-explore-site {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--brand-booked, #5e8f72);
-      /* border: 1px solid var(--brand-green-border, #3d684e); */
+      background: var(--brand-booked, #c9a23f);
+      /* border: 1px solid var(--brand-green-border, #b08a2e); */
       color: #ffffff;
       padding: 0.5rem 0.95rem;
       border-radius: 3px !important;
@@ -729,10 +729,10 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     @media (hover: hover) and (pointer: fine) {
       .recent-site-card:hover .btn-explore-site {
-        background: var(--brand-green-hover, #497259);
-        border-color: var(--brand-green-hover, #497259);
+        background: var(--brand-green-hover, #b08a2e);
+        border-color: var(--brand-green-hover, #b08a2e);
         color: #ffffff;
-        box-shadow: 0 4px 12px rgba(94, 143, 114, 0.35);
+        box-shadow: 0 4px 12px rgba(201, 162, 63, 0.35);
       }
 
       .recent-site-card:hover .cta-arrow {

@@ -6,7 +6,7 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #f8fafc;
+  background: #faf6ee;
   color: #0f172a;
 }
 
@@ -19,7 +19,7 @@
 /* Editorial Header Band */
 .safety-hero {
   background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7decb;
   padding: 2rem 0 2.25rem;
 }
 
@@ -32,7 +32,7 @@
   margin-bottom: 0.9rem;
 
   .crumb-link {
-    color: #5e8f72;
+    color: #c9a23f;
     text-decoration: none;
     font-weight: 500;
 
@@ -55,14 +55,14 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #5e8f72;
+  color: #c9a23f;
   margin-bottom: 0.4rem;
 }
 
 .safety-title {
   font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 600;
-  color: #0f3b4a;
+  color: #3d2b1f;
   letter-spacing: -0.02em;
   margin: 0 0 0.8rem;
   line-height: 1.2;
@@ -91,8 +91,8 @@
   align-items: flex-start;
   gap: 0.75rem;
   padding: 0.95rem 1rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border: 1px solid #e7decb;
   border-radius: 12px;
 
   .hl-icon-wrap {
@@ -100,8 +100,8 @@
     height: 36px;
     flex-shrink: 0;
     border-radius: 9px;
-    background: rgba(15, 59, 74, 0.08);
-    color: #0f3b4a;
+    background: rgba(61, 43, 31, 0.08);
+    color: #3d2b1f;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -158,7 +158,7 @@
 
 .toc-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 12px;
   padding: 0.9rem;
 }
@@ -170,7 +170,7 @@
   text-transform: uppercase;
   color: #64748b;
   padding: 0 0.4rem 0.65rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f4ede0;
   margin-bottom: 0.5rem;
 }
 
@@ -223,18 +223,18 @@
   }
 
   &:hover {
-    background: #f8fafc;
-    color: #0f3b4a;
+    background: #faf6ee;
+    color: #3d2b1f;
   }
 
   &.is-active {
-    background: rgba(15, 59, 74, 0.06);
-    border-color: rgba(15, 59, 74, 0.14);
-    color: #0f3b4a;
+    background: rgba(61, 43, 31, 0.06);
+    border-color: rgba(61, 43, 31, 0.14);
+    color: #3d2b1f;
     font-weight: 500;
 
     .toc-num {
-      color: #5e8f72;
+      color: #c9a23f;
     }
   }
 }
@@ -242,7 +242,7 @@
 /* Safety Document */
 .safety-doc {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7decb;
   border-radius: 14px;
   padding: 1.5rem 1.35rem;
 
@@ -255,7 +255,7 @@
   scroll-margin-top: 96px;
   padding-bottom: 1.75rem;
   margin-bottom: 1.75rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f4ede0;
 
   &:last-child {
     padding-bottom: 0;
@@ -274,14 +274,14 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.8rem;
     font-weight: 600;
-    color: #5e8f72;
+    color: #c9a23f;
     flex-shrink: 0;
   }
 
   h2 {
     font-size: 1.15rem;
     font-weight: 600;
-    color: #0f3b4a;
+    color: #3d2b1f;
     margin: 0;
     line-height: 1.35;
   }
@@ -369,8 +369,8 @@
 .report-card {
   margin-top: 1rem;
   padding: 1.15rem 1.25rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf6ee;
+  border: 1px solid #e7decb;
   border-radius: 12px;
 }
 
@@ -400,12 +400,12 @@
 
 .report-link {
   font-size: 0.88rem;
-  color: #0f3b4a;
+  color: #3d2b1f;
   font-weight: 600;
   text-decoration: none;
 
   &:hover {
-    color: #5e8f72;
+    color: #c9a23f;
     text-decoration: underline;
   }
 }

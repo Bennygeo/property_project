@@ -54,7 +54,7 @@ import { VisitorPurposeService } from '../../../../core/services/visitor-purpose
       padding: 2px 8px;
       border-radius: 4px;
       background-color: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
+      color: #eedb72;
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -64,7 +64,7 @@ import { VisitorPurposeService } from '../../../../core/services/visitor-purpose
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: var(--brand-green, #5e8f72);
+      background-color: var(--brand-green, #c9a23f);
       animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
     @keyframes pulse {
@@ -72,7 +72,7 @@ import { VisitorPurposeService } from '../../../../core/services/visitor-purpose
       50% { opacity: 0.4; transform: scale(1.2); }
     }
     .text-white {
-      color: #f1f5f9;
+      color: #f4ede0;
       font-weight: 500;
     }
     .text-slate {
@@ -93,18 +93,18 @@ import { VisitorPurposeService } from '../../../../core/services/visitor-purpose
       display: flex;
       align-items: center;
       gap: 4px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       text-decoration: none;
       transition: color 0.15s;
     }
     .wa-link:hover {
-      color: #6ee7b7;
+      color: #eedb72;
     }
     .phone-link {
       display: flex;
       align-items: center;
       gap: 4px;
-      color: #e2e8f0;
+      color: #e7decb;
       font-weight: 600;
       text-decoration: none;
       transition: color 0.15s;
@@ -123,7 +123,7 @@ import { VisitorPurposeService } from '../../../../core/services/visitor-purpose
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f1f5f9;
+      color: #f4ede0;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
@@ -138,7 +138,7 @@ import { VisitorPurposeService } from '../../../../core/services/visitor-purpose
     }
     .goal-icon {
       font-size: 13px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
     .goal-arrow {
       font-size: 13px;

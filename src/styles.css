@@ -4,51 +4,56 @@
    ========================================================================== */
 
 :root {
-  /* Brand & Core Palette */
-  --brand-green: #5e8f72;
-  --brand-green-hover: #497259;
-  --brand-green-dark: #2c4938;
-  --brand-green-subtle: #e5f7ec;
-  --brand-green-border: #3d684e;
+  /* Earth & Warmth Brand Palette (Dark Brown, Cream, Pale Yellow, Mustard) */
+  --brand-brown: #3d2b1f;
+  --brand-cream: #faf6ee;
+  --brand-pale-yellow: #eedb72;
+  --brand-mustard: #c9a23f;
 
-  /* Red Palette Replaced by Brand Green */
+  --brand-green: #c9a23f;
+  --brand-green-hover: #b08a2e;
+  --brand-green-dark: #7a5e1c;
+  --brand-green-subtle: #faf2cc;
+  --brand-green-border: #b08a2e;
+
+  /* Red Palette Replaced by Brand Mustard */
   --brand-red: var(--brand-green);
   --brand-red-hover: var(--brand-green-hover);
   --brand-red-dark: var(--brand-green-dark);
   --brand-red-subtle: var(--brand-green-subtle);
   --brand-red-border: var(--brand-green-border);
 
-  --brand-teal: #0f3b4a;
-  --brand-teal-hover: #144f63;
+  --brand-teal: #3d2b1f;
+  --brand-teal-hover: #523b2c;
 
-  --brand-booked: #d5b357;
-  --brand-sold: #c76f56;
+  --brand-booked: #eedb72;
+  --brand-sold: #b45309;
 
   /* Surfaces & Planar Tones */
-  --surface-canvas: #ffffff;
-  --surface-subdued: #fafafa;
-  --surface-muted: #f4f4f5;
-  --surface-slate-50: #f8fafc;
-  --surface-slate-100: #f1f5f9;
-  --surface-slate-200: #e2e8f0;
-  --surface-slate-800: #1e293b;
-  --surface-slate-900: #0f172a;
-  --surface-slate-950: #020617;
+  --surface-canvas: #faf6ee;
+  --surface-subdued: #f4ede0;
+  --surface-muted: #efe6d5;
+  --surface-slate-50: #faf6ee;
+  --surface-slate-100: #f4ede0;
+  --surface-slate-200: #e7decb;
+  --surface-slate-800: #4a3528;
+  --surface-slate-900: #3d2b1f;
+  --surface-slate-950: #2a1d15;
 
   /* Hairline Divisions & Borders */
-  --hairline-grid: #e5e5e5;
-  --hairline-border: #e2e8f0;
-  --hairline-dark: #0a0a0a;
+  --hairline-grid: #e7decb;
+  --hairline-border: #e7decb;
+  --hairline-dark: #3d2b1f;
 
   /* Typographic Hierarchy */
-  --text-slate-950: #020617;
-  --text-slate-900: #0f172a;
-  --text-slate-800: #1e293b;
-  --text-slate-700: #334155;
-  --text-slate-600: #475569;
-  --text-slate-500: #64748b;
-  --text-slate-400: #94a3b8;
-  --text-slate-300: #cbd5e1;
+  --text-slate-950: #2a1d15;
+  --text-slate-900: #3d2b1f;
+  --text-slate-800: #4a3528;
+  --text-slate-700: #5c4536;
+  --text-slate-600: #6e5747;
+  --text-slate-500: #856d5c;
+  --text-slate-400: #a69080;
+  --text-slate-300: #d6c7b2;
 
   /* Semantics */
   --color-emerald-600: #059669;
@@ -125,7 +130,7 @@ a.btn:active,
    with short/minimal content while naturally flowing on longer pages.
    ========================================================================== */
 app-root {
-  background-color: #ffffff;
+  background-color: #faf6ee;
   min-height: 100vh;
   display: flex;
   flex-direction: column;

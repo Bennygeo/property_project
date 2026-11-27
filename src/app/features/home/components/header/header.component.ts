@@ -418,7 +418,7 @@ import { LocationService } from '../../../../core/services/location.service';
       padding: 4px 10px 4px 8px;
       height: 36px;
       background: #fff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       border-radius: 9999px;
       color: #1e293b;
       cursor: pointer;
@@ -571,9 +571,9 @@ import { LocationService } from '../../../../core/services/location.service';
       display: inline-block;
       margin-left: 3px;
       padding: 0 4px;
-      color: var(--brand-green, #5e8f72);
-      background: rgba(94, 143, 114, 0.12);
-      border: 1px dashed rgba(94, 143, 114, 0.4);
+      color: var(--brand-green, #c9a23f);
+      background: rgba(201, 162, 63, 0.12);
+      border: 1px dashed rgba(201, 162, 63, 0.4);
       border-radius: 3px;
       font-weight: 900;
       letter-spacing: 0.12em;
@@ -612,8 +612,8 @@ import { LocationService } from '../../../../core/services/location.service';
     .city-selector-box {
       display: flex;
       align-items: center;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #faf6ee;
+      border: 1px solid #e7decb;
       border-radius: 9999px;
       padding: 0.35rem 0.75rem;
       gap: 5px;
@@ -622,7 +622,7 @@ import { LocationService } from '../../../../core/services/location.service';
       cursor: pointer;
     }
     .city-selector-box:hover {
-      background: #f1f5f9;
+      background: #f4ede0;
       border-color: #cbd5e1;
     }
     .header-city-dropdown.is-open .city-selector-box {
@@ -753,7 +753,7 @@ import { LocationService } from '../../../../core/services/location.service';
 
     .shortlist-count {
       padding: 1px 6px;
-      background: #e2e8f0;
+      background: #e7decb;
       color: #0f172a;
       font-size: 10px;
       font-weight: 600;
@@ -774,7 +774,7 @@ import { LocationService } from '../../../../core/services/location.service';
       font-size: 11.5px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       border: none;
       outline: none;
       cursor: pointer;
@@ -784,7 +784,7 @@ import { LocationService } from '../../../../core/services/location.service';
       line-height: 1;
     }
     .post-property-btn:hover {
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       transform: translateY(-1px);
     }
     .post-property-btn:active {
@@ -792,7 +792,7 @@ import { LocationService } from '../../../../core/services/location.service';
     }
     .badge-free {
       background: #ffffff;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       font-size: 10px;
       font-weight: 700;
       line-height: 1;
@@ -834,7 +834,7 @@ import { LocationService } from '../../../../core/services/location.service';
       padding: 0 0.75rem 0 0.375rem;
       border-radius: 9px;
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #e7decb;
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -891,7 +891,7 @@ import { LocationService } from '../../../../core/services/location.service';
       background: #ffffff;
       border-radius: 1rem;
       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       overflow: hidden;
       z-index: 1200;
       animation: ddFadeIn 0.15s ease-out;
@@ -902,8 +902,8 @@ import { LocationService } from '../../../../core/services/location.service';
     }
     .user-dropdown-header {
       padding: 1rem;
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
+      background: #faf6ee;
+      border-bottom: 1px solid #e7decb;
     }
     .dd-name {
       font-size: 14px;
@@ -939,7 +939,7 @@ import { LocationService } from '../../../../core/services/location.service';
       transition: background 0.15s, color 0.15s;
     }
     .dropdown-item:hover {
-      background: #f1f5f9;
+      background: #f4ede0;
       color: var(--text-slate-950);
     }
     .dropdown-item.text-red {
@@ -953,7 +953,7 @@ import { LocationService } from '../../../../core/services/location.service';
     }
     .dropdown-divider {
       height: 1px;
-      background: #f1f5f9;
+      background: #f4ede0;
       margin: 0.25rem 0;
     }
 
@@ -981,15 +981,15 @@ import { LocationService } from '../../../../core/services/location.service';
       height: 40px;
       border-radius: 10px;
       border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
+      background: #faf6ee;
       color: var(--text-slate-800);
       cursor: pointer;
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .mobile-menu-btn:hover, .mobile-menu-btn.is-active {
-      background: rgba(15, 59, 74, 0.08);
-      border-color: var(--brand-teal, #0f3b4a);
-      color: var(--brand-teal, #0f3b4a);
+      background: rgba(61, 43, 31, 0.08);
+      border-color: var(--brand-teal, #3d2b1f);
+      color: var(--brand-teal, #3d2b1f);
     }
     @media (min-width: 1024px) {
       .mobile-menu-btn {
@@ -1022,8 +1022,8 @@ import { LocationService } from '../../../../core/services/location.service';
       max-width: 340px;
       height: 100vh;
       height: 100dvh;
-      background: var(--brand-teal, #0f3b4a);
-      color: #f1f5f9;
+      background: var(--brand-teal, #3d2b1f);
+      color: #f4ede0;
       display: flex;
       flex-direction: column;
       animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1096,7 +1096,7 @@ import { LocationService } from '../../../../core/services/location.service';
       border-radius: 9999px;
       background: rgba(16, 185, 129, 0.18);
       border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #6ee7b7;
+      color: #eedb72;
       font-size: 11px;
       font-weight: 600;
       text-decoration: none;
@@ -1139,7 +1139,7 @@ import { LocationService } from '../../../../core/services/location.service';
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
+      color: #e7decb;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1179,7 +1179,7 @@ import { LocationService } from '../../../../core/services/location.service';
       width: 100%;
       height: 42px;
       border-radius: 10px;
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       color: #ffffff;
       font-size: 13px;
       font-weight: 600;
@@ -1194,7 +1194,7 @@ import { LocationService } from '../../../../core/services/location.service';
       -webkit-font-smoothing: antialiased;
     }
     .drawer-btn-signin:hover {
-      background: var(--brand-green-hover, #497259);
+      background: var(--brand-green-hover, #b08a2e);
       border-color: rgba(255, 255, 255, 0.35);
       transform: translateY(-1px);
     }
@@ -1228,7 +1228,7 @@ import { LocationService } from '../../../../core/services/location.service';
       border-radius: 12px;
       font-size: 13.5px;
       font-weight: 400;
-      color: #e2e8f0;
+      color: #e7decb;
       letter-spacing: 0.01em;
       text-decoration: none;
       cursor: pointer;
@@ -1297,7 +1297,7 @@ import { LocationService } from '../../../../core/services/location.service';
       padding: 2px 7px;
       border-radius: 9999px;
       background: rgba(52, 211, 153, 0.15);
-      color: #6ee7b7;
+      color: #eedb72;
       border: 1px solid rgba(52, 211, 153, 0.3);
       font-family: ui-monospace, monospace;
     }
@@ -1313,7 +1313,7 @@ import { LocationService } from '../../../../core/services/location.service';
       border: 1px solid rgba(248, 113, 113, 0.32);
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(239, 68, 68, 0.08) 100%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.18);
-      color: #f1f5f9;
+      color: #f4ede0;
       font-family: var(--font-sans);
       font-size: 13.5px;
       font-weight: 600;

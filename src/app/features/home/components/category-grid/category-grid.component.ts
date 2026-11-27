@@ -132,7 +132,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
       width: 3.5rem;
       height: 3.5rem;
       border-radius: 9999px;
-      background: #f1f5f9;
+      background: #f4ede0;
       color: var(--text-slate-800);
       display: flex;
       align-items: center;

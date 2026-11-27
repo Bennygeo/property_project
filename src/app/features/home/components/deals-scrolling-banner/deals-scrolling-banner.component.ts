@@ -233,7 +233,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     .flash-billboard {
       position: relative;
       border-radius: 0 0 6px 6px !important;
-      border: 1px solid var(--hairline-border, #e2e8f0);
+      border: 1px solid var(--hairline-border, #e7decb);
       border-top: none;
       overflow: hidden;
       isolation: isolate;
@@ -288,7 +288,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       inset: 0;
       background: linear-gradient(
         90deg,
-        rgba(15, 59, 74, 0.94) 0%,
+        rgba(61, 43, 31, 0.94) 0%,
         rgba(15, 23, 42, 0.85) 42%,
         rgba(15, 23, 42, 0.55) 75%,
         rgba(2, 6, 23, 0.90) 100%
@@ -300,7 +300,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       .flash-plot-scrim {
         background: linear-gradient(
           180deg,
-          rgba(15, 59, 74, 0.95) 0%,
+          rgba(61, 43, 31, 0.95) 0%,
           rgba(15, 23, 42, 0.88) 50%,
           rgba(2, 6, 23, 0.97) 100%
         );
@@ -322,7 +322,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     .flash-gradient-overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 10% 40%, rgba(94, 143, 114, 0.18) 0%, transparent 60%);
+      background: radial-gradient(circle at 10% 40%, rgba(201, 162, 63, 0.18) 0%, transparent 60%);
       pointer-events: none;
     }
 
@@ -393,7 +393,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--brand-green-subtle, #e5f7ec);
+      color: var(--brand-green-subtle, #faf2cc);
       margin-bottom: 2px;
     }
 
@@ -401,21 +401,21 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--brand-green, #5e8f72);
-      box-shadow: 0 0 0 0 rgba(94, 143, 114, 0.7);
+      background: var(--brand-green, #c9a23f);
+      box-shadow: 0 0 0 0 rgba(201, 162, 63, 0.7);
       animation: bannerLivePulse 1.8s infinite;
       display: inline-block;
     }
 
     @keyframes bannerLivePulse {
       0% {
-        box-shadow: 0 0 0 0 rgba(94, 143, 114, 0.7);
+        box-shadow: 0 0 0 0 rgba(201, 162, 63, 0.7);
       }
       70% {
-        box-shadow: 0 0 0 6px rgba(94, 143, 114, 0);
+        box-shadow: 0 0 0 6px rgba(201, 162, 63, 0);
       }
       100% {
-        box-shadow: 0 0 0 0 rgba(94, 143, 114, 0);
+        box-shadow: 0 0 0 0 rgba(201, 162, 63, 0);
       }
     }
 
@@ -438,13 +438,13 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     }
 
     .text-accent {
-      color: var(--brand-sold, #e5f7ec);
+      color: var(--brand-sold, #faf2cc);
     }
 
     .desc-200 {
       font-size: 13.5px;
       line-height: 1.5;
-      color: #e2e8f0;
+      color: #e7decb;
       letter-spacing: -0.01em;
       margin: 0;
       display: -webkit-box;
@@ -462,8 +462,8 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--brand-booked, #5e8f72);
-      /* border: 1px solid var(--brand-green-border, #3d684e); */
+      background: var(--brand-booked, #c9a23f);
+      /* border: 1px solid var(--brand-green-border, #b08a2e); */
       color: #ffffff;
       padding: 0.42rem 0.9rem;
       border-radius: 3px !important;
@@ -477,9 +477,9 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     }
 
     .btn-banner-action:hover {
-      background: var(--brand-green-hover, #497259);
-      border-color: var(--brand-green-hover, #497259);
-      box-shadow: 0 4px 12px rgba(94, 143, 114, 0.35);
+      background: var(--brand-green-hover, #b08a2e);
+      border-color: var(--brand-green-hover, #b08a2e);
+      box-shadow: 0 4px 12px rgba(201, 162, 63, 0.35);
       transform: translateY(-1px);
     }
 
@@ -555,7 +555,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       line-height: 1;
     }
     .bpc-badge-plot {
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
     }
     .bpc-badge-flat {
       background: rgba(199, 111, 86, 0.95);
@@ -568,7 +568,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       position: absolute;
       top: 8px;
       right: 8px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       display: flex;
     }
     .bpc-tag-verified .material-symbols-outlined {
@@ -619,7 +619,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     .bpc-price {
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--brand-green-subtle, #e5f7ec);
+      color: var(--brand-green-subtle, #faf2cc);
       white-space: nowrap;
       line-height: 1.2;
     }
@@ -643,7 +643,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     }
     .bpc-loc .material-symbols-outlined {
       font-size: 14px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
     .bpc-sqft {
       font-weight: 600;
@@ -677,7 +677,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     }
 
     .slide-dot.active {
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       width: 18px;
     }
 
@@ -697,7 +697,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
     .flash-progress-bar {
       height: 100%;
       width: 100%;
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       transform-origin: left;
       transform: scaleX(0);
       animation: flashTimer 6s linear forwards;
@@ -730,7 +730,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
         max-height: 100px;
         width: 100%;
         margin-top: 0;
-        border: 1px solid var(--hairline-border, #e2e8f0);
+        border: 1px solid var(--hairline-border, #e7decb);
         border-top: none;
         border-radius: 0 0 6px 6px !important;
         overflow: hidden;
@@ -890,7 +890,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       }
       .bpc-loc .material-symbols-outlined {
         font-size: 12px;
-        color: var(--brand-green, #5e8f72);
+        color: var(--brand-green, #c9a23f);
       }
       .bpc-sqft {
         font-size: 10.5px;

@@ -40,8 +40,8 @@ export class VisitorPurposeService {
       badge: 'Ready to Build',
       tagline: 'Verified plots and CMDA / DTCP layouts ready for immediate home construction.',
       icon: 'cottage',
-      themeColor: '#5e8f72',
-      lightBg: '#e5f7ec'
+      themeColor: '#c9a23f',
+      lightBg: '#faf2cc'
     },
     {
       key: 'investment',
@@ -49,7 +49,7 @@ export class VisitorPurposeService {
       badge: 'High Growth',
       tagline: 'High-appreciation plotted developments and emerging strategic corridors.',
       icon: 'trending_up',
-      themeColor: '#0f3b4a',
+      themeColor: '#3d2b1f',
       lightBg: '#e8f3f6'
     },
     {
@@ -58,8 +58,8 @@ export class VisitorPurposeService {
       badge: 'Gated Luxury',
       tagline: 'Curated gated communities with clubhouse, wide roads, and elite amenities.',
       icon: 'workspace_premium',
-      themeColor: '#5e8f72',
-      lightBg: '#e5f7ec'
+      themeColor: '#c9a23f',
+      lightBg: '#faf2cc'
     },
     {
       key: 'growth_locations',
@@ -67,7 +67,7 @@ export class VisitorPurposeService {
       badge: 'Future Hubs',
       tagline: 'Investment pockets near proposed metro corridors, expressways, and industrial corridors.',
       icon: 'share_location',
-      themeColor: '#0f3b4a',
+      themeColor: '#3d2b1f',
       lightBg: '#e8f3f6'
     },
     {
@@ -76,8 +76,8 @@ export class VisitorPurposeService {
       badge: 'Affordable Entry',
       tagline: 'Clear-title approved plots under ₹25–35 Lakhs with high return potential.',
       icon: 'savings',
-      themeColor: '#5e8f72',
-      lightBg: '#e5f7ec'
+      themeColor: '#c9a23f',
+      lightBg: '#faf2cc'
     },
     {
       key: 'large_land',
@@ -85,7 +85,7 @@ export class VisitorPurposeService {
       badge: 'Acreage & Estates',
       tagline: 'Multi-ground parcels and agricultural/estate acreage for long-term land banking.',
       icon: 'terrain',
-      themeColor: '#0f3b4a',
+      themeColor: '#3d2b1f',
       lightBg: '#e8f3f6'
     },
     {
@@ -94,8 +94,8 @@ export class VisitorPurposeService {
       badge: 'Market Discovery',
       tagline: 'Browsing verified plotted developments and market intelligence without immediate commitment.',
       icon: 'travel_explore',
-      themeColor: '#5e8f72',
-      lightBg: '#e5f7ec'
+      themeColor: '#c9a23f',
+      lightBg: '#faf2cc'
     }
   ];
 

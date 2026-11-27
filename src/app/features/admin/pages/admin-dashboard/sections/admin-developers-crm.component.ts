@@ -48,7 +48,7 @@ export interface AdminDevelopersCrmComponent extends AdminDashboardComponent { }
       justify-content: space-between;
       gap: 12px;
       padding: 1rem 1.5rem;
-      background: #0f3b4a;
+      background: #3d2b1f;
       color: #ffffff;
       border-bottom: 1px solid #1e4d58;
     }
@@ -89,8 +89,8 @@ export interface AdminDevelopersCrmComponent extends AdminDashboardComponent { }
       flex-shrink: 0;
     }
     .modal-form-section {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #faf6ee;
+      border: 1px solid #e7decb;
       border-radius: 8px;
       padding: 1rem 1.25rem;
       display: flex;
@@ -103,7 +103,7 @@ export interface AdminDevelopersCrmComponent extends AdminDashboardComponent { }
       gap: 6px;
       font-size: 13px;
       font-weight: 700;
-      color: #0f3b4a;
+      color: #3d2b1f;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
@@ -119,8 +119,8 @@ export interface AdminDevelopersCrmComponent extends AdminDashboardComponent { }
       justify-content: flex-end;
       gap: 10px;
       padding: 0.9rem 1.5rem;
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
+      background: #faf6ee;
+      border-top: 1px solid #e7decb;
     }
     .btn-modal-cancel {
       background: #ffffff;
@@ -136,8 +136,8 @@ export interface AdminDevelopersCrmComponent extends AdminDashboardComponent { }
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #0f3b4a;
-      border: 1px solid #0f3b4a;
+      background: #3d2b1f;
+      border: 1px solid #3d2b1f;
       color: #ffffff;
       padding: 8px 18px;
       border-radius: 6px;

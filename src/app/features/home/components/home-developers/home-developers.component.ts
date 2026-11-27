@@ -94,7 +94,7 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
       gap: 0.75rem;
       margin-bottom: 1.5rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f4ede0;
     }
     @media (min-width: 768px) {
       .section-header-row {
@@ -154,7 +154,7 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
       gap: 6px;
       font-size: 13.5px;
       font-weight: 500;
-      color: var(--brand-teal, #0f3b4a);
+      color: var(--brand-teal, #3d2b1f);
       text-decoration: none;
       transition: color 0.15s ease, transform 0.15s ease;
       cursor: pointer;
@@ -162,7 +162,7 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
     }
 
     .meta-link:hover {
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       transform: translateX(2px);
     }
 
@@ -222,7 +222,7 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
 
     .developer-card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       border-radius: 8px;
       position: relative;
       overflow: hidden;
@@ -318,7 +318,7 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
       flex-direction: column;
       align-items: center;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       border-radius: 8px;
       box-sizing: border-box;
       flex: 0 0 160px;

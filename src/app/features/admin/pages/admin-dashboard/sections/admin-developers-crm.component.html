@@ -4,7 +4,7 @@
         @if (activeTab() === 'developers') {
         <section class="tab-pane-section developers-admin-pane">
           <div class="workspace-header-banner"
-            style="background: linear-gradient(135deg, #0f3b4a 0%, #1e4d58 60%, #2c4938 100%);">
+            style="background: linear-gradient(135deg, #3d2b1f 0%, #1e4d58 60%, #7a5e1c 100%);">
             <div class="banner-title-block">
               <div class="banner-icon-box" style="background: rgba(255,255,255,0.15); color: #ffffff;">
                 <span class="material-symbols-outlined">domain</span>
@@ -44,13 +44,13 @@
             <div class="toolbar-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               @if (isSuperAdmin()) {
               <button type="button" (click)="openCreateDeveloperModal()"
-                style="display:inline-flex;align-items:center;gap:6px;background:#0f3b4a;color:#ffffff;padding:8px 16px;border-radius:6px;border:none;font-size:13px;font-weight:600;cursor:pointer;">
+                style="display:inline-flex;align-items:center;gap:6px;background:#3d2b1f;color:#ffffff;padding:8px 16px;border-radius:6px;border:none;font-size:13px;font-weight:600;cursor:pointer;">
                 <span class="material-symbols-outlined">add_business</span>
                 <span>+ Create New Developer</span>
               </button>
               }
               <a routerLink="/developer" class="btn-post-developer-proj"
-                style="display:inline-flex;align-items:center;gap:6px;background:#5e8f72;color:#ffffff;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;">
+                style="display:inline-flex;align-items:center;gap:6px;background:#c9a23f;color:#ffffff;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;">
                 <span class="material-symbols-outlined">manage_accounts</span>
                 <span>Open Developer Workspace</span>
               </a>
@@ -79,16 +79,16 @@
                   <td>
                     <div class="user-cell">
                       <div class="dev-table-logo-box"
-                        style="width:40px;height:40px;border-radius:6px;background:#ffffff;border:1px solid #e2e8f0;padding:2px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                        style="width:40px;height:40px;border-radius:6px;background:#ffffff;border:1px solid #e7decb;padding:2px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
                         @if (dev.logoUrl) {
                         <img [src]="dev.logoUrl" [alt]="dev.name"
                           style="max-width:100%;max-height:100%;object-fit:contain;">
                         } @else {
-                        <span class="material-symbols-outlined" style="color:#0f3b4a;font-size:24px;">apartment</span>
+                        <span class="material-symbols-outlined" style="color:#3d2b1f;font-size:24px;">apartment</span>
                         }
                       </div>
                       <div>
-                        <span class="user-cell-name" style="font-weight:700;color:#0f3b4a;">{{ dev.name }}</span>
+                        <span class="user-cell-name" style="font-weight:700;color:#3d2b1f;">{{ dev.name }}</span>
                         <span class="user-cell-id">ID #{{ dev.id }} • {{ dev.slug }}</span>
                       </div>
                     </div>
@@ -106,7 +106,7 @@
                   </td>
                   <td>
                     <div class="dev-table-gradient-preview"
-                      [style.background]="dev.bgGradient || 'linear-gradient(135deg, #f0fdf4 0%, #f8fafc 50%, #e8f5e9 100%)'"
+                      [style.background]="dev.bgGradient || 'linear-gradient(135deg, #f0fdf4 0%, #faf6ee 50%, #e8f5e9 100%)'"
                       (click)="openEditDeveloperModal(dev)"
                       title="Click to customize developer page mild gradient theme">
                       <span class="gradient-preview-chip-text">{{ dev.bgGradient ? 'Custom Theme' : 'Emerald Default'
@@ -115,7 +115,7 @@
                   </td>
                   <td>
                     <span class="badge-role badge-rera"
-                      style="background:#e5f7ec;color:#2c4938;font-weight:700;padding:3px 8px;border-radius:6px;font-size:11px;">
+                      style="background:#faf2cc;color:#7a5e1c;font-weight:700;padding:3px 8px;border-radius:6px;font-size:11px;">
                       {{ dev.reraNumber || 'TNRERA/PROM/0219/2026' }}
                     </span>
                   </td>
@@ -124,7 +124,7 @@
                       'Chennai, Tamil Nadu' }}</span>
                   </td>
                   <td>
-                    <span style="font-weight:700;color:#0f3b4a;">{{ dev.propertyCount ?? dev.projectCount ?? 0 }} Active</span>
+                    <span style="font-weight:700;color:#3d2b1f;">{{ dev.propertyCount ?? dev.projectCount ?? 0 }} Active</span>
                   </td>
                   <td>
                     <span class="badge-plan-tier"
@@ -150,7 +150,7 @@
                         <span class="material-symbols-outlined">visibility</span>
                       </a>
                       <a routerLink="/developer" class="btn-action-icon" title="Manage In Developer Portal"
-                        style="color:#5e8f72;">
+                        style="color:#c9a23f;">
                         <span class="material-symbols-outlined">manage_accounts</span>
                       </a>
                     </div>
@@ -213,7 +213,7 @@
                       </div>
                       @if (editDev.logoUrl) {
                       <div
-                        style="display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:#f8fafc;padding:4px 8px;border-radius:6px;border:1px solid #e2e8f0;">
+                        style="display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:#faf6ee;padding:4px 8px;border-radius:6px;border:1px solid #e7decb;">
                         <img [src]="editDev.logoUrl" alt="Logo preview"
                           style="width:32px;height:32px;object-fit:contain;background:#fff;border-radius:4px;border:1px solid #cbd5e1;padding:2px;">
                         <span style="font-size:11px;color:#334155;font-weight:600;">Active Logo</span>
@@ -494,7 +494,7 @@
                     <div class="input-ctrl-wrapper" style="width: 100%;">
                       <label class="modal-label">Custom Background CSS (Flat Hex Color or Linear / Radial Gradient)</label>
                       <input type="text" [(ngModel)]="editDev.bgGradient"
-                        placeholder="e.g. #ffffff or linear-gradient(135deg, #f0fdf4 0%, #f8fafc 50%, #e8f5e9 100%)"
+                        placeholder="e.g. #ffffff or linear-gradient(135deg, #f0fdf4 0%, #faf6ee 50%, #e8f5e9 100%)"
                         class="modal-input font-mono text-xs">
                     </div>
                   </div>
@@ -1832,11 +1832,11 @@
                   <tr>
                     <td>
                       <div class="user-cell">
-                        <div class="user-cell-avatar" style="background:#e5f7ec;color:#2c4938;">
+                        <div class="user-cell-avatar" style="background:#faf2cc;color:#7a5e1c;">
                           <span class="material-symbols-outlined">person</span>
                         </div>
                         <div>
-                          <span class="user-cell-name" style="font-weight:700;color:#0f3b4a;">{{ v.visitorName }}</span>
+                          <span class="user-cell-name" style="font-weight:700;color:#3d2b1f;">{{ v.visitorName }}</span>
                           <span class="user-cell-id">LEAD #{{ v.id }}</span>
                         </div>
                       </div>
@@ -1844,9 +1844,9 @@
                     <td>
                       <div class="contact-cell">
                         <a [href]="'tel:' + v.phone"
-                          style="display:inline-flex;align-items:center;gap:4px;color:#0f3b4a;text-decoration:none;font-weight:600;"
+                          style="display:inline-flex;align-items:center;gap:4px;color:#3d2b1f;text-decoration:none;font-weight:600;"
                           title="Click to call">
-                          <span class="material-symbols-outlined" style="font-size:15px;color:#5e8f72;">call</span>
+                          <span class="material-symbols-outlined" style="font-size:15px;color:#c9a23f;">call</span>
                           <span>{{ v.phone }}</span>
                         </a>
                         <a [href]="'https://wa.me/' + v.phone" target="_blank" rel="noopener"
@@ -1858,9 +1858,9 @@
                     </td>
                     <td>
                       <div style="display:flex;flex-direction:column;">
-                        <span style="font-weight:600;color:#0f3b4a;">{{ v.interestedProject }}</span>
+                        <span style="font-weight:600;color:#3d2b1f;">{{ v.interestedProject }}</span>
                         <a [routerLink]="['/property', v.propertyId]" target="_blank" class="text-xs"
-                          style="color:#5e8f72;text-decoration:none;">
+                          style="color:#c9a23f;text-decoration:none;">
                           {{ v.propertyId }} ↗
                         </a>
                       </div>
@@ -1871,7 +1871,7 @@
                     <td>
                       @if (v.status === 'called_connected') {
                       <span class="badge-role"
-                        style="background:#e5f7ec;color:#166534;font-weight:700;">Connected</span>
+                        style="background:#faf2cc;color:#166534;font-weight:700;">Connected</span>
                       } @else if (v.status === 'called_unreachable') {
                       <span class="badge-role" style="background:#fef3c7;color:#92400e;font-weight:700;">Not
                         Reachable</span>
@@ -1881,7 +1881,7 @@
                       } @else if (v.status && v.status.startsWith('closed')) {
                       <span class="badge-role" style="background:#fee2e2;color:#991b1b;font-weight:700;">Closed</span>
                       } @else {
-                      <span class="badge-role" style="background:#f1f5f9;color:#475569;font-weight:700;">New Lead</span>
+                      <span class="badge-role" style="background:#f4ede0;color:#475569;font-weight:700;">New Lead</span>
                       }
                     </td>
                     <td>
@@ -1890,7 +1890,7 @@
                     </td>
                     <td>
                       <div style="display:flex;flex-direction:column;gap:2px;">
-                        <span class="text-xs" style="font-weight:600;color:#0f3b4a;">{{ v.executiveName || 'Unassigned'
+                        <span class="text-xs" style="font-weight:600;color:#3d2b1f;">{{ v.executiveName || 'Unassigned'
                           }}</span>
                         <span class="text-xs" style="color:#64748b;max-width:260px;line-height:1.3;">{{ v.notes ||
                           'Direct inquiry' }}</span>
@@ -1924,7 +1924,7 @@
                     <td colspan="8" style="text-align:center;padding:3rem 1rem;color:#64748b;">
                       <span class="material-symbols-outlined"
                         style="font-size:36px;color:#94a3b8;display:block;margin-bottom:8px;">phone_disabled</span>
-                      <strong style="color:#0f3b4a;font-size:14px;">No visitor call inquiries yet</strong>
+                      <strong style="color:#3d2b1f;font-size:14px;">No visitor call inquiries yet</strong>
                       <p style="font-size:12px;margin:4px 0 0;color:#94a3b8;">When users request a callback on a
                         property, their inquiry appears here in real time.</p>
                     </td>
@@ -1945,7 +1945,7 @@
         @if (activeTab() === 'subscription_buyers') {
         <section class="tab-pane-section subscription-buyers-pane">
           <div class="workspace-header-banner"
-            style="background: linear-gradient(135deg, #0f3b4a 0%, #2e1065 60%, #1e1b4b 100%);">
+            style="background: linear-gradient(135deg, #3d2b1f 0%, #2e1065 60%, #1e1b4b 100%);">
             <div class="banner-title-block">
               <div class="banner-icon-box" style="background: rgba(255,255,255,0.18); color: #ffffff;">
                 <span class="material-symbols-outlined">workspace_premium</span>
@@ -2036,7 +2036,7 @@
                         {{ b.userName?.charAt(0) || 'U' }}
                       </div>
                       <div>
-                        <span class="user-cell-name" style="font-weight:700;color:#0f3b4a;">{{ b.userName }}</span>
+                        <span class="user-cell-name" style="font-weight:700;color:#3d2b1f;">{{ b.userName }}</span>
                         <span class="user-cell-id">USER #{{ b.userId }} · SUB #{{ b.subscriptionId }}</span>
                       </div>
                     </div>
@@ -2044,8 +2044,8 @@
                   <td>
                     <div class="contact-cell">
                       <a [href]="'tel:' + b.userPhone"
-                        style="display:inline-flex;align-items:center;gap:4px;color:#0f3b4a;text-decoration:none;font-weight:600;">
-                        <span class="material-symbols-outlined" style="font-size:15px;color:#5e8f72;">call</span>
+                        style="display:inline-flex;align-items:center;gap:4px;color:#3d2b1f;text-decoration:none;font-weight:600;">
+                        <span class="material-symbols-outlined" style="font-size:15px;color:#c9a23f;">call</span>
                         <span>{{ b.userPhone }}</span>
                       </a>
                       <a [href]="'mailto:' + b.userEmail"
@@ -2072,21 +2072,21 @@
                       🚀 Smart Buyer (5 Projects)
                     </span>
                     } @else {
-                    <span class="badge-role" style="background:#f1f5f9;color:#475569;">
+                    <span class="badge-role" style="background:#f4ede0;color:#475569;">
                       Free Explorer (2 Projects)
                     </span>
                     }
                   </td>
                   <td>
                     <div style="display:flex;flex-direction:column;">
-                      <span style="font-weight:700;color:#0f3b4a;font-size:14px;">₹{{ b.amountPaid | number:'1.2-2'
+                      <span style="font-weight:700;color:#3d2b1f;font-size:14px;">₹{{ b.amountPaid | number:'1.2-2'
                         }}</span>
                       <span class="text-xs text-muted">Razorpay Verified</span>
                     </div>
                   </td>
                   <td>
                     <div style="display:flex;flex-direction:column;gap:2px;">
-                      <span class="text-xs" style="color:#0f3b4a;font-weight:600;">From: {{ b.startsAt | slice:0:10
+                      <span class="text-xs" style="color:#3d2b1f;font-weight:600;">From: {{ b.startsAt | slice:0:10
                         }}</span>
                       <span class="text-xs" style="color:#16a34a;font-weight:700;">Expires: {{ b.expiresAt | slice:0:10
                         }}</span>
@@ -2099,9 +2099,9 @@
                         <span style="color:#64748b;">{{ ((b.viewsUsed || 0) / (b.viewLimit || 5) * 100) | number:'1.0-0'
                           }}%</span>
                       </div>
-                      <div style="height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden;">
+                      <div style="height:6px;background:#e7decb;border-radius:4px;overflow:hidden;">
                         <div [style.width.%]="((b.viewsUsed || 0) / (b.viewLimit || 5) * 100)"
-                          [style.background]="(b.viewsUsed || 0) >= (b.viewLimit || 5) ? '#dc2626' : '#5e8f72'"
+                          [style.background]="(b.viewsUsed || 0) >= (b.viewLimit || 5) ? '#dc2626' : '#c9a23f'"
                           style="height:100%;border-radius:4px;"></div>
                       </div>
                     </div>
@@ -2115,7 +2115,7 @@
                     </div>
                   </td>
                   <td>
-                    <span class="badge-role" style="background:#e5f7ec;color:#166534;font-weight:700;">
+                    <span class="badge-role" style="background:#faf2cc;color:#166534;font-weight:700;">
                       Active Tier
                     </span>
                   </td>
@@ -2128,7 +2128,7 @@
                         <span>WhatsApp</span>
                       </a>
                       <a [routerLink]="['/profile']" class="btn-action-icon" title="Inspect User Workspace"
-                        style="color:#0f3b4a;">
+                        style="color:#3d2b1f;">
                         <span class="material-symbols-outlined">account_circle</span>
                       </a>
                     </div>
@@ -2139,7 +2139,7 @@
                   <td colspan="9" style="text-align:center;padding:3rem 1rem;color:#64748b;">
                     <span class="material-symbols-outlined"
                       style="font-size:36px;color:#94a3b8;display:block;margin-bottom:8px;">workspace_premium</span>
-                    <strong style="color:#0f3b4a;font-size:14px;">No active paid subscribers yet</strong>
+                    <strong style="color:#3d2b1f;font-size:14px;">No active paid subscribers yet</strong>
                     <p style="font-size:12px;margin:4px 0 0;color:#94a3b8;">When buyers subscribe to Smart Buyer,
                       Priority Buyer, or VIP Concierge, their account status and quotas will appear here.</p>
                   </td>

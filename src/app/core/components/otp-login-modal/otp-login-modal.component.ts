@@ -207,7 +207,7 @@ import { NotificationService } from '../../services/notification.service';
     .btn-link-edit {
       background: none;
       border: none;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       font-weight: 600;
       font-size: 0.8125rem;
       cursor: pointer;
@@ -230,7 +230,7 @@ import { NotificationService } from '../../services/notification.service';
       flex-shrink: 0;
     }
     .btn-close:hover {
-      background: #f1f5f9;
+      background: #f4ede0;
       color: #0f172a;
     }
     .btn-close span {
@@ -244,8 +244,8 @@ import { NotificationService } from '../../services/notification.service';
       gap: 0.5rem;
       padding: 0.625rem 0.75rem;
       border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #faf6ee;
+      border: 1px solid #e7decb;
       font-size: 0.75rem;
       color: #475569;
       font-weight: 500;
@@ -273,7 +273,7 @@ import { NotificationService } from '../../services/notification.service';
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     .phone-input-wrap:focus-within {
-      border-color: var(--brand-green, #5e8f72);
+      border-color: var(--brand-green, #c9a23f);
       box-shadow: 0 0 0 3px rgba(199, 52, 52, 0.12);
     }
     .country-code {
@@ -281,11 +281,11 @@ import { NotificationService } from '../../services/notification.service';
       font-weight: 600;
       font-size: 0.9375rem;
       color: #475569;
-      background: #f8fafc;
+      background: #faf6ee;
       height: 100%;
       display: flex;
       align-items: center;
-      border-right: 1px solid #e2e8f0;
+      border-right: 1px solid #e7decb;
     }
     .phone-input {
       flex: 1;
@@ -309,7 +309,7 @@ import { NotificationService } from '../../services/notification.service';
     .btn-primary {
       height: 46px;
       border-radius: 0.625rem;
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       color: #ffffff;
       font-size: 0.875rem;
       font-weight: 600;
@@ -322,7 +322,7 @@ import { NotificationService } from '../../services/notification.service';
       transition: all 0.15s ease-in-out;
     }
     .btn-primary:hover:not(:disabled) {
-      background: #5e8f72;
+      background: #c9a23f;
       transform: translateY(-1px);
     }
     .btn-primary:disabled {
@@ -354,7 +354,7 @@ import { NotificationService } from '../../services/notification.service';
       transition: all 0.15s ease;
     }
     .otp-box:focus {
-      border-color: var(--brand-green, #5e8f72);
+      border-color: var(--brand-green, #c9a23f);
       box-shadow: 0 0 0 3px rgba(199, 52, 52, 0.12);
     }
     @media (max-width: 400px) {
@@ -379,7 +379,7 @@ import { NotificationService } from '../../services/notification.service';
     .btn-resend {
       background: none;
       border: none;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       font-weight: 600;
       font-size: 0.75rem;
       cursor: pointer;
@@ -396,7 +396,7 @@ import { NotificationService } from '../../services/notification.service';
       font-size: 0.6875rem;
       color: #94a3b8;
       padding-top: 0.5rem;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid #f4ede0;
     }
     .footer-icon {
       font-size: 13px;

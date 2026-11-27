@@ -132,8 +132,8 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
       width: 28px;
       height: 28px;
       border-radius: 6px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #faf6ee;
+      border: 1px solid #e7decb;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -147,7 +147,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
     }
 
     .btn-close-modal:hover {
-      background: #f1f5f9;
+      background: #f4ede0;
       color: #0f172a;
       border-color: #cbd5e1;
     }
@@ -167,7 +167,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
     }
 
     .purposes-list::-webkit-scrollbar-track {
-      background: #f8fafc;
+      background: #faf6ee;
       border-radius: 4px;
     }
 
@@ -189,13 +189,13 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
     }
 
     .purpose-item:hover {
-      background: #f8fafc;
-      border-color: #f1f5f9;
+      background: #faf6ee;
+      border-color: #f4ede0;
     }
 
     .purpose-item.selected {
-      background: #e5f7ec;
-      border-color: rgba(94, 143, 114, 0.35);
+      background: #faf2cc;
+      border-color: rgba(201, 162, 63, 0.35);
     }
 
     .radio-indicator {
@@ -212,8 +212,8 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
     }
 
     .purpose-item.selected .radio-indicator {
-      border-color: #5e8f72;
-      background: #5e8f72;
+      border-color: #c9a23f;
+      background: #c9a23f;
     }
 
     .radio-dot {
@@ -261,7 +261,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
       justify-content: space-between;
       gap: 1rem;
       padding-top: 0.65rem;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid #f4ede0;
       margin-top: 0.15rem;
     }
 
@@ -285,7 +285,7 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #5e8f72;
+      background: #c9a23f;
       color: #ffffff;
       font-size: 12px;
       font-weight: 500;
@@ -297,9 +297,9 @@ import { VisitorPurposeService, VisitorPurposeKey } from '../../services/visitor
     }
 
     .btn-continue:hover:not(:disabled) {
-      background: #497259;
+      background: #b08a2e;
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(94, 143, 114, 0.25);
+      box-shadow: 0 4px 12px rgba(201, 162, 63, 0.25);
     }
 
     .btn-continue:disabled {

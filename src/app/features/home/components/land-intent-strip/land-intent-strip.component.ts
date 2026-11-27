@@ -260,7 +260,7 @@ export interface BuyerDemandItem {
       width: 4px;
       height: 4px;
       border-radius: 50%;
-      background-color: var(--brand-green, #5e8f72);
+      background-color: var(--brand-green, #c9a23f);
     }
 
     .point-sep {
@@ -274,7 +274,7 @@ export interface BuyerDemandItem {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       background-color: #ffffff;
-      border: 1px solid var(--hairline-border, #e2e8f0);
+      border: 1px solid var(--hairline-border, #e7decb);
       border-radius: 12px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
       overflow: hidden;
@@ -292,11 +292,11 @@ export interface BuyerDemandItem {
     }
 
     .segment-item:not(:last-child) {
-      border-right: 1px solid var(--hairline-border, #e2e8f0);
+      border-right: 1px solid var(--hairline-border, #e7decb);
     }
 
     .segment-item:hover {
-      background-color: var(--surface-slate-50, #f8fafc);
+      background-color: var(--surface-slate-50, #faf6ee);
     }
 
     .segment-ai {
@@ -311,7 +311,7 @@ export interface BuyerDemandItem {
 
     .ai-sparkle {
       font-size: 16px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     .segment-body {
@@ -337,7 +337,7 @@ export interface BuyerDemandItem {
     }
 
     .segment-item:hover .segment-title {
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     .segment-arrow {
@@ -348,7 +348,7 @@ export interface BuyerDemandItem {
     }
 
     .segment-item:hover .segment-arrow {
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       transform: translateX(3px);
     }
 
@@ -375,7 +375,7 @@ export interface BuyerDemandItem {
       }
 
       .segment-item:nth-child(-n+2) {
-        border-bottom: 1px solid var(--hairline-border, #e2e8f0);
+        border-bottom: 1px solid var(--hairline-border, #e7decb);
       }
     }
 
@@ -387,7 +387,7 @@ export interface BuyerDemandItem {
 
       .segment-item:not(:last-child) {
         border-right: none;
-        border-bottom: 1px solid var(--hairline-border, #e2e8f0);
+        border-bottom: 1px solid var(--hairline-border, #e7decb);
       }
 
       .segment-item {
@@ -423,7 +423,7 @@ export interface BuyerDemandItem {
       flex-direction: column;
       overflow: hidden;
       animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      border: 1px solid var(--hairline-border, #e2e8f0);
+      border: 1px solid var(--hairline-border, #e7decb);
     }
 
     .modal-header {
@@ -431,7 +431,7 @@ export interface BuyerDemandItem {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      border-bottom: 1px solid var(--hairline-border, #e2e8f0);
+      border-bottom: 1px solid var(--hairline-border, #e7decb);
       background-color: #ffffff;
     }
 
@@ -445,7 +445,7 @@ export interface BuyerDemandItem {
     .live-pulse-dot {
       width: 7px;
       height: 7px;
-      background-color: var(--brand-green, #5e8f72);
+      background-color: var(--brand-green, #c9a23f);
       border-radius: 50%;
       box-shadow: 0 0 0 3px rgba(199, 52, 52, 0.18);
     }
@@ -454,7 +454,7 @@ export interface BuyerDemandItem {
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     .modal-title {
@@ -476,8 +476,8 @@ export interface BuyerDemandItem {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      border: 1px solid var(--hairline-border, #e2e8f0);
-      background: var(--surface-slate-50, #f8fafc);
+      border: 1px solid var(--hairline-border, #e7decb);
+      background: var(--surface-slate-50, #faf6ee);
       color: var(--text-slate-500, #64748b);
       display: flex;
       align-items: center;
@@ -489,7 +489,7 @@ export interface BuyerDemandItem {
 
     .btn-close-modal:hover {
       background: var(--brand-red-subtle, #fef2f2);
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       border-color: var(--brand-red-border, #fecaca);
     }
 
@@ -504,12 +504,12 @@ export interface BuyerDemandItem {
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      background-color: var(--surface-slate-50, #f8fafc);
+      background-color: var(--surface-slate-50, #faf6ee);
     }
 
     .demand-item-card {
       background: #ffffff;
-      border: 1px solid var(--hairline-border, #e2e8f0);
+      border: 1px solid var(--hairline-border, #e7decb);
       border-radius: 12px;
       padding: 1.15rem 1.35rem;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
@@ -534,7 +534,7 @@ export interface BuyerDemandItem {
       gap: 4px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       background: var(--brand-red-subtle, #fef2f2);
       padding: 2px 8px;
       border-radius: 9999px;
@@ -572,18 +572,18 @@ export interface BuyerDemandItem {
 
     .loc-pin {
       font-size: 15px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     .demand-specs-block {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.75rem;
-      background: var(--surface-slate-50, #f8fafc);
+      background: var(--surface-slate-50, #faf6ee);
       border-radius: 8px;
       padding: 0.65rem 0.85rem;
       margin: 0.75rem 0;
-      border: 1px solid var(--hairline-border, #e2e8f0);
+      border: 1px solid var(--hairline-border, #e7decb);
     }
 
     .spec-col {
@@ -605,7 +605,7 @@ export interface BuyerDemandItem {
     }
 
     .price-highlight {
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     .demand-card-footer {
@@ -628,7 +628,7 @@ export interface BuyerDemandItem {
       font-size: 12px;
       font-weight: 700;
       color: #ffffff;
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       padding: 6px 13px;
       border-radius: 9999px;
       text-decoration: none;
@@ -636,7 +636,7 @@ export interface BuyerDemandItem {
     }
 
     .btn-match-property:hover {
-      background: var(--brand-green-hover, #497259);
+      background: var(--brand-green-hover, #b08a2e);
       transform: translateY(-1px);
     }
 
@@ -648,7 +648,7 @@ export interface BuyerDemandItem {
     .modal-footer-bar {
       padding: 1rem 1.6rem;
       background: #ffffff;
-      border-top: 1px solid var(--hairline-border, #e2e8f0);
+      border-top: 1px solid var(--hairline-border, #e7decb);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -666,7 +666,7 @@ export interface BuyerDemandItem {
 
     .lock-icon {
       font-size: 15px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     .footer-actions {
@@ -681,13 +681,13 @@ export interface BuyerDemandItem {
       font-weight: 600;
       color: var(--text-slate-700, #334155);
       text-decoration: none;
-      border: 1px solid var(--hairline-border, #e2e8f0);
+      border: 1px solid var(--hairline-border, #e7decb);
       border-radius: 9999px;
       transition: background 0.15s ease;
     }
 
     .btn-secondary-link:hover {
-      background: var(--surface-slate-100, #f1f5f9);
+      background: var(--surface-slate-100, #f4ede0);
       color: var(--text-slate-900, #0f172a);
     }
 
@@ -696,14 +696,14 @@ export interface BuyerDemandItem {
       font-size: 12.5px;
       font-weight: 700;
       color: #ffffff;
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       text-decoration: none;
       border-radius: 9999px;
       transition: all 0.15s ease;
     }
 
     .btn-primary-post:hover {
-      background: var(--brand-green-hover, #497259);
+      background: var(--brand-green-hover, #b08a2e);
       transform: translateY(-1px);
     }
 

@@ -88,7 +88,7 @@ import { RouterLink } from '@angular/router';
 
     .minimal-footer {
       width: 100%;
-      background-color: var(--brand-teal, #0f3b4a);
+      background-color: var(--brand-teal, #3d2b1f);
       color: #94a3b8;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-family: inherit;
@@ -128,7 +128,7 @@ import { RouterLink } from '@angular/router';
       text-decoration: none;
     }
     .brand-logo {
-      height: 70px;
+      height: 54px;
       width: auto;
       max-width: 100%;
       object-fit: contain;
@@ -143,7 +143,7 @@ import { RouterLink } from '@angular/router';
     .brand-name {
       font-size: 0.9rem;
       font-weight: 700;
-      color: #f8fafc;
+      color: #faf6ee;
       letter-spacing: 0.10em;
       line-height: 1.2;
       display: inline-flex;
@@ -153,9 +153,9 @@ import { RouterLink } from '@angular/router';
       display: inline-block;
       margin-left: 3px;
       padding: 0 4px;
-      color: var(--brand-green, #5e8f72);
-      background: rgba(94, 143, 114, 0.2);
-      border: 1px dashed rgba(94, 143, 114, 0.5);
+      color: var(--brand-green, #c9a23f);
+      background: rgba(201, 162, 63, 0.2);
+      border: 1px dashed rgba(201, 162, 63, 0.5);
       border-radius: 3px;
       font-weight: 900;
       letter-spacing: 0.12em;
@@ -189,7 +189,7 @@ import { RouterLink } from '@angular/router';
       box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
     }
     .rera-num {
-      color: #e2e8f0;
+      color: #e7decb;
       font-weight: 600;
     }
     .rera-sep {
@@ -209,7 +209,7 @@ import { RouterLink } from '@angular/router';
     .footer-link {
       font-size: 13px;
       font-weight: 500;
-      color: #94a3b8;
+      color: #d6c7b2;
       text-decoration: none;
       transition: color 0.15s ease, transform 0.15s ease;
       display: inline-flex;
@@ -217,7 +217,7 @@ import { RouterLink } from '@angular/router';
       gap: 4px;
     }
     .footer-link:hover {
-      color: #ffffff;
+      color: #faf6ee;
     }
     .phone-link {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -250,7 +250,7 @@ import { RouterLink } from '@angular/router';
     .wa-badge:hover {
       background: rgba(16, 185, 129, 0.16);
       border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
+      color: #eedb72;
     }
     .wa-dot {
       width: 5px;
@@ -295,7 +295,7 @@ import { RouterLink } from '@angular/router';
 
     /* Legal Sub-bar */
     .link-prefix {
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       font-weight: 700;
       font-size: 13px;
       margin-right: 2px;
@@ -365,12 +365,12 @@ import { RouterLink } from '@angular/router';
       flex-wrap: wrap;
     }
     .sub-link {
-      color: #94a3b8;
+      color: #d6c7b2;
       text-decoration: none;
       transition: color 0.15s;
     }
     .sub-link:hover {
-      color: #ffffff;
+      color: #faf6ee;
     }
   `]
 })

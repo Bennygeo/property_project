@@ -221,30 +221,30 @@ export class BuilderShowcasePageComponent implements OnInit {
   ];
 
   readonly mildGradientPresets = [
-    { label: 'Emerald Sage Breeze', value: 'linear-gradient(135deg, #f0fdf4 0%, #f8fafc 50%, #e8f5e9 100%)', badge: 'Eco & Plotted' },
-    { label: 'Coastal Marine Mist', value: 'linear-gradient(135deg, #f0f9ff 0%, #f8fafc 50%, #e0f2fe 100%)', badge: 'Maritime & Teal' },
-    { label: 'Warm Champagne', value: 'linear-gradient(135deg, #fffbeb 0%, #f8fafc 50%, #fef3c7 100%)', badge: 'Heritage Luxury' },
-    { label: 'Slate Platinum', value: 'linear-gradient(135deg, #f1f5f9 0%, #f8fafc 50%, #e2e8f0 100%)', badge: 'Executive Modern' },
-    { label: 'Nordic Botanical Mint', value: 'linear-gradient(135deg, #ecfdf5 0%, #f8fafc 50%, #d1fae5 100%)', badge: 'Gated Townships' },
-    { label: 'Rose Blush Whisper', value: 'linear-gradient(135deg, #fff1f2 0%, #f8fafc 50%, #ffe4e6 100%)', badge: 'Boutique Estates' },
-    { label: 'Lavender Royal Mist', value: 'linear-gradient(135deg, #f5f3ff 0%, #f8fafc 50%, #ede9fe 100%)', badge: 'Royal Enclaves' },
-    { label: 'Pure Studio Canvas', value: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%)', badge: 'Minimalist Clean' }
+    { label: 'Emerald Sage Breeze', value: 'linear-gradient(135deg, #f0fdf4 0%, #faf6ee 50%, #e8f5e9 100%)', badge: 'Eco & Plotted' },
+    { label: 'Coastal Marine Mist', value: 'linear-gradient(135deg, #f0f9ff 0%, #faf6ee 50%, #e0f2fe 100%)', badge: 'Maritime & Teal' },
+    { label: 'Warm Champagne', value: 'linear-gradient(135deg, #fffbeb 0%, #faf6ee 50%, #fef3c7 100%)', badge: 'Heritage Luxury' },
+    { label: 'Slate Platinum', value: 'linear-gradient(135deg, #f4ede0 0%, #faf6ee 50%, #e7decb 100%)', badge: 'Executive Modern' },
+    { label: 'Nordic Botanical Mint', value: 'linear-gradient(135deg, #faf2cc 0%, #faf6ee 50%, #d1fae5 100%)', badge: 'Gated Townships' },
+    { label: 'Rose Blush Whisper', value: 'linear-gradient(135deg, #fff1f2 0%, #faf6ee 50%, #ffe4e6 100%)', badge: 'Boutique Estates' },
+    { label: 'Lavender Royal Mist', value: 'linear-gradient(135deg, #f5f3ff 0%, #faf6ee 50%, #ede9fe 100%)', badge: 'Royal Enclaves' },
+    { label: 'Pure Studio Canvas', value: 'linear-gradient(135deg, #ffffff 0%, #faf6ee 50%, #f4ede0 100%)', badge: 'Minimalist Clean' }
   ];
 
   readonly mildFlatColorPresets = [
     { label: 'Pure White', value: '#ffffff', badge: 'Crisp Minimalist' },
     { label: 'Soft Alabaster', value: '#fafafa', badge: 'Warm Neutral' },
-    { label: 'Cool Slate Canvas', value: '#f8fafc', badge: 'Executive Modern' },
+    { label: 'Cool Slate Canvas', value: '#faf6ee', badge: 'Executive Modern' },
     { label: 'Mild Sage Tint', value: '#f0fdf4', badge: 'Eco Meadow' },
     { label: 'Coastal Sky Blue', value: '#f0f9ff', badge: 'Maritime Calm' },
     { label: 'Champagne Cream', value: '#fffbeb', badge: 'Heritage Luxury' },
-    { label: 'Soft Botanical Mint', value: '#ecfdf5', badge: 'Botanical Flat' },
+    { label: 'Soft Botanical Mint', value: '#faf2cc', badge: 'Botanical Flat' },
     { label: 'Rose Quartz Tint', value: '#fff1f2', badge: 'Boutique Estates' },
     { label: 'Lavender Royal Tint', value: '#f5f3ff', badge: 'Royal Enclave' },
     { label: 'Warm Sandstone', value: '#fefce8', badge: 'Earth & Plotted' }
   ];
 
-  readonly defaultPageGradient = 'linear-gradient(135deg, #f0fdf4 0%, #f8fafc 50%, #e8f5e9 100%)';
+  readonly defaultPageGradient = 'linear-gradient(135deg, #f0fdf4 0%, #faf6ee 50%, #e8f5e9 100%)';
 
   selectCoverPreset(url: string): void {
     this.customEditForm.coverImageUrl = url;

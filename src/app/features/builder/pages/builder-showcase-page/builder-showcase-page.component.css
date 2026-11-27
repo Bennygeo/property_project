@@ -3,10 +3,10 @@
    STRICT COMPLIANCE:
    1. Text overlaid directly over background image
    2. Colors:
-      - Primary: #5e8f72 (brand green), #497259 (hover), #2c4938 (dark green)
-      - Secondary: #0f3b4a (brand teal), #144f63 (teal hover)
-      - Backgrounds: #ffffff (surface), #f8fafc (page background), #e5f7ec (subtle green)
-      - Neutrals & Borders: #e2e8f0, #cbd5e1, #0f172a, #334155, #64748b
+      - Primary: #c9a23f (brand green), #b08a2e (hover), #7a5e1c (dark green)
+      - Secondary: #3d2b1f (brand teal), #523b2c (teal hover)
+      - Backgrounds: #ffffff (surface), #faf6ee (page background), #faf2cc (subtle green)
+      - Neutrals & Borders: #e7decb, #cbd5e1, #0f172a, #334155, #64748b
    3. STRICT CONSTRAINT: Border radius does NOT exceed 8px (maximum 8px, 6px, 4px)
    4. STRICT CONSTRAINT: ALL SHADOWS REMOVED (Zero box-shadows across all components)
    5. Spectrum motif B: standard rainbow rule
@@ -14,12 +14,12 @@
    ========================================================================== */
 
 :host {
-  --brand-green: #5e8f72;
-  --brand-green-hover: #497259;
-  --brand-green-dark: #2c4938;
-  --brand-green-subtle: #e5f7ec;
-  --brand-teal: #0f3b4a;
-  --brand-teal-hover: #144f63;
+  --brand-green: #c9a23f;
+  --brand-green-hover: #b08a2e;
+  --brand-green-dark: #7a5e1c;
+  --brand-green-subtle: #faf2cc;
+  --brand-teal: #3d2b1f;
+  --brand-teal-hover: #523b2c;
   --brand-teal-subtle: #e8f3f6;
 
   --text-primary: #0f172a;
@@ -27,10 +27,10 @@
   --text-muted: #64748b;
   --text-light: #94a3b8;
 
-  --border-subtle: #e2e8f0;
-  --border-dark: #0f3b4a;
-  --border-green: #5e8f72;
-  --bg-page: #f8fafc;
+  --border-subtle: #e7decb;
+  --border-dark: #3d2b1f;
+  --border-green: #c9a23f;
+  --bg-page: #faf6ee;
   --bg-surface: #ffffff;
 }
 
@@ -154,7 +154,7 @@
   text-decoration: none;
   cursor: pointer;
   transition: all 0.15s ease;
-  border: 1px solid rgba(94, 143, 114, 0.25);
+  border: 1px solid rgba(201, 162, 63, 0.25);
   box-shadow: none !important;
 }
 
@@ -365,13 +365,13 @@
 .badge-dtcp {
   background: var(--brand-green-subtle);
   color: var(--brand-green-dark);
-  border: 1px solid rgba(94, 143, 114, 0.3);
+  border: 1px solid rgba(201, 162, 63, 0.3);
 }
 
 .badge-cadastral {
   background: var(--brand-teal-subtle);
   color: var(--brand-teal);
-  border: 1px solid rgba(15, 59, 74, 0.2);
+  border: 1px solid rgba(61, 43, 31, 0.2);
 }
 
 .dev-hero-name {
@@ -457,7 +457,7 @@
 
 .btn-hero-icon.btn-hero-search:hover,
 .btn-hero-icon.btn-hero-share:hover {
-  background: #f8fafc;
+  background: #faf6ee;
   border-color: var(--brand-teal);
 }
 
@@ -492,7 +492,7 @@
 
 .about-body-text {
   font-size: 13px;
-  color: #e2e8f0;
+  color: #e7decb;
   line-height: 1.65;
   margin: 0;
 }
@@ -659,13 +659,13 @@
   font-weight: 700;
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
-  background: rgba(15, 59, 74, 0.08);
+  background: rgba(61, 43, 31, 0.08);
   color: var(--brand-teal);
   margin-left: 0.25rem;
 }
 
 .dev-tab-pill:hover {
-  background: #f1f5f9;
+  background: #f4ede0;
   color: var(--brand-teal);
 }
 
@@ -735,7 +735,7 @@
   font-weight: 700;
   padding: 0.35rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid rgba(94, 143, 114, 0.25);
+  border: 1px solid rgba(201, 162, 63, 0.25);
   box-shadow: none !important;
 }
 
@@ -764,7 +764,7 @@
 }
 
 .filter-chip-btn {
-  background: #f8fafc;
+  background: #faf6ee;
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 0.75rem;
@@ -777,7 +777,7 @@
 }
 
 .filter-chip-btn:hover {
-  background: #f1f5f9;
+  background: #f4ede0;
   color: var(--brand-teal);
 }
 
@@ -815,7 +815,7 @@
 
 /* PLOT SIZE BRACKET FILTER STRIP */
 .size-filter-strip {
-  background: #f8fafc;
+  background: #faf6ee;
   border: 1px solid var(--border-subtle);
   border-radius: 0 0 8px 8px;
   padding: 0.6rem 1rem;
@@ -854,7 +854,7 @@
 }
 
 .size-chip-btn:hover {
-  background: #f1f5f9;
+  background: #f4ede0;
   color: var(--brand-teal);
   border-color: var(--brand-teal);
 }
@@ -869,7 +869,7 @@
 /* CADASTRAL MASTER PLAN & BROCHURE CARD      */
 /* ========================================== */
 .master-plan-download-banner {
-  background: linear-gradient(135deg, #0f3b4a 0%, #174f63 100%);
+  background: linear-gradient(135deg, #3d2b1f 0%, #174f63 100%);
   border-radius: 8px;
   padding: 1.5rem 1.75rem;
   color: #ffffff;
@@ -986,7 +986,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(94, 143, 114, 0.25);
+  border: 1px solid rgba(201, 162, 63, 0.25);
   flex-shrink: 0;
   box-shadow: none !important;
 }
@@ -1185,7 +1185,7 @@
 .project-media-wrap {
   position: relative;
   height: 170px;
-  background: #f1f5f9;
+  background: #f4ede0;
   overflow: hidden;
 }
 
@@ -1263,7 +1263,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 0.75rem;
-  background: #f8fafc;
+  background: #faf6ee;
   border-radius: 6px;
   border: 1px solid var(--border-subtle);
   box-shadow: none !important;
@@ -1325,7 +1325,7 @@
   font-weight: 700;
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid rgba(94, 143, 114, 0.25);
+  border: 1px solid rgba(201, 162, 63, 0.25);
   cursor: pointer;
   transition: all 0.15s ease;
   box-shadow: none !important;
@@ -1340,7 +1340,7 @@
   width: 36px;
   height: 36px;
   border-radius: 6px;
-  background: #f8fafc;
+  background: #faf6ee;
   border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
@@ -1392,7 +1392,7 @@
   height: 170px;
   position: relative;
   overflow: hidden;
-  background: #f1f5f9;
+  background: #f4ede0;
 }
 
 .upcoming-banner-img {
@@ -1405,7 +1405,7 @@
   position: absolute;
   bottom: 0.75rem;
   left: 0.75rem;
-  background: rgba(15, 59, 74, 0.92);
+  background: rgba(61, 43, 31, 0.92);
   color: #ffffff;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -1463,7 +1463,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #f8fafc;
+  background: #faf6ee;
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 0.5rem 0.75rem;
@@ -1532,7 +1532,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(94, 143, 114, 0.25);
+  border: 1px solid rgba(201, 162, 63, 0.25);
   box-shadow: none !important;
 }
 
@@ -1561,7 +1561,7 @@
   font-weight: 700;
   color: var(--brand-green-dark);
   background: var(--brand-green-subtle);
-  border: 1px solid rgba(94, 143, 114, 0.3);
+  border: 1px solid rgba(201, 162, 63, 0.3);
   padding: 0.25rem 0.6rem;
   border-radius: 6px;
   width: fit-content;
@@ -1809,7 +1809,7 @@
 }
 
 .btn-preset-pill {
-  background: #f8fafc;
+  background: #faf6ee;
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 0.6875rem;
@@ -1822,7 +1822,7 @@
 }
 
 .btn-preset-pill:hover {
-  background: #f1f5f9;
+  background: #f4ede0;
   color: var(--brand-teal);
 }
 
@@ -1895,7 +1895,7 @@
 }
 
 .btn-secondary-action:hover {
-  background: #f8fafc;
+  background: #faf6ee;
   border-color: var(--brand-teal);
 }
 

@@ -285,7 +285,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       align-items: flex-start;
       justify-content: space-between;
       border-bottom: 1px solid var(--surface-slate-100);
-      background: #f8fafc;
+      background: #faf6ee;
     }
     .header-left {
       display: flex;
@@ -315,7 +315,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       align-items: center;
       gap: 0.25rem;
       padding: 0.2rem 0.6rem;
-      background: #ecfdf5;
+      background: #faf2cc;
       color: #065f46;
       border: 1px solid #a7f3d0;
       border-radius: 9999px;
@@ -357,7 +357,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       width: 2.25rem;
       height: 2.25rem;
       border-radius: 9999px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       background: #ffffff;
       color: var(--text-slate-500);
       display: flex;
@@ -367,7 +367,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       transition: all 0.15s;
     }
     .close-btn:hover {
-      background: #f1f5f9;
+      background: #f4ede0;
       color: var(--text-slate-900);
     }
     /* Tabs Bar */
@@ -394,7 +394,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .media-tab-btn:hover {
-      background: #f1f5f9;
+      background: #f4ede0;
       color: var(--text-slate-950);
     }
     .media-tab-btn.active {
@@ -537,7 +537,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       gap: 0.35rem;
       padding: 0.3rem 0.65rem;
       border-radius: 9999px;
-      background: #ecfdf5;
+      background: #faf2cc;
       color: #047857;
       font-size: 11px;
       font-weight: 600;
@@ -568,13 +568,13 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       padding: 0.5rem;
       border-radius: 8px;
       border: 1px solid var(--hairline-border);
-      background: #f8fafc;
+      background: #faf6ee;
       cursor: pointer;
       text-align: left;
       transition: all 0.15s;
     }
     .playlist-card:hover {
-      background: #f1f5f9;
+      background: #f4ede0;
       border-color: #cbd5e1;
     }
     .playlist-card.active {
@@ -686,7 +686,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
     }
     .lock-desc {
       font-size: 13px;
-      color: #e2e8f0;
+      color: #e7decb;
       line-height: 1.5;
       margin: 0 0 1.25rem 0;
     }
@@ -705,7 +705,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       background: rgba(15, 23, 42, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.15);
       font-size: 12px;
-      color: #f8fafc;
+      color: #faf6ee;
     }
     .text-amber { color: #f59e0b; }
     .text-emerald { color: #10b981; }
@@ -778,7 +778,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
     /* Footer */
     .dialog-footer {
       padding: 1rem 1.5rem;
-      background: #f8fafc;
+      background: #faf6ee;
       border-top: 1px solid var(--surface-slate-100);
       display: flex;
       align-items: center;
@@ -797,7 +797,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
       font-weight: 600;
       color: var(--text-slate-700);
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       padding: 0.25rem 0.6rem;
       border-radius: 6px;
     }

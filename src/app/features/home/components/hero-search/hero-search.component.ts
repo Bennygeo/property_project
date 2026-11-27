@@ -155,7 +155,7 @@ export interface PropertyTypeOption {
                           @for (item of districtSuggestions(); track item.query + item.label) {
                             <div class="suggest-item" (click)="selectSuggestionItem(item)">
                               <div class="suggest-item-left" style="display:flex;align-items:center;gap:8px;">
-                                <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#5e8f72;">{{ item.icon || (item.type === 'developer' ? 'apartment' : 'location_on') }}</span>
+                                <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#c9a23f;">{{ item.icon || (item.type === 'developer' ? 'apartment' : 'location_on') }}</span>
                                 <div class="suggest-item-texts">
                                   <span class="suggest-name">{{ item.label }}</span>
                                   <span class="suggest-sub">{{ item.sub }}</span>
@@ -167,7 +167,7 @@ export interface PropertyTypeOption {
                           @if (districtSuggestions().length === 0) {
                             <div class="suggest-item" (click)="executeSearch()">
                               <div class="suggest-item-left" style="display:flex;align-items:center;gap:8px;">
-                                <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#5e8f72;">location_on</span>
+                                <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#c9a23f;">location_on</span>
                                 <div class="suggest-item-texts">
                                   <span class="suggest-name">{{ locationService.selectedDistrict() }}</span>
                                   <span class="suggest-sub">Search all verified properties in {{ locationService.selectedDistrict() }}</span>
@@ -195,7 +195,7 @@ export interface PropertyTypeOption {
                           @for (item of userSearchHistory(); track item.query + item.label) {
                             <div class="suggest-item" (click)="selectHistoryItem(item)">
                               <div class="suggest-item-left" style="display:flex;align-items:center;gap:8px;">
-                                <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#5e8f72;">{{ item.type === 'developer' ? 'apartment' : 'history' }}</span>
+                                <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#c9a23f;">{{ item.type === 'developer' ? 'apartment' : 'history' }}</span>
                                 <div class="suggest-item-texts">
                                   <span class="suggest-name">{{ item.label }}</span>
                                   <span class="suggest-sub">{{ item.sub }}</span>
@@ -218,7 +218,7 @@ export interface PropertyTypeOption {
                             @for (item of popularSuggestions(); track item.query + item.label) {
                               <div class="suggest-item" (click)="selectSuggestionItem(item)">
                                 <div class="suggest-item-left" style="display:flex;align-items:center;gap:8px;">
-                                  <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#5e8f72;">{{ item.icon || (item.type === 'developer' ? 'apartment' : 'trending_up') }}</span>
+                                  <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#c9a23f;">{{ item.icon || (item.type === 'developer' ? 'apartment' : 'trending_up') }}</span>
                                   <div class="suggest-item-texts">
                                     <span class="suggest-name">{{ item.label }}</span>
                                     <span class="suggest-sub">{{ item.sub }}</span>
@@ -255,7 +255,7 @@ export interface PropertyTypeOption {
                           @for (dev of autoListedDevelopers(); track dev.name) {
                             <div class="suggest-item" (click)="selectDeveloper(dev.name, dev.sub)">
                               <div class="suggest-item-left" style="display:flex;align-items:center;gap:8px;">
-                                <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#0f3b4a;">apartment</span>
+                                <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#3d2b1f;">apartment</span>
                                 <div class="suggest-item-texts">
                                   <span class="suggest-name">{{ dev.name }}</span>
                                   <span class="suggest-sub">{{ dev.sub }}</span>
@@ -280,7 +280,7 @@ export interface PropertyTypeOption {
                           @for (dev of matchedDevelopers(); track dev.name) {
                             <div class="suggest-item" (click)="selectDeveloper(dev.name, dev.sub)">
                               <div class="suggest-item-left" style="display:flex;align-items:center;gap:8px;">
-                                <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#0f3b4a;">apartment</span>
+                                <span class="material-symbols-outlined loc-pin" style="font-size:18px;color:#3d2b1f;">apartment</span>
                                 <div class="suggest-item-texts">
                                   <span class="suggest-name">{{ dev.name }}</span>
                                   <span class="suggest-sub">{{ dev.sub }}</span>
@@ -880,7 +880,7 @@ export interface PropertyTypeOption {
       pointer-events: none;
       overflow: hidden;
       z-index: 0;
-      background-color: #f8fafc;
+      background-color: #faf6ee;
     }
 
     .bg-hero-img {
@@ -972,7 +972,7 @@ export interface PropertyTypeOption {
       gap: 0;
       background: #ffffff;
       padding: 0;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #e7decb;
       border-radius: 50px !important;
       overflow: hidden;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -1021,12 +1021,12 @@ export interface PropertyTypeOption {
     }
 
     .buy-sell-tab-btn:hover:not(.active) {
-      background: #f8fafc;
+      background: #faf6ee;
       color: #0f172a;
     }
 
     .buy-sell-tab-btn.active {
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       color: #ffffff;
       font-weight: 600;
       box-shadow: none;
@@ -1038,7 +1038,7 @@ export interface PropertyTypeOption {
     }
 
     .buy-sell-tab-btn.active:hover {
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       color: #ffffff;
     }
 
@@ -1048,7 +1048,7 @@ export interface PropertyTypeOption {
     }
 
     .buy-sell-tab-btn.btn-post-link:hover {
-      background: #f8fafc;
+      background: #faf6ee;
       color: #0f172a;
     }
 
@@ -1057,9 +1057,9 @@ export interface PropertyTypeOption {
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      background: var(--brand-green-subtle, #e5f7ec);
-      color: var(--brand-green, #5e8f72);
-      border: 1px solid var(--brand-green, #5e8f72);
+      background: var(--brand-green-subtle, #faf2cc);
+      color: var(--brand-green, #c9a23f);
+      border: 1px solid var(--brand-green, #c9a23f);
       padding: 1px 6px;
       border-radius: 0;
     }
@@ -1070,7 +1070,7 @@ export interface PropertyTypeOption {
       padding: 0.3rem 0.85rem 0.3rem 0.35rem;
       border-radius: 6px;
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #e7decb;
       /* box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04); */
       margin-bottom: 1.25rem;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1139,7 +1139,7 @@ export interface PropertyTypeOption {
       gap: 0.45rem;
       padding: 0.35rem 0.95rem;
       border-radius: 9999px;
-      background: var(--brand-green-subtle, #e5f7ec);
+      background: var(--brand-green-subtle, #faf2cc);
       color: #065f46;
       border: 1.5px solid #a7f3d0;
       font-family: 'Montserrat', sans-serif;
@@ -1152,7 +1152,7 @@ export interface PropertyTypeOption {
 
     .rera-shield-icon {
       font-size: 16px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     .hero-headline {
@@ -1206,7 +1206,7 @@ export interface PropertyTypeOption {
       padding: 0.4rem 0.85rem;
       border-radius: 8px;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       font-family: 'Montserrat', sans-serif;
       font-size: 12.5px;
       font-weight: 500;
@@ -1216,7 +1216,7 @@ export interface PropertyTypeOption {
 
     .rera-badge-chip .material-symbols-outlined {
       font-size: 16px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     .rera-highlight-chip {
@@ -1266,7 +1266,7 @@ export interface PropertyTypeOption {
       display: flex;
       align-items: center;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       border-radius: 9999px;
       padding: 0.35rem 0.5rem 0.35rem 1.25rem;
       box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.10), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
@@ -1287,7 +1287,7 @@ export interface PropertyTypeOption {
       cursor: pointer;
     }
     .pill-segment:hover {
-      background: #f8fafc;
+      background: #faf6ee;
     }
 
     .segment-locality {
@@ -1302,7 +1302,7 @@ export interface PropertyTypeOption {
 
     .segment-icon {
       font-size: 1.25rem;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       margin-right: 0.65rem;
       flex-shrink: 0;
     }
@@ -1371,7 +1371,7 @@ export interface PropertyTypeOption {
     .pill-divider {
       width: 1px;
       height: 32px;
-      background: #e2e8f0;
+      background: #e7decb;
       margin: 0 0.25rem;
       flex-shrink: 0;
     }
@@ -1431,7 +1431,7 @@ export interface PropertyTypeOption {
     }
     .btn-pill-search:active {
       transform: translateY(0);
-      background: var(--brand-green-subtle, #e5f7ec);
+      background: var(--brand-green-subtle, #faf2cc);
     }
 
     /* Desktop Base: Hide Mobile-Only Search Button & Questionnaire */
@@ -1508,13 +1508,13 @@ export interface PropertyTypeOption {
       .buy-sell-tab-btn.active {
         background: transparent;
         border: none;
-        border-bottom: 3.5px solid var(--brand-green, #5e8f72) !important;
-        color: var(--brand-green, #5e8f72);
+        border-bottom: 3.5px solid var(--brand-green, #c9a23f) !important;
+        color: var(--brand-green, #c9a23f);
         font-weight: 700;
         box-shadow: none;
       }
       .buy-sell-tab-btn.active .tab-icon {
-        color: var(--brand-green, #5e8f72);
+        color: var(--brand-green, #c9a23f);
       }
       .buy-sell-tab-btn:not(.active) {
         background: transparent;
@@ -1564,7 +1564,7 @@ export interface PropertyTypeOption {
         height: 56px;
         border-radius: 50px !important; /* Curved border radius like the above buttons */
         background: #ffffff !important;
-        border: 1.5px solid #e2e8f0 !important; /* Single border - no double border */
+        border: 1.5px solid #e7decb !important; /* Single border - no double border */
         padding: 0 !important;
         box-sizing: border-box;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -1574,8 +1574,8 @@ export interface PropertyTypeOption {
       .pill-segment.segment-locality:active,
       .pill-segment.segment-locality:focus-within {
         background: #ffffff !important;
-        border-color: var(--brand-green, #5e8f72) !important;
-        box-shadow: 0 2px 8px rgba(94, 143, 114, 0.15);
+        border-color: var(--brand-green, #c9a23f) !important;
+        box-shadow: 0 2px 8px rgba(201, 162, 63, 0.15);
       }
       .pill-segment.segment-locality .segment-input-wrap {
         flex: 1 1 0;
@@ -1611,7 +1611,7 @@ export interface PropertyTypeOption {
         height: 100%;
         margin: 0;
         padding: 0 22px;
-        background: var(--brand-green, #5e8f72);
+        background: var(--brand-green, #c9a23f);
         color: #ffffff;
         border: none !important;
         border-radius: 0px 999px 999px 0 !important;
@@ -1626,7 +1626,7 @@ export interface PropertyTypeOption {
       }
       .btn-mobile-input-search:active {
         transform: none;
-        background: var(--brand-green-hover, #497259);
+        background: var(--brand-green-hover, #b08a2e);
       }
       .btn-mobile-input-search .search-icon {
         font-size: 22px;
@@ -1661,7 +1661,7 @@ export interface PropertyTypeOption {
         height: 54px;
         padding: 0 14px;
         background: #ffffff;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #f4ede0;
         flex-shrink: 0;
       }
       .nb-back-btn {
@@ -1678,7 +1678,7 @@ export interface PropertyTypeOption {
         border-radius: 50%;
       }
       .nb-back-btn:active {
-        background: #f1f5f9;
+        background: #f4ede0;
       }
       .nb-back-btn .material-symbols-outlined {
         font-size: 23px;
@@ -1696,7 +1696,7 @@ export interface PropertyTypeOption {
         width: 100%;
         height: 46px;
         background: #ffffff;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e7decb;
         padding: 0 12px;
         box-sizing: border-box;
         flex-shrink: 0;
@@ -1721,9 +1721,9 @@ export interface PropertyTypeOption {
         box-sizing: border-box;
       }
       .nb-mode-tab.active {
-        color: var(--brand-green, #5e8f72);
+        color: var(--brand-green, #c9a23f);
         font-weight: 700;
-        border-bottom-color: var(--brand-green, #5e8f72);
+        border-bottom-color: var(--brand-green, #c9a23f);
       }
 
       /* Scrollable Content Area */
@@ -1758,7 +1758,7 @@ export interface PropertyTypeOption {
         box-sizing: border-box;
       }
       .nb-district-select:focus {
-        border-color: var(--brand-green, #5e8f72);
+        border-color: var(--brand-green, #c9a23f);
       }
       .nb-select-chevron {
         position: absolute;
@@ -1785,7 +1785,7 @@ export interface PropertyTypeOption {
       .nb-search-type-bar {
         display: flex;
         width: 100%;
-        background: #f1f5f9;
+        background: #f4ede0;
         border-radius: 4px;
         padding: 3px;
         box-sizing: border-box;
@@ -1813,8 +1813,8 @@ export interface PropertyTypeOption {
       }
       .nb-search-type-btn.active {
         background: #ffffff;
-        border-color: var(--brand-green, #5e8f72);
-        color: var(--brand-green, #5e8f72);
+        border-color: var(--brand-green, #c9a23f);
+        color: var(--brand-green, #c9a23f);
       }
 
       /* 3. Locality Search Input Box & Suggestions */
@@ -1834,7 +1834,7 @@ export interface PropertyTypeOption {
         box-sizing: border-box;
       }
       .nb-input-box:focus-within {
-        border-color: var(--brand-green, #5e8f72);
+        border-color: var(--brand-green, #c9a23f);
       }
       .nb-input-search-icon {
         font-size: 20px;
@@ -1885,7 +1885,7 @@ export interface PropertyTypeOption {
       }
       .nb-gps-btn .spin {
         animation: nbSpin 1s linear infinite;
-        color: var(--brand-green, #5e8f72);
+        color: var(--brand-green, #c9a23f);
       }
       @keyframes nbSpin {
         from { transform: rotate(0deg); }
@@ -1908,8 +1908,8 @@ export interface PropertyTypeOption {
       }
       .nb-suggest-group-header {
         padding: 6px 12px;
-        background: #f8fafc;
-        border-bottom: 1px solid #f1f5f9;
+        background: #faf6ee;
+        border-bottom: 1px solid #f4ede0;
         font-size: 10.5px;
         font-weight: 700;
         text-transform: uppercase;
@@ -1921,15 +1921,15 @@ export interface PropertyTypeOption {
         align-items: center;
         gap: 10px;
         padding: 10px 12px;
-        border-bottom: 1px solid #f8fafc;
+        border-bottom: 1px solid #faf6ee;
         cursor: pointer;
       }
       .nb-suggest-row:active {
-        background: #f1f5f9;
+        background: #f4ede0;
       }
       .nb-s-icon {
         font-size: 18px;
-        color: var(--brand-green, #5e8f72);
+        color: var(--brand-green, #c9a23f);
         flex-shrink: 0;
       }
       .nb-s-texts {
@@ -1956,7 +1956,7 @@ export interface PropertyTypeOption {
       .nb-s-tag {
         font-size: 10.5px;
         font-weight: 700;
-        color: var(--brand-green, #5e8f72);
+        color: var(--brand-green, #c9a23f);
         background: #eef6f1;
         padding: 2px 7px;
         border-radius: 4px;
@@ -1976,7 +1976,7 @@ export interface PropertyTypeOption {
         gap: 6px;
         height: 30px;
         padding: 0 10px 0 12px;
-        background: var(--brand-green, #5e8f72);
+        background: var(--brand-green, #c9a23f);
         color: #ffffff;
         border-radius: 999px;
         font-size: 12px;
@@ -2010,7 +2010,7 @@ export interface PropertyTypeOption {
       .nb-checkbox {
         width: 16px;
         height: 16px;
-        accent-color: var(--brand-green, #5e8f72);
+        accent-color: var(--brand-green, #c9a23f);
         margin: 0;
         cursor: pointer;
       }
@@ -2043,9 +2043,9 @@ export interface PropertyTypeOption {
       .nb-option-btn {
         height: 40px;
         padding: 0 8px;
-        border: 1px solid #f1f5f9;
+        border: 1px solid #f4ede0;
         border-radius: 4px;
-        background: #f8fafc;
+        background: #faf6ee;
         color: #475569;
         font-family: 'Montserrat', sans-serif;
         font-size: 12.5px;
@@ -2066,8 +2066,8 @@ export interface PropertyTypeOption {
         padding: 0 4px;
       }
       .nb-option-btn.selected {
-        background: var(--brand-green, #5e8f72);
-        border-color: var(--brand-green, #5e8f72);
+        background: var(--brand-green, #c9a23f);
+        border-color: var(--brand-green, #c9a23f);
         color: #ffffff;
         font-weight: 600;
       }
@@ -2077,14 +2077,14 @@ export interface PropertyTypeOption {
         flex-shrink: 0;
         width: 100%;
         background: #ffffff;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid #e7decb;
       }
       .nb-submit-search-btn {
         width: 100%;
         height: 52px;
         border: none;
         border-radius: 0;
-        background: var(--brand-green, #5e8f72);
+        background: var(--brand-green, #c9a23f);
         color: #ffffff;
         font-family: 'Montserrat', sans-serif;
         font-size: 15px;
@@ -2097,7 +2097,7 @@ export interface PropertyTypeOption {
         justify-content: center;
       }
       .nb-submit-search-btn:active {
-        background: var(--brand-green-hover, #497259);
+        background: var(--brand-green-hover, #b08a2e);
       }
     }
 
@@ -2139,7 +2139,7 @@ export interface PropertyTypeOption {
       overflow-y: auto;
       animation: fadeInDown 0.15s ease-out;
       scrollbar-width: thin;
-      scrollbar-color: #cbd5e1 #f8fafc;
+      scrollbar-color: #cbd5e1 #faf6ee;
     }
     @media (max-width: 640px) {
       .suggest-dropdown-panel {
@@ -2154,7 +2154,7 @@ export interface PropertyTypeOption {
       border-radius: 4px;
     }
     .suggest-section {
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f4ede0;
     }
     .suggest-section:last-child {
       border-bottom: none;
@@ -2164,8 +2164,8 @@ export interface PropertyTypeOption {
       align-items: center;
       gap: 6px;
       padding: 0.625rem 1rem;
-      background: #f8fafc;
-      border-bottom: 1px solid #f1f5f9;
+      background: #faf6ee;
+      border-bottom: 1px solid #f4ede0;
       font-size: 11px;
       font-weight: 500;
       text-transform: uppercase;
@@ -2176,8 +2176,8 @@ export interface PropertyTypeOption {
       z-index: 2;
     }
     .suggest-header.suggest-header-props {
-      background: var(--brand-green-subtle, #e5f7ec);
-      color: var(--brand-green-dark, #2c4938);
+      background: var(--brand-green-subtle, #faf2cc);
+      color: var(--brand-green-dark, #7a5e1c);
       border-bottom: 1px solid rgba(61, 104, 78, 0.2);
     }
     .suggest-header span.material-symbols-outlined {
@@ -2196,11 +2196,11 @@ export interface PropertyTypeOption {
       justify-content: space-between;
       padding: 0.75rem 1rem;
       cursor: pointer;
-      border-bottom: 1px solid #f8fafc;
+      border-bottom: 1px solid #faf6ee;
       transition: background 0.15s;
     }
     .suggest-item:hover {
-      background: #f1f5f9;
+      background: #f4ede0;
     }
     .suggest-item-left {
       display: flex;
@@ -2209,7 +2209,7 @@ export interface PropertyTypeOption {
     }
     .loc-pin {
       font-size: 18px;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
     .suggest-item-texts {
       display: flex;
@@ -2227,9 +2227,9 @@ export interface PropertyTypeOption {
     .suggest-tag {
       font-size: 10px;
       font-weight: 500;
-      color: var(--brand-green, #5e8f72);
-      background: var(--brand-green-subtle, #e5f7ec);
-      border: 1px solid rgba(94, 143, 114, 0.25);
+      color: var(--brand-green, #c9a23f);
+      background: var(--brand-green-subtle, #faf2cc);
+      border: 1px solid rgba(201, 162, 63, 0.25);
       padding: 2px 6px;
       border-radius: 4px;
       white-space: nowrap;
@@ -2239,7 +2239,7 @@ export interface PropertyTypeOption {
       background: #f0fdfa !important;
     }
     .google-pin {
-      color: var(--brand-green, #5e8f72) !important;
+      color: var(--brand-green, #c9a23f) !important;
     }
     .suggest-title-flex {
       display: flex;
@@ -2252,15 +2252,15 @@ export interface PropertyTypeOption {
       text-transform: uppercase;
       letter-spacing: 0.04em;
       background: #eef3f5;
-      color: var(--brand-teal, #0f3b4a);
+      color: var(--brand-teal, #3d2b1f);
       padding: 1px 5px;
       border-radius: 3px;
     }
     .suggest-tag-add {
       font-size: 11px;
       font-weight: 500;
-      color: var(--brand-green, #5e8f72);
-      background: var(--brand-green-subtle, #e5f7ec);
+      color: var(--brand-green, #c9a23f);
+      background: var(--brand-green-subtle, #faf2cc);
       padding: 2px 7px;
       border-radius: 4px;
       white-space: nowrap;
@@ -2273,11 +2273,11 @@ export interface PropertyTypeOption {
       gap: 0.75rem;
       padding: 0.625rem 1rem;
       cursor: pointer;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f4ede0;
       transition: background 0.15s ease;
     }
     .suggest-prop-item:hover {
-      background: var(--brand-green-subtle, #e5f7ec);
+      background: var(--brand-green-subtle, #faf2cc);
     }
     .suggest-prop-item:last-child {
       border-bottom: none;
@@ -2289,7 +2289,7 @@ export interface PropertyTypeOption {
       border-radius: 6px;
       overflow: hidden;
       flex-shrink: 0;
-      background: #e2e8f0;
+      background: #e7decb;
     }
     .prop-thumb {
       width: 100%;
@@ -2337,7 +2337,7 @@ export interface PropertyTypeOption {
     .prop-price {
       font-size: 13px;
       font-weight: 500;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       white-space: nowrap;
       font-family: ui-monospace, monospace;
     }
@@ -2365,7 +2365,7 @@ export interface PropertyTypeOption {
       font-size: 10px;
       font-weight: 500;
       color: var(--text-slate-600);
-      background: #f1f5f9;
+      background: #f4ede0;
       padding: 1px 6px;
       border-radius: 4px;
       white-space: nowrap;
@@ -2378,7 +2378,7 @@ export interface PropertyTypeOption {
     }
     .suggest-prop-item:hover .arrow-icon {
       transform: translateX(2px);
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
     }
 
     /* Suggest Empty State */
@@ -2387,7 +2387,7 @@ export interface PropertyTypeOption {
       align-items: center;
       gap: 1rem;
       padding: 1.25rem 1rem;
-      background: #f8fafc;
+      background: #faf6ee;
     }
     .suggest-empty-state .empty-icon {
       font-size: 28px;
@@ -2432,7 +2432,7 @@ export interface PropertyTypeOption {
       align-items: center;
       justify-content: space-between;
       padding-bottom: 0.75rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f4ede0;
       margin-bottom: 0.75rem;
     }
     .popover-title {
@@ -2452,7 +2452,7 @@ export interface PropertyTypeOption {
       border: none;
       font-size: 11px;
       font-weight: 500;
-      color: var(--brand-green, #5e8f72);
+      color: var(--brand-green, #c9a23f);
       cursor: pointer;
       padding: 2px 4px;
     }
@@ -2480,7 +2480,7 @@ export interface PropertyTypeOption {
       transition: background 0.15s;
     }
     .popover-check-row:hover {
-      background: #f8fafc;
+      background: #faf6ee;
     }
     .custom-chkbox {
       width: 18px;
@@ -2495,8 +2495,8 @@ export interface PropertyTypeOption {
       transition: all 0.15s;
     }
     .custom-chkbox.checked {
-      background: var(--brand-green, #5e8f72);
-      border-color: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
+      border-color: var(--brand-green, #c9a23f);
       color: #ffffff;
     }
     .chkbox-mark {
@@ -2524,8 +2524,8 @@ export interface PropertyTypeOption {
       justify-content: center;
       padding: 1px 6px;
       border-radius: 6px;
-      background: var(--brand-green-subtle, #e5f7ec);
-      color: var(--brand-green-dark, #2c4938);
+      background: var(--brand-green-subtle, #faf2cc);
+      color: var(--brand-green-dark, #7a5e1c);
       font-size: 10px;
       font-weight: 500;
       margin-left: auto;
@@ -2536,7 +2536,7 @@ export interface PropertyTypeOption {
       align-items: center;
       justify-content: space-between;
       padding-top: 0.75rem;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid #f4ede0;
       margin-top: 0.75rem;
     }
     .selection-summary {
@@ -2547,7 +2547,7 @@ export interface PropertyTypeOption {
     .btn-apply-popover {
       padding: 0.375rem 1rem;
       border-radius: 6px;
-      background: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
       color: #ffffff;
       font-size: 12px;
       font-weight: 500;
@@ -2558,7 +2558,7 @@ export interface PropertyTypeOption {
       transition: background 0.15s;
     }
     .btn-apply-popover:hover {
-      background: var(--brand-green-hover, #497259);
+      background: var(--brand-green-hover, #b08a2e);
     }
 
     /* Budget Tiers Grid */
@@ -2571,7 +2571,7 @@ export interface PropertyTypeOption {
     .tier-pill {
       padding: 0.5rem 0.5rem;
       border-radius: 6px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7decb;
       background: #ffffff;
       color: var(--text-slate-700);
       font-size: 11px;
@@ -2581,12 +2581,12 @@ export interface PropertyTypeOption {
       transition: all 0.15s;
     }
     .tier-pill:hover {
-      background: #f8fafc;
+      background: #faf6ee;
       border-color: #cbd5e1;
     }
     .tier-pill.selected {
-      background: var(--brand-green, #5e8f72);
-      border-color: var(--brand-green, #5e8f72);
+      background: var(--brand-green, #c9a23f);
+      border-color: var(--brand-green, #c9a23f);
       color: #ffffff;
       font-weight: 500;
     }
@@ -2596,8 +2596,8 @@ export interface PropertyTypeOption {
     .mobile-slider-box {
       margin-top: 0.65rem;
       padding: 0.65rem 0.55rem 0.5rem;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #faf6ee;
+      border: 1px solid #e7decb;
       border-radius: 8px;
       display: flex;
       flex-direction: column;
@@ -2606,8 +2606,8 @@ export interface PropertyTypeOption {
     }
     .custom-slider-section.is-active,
     .mobile-slider-box.is-active {
-      background: var(--brand-green-subtle, #e5f7ec);
-      border-color: var(--brand-green, #5e8f72);
+      background: var(--brand-green-subtle, #faf2cc);
+      border-color: var(--brand-green, #c9a23f);
     }
     .slider-header-row {
       display: flex;
@@ -2624,17 +2624,17 @@ export interface PropertyTypeOption {
     }
     .custom-slider-section.is-active .slider-label,
     .mobile-slider-box.is-active .slider-label {
-      color: #2c4938;
+      color: #7a5e1c;
     }
     .slider-range-val {
       font-size: 11.5px;
       font-weight: 700;
-      color: #0f3b4a;
+      color: #3d2b1f;
       letter-spacing: -0.01em;
     }
     .custom-slider-section.is-active .slider-range-val,
     .mobile-slider-box.is-active .slider-range-val {
-      color: #2c4938;
+      color: #7a5e1c;
     }
     .range-slider-wrapper {
       position: relative;
@@ -2647,13 +2647,13 @@ export interface PropertyTypeOption {
       position: absolute;
       width: 100%;
       height: 4px;
-      background: #e2e8f0;
+      background: #e7decb;
       border-radius: 4px;
     }
     .range-slider-fill {
       position: absolute;
       height: 4px;
-      background: #5e8f72;
+      background: #c9a23f;
       border-radius: 4px;
       pointer-events: none;
     }
@@ -2678,19 +2678,19 @@ export interface PropertyTypeOption {
       height: 15px;
       border-radius: 50%;
       background: #ffffff;
-      border: 2px solid #0f3b4a;
+      border: 2px solid #3d2b1f;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
       cursor: pointer;
       transition: transform 0.1s ease, border-color 0.1s ease;
     }
     .range-slider-input::-webkit-slider-thumb:hover {
       transform: scale(1.18);
-      border-color: #5e8f72;
+      border-color: #c9a23f;
     }
     .range-slider-input::-webkit-slider-thumb:active {
       transform: scale(1.25);
-      background: #5e8f72;
-      border-color: #2c4938;
+      background: #c9a23f;
+      border-color: #7a5e1c;
     }
     .range-slider-input::-moz-range-thumb {
       pointer-events: auto;
@@ -2698,7 +2698,7 @@ export interface PropertyTypeOption {
       height: 15px;
       border-radius: 50%;
       background: #ffffff;
-      border: 2px solid #0f3b4a;
+      border: 2px solid #3d2b1f;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
       cursor: pointer;
     }
@@ -2717,7 +2717,7 @@ export interface PropertyTypeOption {
       width: 100%;
       height: 56px;
       padding: 0.875rem 1.5rem;
-      background-color: var(--brand-green, #5e8f72);
+      background-color: var(--brand-green, #c9a23f);
       color: #ffffff;
       font-weight: 500;
       font-size: 14px;
@@ -2730,17 +2730,17 @@ export interface PropertyTypeOption {
       gap: 0.5rem;
       border: none;
       cursor: pointer;
-      /* box-shadow: 0 2px 4px rgba(94, 143, 114, 0.25), 0 4px 10px rgba(94, 143, 114, 0.2); */
+      /* box-shadow: 0 2px 4px rgba(201, 162, 63, 0.25), 0 4px 10px rgba(201, 162, 63, 0.2); */
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .btn-hero-search:hover {
-      background-color: var(--brand-green-hover, #497259);
-      box-shadow: 0 4px 14px rgba(94, 143, 114, 0.4), 0 8px 22px rgba(94, 143, 114, 0.25);
+      background-color: var(--brand-green-hover, #b08a2e);
+      box-shadow: 0 4px 14px rgba(201, 162, 63, 0.4), 0 8px 22px rgba(201, 162, 63, 0.25);
       transform: translateY(-1px);
     }
     .btn-hero-search:active {
       transform: scale(0.98);
-      box-shadow: 0 1px 2px rgba(94, 143, 114, 0.3);
+      box-shadow: 0 1px 2px rgba(201, 162, 63, 0.3);
     }
     @media (max-width: 640px) {
       .btn-hero-search {

@@ -47,15 +47,15 @@ import { NotificationService } from '../../../../core/services/notification.serv
       color: #0f172a;
       border-radius: 8px;
       box-shadow: none !important;
-      border: 1px solid rgba(94, 143, 114, 0.35);
+      border: 1px solid rgba(201, 162, 63, 0.35);
       animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .toast-item.success {
       background: #ffffff;
-      border: 1px solid rgba(94, 143, 114, 0.4);
+      border: 1px solid rgba(201, 162, 63, 0.4);
     }
     .toast-item.success .toast-icon {
-      color: #5e8f72;
+      color: #c9a23f;
     }
     .toast-item.warning {
       background: #ffffff;
@@ -66,10 +66,10 @@ import { NotificationService } from '../../../../core/services/notification.serv
     }
     .toast-item.info {
       background: #ffffff;
-      border: 1px solid rgba(15, 59, 74, 0.35);
+      border: 1px solid rgba(61, 43, 31, 0.35);
     }
     .toast-item.info .toast-icon {
-      color: #0f3b4a;
+      color: #3d2b1f;
     }
     .toast-item.error {
       background: #ffffff;
@@ -117,7 +117,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
     }
     .toast-close:hover {
       color: #0f172a;
-      background: #f1f5f9;
+      background: #f4ede0;
     }
     .toast-close span {
       font-size: 16px;
