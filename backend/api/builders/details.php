@@ -283,7 +283,7 @@ try {
             $dtcpCount++;
         }
 
-        $img = (!empty($r['cover_image']) && str_starts_with($r['cover_image'], 'http'))
+        $img = (!empty($r['cover_image']) && Media::isValidUrl($r['cover_image']))
             ? $r['cover_image']
             : $fallbackMainImg;
 

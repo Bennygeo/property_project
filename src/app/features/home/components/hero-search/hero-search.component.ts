@@ -1403,10 +1403,6 @@ export interface PropertyTypeOption {
       font-size: 17px;
       color: #3d2b1f;
     }
-    .btn-pill-search:active {
-      transform: translateY(0);
-      background: #1f150f;
-    }
 
     /* Desktop Base: Hide Mobile-Only Search Button & Questionnaire */
     .btn-mobile-input-search {

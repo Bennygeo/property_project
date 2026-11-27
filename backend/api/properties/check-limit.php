@@ -80,7 +80,7 @@ function parseGalleryUrls($rawGallery): array {
     }
     foreach ($candidates as $u) {
         $url = trim((string)$u);
-        if ($url !== '' && (str_starts_with($url, 'http') || str_starts_with($url, '/'))) {
+        if ($url !== '' && Media::isValidUrl($url)) {
             $gallery[] = $url;
         }
     }
@@ -109,7 +109,7 @@ if ($priceFrom < 100000 && $sqftRate > 0) {
 }
 $basicPrice = $priceFrom > 0 ? ('Starting ' . formatBasicAmount($priceFrom)) : 'Price on Request';
 $rawCover = trim((string)($projectRow['cover_image'] ?? ''));
-$basicCover = ($rawCover !== '' && (str_starts_with($rawCover, 'http') || str_starts_with($rawCover, '/')))
+$basicCover = ($rawCover !== '' && Media::isValidUrl($rawCover))
     ? $rawCover
     : 'assets/property-images/839796579O-1789470919044.jpg';
 

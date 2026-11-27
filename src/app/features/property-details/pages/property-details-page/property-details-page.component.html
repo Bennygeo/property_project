@@ -406,37 +406,6 @@
     </div>
   </section>
 
-  <!-- BRIDGE DEVELOPER LOGO CARD (BETWEEN HERO HEADER & DOSSIER BODY) -->
-  @if (getDeveloperDisplayName(prop); as devName) {
-  @if (prop.developerLogo || prop.developer?.logoUrl; as devLogoUrl) {
-  <div class="dsh-bridge-dev-wrap">
-    @if ((prop.developerProjectsCount || 0) > 1) {
-    <a [routerLink]="['/builder', devName]" class="dsh-bridge-dev-card" title="Explore developer portfolio">
-      <img [src]="devLogoUrl" [alt]="devName" class="dsh-bridge-dev-logo" loading="eager">
-      <span class="dsh-bridge-dev-sep" aria-hidden="true"></span>
-      <span class="dsh-bridge-dev-meta">
-        <span class="dsh-bridge-dev-eyebrow">DEVELOPED BY</span>
-        <strong class="dsh-bridge-dev-name">{{ devName }}</strong>
-      </span>
-      <span class="dsh-bridge-dev-cta">
-        <span>View {{ prop.developerProjectsCount }} Projects</span>
-        <span class="material-symbols-outlined">arrow_forward</span>
-      </span>
-    </a>
-    } @else {
-    <div class="dsh-bridge-dev-card is-static">
-      <img [src]="devLogoUrl" [alt]="devName" class="dsh-bridge-dev-logo" loading="eager">
-      <span class="dsh-bridge-dev-sep" aria-hidden="true"></span>
-      <span class="dsh-bridge-dev-meta">
-        <span class="dsh-bridge-dev-eyebrow">DEVELOPED BY</span>
-        <strong class="dsh-bridge-dev-name">{{ devName }}</strong>
-      </span>
-    </div>
-    }
-  </div>
-  }
-  }
-
   <!-- QUIET-LUXURY EDITORIAL DOSSIER (MOBILE + DESKTOP) -->
   <article class="mobile-editorial-dossier" [class.is-guest-blurred]="isBlockedForGuest()">
     <!-- 1. INSTAGRAM STATUS HERO GALLERY (NO CIRCLE THEME) -->

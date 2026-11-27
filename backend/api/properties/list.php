@@ -467,7 +467,7 @@ $formatProjectRow = function(array $r): array {
     }
 
     // Media
-    $mainImg = (!empty($r['cover_image']) && str_starts_with($r['cover_image'], 'http'))
+    $mainImg = (!empty($r['cover_image']) && Media::isValidUrl($r['cover_image']))
         ? $r['cover_image']
         : 'assets/property-images/874395545O-1793616736678.jpg';
 

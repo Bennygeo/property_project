@@ -165,7 +165,7 @@ foreach ($rows as $r) {
     $rate  = $r['sqft_rate'] !== null ? (float)$r['sqft_rate'] : null;
     $minSz = (int)($r['min_plot_size'] ?? 0);
 
-    $mainImg = (!empty($r['cover_image']) && str_starts_with($r['cover_image'], 'http'))
+    $mainImg = (!empty($r['cover_image']) && Media::isValidUrl($r['cover_image']))
         ? $r['cover_image']
         : 'assets/property-images/ggcdcef_1732708499_533882369_optOrig.jpg';
     $gallery = Media::resolveGallery($r['gallery'] ?? '', $mainImg, 1);

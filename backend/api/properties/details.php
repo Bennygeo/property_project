@@ -332,7 +332,7 @@ if ($minSz > 0 && $maxSz > 0 && $minSz !== $maxSz) {
 }
 
 $rawMainImg = trim((string)($prop['cover_image'] ?? ''));
-$mainImg = ($rawMainImg !== '' && (str_starts_with($rawMainImg, 'http') || str_starts_with($rawMainImg, '/')))
+$mainImg = ($rawMainImg !== '' && Media::isValidUrl($rawMainImg))
     ? $rawMainImg
     : 'assets/property-images/839796711O-1789470918952.jpg';
 
@@ -519,7 +519,7 @@ if ($devIdInt > 0 || $devNameLower !== '') {
             $dPriceTo   = $dr['price_to'] !== null ? (float)$dr['price_to'] : null;
             $dRate      = $dr['sqft_rate'] !== null ? (float)$dr['sqft_rate'] : null;
             $dMinSz     = (int)($dr['min_plot_size'] ?? 0);
-            $dMainImg   = (!empty($dr['cover_image']) && str_starts_with($dr['cover_image'], 'http'))
+            $dMainImg   = (!empty($dr['cover_image']) && Media::isValidUrl($dr['cover_image']))
                 ? $dr['cover_image']
                 : 'assets/property-images/874395543O-1793616763614.jpg';
             $dGallery   = Media::resolveGallery($dr['gallery'] ?? '', $dMainImg, 1);

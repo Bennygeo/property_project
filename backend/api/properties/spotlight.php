@@ -117,7 +117,7 @@ foreach ($rows as $r) {
         $sqftFormatted = 'Plots from 1,200 sq.ft';
     }
 
-    $mainImg = (!empty($r['cover_image']) && str_starts_with($r['cover_image'], 'http'))
+    $mainImg = (!empty($r['cover_image']) && Media::isValidUrl($r['cover_image']))
         ? $r['cover_image']
         : 'assets/property-images/mvgwws9_1787650789_825940059_optOrig.jpg';
 
