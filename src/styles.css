@@ -187,23 +187,36 @@ app-footer {
    Smooth hardware-accelerated shimmer to prevent layout shifts (CLS = 0)
    ========================================================================== */
 .shimmer-effect {
-  background: linear-gradient(90deg,
-      #fbf8f4 0%,
-      #f2ebd9 35%,
-      #ffffff 50%,
-      #f2ebd9 65%,
-      #fbf8f4 100%) !important;
-  background-size: 200% 100% !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: #f4eee6 !important;
+}
+
+.shimmer-effect::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+  transform: translateX(-100%) !important;
   animation: appGlobalShimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+  pointer-events: none !important;
 }
 
 @keyframes appGlobalShimmer {
   0% {
-    background-position: 200% 0;
+    transform: translateX(-100%);
   }
 
   100% {
-    background-position: -200% 0;
+    transform: translateX(100%);
   }
 }
 

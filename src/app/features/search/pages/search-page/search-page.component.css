@@ -17,7 +17,7 @@
    2. Quick Class section (.preset-pills-row, .preset-pills-list, .preset-chip) -> border-radius: 0
    3. Circular badges / radios -> border-radius: 50%
 */
-:host *:not(app-property-card):not(app-property-card *):not(.property-card):not(.property-card *):not(.list-dossier-card):not(.list-dossier-card *):not(.preset-pills-row):not(.preset-pills-row *):not(.preset-pills-list):not(.preset-pills-list *):not(.preset-chip):not(.preset-chip *):not(.card-badge-rera):not([class*="circle"]):not([class*="avatar"]):not([type="radio"]) {
+:host *:not(app-property-card):not(app-property-card *):not(.property-card):not(.property-card *):not(.skeleton-card):not(.skeleton-card *):not(.property-skeleton-card):not(.property-skeleton-card *):not(.list-dossier-card):not(.list-dossier-card *):not(.preset-pills-row):not(.preset-pills-row *):not(.preset-pills-list):not(.preset-pills-list *):not(.preset-chip):not(.preset-chip *):not(.card-badge-rera):not([class*="circle"]):not([class*="avatar"]):not([type="radio"]) {
   border-radius: 3px !important;
   box-shadow: none !important;
 }
@@ -3647,8 +3647,8 @@ input[type="radio"] {
   background: #ffffff;
   border-radius: 6px 20px 20px 20px !important;
   border: 1px solid #eee7dd !important;
-  overflow: hidden;
-  box-shadow: none;
+  overflow: hidden !important;
+  box-shadow: none !important;
 }
 
 .skeleton-thumb-frame {
@@ -3656,6 +3656,8 @@ input[type="radio"] {
   width: 100%;
   position: relative;
   padding: 12px;
+  border-radius: 6px 20px 0 0 !important;
+  overflow: hidden !important;
 }
 
 .skeleton-badge {
@@ -3721,23 +3723,36 @@ input[type="radio"] {
 
 /* Shimmer Animation */
 .shimmer-bg {
-  background: linear-gradient(90deg, 
-      #fbf8f4 0%, 
-      #f2ebd9 35%, 
-      #ffffff 50%, 
-      #f2ebd9 65%, 
-      #fbf8f4 100%) !important;
-  background-size: 200% 100% !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: #f4eee6 !important;
+}
+
+.shimmer-bg::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+  transform: translateX(-100%) !important;
   animation: shimmerSweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+  pointer-events: none !important;
 }
 
 @keyframes shimmerSweep {
   0% {
-    background-position: 200% 0;
+    transform: translateX(-100%);
   }
 
   100% {
-    background-position: -200% 0;
+    transform: translateX(100%);
   }
 }
 

@@ -358,7 +358,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       background: #ffffff;
       border: 1px solid #eee7dd !important;
       border-radius: 6px 20px 20px 20px !important;
-      overflow: hidden;
+      overflow: hidden !important;
       display: flex;
       flex-direction: column;
       pointer-events: none;
@@ -367,6 +367,38 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
     .skeleton-thumb {
       width: 100%;
       height: 180px;
+      border-radius: 6px 20px 0 0 !important;
+      overflow: hidden !important;
+    }
+    .shimmer-effect {
+      position: relative !important;
+      overflow: hidden !important;
+      background: #f4eee6 !important;
+    }
+    .shimmer-effect::after {
+      content: '' !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.9) 50%,
+        rgba(255, 255, 255, 0) 100%
+      ) !important;
+      transform: translateX(-100%) !important;
+      animation: homeShimmerSweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+      pointer-events: none !important;
+    }
+    @keyframes homeShimmerSweep {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
     }
     .skeleton-body {
       padding: 1rem;
