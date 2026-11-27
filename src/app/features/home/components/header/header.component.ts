@@ -26,9 +26,9 @@ import { LocationService } from '../../../../core/services/location.service';
           </a>
         </div>
 
-        <!-- Navigation Links OR Scroll-Activated Sticky Search Bar (Desktop) -->
+        <!-- Navigation Links OR Scroll-Activated Sticky Search Bar -->
         @if (showStickySearch()) {
-          <div class="header-sticky-search desktop-sticky-search" (click)="$event.stopPropagation()">
+          <div class="header-sticky-search desktop-sticky-search" [class.hide-on-mobile-search]="stickySearchMode === 'search'" (click)="$event.stopPropagation()">
             <div class="hss-mode-wrap">
               <button type="button" class="hss-mode-btn" (click)="toggleHeaderModeDropdown($event)" [class.is-open]="isHeaderModeDropdownOpen()" aria-haspopup="listbox" [attr.aria-expanded]="isHeaderModeDropdownOpen()">
                 <span>{{ getHeaderModeLabel() }}</span>
@@ -65,9 +65,10 @@ import { LocationService } from '../../../../core/services/location.service';
             <button
               type="button"
               class="hss-submit-btn"
-              (click)="onHeaderSearchSubmit($event)">
+              (click)="onHeaderSearchSubmit($event)"
+              aria-label="Search">
               <span class="material-symbols-outlined hss-btn-icon">search</span>
-              <span>Search</span>
+              <span class="hss-btn-label">Search</span>
             </button>
 
             @if (isHeaderSuggestOpen() && headerSuggestions().length > 0) {
@@ -188,74 +189,6 @@ import { LocationService } from '../../../../core/services/location.service';
           </button>
         </div>
       </div>
-
-      <!-- Compact Mobile / Tablet Sticky Search Bar (appears on scroll) -->
-      @if (showStickySearch()) {
-        <div class="header-mobile-sticky-search" [class.hide-on-mobile-search]="stickySearchMode === 'search'" (click)="$event.stopPropagation()">
-          <div class="max-w-content">
-            <div class="header-sticky-search mobile-sticky-search-inner">
-              <div class="hss-mode-wrap">
-                <button type="button" class="hss-mode-btn" (click)="toggleHeaderModeDropdown($event)" [class.is-open]="isHeaderModeDropdownOpen()" aria-haspopup="listbox" [attr.aria-expanded]="isHeaderModeDropdownOpen()">
-                  <span>{{ getHeaderModeLabel() }}</span>
-                  <span class="material-symbols-outlined hss-mode-caret">expand_more</span>
-                </button>
-                @if (isHeaderModeDropdownOpen()) {
-                  <div class="hss-mode-menu" role="listbox">
-                    <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'buy'" (click)="selectHeaderSearchMode('buy', $event)">Buy</button>
-                    <button type="button" class="hss-mode-option" (click)="selectHeaderSearchMode('sell', $event)">Sell</button>
-                    <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'commercial'" (click)="selectHeaderSearchMode('commercial', $event)">Commercial</button>
-                  </div>
-                }
-              </div>
-              <span class="hss-divider" aria-hidden="true"></span>
-              <input
-                type="text"
-                class="hss-input"
-                [value]="headerSearchText()"
-                (input)="onHeaderSearchInput($any($event.target).value)"
-                (focus)="onHeaderSearchFocus()"
-                (keydown.enter)="onHeaderSearchSubmit($event)"
-                autocomplete="off"
-                [placeholder]="getHeaderSearchPlaceholder()"
-                aria-label="Search locality, city, builder, or project">
-              @if (headerSearchText()) {
-                <button
-                  type="button"
-                  class="hss-clear-btn"
-                  (click)="clearHeaderSearch($event)"
-                  aria-label="Clear search">
-                  <span class="material-symbols-outlined">close</span>
-                </button>
-              }
-              <button
-                type="button"
-                class="hss-submit-icon-btn"
-                (click)="onHeaderSearchSubmit($event)"
-                aria-label="Search">
-                <span class="material-symbols-outlined">search</span>
-              </button>
-
-              @if (isHeaderSuggestOpen() && headerSuggestions().length > 0) {
-                <div class="hss-dropdown">
-                  <ul class="hss-suggest-list">
-                    @for (item of headerSuggestions(); track (item.query || item.label) + $index) {
-                      <li class="hss-suggest-item" (mousedown)="onHeaderSuggestionSelect(item)">
-                        <span class="material-symbols-outlined hss-sugg-icon">{{ item.icon || (item.type === 'developer' ? 'apartment' : 'location_on') }}</span>
-                        <div class="hss-sugg-texts">
-                          <span class="hss-sugg-label">{{ item.label }}</span>
-                          @if (item.sub) {
-                            <span class="hss-sugg-sub">{{ item.sub }}</span>
-                          }
-                        </div>
-                      </li>
-                    }
-                  </ul>
-                </div>
-              }
-            </div>
-          </div>
-        </div>
-      }
     </header>
 
     <!-- Mobile Navigation Drawer (mounted outside header to prevent backdrop-filter trap) -->
@@ -810,16 +743,11 @@ import { LocationService } from '../../../../core/services/location.service';
       }
     }
     .desktop-sticky-search {
-      display: none;
-      flex: 1 1 auto;
-      max-width: 1100px;
-      min-width: 240px;
+      display: flex;
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: none;
       margin-right: 0;
-    }
-    @media (min-width: 1024px) {
-      .desktop-sticky-search {
-        display: flex;
-      }
     }
     .hss-mode-wrap {
       position: relative;
@@ -967,23 +895,6 @@ import { LocationService } from '../../../../core/services/location.service';
     .hss-submit-btn:hover .hss-btn-icon {
       color: #ffffff;
     }
-    .hss-submit-icon-btn {
-      width: 34px;
-      height: 32px;
-      border: 2px solid #3d2b1f;
-      border-radius: 4px;
-      background: #ffffff;
-      color: #3d2b1f;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      padding: 0;
-    }
-    .hss-submit-icon-btn .material-symbols-outlined {
-      font-size: 17px;
-    }
     .hss-dropdown {
       position: absolute;
       top: calc(100% + 8px);
@@ -1039,22 +950,40 @@ import { LocationService } from '../../../../core/services/location.service';
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .header-mobile-sticky-search {
-      display: block;
-      padding: 0 0 10px;
-      background: #ffffff;
-    }
-    .mobile-sticky-search-inner {
-      width: 100%;
-      height: 40px;
-    }
-    @media (min-width: 1024px) {
-      .header-mobile-sticky-search {
+    @media (max-width: 768px) {
+      .desktop-sticky-search.hide-on-mobile-search {
         display: none;
       }
-    }
-    @media (max-width: 768px) {
-      .header-mobile-sticky-search.hide-on-mobile-search {
+      .header-sticky-search {
+        height: 38px;
+        padding: 3px 4px 3px 2px;
+        gap: 4px;
+      }
+      .hss-mode-btn {
+        height: 30px;
+        padding: 0 4px 0 8px;
+        font-size: 12px;
+        gap: 2px;
+      }
+      .hss-mode-caret {
+        font-size: 15px;
+      }
+      .hss-divider {
+        height: 18px;
+      }
+      .hss-input {
+        font-size: 12px;
+        padding-left: 2px;
+      }
+      .hss-submit-btn {
+        width: 32px;
+        height: 30px;
+        padding: 0;
+      }
+      .hss-btn-label {
+        display: none;
+      }
+      .main-header.has-sticky-search .shortlist-btn {
         display: none;
       }
     }
