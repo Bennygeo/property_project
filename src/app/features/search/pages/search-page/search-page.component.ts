@@ -1357,6 +1357,10 @@ export class SearchPageComponent implements OnInit {
     }
   }
 
+  onHeaderStickyModeChange(mode: 'buy' | 'commercial'): void {
+    this.setType(mode === 'commercial' ? 'Commercial Spaces' : 'all');
+  }
+
   onSearchKeydown(event: KeyboardEvent): void {
     if (event.key === 'Enter') {
       event.preventDefault();

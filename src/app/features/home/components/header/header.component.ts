@@ -16,7 +16,7 @@ import { LocationService } from '../../../../core/services/location.service';
   template: `
     <header class="main-header" [class.is-scrolled]="isScrolled()" [class.has-sticky-search]="showStickySearch()">
       <div class="max-w-content header-inner">
-        <!-- Brand & City Switcher -->
+        <!-- Brand -->
         <div class="header-brand-group">
           <a class="brand-link" routerLink="/">
             <img 
@@ -24,28 +24,25 @@ import { LocationService } from '../../../../core/services/location.service';
               class="brand-logo" 
               src="logo.svg">
           </a>
-
-          <!-- Tamil Nadu District Switcher Pill -->
-          <button 
-            type="button" 
-            class="header-district-pill" 
-            (click)="locationService.openDistrictModal()" 
-            [title]="'Location: ' + locationService.selectedDistrictLabel() + ', Tamil Nadu. Click to switch district.'">
-            <span class="material-symbols-outlined loc-pin-icon" [class.detecting]="locationService.isDetecting()">
-              {{ locationService.isDetecting() ? 'progress_activity' : 'location_on' }}
-            </span>
-            <div class="loc-text-col">
-              <span class="loc-state-label">Tamil Nadu</span>
-              <span class="loc-district-name">{{ locationService.selectedDistrictLabel() }}</span>
-            </div>
-            <span class="material-symbols-outlined loc-caret">expand_more</span>
-          </button>
         </div>
 
         <!-- Navigation Links OR Scroll-Activated Sticky Search Bar (Desktop) -->
         @if (showStickySearch()) {
           <div class="header-sticky-search desktop-sticky-search" (click)="$event.stopPropagation()">
-            <span class="material-symbols-outlined hss-icon">search</span>
+            <div class="hss-mode-wrap">
+              <button type="button" class="hss-mode-btn" (click)="toggleHeaderModeDropdown($event)" [class.is-open]="isHeaderModeDropdownOpen()" aria-haspopup="listbox" [attr.aria-expanded]="isHeaderModeDropdownOpen()">
+                <span>{{ getHeaderModeLabel() }}</span>
+                <span class="material-symbols-outlined hss-mode-caret">expand_more</span>
+              </button>
+              @if (isHeaderModeDropdownOpen()) {
+                <div class="hss-mode-menu" role="listbox">
+                  <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'buy'" (click)="selectHeaderSearchMode('buy', $event)">Buy</button>
+                  <button type="button" class="hss-mode-option" (click)="selectHeaderSearchMode('sell', $event)">Sell</button>
+                  <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'commercial'" (click)="selectHeaderSearchMode('commercial', $event)">Commercial</button>
+                </div>
+              }
+            </div>
+            <span class="hss-divider" aria-hidden="true"></span>
             <input
               type="text"
               class="hss-input"
@@ -69,7 +66,8 @@ import { LocationService } from '../../../../core/services/location.service';
               type="button"
               class="hss-submit-btn"
               (click)="onHeaderSearchSubmit($event)">
-              Search
+              <span class="material-symbols-outlined hss-btn-icon">search</span>
+              <span>Search</span>
             </button>
 
             @if (isHeaderSuggestOpen() && headerSuggestions().length > 0) {
@@ -196,7 +194,20 @@ import { LocationService } from '../../../../core/services/location.service';
         <div class="header-mobile-sticky-search" [class.hide-on-mobile-search]="stickySearchMode === 'search'" (click)="$event.stopPropagation()">
           <div class="max-w-content">
             <div class="header-sticky-search mobile-sticky-search-inner">
-              <span class="material-symbols-outlined hss-icon">search</span>
+              <div class="hss-mode-wrap">
+                <button type="button" class="hss-mode-btn" (click)="toggleHeaderModeDropdown($event)" [class.is-open]="isHeaderModeDropdownOpen()" aria-haspopup="listbox" [attr.aria-expanded]="isHeaderModeDropdownOpen()">
+                  <span>{{ getHeaderModeLabel() }}</span>
+                  <span class="material-symbols-outlined hss-mode-caret">expand_more</span>
+                </button>
+                @if (isHeaderModeDropdownOpen()) {
+                  <div class="hss-mode-menu" role="listbox">
+                    <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'buy'" (click)="selectHeaderSearchMode('buy', $event)">Buy</button>
+                    <button type="button" class="hss-mode-option" (click)="selectHeaderSearchMode('sell', $event)">Sell</button>
+                    <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'commercial'" (click)="selectHeaderSearchMode('commercial', $event)">Commercial</button>
+                  </div>
+                }
+              </div>
+              <span class="hss-divider" aria-hidden="true"></span>
               <input
                 type="text"
                 class="hss-input"
@@ -221,7 +232,7 @@ import { LocationService } from '../../../../core/services/location.service';
                 class="hss-submit-icon-btn"
                 (click)="onHeaderSearchSubmit($event)"
                 aria-label="Search">
-                <span class="material-symbols-outlined">arrow_forward</span>
+                <span class="material-symbols-outlined">search</span>
               </button>
 
               @if (isHeaderSuggestOpen() && headerSuggestions().length > 0) {
@@ -313,28 +324,6 @@ import { LocationService } from '../../../../core/services/location.service';
                   <span>Sign In</span>
                 </button>
               }
-
-              <!-- City Jurisdiction / District Picker in Drawer -->
-              <div class="drawer-section">
-                <button 
-                  type="button" 
-                  class="drawer-district-card" 
-                  (click)="locationService.openDistrictModal(); closeMobileMenu()">
-                  <div class="drawer-district-left">
-                    <span class="nav-icon-tile">
-                      <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 21 12 21C12 21 19 14.25 19 9C19 5.13 15.87 2 12 2Z"/>
-                        <circle cx="12" cy="9" r="2.5" fill="rgba(255, 255, 255, 0.25)"/>
-                      </svg>
-                    </span>
-                    <div class="drawer-district-text">
-                      <span class="drawer-dist-name">{{ locationService.selectedDistrictLabel() }}</span>
-                      <span class="drawer-dist-sub">Serving 38 districts • Tap to switch</span>
-                    </div>
-                  </div>
-                  <span class="material-symbols-outlined drawer-arrow">chevron_right</span>
-                </button>
-              </div>
 
               <!-- Main Navigation Links in Drawer -->
               <div class="drawer-section">
@@ -794,15 +783,21 @@ import { LocationService } from '../../../../core/services/location.service';
     .header-sticky-search {
       display: flex;
       align-items: center;
-      gap: 8px;
-      height: 42px;
-      background: #ffffff;
-      border: 1.5px solid #3d2b1f;
-      border-radius: 9999px;
-      padding: 3px 4px 3px 14px;
+      gap: 6px;
+      height: 44px;
+      background: #faf8f5;
+      border: 1px solid #d6cec6;
+      border-radius: 6px;
+      padding: 4px 5px 4px 4px;
       position: relative;
       box-sizing: border-box;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
       animation: hssSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .header-sticky-search:focus-within {
+      background: #ffffff;
+      border-color: #3d2b1f;
+      box-shadow: 0 2px 10px rgba(61, 43, 31, 0.08);
     }
     @keyframes hssSlideIn {
       from {
@@ -817,13 +812,86 @@ import { LocationService } from '../../../../core/services/location.service';
     .desktop-sticky-search {
       display: none;
       flex: 1;
-      max-width: 540px;
-      min-width: 240px;
+      max-width: 620px;
+      min-width: 280px;
     }
     @media (min-width: 1024px) {
       .desktop-sticky-search {
         display: flex;
       }
+    }
+    .hss-mode-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .hss-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 10px 0 12px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: #3d2b1f;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+    .hss-mode-btn:hover {
+      background: #f2ece6;
+    }
+    .hss-mode-caret {
+      font-size: 17px;
+      color: #6e5546;
+      transition: transform 0.15s ease;
+    }
+    .hss-mode-btn.is-open .hss-mode-caret {
+      transform: rotate(180deg);
+    }
+    .hss-mode-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 148px;
+      background: #ffffff;
+      border: 1px solid #ddd6d0;
+      border-radius: 6px;
+      box-shadow: 0 10px 26px rgba(61, 43, 31, 0.14);
+      padding: 4px;
+      z-index: 1250;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hss-mode-option {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #000000;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .hss-mode-option:hover {
+      background: #faf6ee;
+    }
+    .hss-mode-option.active {
+      background: #f2ece6;
+      color: #3d2b1f;
+      font-weight: 600;
+    }
+    .hss-divider {
+      width: 1px;
+      height: 22px;
+      background: #ddd6d0;
+      flex-shrink: 0;
     }
     .hss-icon {
       font-size: 18px;
@@ -840,6 +908,7 @@ import { LocationService } from '../../../../core/services/location.service';
       font-weight: 500;
       color: #000000;
       font-family: inherit;
+      padding-left: 4px;
     }
     .hss-input::placeholder {
       color: #78716c;
@@ -867,29 +936,43 @@ import { LocationService } from '../../../../core/services/location.service';
       font-size: 15px;
     }
     .hss-submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       height: 34px;
-      padding: 0 16px;
-      border: none;
-      border-radius: 9999px;
-      background: #3d2b1f;
-      color: #ffffff;
-      font-size: 12.5px;
+      padding: 0 1rem;
+      border-radius: 4px;
+      font-size: 13px;
       font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 2px solid #3d2b1f;
+      color: #3d2b1f;
+      background-color: #ffffff;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.15s ease;
       font-family: inherit;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hss-submit-btn .hss-btn-icon {
+      font-size: 16px;
+      color: #3d2b1f;
+      transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .hss-submit-btn:hover {
-      background: #2b1e15;
+      background-color: #3d2b1f;
+      color: #ffffff;
+    }
+    .hss-submit-btn:hover .hss-btn-icon {
+      color: #ffffff;
     }
     .hss-submit-icon-btn {
       width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 50%;
-      background: #3d2b1f;
-      color: #ffffff;
+      height: 32px;
+      border: 2px solid #3d2b1f;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #3d2b1f;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -907,7 +990,7 @@ import { LocationService } from '../../../../core/services/location.service';
       right: 0;
       background: #ffffff;
       border: 1px solid #ddd6d0;
-      border-radius: 12px;
+      border-radius: 6px;
       box-shadow: 0 14px 32px rgba(61, 43, 31, 0.14);
       z-index: 1200;
       max-height: 320px;
@@ -923,7 +1006,7 @@ import { LocationService } from '../../../../core/services/location.service';
       align-items: center;
       gap: 10px;
       padding: 9px 12px;
-      border-radius: 8px;
+      border-radius: 4px;
       cursor: pointer;
       transition: background 0.12s ease;
     }
@@ -1711,12 +1794,15 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
   @Input() searchValue: string = '';
   @Output() stickySearchSubmit = new EventEmitter<string>();
   @Output() stickySearchClear = new EventEmitter<void>();
+  @Output() stickyModeChange = new EventEmitter<'buy' | 'commercial'>();
 
   readonly isCityDropdownOpen = signal<boolean>(false);
   readonly isMobileMenuOpen = signal<boolean>(false);
   readonly isScrolled = signal<boolean>(false);
   readonly showStickySearch = signal<boolean>(false);
   readonly headerSearchText = signal<string>('');
+  readonly headerSearchMode = signal<'buy' | 'commercial'>('buy');
+  readonly isHeaderModeDropdownOpen = signal<boolean>(false);
   readonly isHeaderSuggestOpen = signal<boolean>(false);
   readonly headerSuggestions = signal<any[]>([]);
   private headerSuggestDebounce: any = null;
@@ -1774,6 +1860,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
               }
             } else {
               this.isHeaderSuggestOpen.set(false);
+              this.isHeaderModeDropdownOpen.set(false);
             }
           });
         }
@@ -1781,16 +1868,35 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
         this.ngZone.run(() => {
           this.showStickySearch.set(false);
           this.isHeaderSuggestOpen.set(false);
+          this.isHeaderModeDropdownOpen.set(false);
         });
       }
     }
   }
 
+  getHeaderModeLabel(): string {
+    return this.headerSearchMode() === 'commercial' ? 'Commercial' : 'Buy';
+  }
+
+  toggleHeaderModeDropdown(event: Event): void {
+    event.stopPropagation();
+    this.isHeaderModeDropdownOpen.update(v => !v);
+    this.isHeaderSuggestOpen.set(false);
+  }
+
+  selectHeaderSearchMode(mode: 'buy' | 'sell' | 'commercial', event: Event): void {
+    event.stopPropagation();
+    this.isHeaderModeDropdownOpen.set(false);
+    if (mode === 'sell') {
+      this.router.navigate(['/post-property']);
+      return;
+    }
+    this.headerSearchMode.set(mode);
+    this.stickyModeChange.emit(mode);
+  }
+
   getHeaderSearchPlaceholder(): string {
-    const dist = this.locationService.selectedDistrict();
-    return dist
-      ? `Search localities in ${dist}...`
-      : 'Search locality, city, builder, or project...';
+    return 'Search locality, city, builder, or project...';
   }
 
   onHeaderSearchInput(val: string): void {
@@ -1838,6 +1944,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
   onHeaderSearchSubmit(event?: Event): void {
     event?.preventDefault();
     this.isHeaderSuggestOpen.set(false);
+    this.isHeaderModeDropdownOpen.set(false);
     const q = this.headerSearchText().trim();
     if (this.stickySearchMode === 'search') {
       this.stickySearchSubmit.emit(q);
@@ -1846,7 +1953,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
       this.router.navigate(['/search'], {
         queryParams: {
           q: q || null,
-          district: this.locationService.selectedDistrict() || null
+          type: this.headerSearchMode() === 'commercial' ? 'Commercial Spaces' : null
         }
       });
     }
@@ -1854,6 +1961,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
 
   onHeaderSuggestionSelect(item: any): void {
     this.isHeaderSuggestOpen.set(false);
+    this.isHeaderModeDropdownOpen.set(false);
     if (item?.type === 'developer') {
       this.router.navigate(['/builder', item.query || item.label]);
       return;
@@ -1867,7 +1975,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
       this.router.navigate(['/search'], {
         queryParams: {
           q: q || null,
-          district: this.locationService.selectedDistrict() || null
+          type: this.headerSearchMode() === 'commercial' ? 'Commercial Spaces' : null
         }
       });
     }
@@ -1999,6 +2107,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
     this.isCityDropdownOpen.set(false);
     this.isUserMenuOpen.set(false);
     this.isHeaderSuggestOpen.set(false);
+    this.isHeaderModeDropdownOpen.set(false);
   }
 
   @HostListener('document:keydown.escape')
@@ -2006,6 +2115,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
     this.isCityDropdownOpen.set(false);
     this.isUserMenuOpen.set(false);
     this.isHeaderSuggestOpen.set(false);
+    this.isHeaderModeDropdownOpen.set(false);
     this.closeMobileMenu();
   }
 

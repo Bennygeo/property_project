@@ -7,7 +7,8 @@
     stickySearchMode="search"
     [searchValue]="headerStickySearchDisplayValue()"
     (stickySearchSubmit)="onHeaderStickySearchSubmit($event)"
-    (stickySearchClear)="clearSearchQuery()" />
+    (stickySearchClear)="clearSearchQuery()"
+    (stickyModeChange)="onHeaderStickyModeChange($event)" />
 
   <!-- Compact Sticky Mobile Results Summary Bar (Mobile Only - Replaces Redundant Search & Filter Forms) -->
   <div class="mobile-results-summary-bar">
@@ -47,34 +48,8 @@
         <span class="crumb-current">Cadastral Registry Search</span>
       </nav>
 
-      <!-- Main Omnibox Search Field with Target District Prefix Dropdown -->
+      <!-- Main Omnibox Search Field -->
       <div class="search-omnibox-row">
-        <!-- Target District Custom Selector Dropdown (Matches Omnibox & Search UI) -->
-        <div class="district-target-selector" [class.has-selection]="!!selectedDistrict()"
-          [class.is-open]="isDistrictDropdownOpen()" (click)="toggleDistrictDropdown($event)" role="combobox"
-          [attr.aria-expanded]="isDistrictDropdownOpen()" aria-haspopup="listbox" aria-label="Select Target District">
-
-          <div class="district-trigger-content">
-            <span class="material-symbols-outlined district-selector-icon">location_on</span>
-            <div class="district-trigger-texts">
-              <span class="district-trigger-label">Target Area</span>
-              <span class="district-trigger-value" [title]="selectedDistrict() || 'All Districts & Regions'">
-                {{ selectedDistrict() || 'All Districts & Regions' }}
-              </span>
-            </div>
-          </div>
-
-          @if (selectedDistrict()) {
-          <button type="button" class="district-clear-mini" (click)="clearDistrictSelection($event)"
-            title="Clear district filter" aria-label="Clear district filter">
-            <span class="material-symbols-outlined">close</span>
-          </button>
-          }
-
-          <span class="material-symbols-outlined district-arrow-icon"
-            [class.is-rotated]="isDistrictDropdownOpen()">expand_more</span>
-        </div>
-
         <div class="search-omnibox" [class.has-dropdown]="isSuggestionsOpen() && searchSuggestions().length > 0"
           (click)="onSearchOmniboxClick($event)">
           <span class="material-symbols-outlined omnibox-icon">search</span>
@@ -156,147 +131,6 @@
           </div>
           }
         </div>
-
-        <!-- Modern Custom Popover Dropdown Panel - Mega Expanded View -->
-        @if (isDistrictDropdownOpen()) {
-        <div class="district-dropdown-backdrop" (click)="isDistrictDropdownOpen.set(false)" aria-hidden="true"></div>
-        <div class="district-custom-dropdown expanded-dropdown" (click)="$event.stopPropagation()" role="listbox">
-          <!-- In-Dropdown Search Filter Bar -->
-          <div class="district-search-bar" (click)="$event.stopPropagation(); scrollToTop()">
-            <span class="material-symbols-outlined dist-search-icon">search</span>
-            <input type="text" class="dist-search-input"
-              placeholder="Filter by district name or locality (e.g. Chennai, Coimbatore, Salem, Madipakkam)..."
-              [value]="districtSearchQuery()" (input)="districtSearchQuery.set($any($event.target).value)"
-              (focus)="scrollToTop()" (click)="$event.stopPropagation(); scrollToTop()">
-            @if (districtSearchQuery()) {
-            <button type="button" class="dist-search-clear"
-              (click)="districtSearchQuery.set(''); $event.stopPropagation()" aria-label="Clear filter">
-              <span class="material-symbols-outlined">close</span>
-            </button>
-            }
-          </div>
-
-          <div class="district-scroll-area">
-            <!-- 🌟 10 Main Areas (5 columns across desktop for zero-scroll visibility) -->
-            @if (filteredMainHubs().length > 0) {
-            <div class="district-group-section hubs-section">
-              <div class="group-header group-header-hubs">
-                <span class="group-title">
-                  <span class="group-emoji">🌟</span> Major Real Estate Hubs
-                </span>
-                <span class="group-badge">High Demand Market Areas</span>
-              </div>
-              <div class="hubs-expanded-grid">
-                @for (hub of filteredMainHubs(); track hub.name) {
-                <div class="hub-expanded-card" [class.is-active]="selectedDistrict() === hub.name"
-                  (click)="onSelectDistrictOption(hub.name)" role="option"
-                  [attr.aria-selected]="selectedDistrict() === hub.name"
-                  [title]="'Select ' + hub.name + ' (' + hub.propertyCount + ' properties)'">
-                  <div class="hub-card-header">
-                    <span class="material-symbols-outlined hub-icon">apartment</span>
-                    <span class="hub-name">{{ hub.name }}</span>
-                    @if (selectedDistrict() === hub.name) {
-                    <span class="material-symbols-outlined hub-check">check_circle</span>
-                    }
-                  </div>
-                  <div class="hub-card-meta">
-                    <span class="hub-count-pill">{{ hub.propertyCount }} properties</span>
-                    @if (getDistrictLocalityHint(hub.name); as hint) {
-                    <span class="hub-locality-hint" [title]="hint">{{ hint }}</span>
-                    }
-                  </div>
-                </div>
-                }
-              </div>
-            </div>
-            }
-
-            <!-- Regional Groups (Side-by-Side 4 Columns for zero-scroll visibility) -->
-            @if (filteredRegionalGroups().length > 0) {
-            <div class="regional-clusters-container">
-              <div class="clusters-header-row">
-                <div class="clusters-header-title">
-                  <span class="material-symbols-outlined clusters-header-icon">map</span>
-                  <span>Districts by Geographical Region</span>
-                </div>
-                <span class="clusters-header-badge">{{ filteredRegionalGroups().length }} Regional Zones</span>
-              </div>
-
-              <div class="regional-clusters-grid">
-                @for (group of filteredRegionalGroups(); track group.regionName) {
-                <div class="regional-cluster-col">
-                  <div class="regional-cluster-header">
-                    <div class="cluster-title-wrap">
-                      <span class="material-symbols-outlined cluster-icon">{{ getRegionIcon(group.regionName) }}</span>
-                      <span class="cluster-name">{{ group.regionName }}</span>
-                    </div>
-                    <span class="cluster-count-badge">{{ group.districts.length }}</span>
-                  </div>
-
-                  <div class="cluster-districts-list">
-                    @for (dist of group.districts; track dist.name) {
-                    <div class="district-compact-item" [class.is-active]="selectedDistrict() === dist.name"
-                      (click)="onSelectDistrictOption(dist.name)" role="option"
-                      [attr.aria-selected]="selectedDistrict() === dist.name"
-                      [title]="dist.name + ' (' + dist.propertyCount + ' properties)'">
-                      <div class="dist-compact-main">
-                        <span class="dist-compact-name">{{ dist.name }}</span>
-                        @if (getDistrictLocalityHint(dist.name); as hint) {
-                        @if (hint !== 'localities or layouts') {
-                        <span class="dist-compact-localities" [title]="hint">
-                          {{ hint }}
-                        </span>
-                        }
-                        }
-                      </div>
-                      <div class="dist-compact-right">
-                        <span class="dist-count-chip">{{ dist.propertyCount }}</span>
-                        @if (selectedDistrict() === dist.name) {
-                        <span class="material-symbols-outlined dist-check-icon">check_circle</span>
-                        }
-                      </div>
-                    </div>
-                    }
-                  </div>
-                </div>
-                }
-              </div>
-            </div>
-            }
-
-            @if (filteredMainHubs().length === 0 && filteredRegionalGroups().length === 0) {
-            <div class="district-empty-results">
-              <span class="material-symbols-outlined">search_off</span>
-              <p>No districts found matching "{{ districtSearchQuery() }}"</p>
-            </div>
-            }
-          </div>
-
-          <!-- Dropdown Footer -->
-          <div class="district-dropdown-footer">
-            <div class="footer-selected-info">
-              <span class="material-symbols-outlined footer-info-icon">info</span>
-              @if (selectedDistrict()) {
-              <span>Selected: {{ selectedDistrict() }} (Showing properties in this target area)</span>
-              } @else {
-              <span>Showing verified properties across All Districts &amp; Regions</span>
-              }
-            </div>
-            <div class="footer-btn-actions">
-              @if (selectedDistrict()) {
-              <button type="button" class="btn-footer-clear" (click)="clearDistrictSelection($event)">
-                <span class="material-symbols-outlined">restart_alt</span>
-                <span>Reset to All</span>
-              </button>
-              }
-              <button type="button" class="btn-footer-done" (click)="isDistrictDropdownOpen.set(false)">
-                Done
-              </button>
-            </div>
-          </div>
-
-        </div>
-        }
       </div>
 
       <!-- Quick Preset Filter Pills -->
@@ -1264,20 +1098,6 @@
 
     <!-- Scrollable Filters Body -->
     <div class="nb-scroll-body">
-      <!-- 1. District / City Selector Dropdown -->
-      <div class="nb-district-select-wrap" (click)="$event.stopPropagation()">
-        <select class="nb-district-select" [value]="selectedDistrict()"
-          (change)="onMobileDedicatedDistrictChange($event)" aria-label="Select District">
-          <option value="" [selected]="!selectedDistrict()">All Districts &amp; Regions</option>
-          @for (dist of locationService.activeDistricts(); track dist.id) {
-          <option [value]="dist.name" [selected]="dist.name === selectedDistrict()">
-            {{ dist.name }}
-          </option>
-          }
-        </select>
-        <span class="material-symbols-outlined nb-select-chevron">expand_more</span>
-      </div>
-
       <!-- 2. Search Type Toggle -->
       <div class="nb-section" (click)="$event.stopPropagation()">
         <div class="nb-section-label">Search Type</div>
