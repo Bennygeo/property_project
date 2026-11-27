@@ -5152,18 +5152,9 @@
       display: none !important;
     }
 
-    /* Show compact sticky summary bar at the top of mobile results */
+    /* Use unified inline header search bar on mobile instead of duplicate summary bar */
     .mobile-results-summary-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      position: sticky;
-      top: 56px;
-      z-index: 85;
-      background: #ffffff;
-      padding: 8px 12px;
-      border-bottom: 1px solid #ddd6d0;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      display: none !important;
     }
 
     .mrs-back-btn {

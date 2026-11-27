@@ -28,7 +28,7 @@ import { LocationService } from '../../../../core/services/location.service';
 
         <!-- Navigation Links OR Scroll-Activated Sticky Search Bar -->
         @if (showStickySearch()) {
-          <div class="header-sticky-search desktop-sticky-search" [class.hide-on-mobile-search]="stickySearchMode === 'search'" (click)="$event.stopPropagation()">
+          <div class="header-sticky-search desktop-sticky-search" (click)="$event.stopPropagation()">
             <div class="hss-mode-wrap">
               <button type="button" class="hss-mode-btn" (click)="toggleHeaderModeDropdown($event)" [class.is-open]="isHeaderModeDropdownOpen()" aria-haspopup="listbox" [attr.aria-expanded]="isHeaderModeDropdownOpen()">
                 <span>{{ getHeaderModeLabel() }}</span>
@@ -951,12 +951,9 @@ import { LocationService } from '../../../../core/services/location.service';
       text-overflow: ellipsis;
     }
     @media (max-width: 768px) {
-      .desktop-sticky-search.hide-on-mobile-search {
-        display: none;
-      }
       .header-sticky-search {
         height: 38px;
-        padding: 3px 4px 3px 2px;
+        padding: 3px 10px 3px 2px;
         gap: 4px;
         margin: 0 6px 0 6px;
       }
@@ -977,11 +974,6 @@ import { LocationService } from '../../../../core/services/location.service';
         padding-left: 2px;
       }
       .hss-submit-btn {
-        width: 32px;
-        height: 30px;
-        padding: 0;
-      }
-      .hss-btn-label {
         display: none;
       }
       .main-header.has-sticky-search .shortlist-btn {
@@ -1745,6 +1737,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
     if (typeof window !== 'undefined') {
       this.ngZone.runOutsideAngular(() => {
         window.addEventListener('scroll', this.boundScrollHandler, { passive: true });
+        window.addEventListener('resize', this.boundScrollHandler, { passive: true });
       });
     }
   }
@@ -1762,6 +1755,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
     }
     if (typeof window !== 'undefined') {
       window.removeEventListener('scroll', this.boundScrollHandler);
+      window.removeEventListener('resize', this.boundScrollHandler);
     }
   }
 
@@ -1774,11 +1768,14 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
       }
 
       if (this.stickySearchMode !== 'none') {
+        const isMobileSearch = this.stickySearchMode === 'search' && window.innerWidth <= 768;
         const selector = this.stickySearchMode === 'home' ? '.search-pill-wrapper' : '.search-omnibox-row';
         const targetEl = document.querySelector(selector);
-        const shouldShow = targetEl
-          ? targetEl.getBoundingClientRect().bottom <= 68
-          : scrollY > (this.stickySearchMode === 'home' ? 340 : 120);
+        const shouldShow = isMobileSearch
+          ? true
+          : (targetEl
+              ? targetEl.getBoundingClientRect().bottom <= 68
+              : scrollY > (this.stickySearchMode === 'home' ? 340 : 120));
 
         if (this.showStickySearch() !== shouldShow) {
           this.ngZone.run(() => {
