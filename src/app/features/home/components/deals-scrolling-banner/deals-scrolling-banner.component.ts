@@ -244,8 +244,8 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       flex-direction: column;
       justify-content: center;
       color: #ffffff;
-      background: #0f172a;
-      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.25);
+      background: #2a1d15;
+      box-shadow: 0 4px 20px -4px rgba(42, 29, 21, 0.25);
     }
 
     @media (min-width: 1024px) {
@@ -289,8 +289,8 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       background: linear-gradient(
         90deg,
         rgba(61, 43, 31, 0.94) 0%,
-        rgba(15, 23, 42, 0.85) 42%,
-        rgba(15, 23, 42, 0.55) 75%,
+        rgba(42, 29, 21, 0.85) 42%,
+        rgba(42, 29, 21, 0.55) 75%,
         rgba(2, 6, 23, 0.90) 100%
       );
       pointer-events: none;
@@ -301,7 +301,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
         background: linear-gradient(
           180deg,
           rgba(61, 43, 31, 0.95) 0%,
-          rgba(15, 23, 42, 0.88) 50%,
+          rgba(42, 29, 21, 0.88) 50%,
           rgba(2, 6, 23, 0.97) 100%
         );
       }
@@ -510,7 +510,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       max-width: 640px;
       border-radius: 6px 20px 20px 20px;
       overflow: hidden;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(42, 29, 21, 0.75);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.2);
       text-decoration: none;
@@ -525,7 +525,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       width: 100%;
       height: 110px;
       overflow: hidden;
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(42, 29, 21, 0.5);
     }
     .bpc-img {
       width: 100%;
@@ -595,7 +595,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
       flex-direction: column;
       justify-content: center;
       gap: 4px;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(42, 29, 21, 0.88);
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       flex: 1;
     }
@@ -811,7 +811,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
         align-items: center;
         border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: 6px;
-        background: #0d1726;
+        background: #2a1d15;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
         cursor: pointer;
         overflow: hidden;
@@ -821,7 +821,7 @@ export type BannerBgMode = 'plots' | 'flats' | 'alternating' | 'gradient';
         width: 62px;
         height: 100%;
         flex-shrink: 0;
-        background: rgba(15, 23, 42, 0.6);
+        background: rgba(42, 29, 21, 0.6);
       }
       .bpc-img {
         width: 100%;
@@ -967,8 +967,8 @@ export class DealsScrollingBannerComponent implements OnInit, OnDestroy {
   readonly bgMode = signal<BannerBgMode>('alternating');
 
   // Curated photographic assets in public folder
-  readonly plotImage = 'plot-banner.jpg';
-  readonly flatImage = 'flat-banner.jpg';
+  readonly plotImage = 'assets/property-images/1hcqie3_1787650781_825939957_optOrig.jpg';
+  readonly flatImage = 'assets/property-images/mvgwws9_1787650789_825940059_optOrig.jpg';
   readonly bgImagesLoaded = signal<boolean>(false);
 
   getSlideBg(slideIdx: number): string {

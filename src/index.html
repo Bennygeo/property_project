@@ -26,7 +26,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #ffffff;
+      background: #faf6ee;
       z-index: 999999;
       opacity: 1;
       visibility: visible;
@@ -37,23 +37,23 @@
       visibility: hidden;
       pointer-events: none;
     }
-    .fap-brand-text {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: clamp(26px, 6vw, 36px);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      color: #0f172a;
+    .fap-preloader-logo {
+      height: clamp(56px, 11vw, 76px);
+      width: auto;
+      display: block;
       user-select: none;
+      animation: fapPulse 1.6s ease-in-out infinite;
     }
-    .fap-brand-text span {
-      color: #b91c1c;
+    @keyframes fapPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.72; transform: scale(0.97); }
     }
   </style>
 </head>
 <body class="antialiased">
   <!-- Ultra-Lightweight Zero-JS Minimalist Preloader -->
-  <div id="app-preloader" class="fap-preloader-wrap" aria-label="Loading findAplot.in">
-    <div class="fap-brand-text">find<span>A</span>plot.in</div>
+  <div id="app-preloader" class="fap-preloader-wrap" aria-label="Loading Find a Plot">
+    <img src="logo.svg" alt="Find a Plot" class="fap-preloader-logo" width="132" height="90">
   </div>
 
   <app-root></app-root>
