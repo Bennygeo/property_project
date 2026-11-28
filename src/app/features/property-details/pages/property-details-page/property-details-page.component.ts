@@ -1435,4 +1435,27 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
     const msg = `Hi Find a Plot Concierge, I have been reviewing ${prop.title} (REF: ${prop.id}) in ${prop.locality || prop.city} and would like to arrange a site visit on ${dateStr} (${slotStr}). Please share available coordinator contact and exact coordinates.`;
     return `https://wa.me/919486140936?text=${encodeURIComponent(msg)}`;
   }
+
+  readonly expertQuickReplies: string[] = [
+    '📞 Book free 15-min project walkthrough',
+    '📍 Compare nearby plots & pricing',
+    '📄 Share layout & approval details'
+  ];
+
+  readonly expertWaMessage = signal<string>('📞 Book free 15-min project walkthrough');
+
+  selectExpertQuickReply(msg: string): void {
+    this.expertWaMessage.set(msg);
+  }
+
+  sendExpertWhatsAppMessage(): void {
+    const prop = this.property();
+    const draft = this.expertWaMessage().trim() || 'Hi, I would like a free 15-min project walkthrough.';
+    const context = prop
+      ? `\n\nProject: ${prop.projectName || prop.title} (${prop.locality || prop.city}, REF: ${prop.id})`
+      : '';
+    const waMatch = prop?.whatsappUrl?.match(/wa\.me\/(\d+)/);
+    const phone = waMatch ? waMatch[1] : '919486140936';
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(draft + context)}`, '_blank', 'noopener');
+  }
 }
