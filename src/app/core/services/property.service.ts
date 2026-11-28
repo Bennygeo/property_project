@@ -50,6 +50,17 @@ function sanitizeMediaUrl(url: string | null | undefined, fallback: string = '',
   return trimmed;
 }
 
+/**
+ * Strips trailing "- Plot ..." / "Plot ..." suffixes from project names and titles
+ * so UI headings display only the clean project name (e.g. "VCS Avenue").
+ */
+export function cleanProjectName(raw: string | null | undefined): string {
+  if (!raw || typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  const stripped = trimmed.replace(/(?:\s*[-–—|,]\s*|\s+)plot\b.*$/i, '').trim();
+  return stripped || trimmed;
+}
+
 export interface NearbyLocality {
   name: string;
   city: string;
@@ -1209,6 +1220,12 @@ export class PropertyService {
 
             return {
               ...p,
+              title: cleanProjectName(p.title),
+              projectName: cleanProjectName(p.projectName || p.project_name || p.title),
+              project_name: cleanProjectName(p.project_name || p.projectName || p.title),
+              masterDetails: p.masterDetails
+                ? { ...p.masterDetails, projectName: cleanProjectName(p.masterDetails.projectName) }
+                : p.masterDetails,
               propertyType: (isComm ? 'Commercial Spaces' : (isAgri ? 'Agricultural Lands' : (p.propertyType || 'Gated CMDA Plots'))) as PropertyType,
               price: formatPriceIndian(p.price),
               isShortlisted: this.isShortlisted(p.id),
@@ -1307,6 +1324,12 @@ export class PropertyService {
 
             return {
               ...p,
+              title: cleanProjectName(p.title),
+              projectName: cleanProjectName(p.projectName || p.project_name || p.title),
+              project_name: cleanProjectName(p.project_name || p.projectName || p.title),
+              masterDetails: p.masterDetails
+                ? { ...p.masterDetails, projectName: cleanProjectName(p.masterDetails.projectName) }
+                : p.masterDetails,
               propertyType: (isComm ? 'Commercial Spaces' : (isAgri ? 'Agricultural Lands' : (p.propertyType || 'Gated CMDA Plots'))) as PropertyType,
               price: formatPriceIndian(p.price),
               isShortlisted: this.isShortlisted(p.id),
@@ -1734,11 +1757,21 @@ export class PropertyService {
       map(res => {
         if (res && res.success && res.data) {
           const sqlProp = res.data;
+          sqlProp.title = cleanProjectName(sqlProp.title);
+          sqlProp.projectName = cleanProjectName(sqlProp.projectName || sqlProp.project_name || sqlProp.title);
+          sqlProp.project_name = cleanProjectName(sqlProp.project_name || sqlProp.projectName || sqlProp.title);
+          if (sqlProp.masterDetails?.projectName) {
+            sqlProp.masterDetails = {
+              ...sqlProp.masterDetails,
+              projectName: cleanProjectName(sqlProp.masterDetails.projectName)
+            };
+          }
           sqlProp.price = formatPriceIndian(sqlProp.price);
           sqlProp.isShortlisted = this.isShortlisted(sqlProp.id);
           if (Array.isArray(sqlProp.developerProjects)) {
             sqlProp.developerProjects = sqlProp.developerProjects.map(dp => ({
               ...dp,
+              projectName: cleanProjectName(dp.projectName),
               imageUrl: sanitizeMediaUrl(dp.imageUrl, '', 480)
             }));
           }
@@ -2192,6 +2225,7 @@ export class PropertyService {
         if (!res || !res.success || !Array.isArray(res.data)) return [];
         return res.data.map(item => ({
           ...item,
+          projectName: cleanProjectName(item.projectName),
           imageUrl: sanitizeMediaUrl(item.imageUrl, '', 640)
         }));
       }),
