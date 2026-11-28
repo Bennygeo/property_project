@@ -22,7 +22,8 @@ export interface CoreDifferenceItem {
   type: 'price' | 'rate' | 'road' | 'area' | 'approval' | 'facing' | 'location';
   title: string;
   summary: string;
-  winnerIndex: 0 | 1 | null; // 0 = Left (Property 1), 1 = Right (Property 2), null = neutral
+  winnerIndex: 0 | 1 | 2 | null;
+  winnerName?: string;
   badgeText: string;
   badgeType: 'advantage' | 'neutral' | 'info';
 }
@@ -31,10 +32,12 @@ export interface CompareSpecRow {
   category: 'Financials & Value' | 'Land & Dimensions' | 'Legal & Approvals' | 'Location & Accessibility' | 'Media & Verifications';
   label: string;
   icon: string;
+  values: [string, string, string];
   value1: string;
   value2: string;
+  value3: string;
   isDifferent: boolean;
-  advantageIndex?: 0 | 1 | null;
+  advantageIndex?: 0 | 1 | 2 | null;
   advantageLabel?: string;
 }
 
@@ -78,8 +81,8 @@ export class CompareService {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
-  // Maximum properties to compare side-by-side at once is 2
-  public readonly MAX_COMPARE_COUNT = 2;
+  // Maximum properties to compare side-by-side at once is 3
+  public readonly MAX_COMPARE_COUNT = 3;
 
   private readonly _isAdminRoute = signal<boolean>(this.router.url.startsWith('/admin'));
 
@@ -219,7 +222,7 @@ export class CompareService {
   });
 
   /**
-   * Property 2 (Right column)
+   * Property 2 (Center column)
    */
   public readonly propertyRight = computed<Property | null>(() => {
     const list = this._selectedProperties();
@@ -227,38 +230,50 @@ export class CompareService {
   });
 
   /**
-   * Computed Core Differences summary when 2 properties are compared
+   * Property 3 (Right column)
+   */
+  public readonly propertyThird = computed<Property | null>(() => {
+    const list = this._selectedProperties();
+    return list.length > 2 ? list[2] : null;
+  });
+
+  /**
+   * Fixed 3-slot tuple for 3-column desktop grid rendering
+   */
+  public readonly propertySlots = computed<[Property | null, Property | null, Property | null]>(() => {
+    const list = this._selectedProperties();
+    return [list[0] ?? null, list[1] ?? null, list[2] ?? null];
+  });
+
+  private shortName(p: Property, idx: number): string {
+    return p.projectName || p.title || `Project ${idx + 1}`;
+  }
+
+  /**
+   * Computed Core Differences summary when 2 or 3 properties are compared
    */
   public readonly coreDifferences = computed<CoreDifferenceItem[]>(() => {
-    const p1 = this.propertyLeft();
-    const p2 = this.propertyRight();
-    if (!p1 || !p2) return [];
+    const props = this._selectedProperties();
+    if (props.length < 2) return [];
 
     const diffs: CoreDifferenceItem[] = [];
 
     // 1. Total Price Difference
-    const price1 = parseNumericPrice(p1.price);
-    const price2 = parseNumericPrice(p2.price);
-    if (price1 > 0 && price2 > 0 && price1 !== price2) {
-      const diffAmount = Math.abs(price1 - price2);
-      const formattedDiff = formatPriceLakhsOrCrores(diffAmount);
-      if (price1 < price2) {
-        const pct = Math.round((diffAmount / price2) * 100);
+    const prices = props.map((p, idx) => ({ idx, name: this.shortName(p, idx), val: parseNumericPrice(p.price) })).filter(x => x.val > 0);
+    if (prices.length >= 2) {
+      const sorted = [...prices].sort((a, b) => a.val - b.val);
+      const low = sorted[0];
+      const high = sorted[sorted.length - 1];
+      if (low.val < high.val) {
+        const diffAmount = high.val - low.val;
+        const formattedDiff = formatPriceLakhsOrCrores(diffAmount);
+        const pct = Math.round((diffAmount / high.val) * 100);
         diffs.push({
           type: 'price',
           title: 'Total Price Savings',
-          summary: `Property 1 (Left) is ${formattedDiff} (${pct}%) lower in total purchase price.`,
-          winnerIndex: 0,
-          badgeText: `Saves ${formattedDiff}`,
-          badgeType: 'advantage'
-        });
-      } else {
-        const pct = Math.round((diffAmount / price1) * 100);
-        diffs.push({
-          type: 'price',
-          title: 'Total Price Savings',
-          summary: `Property 2 (Right) is ${formattedDiff} (${pct}%) lower in total purchase price.`,
-          winnerIndex: 1,
+          summary: `${low.name} is ${formattedDiff} (${pct}%) lower than the highest-priced option (${high.name}).`,
+          winnerIndex: low.idx as 0 | 1 | 2,
+          winnerName: low.name,
           badgeText: `Saves ${formattedDiff}`,
           badgeType: 'advantage'
         });
@@ -266,25 +281,19 @@ export class CompareService {
     }
 
     // 2. Price per Sq.Ft Rate Difference
-    const rate1 = parseNumericRate(p1.pricePerSqFt);
-    const rate2 = parseNumericRate(p2.pricePerSqFt);
-    if (rate1 > 0 && rate2 > 0 && rate1 !== rate2) {
-      const rateDiff = Math.abs(rate1 - rate2);
-      if (rate1 < rate2) {
+    const rates = props.map((p, idx) => ({ idx, name: this.shortName(p, idx), val: parseNumericRate(p.pricePerSqFt) })).filter(x => x.val > 0);
+    if (rates.length >= 2) {
+      const sorted = [...rates].sort((a, b) => a.val - b.val);
+      const low = sorted[0];
+      const high = sorted[sorted.length - 1];
+      if (low.val < high.val) {
+        const rateDiff = high.val - low.val;
         diffs.push({
           type: 'rate',
           title: 'Economical Rate per Sq.Ft',
-          summary: `Property 1 (Left) offers a better square foot rate by ₹${rateDiff.toLocaleString('en-IN')}/sq.ft.`,
-          winnerIndex: 0,
-          badgeText: `₹${rateDiff}/sq.ft Lower`,
-          badgeType: 'advantage'
-        });
-      } else {
-        diffs.push({
-          type: 'rate',
-          title: 'Economical Rate per Sq.Ft',
-          summary: `Property 2 (Right) offers a better square foot rate by ₹${rateDiff.toLocaleString('en-IN')}/sq.ft.`,
-          winnerIndex: 1,
+          summary: `${low.name} offers the lowest rate at ₹${low.val.toLocaleString('en-IN')}/sq.ft (₹${rateDiff.toLocaleString('en-IN')}/sq.ft less than ${high.name}).`,
+          winnerIndex: low.idx as 0 | 1 | 2,
+          winnerName: low.name,
           badgeText: `₹${rateDiff}/sq.ft Lower`,
           badgeType: 'advantage'
         });
@@ -292,123 +301,106 @@ export class CompareService {
     }
 
     // 3. Road Width Access
-    const road1 = p1.roadWidthFt || (p1.plotDetails?.frontageRoadWidth ? parseInt(p1.plotDetails.frontageRoadWidth, 10) : 0);
-    const road2 = p2.roadWidthFt || (p2.plotDetails?.frontageRoadWidth ? parseInt(p2.plotDetails.frontageRoadWidth, 10) : 0);
-    if (road1 > 0 && road2 > 0 && road1 !== road2) {
-      const roadDiff = Math.abs(road1 - road2);
-      if (road1 > road2) {
+    const roads = props.map((p, idx) => ({
+      idx,
+      name: this.shortName(p, idx),
+      val: p.roadWidthFt || (p.plotDetails?.frontageRoadWidth ? parseInt(p.plotDetails.frontageRoadWidth, 10) : 0)
+    })).filter(x => x.val > 0);
+    if (roads.length >= 2) {
+      const sorted = [...roads].sort((a, b) => b.val - a.val);
+      const wide = sorted[0];
+      const narrow = sorted[sorted.length - 1];
+      if (wide.val > narrow.val) {
+        const roadDiff = wide.val - narrow.val;
         diffs.push({
           type: 'road',
           title: 'Wider Approach Road',
-          summary: `Property 1 (Left) has a wider access road: ${road1} ft vs ${road2} ft (+${roadDiff} ft wider).`,
-          winnerIndex: 0,
-          badgeText: `${road1} ft Road (+${roadDiff} ft)`,
-          badgeType: 'advantage'
-        });
-      } else {
-        diffs.push({
-          type: 'road',
-          title: 'Wider Approach Road',
-          summary: `Property 2 (Right) has a wider access road: ${road2} ft vs ${road1} ft (+${roadDiff} ft wider).`,
-          winnerIndex: 1,
-          badgeText: `${road2} ft Road (+${roadDiff} ft)`,
+          summary: `${wide.name} has the widest approach road at ${wide.val} ft (+${roadDiff} ft wider than ${narrow.name}).`,
+          winnerIndex: wide.idx as 0 | 1 | 2,
+          winnerName: wide.name,
+          badgeText: `${wide.val} ft Road`,
           badgeType: 'advantage'
         });
       }
     }
 
     // 4. Patta Type & Legal Clearance
-    const patta1 = (p1.pattaType || p1.plotDetails?.pattaStatus || '').toLowerCase();
-    const patta2 = (p2.pattaType || p2.plotDetails?.pattaStatus || '').toLowerCase();
-    if (patta1 !== patta2 && (patta1 || patta2)) {
-      const isInd1 = patta1.includes('individual');
-      const isInd2 = patta2.includes('individual');
-      if (isInd1 && !isInd2) {
-        diffs.push({
-          type: 'approval',
-          title: 'Patta Certification',
-          summary: `Property 1 has Individual Patta (highest title security deed).`,
-          winnerIndex: 0,
-          badgeText: 'Individual Patta',
-          badgeType: 'advantage'
-        });
-      } else if (isInd2 && !isInd1) {
-        diffs.push({
-          type: 'approval',
-          title: 'Patta Certification',
-          summary: `Property 2 has Individual Patta (highest title security deed).`,
-          winnerIndex: 1,
-          badgeText: 'Individual Patta',
-          badgeType: 'advantage'
-        });
-      }
+    const pattaFlags = props.map((p, idx) => ({
+      idx,
+      name: this.shortName(p, idx),
+      isInd: (p.pattaType || p.plotDetails?.pattaStatus || '').toLowerCase().includes('individual')
+    }));
+    const indList = pattaFlags.filter(x => x.isInd);
+    if (indList.length > 0 && indList.length < props.length) {
+      const winner = indList[0];
+      diffs.push({
+        type: 'approval',
+        title: 'Patta Certification',
+        summary: `${indList.map(x => x.name).join(' & ')} ${indList.length === 1 ? 'carries' : 'carry'} Individual Patta title clearance.`,
+        winnerIndex: winner.idx as 0 | 1 | 2,
+        winnerName: winner.name,
+        badgeText: 'Individual Patta',
+        badgeType: 'advantage'
+      });
     }
 
-    // 5. Approvals (DTCP / CMDA)
-    const dtcp1 = (p1.dtcpApproved || '').toLowerCase();
-    const dtcp2 = (p2.dtcpApproved || '').toLowerCase();
-    const isApproved1 = dtcp1 === 'yes' || dtcp1.includes('approved') || !!p1.badges?.rera;
-    const isApproved2 = dtcp2 === 'yes' || dtcp2.includes('approved') || !!p2.badges?.rera;
-    if (isApproved1 !== isApproved2) {
-      if (isApproved1) {
-        diffs.push({
-          type: 'approval',
-          title: 'Statutory Approval',
-          summary: `Property 1 has verified DTCP/CMDA/RERA statutory sanction.`,
-          winnerIndex: 0,
-          badgeText: 'DTCP/RERA Approved',
-          badgeType: 'advantage'
-        });
-      } else {
-        diffs.push({
-          type: 'approval',
-          title: 'Statutory Approval',
-          summary: `Property 2 has verified DTCP/CMDA/RERA statutory sanction.`,
-          winnerIndex: 1,
-          badgeText: 'DTCP/RERA Approved',
-          badgeType: 'advantage'
-        });
-      }
+    // 5. Approvals (DTCP / CMDA / RERA)
+    const approvalFlags = props.map((p, idx) => {
+      const dtcp = (p.dtcpApproved || '').toLowerCase();
+      return {
+        idx,
+        name: this.shortName(p, idx),
+        approved: dtcp === 'yes' || dtcp.includes('approved') || !!p.badges?.rera
+      };
+    });
+    const appList = approvalFlags.filter(x => x.approved);
+    if (appList.length > 0 && appList.length < props.length) {
+      const winner = appList[0];
+      diffs.push({
+        type: 'approval',
+        title: 'Statutory Approval',
+        summary: `${appList.map(x => x.name).join(' & ')} ${appList.length === 1 ? 'has' : 'have'} verified DTCP/CMDA/RERA sanction.`,
+        winnerIndex: winner.idx as 0 | 1 | 2,
+        winnerName: winner.name,
+        badgeText: 'DTCP/RERA Approved',
+        badgeType: 'advantage'
+      });
     }
 
     // 6. Land Extent / Plot Area
-    const sqft1 = p1.plotSizeSqft || parseInt((p1.sqft || '').replace(/[^\d]/g, ''), 10) || 0;
-    const sqft2 = p2.plotSizeSqft || parseInt((p2.sqft || '').replace(/[^\d]/g, ''), 10) || 0;
-    if (sqft1 > 0 && sqft2 > 0 && Math.abs(sqft1 - sqft2) >= 50) {
-      const areaDiff = Math.abs(sqft1 - sqft2);
-      if (sqft1 > sqft2) {
+    const areas = props.map((p, idx) => ({
+      idx,
+      name: this.shortName(p, idx),
+      val: p.plotSizeSqft || parseInt((p.sqft || '').replace(/[^\d]/g, ''), 10) || 0
+    })).filter(x => x.val > 0);
+    if (areas.length >= 2) {
+      const sorted = [...areas].sort((a, b) => b.val - a.val);
+      const large = sorted[0];
+      const small = sorted[sorted.length - 1];
+      if (large.val - small.val >= 50) {
+        const areaDiff = large.val - small.val;
         diffs.push({
           type: 'area',
           title: 'Larger Plot / Carpet Area',
-          summary: `Property 1 is larger by ${areaDiff.toLocaleString('en-IN')} sq.ft (${sqft1} sq.ft vs ${sqft2} sq.ft).`,
-          winnerIndex: 0,
-          badgeText: `+${areaDiff} sq.ft More`,
-          badgeType: 'advantage'
-        });
-      } else {
-        diffs.push({
-          type: 'area',
-          title: 'Larger Plot / Carpet Area',
-          summary: `Property 2 is larger by ${areaDiff.toLocaleString('en-IN')} sq.ft (${sqft2} sq.ft vs ${sqft1} sq.ft).`,
-          winnerIndex: 1,
-          badgeText: `+${areaDiff} sq.ft More`,
+          summary: `${large.name} offers ${large.val.toLocaleString('en-IN')} sq.ft (+${areaDiff.toLocaleString('en-IN')} sq.ft more than ${small.name}).`,
+          winnerIndex: large.idx as 0 | 1 | 2,
+          winnerName: large.name,
+          badgeText: `+${areaDiff.toLocaleString('en-IN')} sq.ft`,
           badgeType: 'advantage'
         });
       }
     }
 
-
-
-    // 8. Facing Orientation
-    const facing1 = p1.facing || p1.facingOrView || '';
-    const facing2 = p2.facing || p2.facingOrView || '';
-    if (facing1 && facing2 && facing1.toLowerCase() !== facing2.toLowerCase()) {
+    // 7. Facing Orientation
+    const facings = props.map(p => p.facing || p.facingOrView || '').filter(Boolean);
+    const distinctFacings = Array.from(new Set(facings.map(f => f.toLowerCase())));
+    if (distinctFacings.length > 1) {
       diffs.push({
         type: 'facing',
         title: 'Facing & Vastu Direction',
-        summary: `Property 1 faces ${facing1}, while Property 2 faces ${facing2}.`,
+        summary: props.map((p, i) => `${this.shortName(p, i)}: ${p.facing || p.facingOrView || '—'}`).join(' · '),
         winnerIndex: null,
-        badgeText: `${facing1} vs ${facing2}`,
+        badgeText: facings.join(' / '),
         badgeType: 'info'
       });
     }
@@ -417,14 +409,19 @@ export class CompareService {
   });
 
   /**
-   * Computed full specifications matrix with side-by-side values and diff indicators
+   * Computed full specifications matrix with 3-column side-by-side values and diff indicators
    */
   public readonly comparisonSpecs = computed<CompareSpecRow[]>(() => {
     const p1 = this.propertyLeft();
     const p2 = this.propertyRight();
-    if (!p1 && !p2) return [];
+    const p3 = this.propertyThird();
+    const selectedCount = this._selectedProperties().length;
+    if (selectedCount === 0) return [];
 
     const rows: CompareSpecRow[] = [];
+
+    const cleanVal = (raw: any): string =>
+      raw !== undefined && raw !== null && raw !== '' ? String(raw).trim() : '—';
 
     const addRow = (
       category: CompareSpecRow['category'],
@@ -432,85 +429,144 @@ export class CompareService {
       icon: string,
       v1Raw: any,
       v2Raw: any,
-      advIndex?: 0 | 1 | null,
+      v3Raw: any,
+      advIndex?: 0 | 1 | 2 | null,
       advNote?: string
     ) => {
-      const str1 = v1Raw !== undefined && v1Raw !== null && v1Raw !== '' ? String(v1Raw).trim() : '—';
-      const str2 = v2Raw !== undefined && v2Raw !== null && v2Raw !== '' ? String(v2Raw).trim() : '—';
-      const isDiff = str1.toLowerCase() !== str2.toLowerCase();
+      const s1 = cleanVal(v1Raw);
+      const s2 = cleanVal(v2Raw);
+      const s3 = cleanVal(v3Raw);
+      const activeVals = [s1, s2, s3].slice(0, selectedCount).map(v => v.toLowerCase());
+      const isDiff = selectedCount > 1 && new Set(activeVals).size > 1;
       rows.push({
         category,
         label,
         icon,
-        value1: str1,
-        value2: str2,
+        values: [s1, s2, s3],
+        value1: s1,
+        value2: s2,
+        value3: s3,
         isDifferent: isDiff,
-        advantageIndex: advIndex,
+        advantageIndex: advIndex ?? null,
         advantageLabel: advNote
       });
     };
 
+    const pickUniqueMinIndex = (nums: number[]): 0 | 1 | 2 | null => {
+      const valid = nums.map((v, i) => ({ v, i })).filter((_, i) => i < selectedCount).filter(x => x.v > 0);
+      if (valid.length < 2) return null;
+      const minVal = Math.min(...valid.map(x => x.v));
+      const maxVal = Math.max(...valid.map(x => x.v));
+      if (minVal === maxVal) return null;
+      const winners = valid.filter(x => x.v === minVal);
+      return winners.length === 1 ? (winners[0].i as 0 | 1 | 2) : null;
+    };
+
+    const pickUniqueMaxIndex = (nums: number[]): 0 | 1 | 2 | null => {
+      const valid = nums.map((v, i) => ({ v, i })).filter((_, i) => i < selectedCount).filter(x => x.v > 0);
+      if (valid.length < 2) return null;
+      const minVal = Math.min(...valid.map(x => x.v));
+      const maxVal = Math.max(...valid.map(x => x.v));
+      if (minVal === maxVal) return null;
+      const winners = valid.filter(x => x.v === maxVal);
+      return winners.length === 1 ? (winners[0].i as 0 | 1 | 2) : null;
+    };
+
     // Financials
-    const price1 = parseNumericPrice(p1?.price);
-    const price2 = parseNumericPrice(p2?.price);
-    let priceAdv: 0 | 1 | null = null;
-    let priceAdvNote = '';
-    if (price1 > 0 && price2 > 0 && price1 !== price2) {
-      priceAdv = price1 < price2 ? 0 : 1;
-      priceAdvNote = 'Lower Price';
-    }
-    addRow('Financials & Value', 'Total Price', 'payments', p1?.price, p2?.price, priceAdv, priceAdvNote);
+    const priceAdv = pickUniqueMinIndex([parseNumericPrice(p1?.price), parseNumericPrice(p2?.price), parseNumericPrice(p3?.price)]);
+    addRow('Financials & Value', 'Total Price', 'payments', p1?.price, p2?.price, p3?.price, priceAdv, priceAdv !== null ? 'Lowest Price' : '');
 
-    const rate1 = parseNumericRate(p1?.pricePerSqFt);
-    const rate2 = parseNumericRate(p2?.pricePerSqFt);
-    let rateAdv: 0 | 1 | null = null;
-    let rateAdvNote = '';
-    if (rate1 > 0 && rate2 > 0 && rate1 !== rate2) {
-      rateAdv = rate1 < rate2 ? 0 : 1;
-      rateAdvNote = 'Better Value';
-    }
-    addRow('Financials & Value', 'Rate / Sq.Ft', 'price_change', p1?.pricePerSqFt, p2?.pricePerSqFt, rateAdv, rateAdvNote);
+    const rateAdv = pickUniqueMinIndex([parseNumericRate(p1?.pricePerSqFt), parseNumericRate(p2?.pricePerSqFt), parseNumericRate(p3?.pricePerSqFt)]);
+    addRow('Financials & Value', 'Rate / Sq.Ft', 'price_change', p1?.pricePerSqFt, p2?.pricePerSqFt, p3?.pricePerSqFt, rateAdv, rateAdv !== null ? 'Best Value' : '');
 
-    addRow('Financials & Value', 'Brokerage', 'percent', p1?.badges?.brokerage || '0% Direct', p2?.badges?.brokerage || '0% Direct');
-    addRow('Financials & Value', 'Property Type', 'category', p1?.propertyType, p2?.propertyType);
-    addRow('Financials & Value', 'Configuration', 'bed', p1?.bhkBadge, p2?.bhkBadge);
+    addRow('Financials & Value', 'Brokerage', 'percent', p1 ? (p1.badges?.brokerage || '0% Direct') : '', p2 ? (p2.badges?.brokerage || '0% Direct') : '', p3 ? (p3.badges?.brokerage || '0% Direct') : '');
+    addRow('Financials & Value', 'Property Type', 'category', p1?.propertyType, p2?.propertyType, p3?.propertyType);
+    addRow('Financials & Value', 'Configuration', 'bed', p1?.bhkBadge, p2?.bhkBadge, p3?.bhkBadge);
 
     // Land & Dimensions
-    const sqft1 = p1?.plotSizeSqft || parseInt((p1?.sqft || '').replace(/[^\d]/g, ''), 10) || 0;
-    const sqft2 = p2?.plotSizeSqft || parseInt((p2?.sqft || '').replace(/[^\d]/g, ''), 10) || 0;
-    let areaAdv: 0 | 1 | null = null;
-    if (sqft1 > 0 && sqft2 > 0 && sqft1 !== sqft2) {
-      areaAdv = sqft1 > sqft2 ? 0 : 1;
-    }
-    addRow('Land & Dimensions', 'Plot / Area (Sq.Ft)', 'square_foot', p1?.sqft || (p1?.plotSizeSqft ? `${p1.plotSizeSqft} sq.ft` : ''), p2?.sqft || (p2?.plotSizeSqft ? `${p2.plotSizeSqft} sq.ft` : ''), areaAdv, 'Larger Area');
-    
-    addRow('Land & Dimensions', 'Land Extent (Cents)', 'straighten', p1?.plotSizeCents ? `${p1.plotSizeCents} Cents` : (p1?.masterDetails?.plotSizeCents ? `${p1.masterDetails.plotSizeCents} Cents` : ''), p2?.plotSizeCents ? `${p2.plotSizeCents} Cents` : (p2?.masterDetails?.plotSizeCents ? `${p2.masterDetails.plotSizeCents} Cents` : ''));
+    const sqftOf = (p: Property | null) => p?.plotSizeSqft || parseInt((p?.sqft || '').replace(/[^\d]/g, ''), 10) || 0;
+    const areaAdv = pickUniqueMaxIndex([sqftOf(p1), sqftOf(p2), sqftOf(p3)]);
+    addRow(
+      'Land & Dimensions',
+      'Plot / Area (Sq.Ft)',
+      'square_foot',
+      p1?.sqft || (p1?.plotSizeSqft ? `${p1.plotSizeSqft} sq.ft` : ''),
+      p2?.sqft || (p2?.plotSizeSqft ? `${p2.plotSizeSqft} sq.ft` : ''),
+      p3?.sqft || (p3?.plotSizeSqft ? `${p3.plotSizeSqft} sq.ft` : ''),
+      areaAdv,
+      areaAdv !== null ? 'Largest Area' : ''
+    );
 
-    const road1 = p1?.roadWidthFt || (p1?.plotDetails?.frontageRoadWidth ? parseInt(p1.plotDetails.frontageRoadWidth, 10) : 0);
-    const road2 = p2?.roadWidthFt || (p2?.plotDetails?.frontageRoadWidth ? parseInt(p2.plotDetails.frontageRoadWidth, 10) : 0);
-    let roadAdv: 0 | 1 | null = null;
-    if (road1 > 0 && road2 > 0 && road1 !== road2) {
-      roadAdv = road1 > road2 ? 0 : 1;
-    }
-    addRow('Land & Dimensions', 'Access Road Width', 'signpost', road1 ? `${road1} Feet` : '', road2 ? `${road2} Feet` : '', roadAdv, 'Wider Access');
+    const centsOf = (p: Property | null) =>
+      p?.plotSizeCents ? `${p.plotSizeCents} Cents` : (p?.masterDetails?.plotSizeCents ? `${p.masterDetails.plotSizeCents} Cents` : '');
+    addRow('Land & Dimensions', 'Land Extent (Cents)', 'straighten', centsOf(p1), centsOf(p2), centsOf(p3));
 
-    addRow('Land & Dimensions', 'Facing Direction', 'explore', p1?.facing || p1?.facingOrView, p2?.facing || p2?.facingOrView);
+    const roadOf = (p: Property | null) =>
+      p?.roadWidthFt || (p?.plotDetails?.frontageRoadWidth ? parseInt(p.plotDetails.frontageRoadWidth, 10) : 0);
+    const roadAdv = pickUniqueMaxIndex([roadOf(p1), roadOf(p2), roadOf(p3)]);
+    addRow(
+      'Land & Dimensions',
+      'Access Road Width',
+      'signpost',
+      roadOf(p1) ? `${roadOf(p1)} Feet` : '',
+      roadOf(p2) ? `${roadOf(p2)} Feet` : '',
+      roadOf(p3) ? `${roadOf(p3)} Feet` : '',
+      roadAdv,
+      roadAdv !== null ? 'Widest Road' : ''
+    );
+
+    addRow('Land & Dimensions', 'Facing Direction', 'explore', p1?.facing || p1?.facingOrView, p2?.facing || p2?.facingOrView, p3?.facing || p3?.facingOrView);
 
     // Legal & Approvals
-    addRow('Legal & Approvals', 'Patta Classification', 'assignment', p1?.pattaType || p1?.plotDetails?.pattaStatus, p2?.pattaType || p2?.plotDetails?.pattaStatus);
-    addRow('Legal & Approvals', 'DTCP / CMDA Sanction', 'verified', p1?.dtcpApproved || 'Sanctioned', p2?.dtcpApproved || 'Sanctioned');
-    addRow('Legal & Approvals', 'Approval / Sanction No.', 'numbers', p1?.dtcpApprovalNo || p1?.plotDetails?.layoutSanctionNo, p2?.dtcpApprovalNo || p2?.plotDetails?.layoutSanctionNo);
-    addRow('Legal & Approvals', 'RERA Registration', 'gavel', p1?.badges?.rera || p1?.plotDetails?.reraLayoutNo || 'Applicable', p2?.badges?.rera || p2?.plotDetails?.reraLayoutNo || 'Applicable');
-    addRow('Legal & Approvals', 'Survey Cadastral Audit', 'fact_check', p1?.cadastralAudit?.surveyNumber ? `Survey #${p1.cadastralAudit.surveyNumber}` : 'Registered SRO Deed', p2?.cadastralAudit?.surveyNumber ? `Survey #${p2.cadastralAudit.surveyNumber}` : 'Registered SRO Deed');
+    addRow('Legal & Approvals', 'Patta Classification', 'assignment', p1?.pattaType || p1?.plotDetails?.pattaStatus, p2?.pattaType || p2?.plotDetails?.pattaStatus, p3?.pattaType || p3?.plotDetails?.pattaStatus);
+    addRow('Legal & Approvals', 'DTCP / CMDA Sanction', 'verified', p1 ? (p1.dtcpApproved || 'Sanctioned') : '', p2 ? (p2.dtcpApproved || 'Sanctioned') : '', p3 ? (p3.dtcpApproved || 'Sanctioned') : '');
+    addRow('Legal & Approvals', 'Approval / Sanction No.', 'numbers', p1?.dtcpApprovalNo || p1?.plotDetails?.layoutSanctionNo, p2?.dtcpApprovalNo || p2?.plotDetails?.layoutSanctionNo, p3?.dtcpApprovalNo || p3?.plotDetails?.layoutSanctionNo);
+    addRow('Legal & Approvals', 'RERA Registration', 'gavel', p1 ? (p1.badges?.rera || p1.plotDetails?.reraLayoutNo || 'Applicable') : '', p2 ? (p2.badges?.rera || p2.plotDetails?.reraLayoutNo || 'Applicable') : '', p3 ? (p3.badges?.rera || p3.plotDetails?.reraLayoutNo || 'Applicable') : '');
+    addRow(
+      'Legal & Approvals',
+      'Survey Cadastral Audit',
+      'fact_check',
+      p1 ? (p1.cadastralAudit?.surveyNumber ? `Survey #${p1.cadastralAudit.surveyNumber}` : 'Registered SRO Deed') : '',
+      p2 ? (p2.cadastralAudit?.surveyNumber ? `Survey #${p2.cadastralAudit.surveyNumber}` : 'Registered SRO Deed') : '',
+      p3 ? (p3.cadastralAudit?.surveyNumber ? `Survey #${p3.cadastralAudit.surveyNumber}` : 'Registered SRO Deed') : ''
+    );
 
     // Location & Accessibility
-    addRow('Location & Accessibility', 'Locality / Area', 'location_city', p1?.locality, p2?.locality);
-    addRow('Location & Accessibility', 'City / Taluk', 'apartment', `${p1?.city || ''} ${p1?.taluk ? '(' + p1.taluk + ')' : ''}`, `${p2?.city || ''} ${p2?.taluk ? '(' + p2.taluk + ')' : ''}`);
-    addRow('Location & Accessibility', 'District & Corridor', 'domain', `${p1?.district || ''} ${p1?.corridor ? '· ' + p1.corridor : ''}`, `${p2?.district || ''} ${p2?.corridor ? '· ' + p2.corridor : ''}`);
-    
+    addRow('Location & Accessibility', 'Locality / Area', 'location_city', p1?.locality, p2?.locality, p3?.locality);
+    addRow(
+      'Location & Accessibility',
+      'City / Taluk',
+      'apartment',
+      p1 ? `${p1.city || ''} ${p1.taluk ? '(' + p1.taluk + ')' : ''}` : '',
+      p2 ? `${p2.city || ''} ${p2.taluk ? '(' + p2.taluk + ')' : ''}` : '',
+      p3 ? `${p3.city || ''} ${p3.taluk ? '(' + p3.taluk + ')' : ''}` : ''
+    );
+    addRow(
+      'Location & Accessibility',
+      'District & Corridor',
+      'domain',
+      p1 ? `${p1.district || ''} ${p1.corridor ? '· ' + p1.corridor : ''}` : '',
+      p2 ? `${p2.district || ''} ${p2.corridor ? '· ' + p2.corridor : ''}` : '',
+      p3 ? `${p3.district || ''} ${p3.corridor ? '· ' + p3.corridor : ''}` : ''
+    );
+
     // Media & Verifications
-    addRow('Media & Verifications', 'Photos & Blueprints', 'photo_library', `${p1?.freePhotos?.length || 4} Photos Available`, `${p2?.freePhotos?.length || 4} Photos Available`);
-    addRow('Media & Verifications', 'Promoter / Developer', 'corporate_fare', p1?.developerName || p1?.masterDetails?.developer || p1?.developer?.name || 'Registered Promoter', p2?.developerName || p2?.masterDetails?.developer || p2?.developer?.name || 'Registered Promoter');
+    addRow(
+      'Media & Verifications',
+      'Photos & Blueprints',
+      'photo_library',
+      p1 ? `${p1.freePhotos?.length || 4} Photos Available` : '',
+      p2 ? `${p2.freePhotos?.length || 4} Photos Available` : '',
+      p3 ? `${p3.freePhotos?.length || 4} Photos Available` : ''
+    );
+    addRow(
+      'Media & Verifications',
+      'Promoter / Developer',
+      'corporate_fare',
+      p1 ? (p1.developerName || p1.masterDetails?.developer || p1.developer?.name || 'Registered Promoter') : '',
+      p2 ? (p2.developerName || p2.masterDetails?.developer || p2.developer?.name || 'Registered Promoter') : '',
+      p3 ? (p3.developerName || p3.masterDetails?.developer || p3.developer?.name || 'Registered Promoter') : ''
+    );
 
     return rows;
   });
@@ -608,11 +664,11 @@ export class CompareService {
     }
 
     if (current.length >= this.MAX_COMPARE_COUNT) {
-      // Limit exceeded (max 2 properties in side-by-side tray)
+      // Limit exceeded (max 3 properties in side-by-side tray)
       this.notificationService.show({
         type: 'warning',
-        title: 'Compare Tray Full (2 Selected)',
-        message: 'You can compare 2 properties side-by-side at a time. Remove one from the compare dock or click "Compare Side-by-Side".',
+        title: 'Compare Tray Full (3 Selected)',
+        message: 'You can compare up to 3 projects side-by-side at a time. Remove one from the tray to add another.',
         icon: 'compare_arrows'
       });
       return;
@@ -625,18 +681,43 @@ export class CompareService {
     if (updated.length === 1) {
       this.notificationService.show({
         type: 'info',
-        title: 'Compare Slot 1 Filled',
-        message: `Added "${property.title}". Select 1 more property to compare side-by-side.`,
+        title: 'Project 1 Added',
+        message: `Added "${property.title}". Select 1 or 2 more projects to compare side-by-side.`,
         icon: 'compare_arrows'
       });
     } else if (updated.length === 2) {
       this.notificationService.show({
         type: 'success',
-        title: 'Ready to Compare!',
-        message: `2 properties selected. Click "Compare Side-by-Side" to view differences.`,
+        title: 'Ready to Compare (2/3)!',
+        message: `2 projects selected. Click Compare now or add a 3rd project.`,
+        icon: 'compare_arrows'
+      });
+    } else if (updated.length === 3) {
+      this.notificationService.show({
+        type: 'success',
+        title: 'All 3 Slots Filled!',
+        message: `3 projects ready. Click Compare to view side-by-side differences.`,
         icon: 'compare_arrows'
       });
     }
+  }
+
+  /**
+   * Add a property directly from an empty compare column slot
+   */
+  addProperty(property: Property): boolean {
+    const current = this._selectedProperties();
+    if (current.some(p => p.id === property.id) || current.length >= this.MAX_COMPARE_COUNT) {
+      return false;
+    }
+    this._selectedProperties.set([...current, property]);
+    this.notificationService.show({
+      type: 'success',
+      title: 'Project Added',
+      message: `Added "${property.projectName || property.title}" to comparison.`,
+      icon: 'compare_arrows'
+    });
+    return true;
   }
 
   /**
@@ -666,12 +747,14 @@ export class CompareService {
   }
 
   /**
-   * Swap left and right properties
+   * Swap/rotate selected properties across columns
    */
   swapProperties(): void {
     const list = this._selectedProperties();
     if (list.length === 2) {
       this._selectedProperties.set([list[1], list[0]]);
+    } else if (list.length === 3) {
+      this._selectedProperties.set([list[1], list[2], list[0]]);
     }
   }
 
