@@ -1345,65 +1345,67 @@
           </div>
         </div>
 
-        <div class="med-wa-widget">
-          <div class="med-wa-header">
-            <div class="med-wa-avatar-wrap">
-              <img src="assets/site-visit-coordinator.png" alt="Find a Plot Expert" class="med-wa-avatar" loading="lazy">
-              <span class="med-wa-online-dot" aria-hidden="true"></span>
-            </div>
-            <div class="med-wa-header-info">
-              <div class="med-wa-name">Find a Plot Expert</div>
-              <div class="med-wa-status">Typically replies within minutes</div>
-            </div>
-            <svg class="med-wa-brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.266-5.047-4.453-.141-.188-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375h.563c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"/>
-            </svg>
-          </div>
-
-          <div class="med-wa-body">
-            <div class="med-wa-bubble">
-              <p class="med-wa-bubble-hi">Hi there! 👋</p>
-              <p class="med-wa-bubble-text">Not sure which plot fits you best? Pick a quick option below or type your message for a free 15-min walkthrough of <strong>{{ prop.projectName || prop.title }}</strong>.</p>
-              <span class="med-wa-bubble-time">Just now</span>
-            </div>
-
-            <div class="med-wa-quick-list">
-              @for (qr of expertQuickReplies; track qr) {
-                <button
-                  type="button"
-                  class="med-wa-quick-pill"
-                  [class.active]="expertWaMessage() === qr"
-                  (click)="selectExpertQuickReply(qr)">
-                  {{ qr }}
-                </button>
-              }
-            </div>
-          </div>
-
-          <div class="med-wa-composer">
-            <svg class="med-wa-composer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="12" cy="12" r="9.5"/>
-              <path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2" stroke-linecap="round"/>
-              <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/>
-              <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/>
-            </svg>
-            <input
-              type="text"
-              class="med-wa-input"
-              aria-label="WhatsApp message to Find a Plot Expert"
-              placeholder="Type your message..."
-              [value]="expertWaMessage()"
-              (input)="expertWaMessage.set($any($event.target).value)"
-              (keydown.enter)="sendExpertWhatsAppMessage()">
-            <button
-              type="button"
-              class="med-wa-send-btn"
-              (click)="sendExpertWhatsAppMessage()"
-              aria-label="Send message on WhatsApp">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/>
+        <div class="med-wa-stage">
+          <div class="med-wa-widget">
+            <div class="med-wa-header">
+              <div class="med-wa-avatar-wrap">
+                <img src="assets/site-visit-coordinator.png" alt="Find a Plot Expert" class="med-wa-avatar" loading="lazy">
+                <span class="med-wa-online-dot" aria-hidden="true"></span>
+              </div>
+              <div class="med-wa-header-info">
+                <div class="med-wa-name">Find a Plot Expert</div>
+                <div class="med-wa-status">Typically replies within minutes</div>
+              </div>
+              <svg class="med-wa-brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.266-5.047-4.453-.141-.188-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375h.563c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"/>
               </svg>
-            </button>
+            </div>
+
+            <div class="med-wa-body">
+              <div class="med-wa-bubble">
+                <p class="med-wa-bubble-hi">Hi there! 👋</p>
+                <p class="med-wa-bubble-text">Not sure which plot fits you best? Pick a quick option below or type your message for a free 15-min walkthrough of <strong>{{ prop.projectName || prop.title }}</strong>.</p>
+                <span class="med-wa-bubble-time">Just now</span>
+              </div>
+
+              <div class="med-wa-quick-list">
+                @for (qr of expertQuickReplies; track qr) {
+                  <button
+                    type="button"
+                    class="med-wa-quick-pill"
+                    [class.active]="expertWaMessage() === qr"
+                    (click)="selectExpertQuickReply(qr)">
+                    {{ qr }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="med-wa-composer">
+              <svg class="med-wa-composer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"/>
+                <path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2" stroke-linecap="round"/>
+                <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/>
+                <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+              <input
+                type="text"
+                class="med-wa-input"
+                aria-label="WhatsApp message to Find a Plot Expert"
+                placeholder="Type your message..."
+                [value]="expertWaMessage()"
+                (input)="expertWaMessage.set($any($event.target).value)"
+                (keydown.enter)="sendExpertWhatsAppMessage()">
+              <button
+                type="button"
+                class="med-wa-send-btn"
+                (click)="sendExpertWhatsAppMessage()"
+                aria-label="Send message on WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/>
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
