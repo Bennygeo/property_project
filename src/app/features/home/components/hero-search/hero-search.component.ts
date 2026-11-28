@@ -2039,7 +2039,7 @@ export interface PropertyTypeOption {
         background: var(--brand-green, #c9a23f);
         border-color: var(--brand-green, #6e5546);
         color: #ffffff;
-        font-weight: 600;
+        font-weight: 500;
       }
 
       /* Sticky Bottom CTA Bar */

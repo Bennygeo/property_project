@@ -1774,8 +1774,8 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
         const shouldShow = isMobileSearch
           ? true
           : (targetEl
-              ? targetEl.getBoundingClientRect().bottom <= 68
-              : scrollY > (this.stickySearchMode === 'home' ? 340 : 120));
+            ? targetEl.getBoundingClientRect().bottom <= 68
+            : scrollY > (this.stickySearchMode === 'home' ? 340 : 120));
 
         if (this.showStickySearch() !== shouldShow) {
           this.ngZone.run(() => {

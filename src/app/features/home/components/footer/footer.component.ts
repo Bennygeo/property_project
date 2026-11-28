@@ -128,7 +128,7 @@ import { RouterLink } from '@angular/router';
       text-decoration: none;
     }
     .brand-logo {
-      height: 54px;
+      height: 36px;
       width: auto;
       max-width: 100%;
       object-fit: contain;
