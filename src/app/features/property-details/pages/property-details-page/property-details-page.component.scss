@@ -6920,3 +6920,196 @@
     transform: translateY(0);
   }
 }
+
+/* ==========================================================================
+   6B. SEE IT IN PERSON — COORDINATED SITE VISIT BANNER
+   ========================================================================== */
+.med-sv-banner-section {
+  padding-top: 4.25rem;
+  padding-bottom: 1.75rem;
+}
+
+.med-sv-banner-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  background: #faf6ee;
+  border: 1px solid #ddd6d0;
+  border-radius: 12px;
+  padding: 7.25rem 1.25rem 1.5rem;
+  overflow: visible;
+  box-shadow: 0 8px 24px rgba(61, 43, 31, 0.06);
+}
+
+.med-sv-person-wrap {
+  position: static;
+  min-height: 0;
+  pointer-events: none;
+}
+
+.med-sv-person-img {
+  position: absolute;
+  top: -54px;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 158px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(61, 43, 31, 0.12));
+}
+
+.med-sv-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.med-sv-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a6314;
+}
+
+.med-sv-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #000000;
+  letter-spacing: -0.015em;
+}
+
+.med-sv-sub {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #333333;
+}
+
+.med-sv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.med-sv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: #f2ece6;
+  border: 1px solid #ddd6d0;
+  color: #3d2b1f;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  .material-symbols-outlined {
+    font-size: 15px;
+    color: #8a6314;
+  }
+}
+
+.med-sv-cta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.med-sv-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 280px;
+  padding: 0.85rem 1.4rem;
+  border-radius: 8px;
+  background: #3d2b1f;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(61, 43, 31, 0.18);
+  transition: background 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    background: #2b1e15;
+    transform: translateY(-1px);
+  }
+}
+
+.med-sv-wa-icon {
+  width: 19px;
+  height: 19px;
+  color: #25d366;
+  flex-shrink: 0;
+}
+
+.med-sv-wa-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #333333;
+}
+
+.med-sv-wa-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25d366;
+}
+
+@media (min-width: 1024px) {
+  .med-sv-banner-section {
+    padding-top: 4rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .med-sv-banner-card {
+    grid-template-columns: 210px minmax(0, 1fr) auto;
+    gap: 1.75rem;
+    text-align: left;
+    padding: 1.65rem 2rem;
+  }
+
+  .med-sv-person-wrap {
+    position: relative;
+    align-self: stretch;
+    min-height: 175px;
+  }
+
+  .med-sv-person-img {
+    top: auto;
+    bottom: -1.65rem;
+    height: 260px;
+  }
+
+  .med-sv-title {
+    font-size: 1.45rem;
+  }
+
+  .med-sv-chips {
+    justify-content: flex-start;
+  }
+
+  .med-sv-wa-btn {
+    width: auto;
+    max-width: none;
+  }
+}
