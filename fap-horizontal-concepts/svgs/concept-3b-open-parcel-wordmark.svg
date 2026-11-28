@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 96" fill="none">
+  <style>
+    .primary { fill: #10234E; }
+    .accent { fill: #BEA996; }
+    .subtle { fill: #95BDF5; }
+  </style>
+  <path class="primary" d="M 18 21 H 43 V 28.73 H 26.40 V 43.68 H 39.00 V 51.41 H 26.40 V 75 H 18 V 51.41 H 14.60 V 43.68 H 18 Z"/>
+  <path class="primary" d="M 49 21 H 57.40 V 75 H 49 Z"/>
+  <path class="primary" d="M 63.4 21 H 71.13 L 85.01 55.56 V 21 H 92.4 V 75 H 84.67 L 70.79 40.44 V 75 H 63.4 Z"/>
+  <path class="primary" fill-rule="evenodd" d="M 98.4 21 H 114.4 A 13 13 0 0 1 127.4 34 V 62 A 13 13 0 0 1 114.4 75 H 98.4 Z M 106.80 28.73 H 113.50 A 5.5 5.5 0 0 1 119.00 34.23 V 61.77 A 5.5 5.5 0 0 1 113.50 67.27 H 106.80 Z"/>
+  <path class="primary" fill-rule="evenodd" d="M 152.99 21 H 161.81 L 173.4 75 H 165.34 L 162.52 61.87 H 152.28 L 149.46 75 H 141.4 Z M 157.40 33.18 L 153.87 54.48 H 160.93 Z"/>
+  <path class="primary" fill-rule="evenodd" d="M 189.4 21 H 204.4 A 12 12 0 0 1 216.4 33 V 40.31999999999999 A 12 12 0 0 1 204.4 52.32 H 197.80 V 75 H 189.4 V 52.32 H 186.00 V 44.76 H 189.4 Z M 197.80 28.56 H 203.50 A 4.5 4.5 0 0 1 208.00 33.06 V 40.26 A 4.5 4.5 0 0 1 203.50 44.76 H 197.80 Z"/>
+  <path class="primary" d="M 222.4 21 H 230.80 V 67.10 H 246.4 V 75 H 222.4 Z"/>
+  <path class="primary" fill-rule="evenodd" d="M 255.4 33 H 290.4 V 75 H 255.4 Z M 262.6 39.1 H 283.2 V 68.5 H 262.6 Z"/>
+  <polygon class="accent" points="265.4,21.0 300.4,21.0 289.9,31.8 256.1,31.8"/>
+  <polygon class="subtle" points="291.6,33.4 300.4,22.7 300.4,63.0 291.6,75.0"/>
+  <path class="primary" d="M 304.4 21 H 331.4 V 28.90 H 322.10 V 75 H 313.70 V 28.90 H 304.4 Z"/>
+</svg>

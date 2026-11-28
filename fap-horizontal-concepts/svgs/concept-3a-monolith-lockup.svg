@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 417 96" fill="none">
+  <style>
+    .primary { fill: #10234E; }
+    .accent { fill: #BEA996; }
+    .subtle { fill: #95BDF5; }
+  </style>
+  <polygon class="primary" points="16,37 70,37 70,74 16,74"/>
+  <polygon class="accent" points="30,22 84,22 70,37 16,37"/>
+  <polygon class="subtle" points="70,37 84,22 84,59 70,74"/>
+  <path class="primary" d="M 104 21 H 129 V 28.73 H 112.40 V 43.68 H 125.00 V 51.41 H 112.40 V 75 H 104 V 51.41 H 100.60 V 43.68 H 104 Z"/>
+  <path class="primary" d="M 135 21 H 143.40 V 75 H 135 Z"/>
+  <path class="primary" d="M 149.4 21 H 157.13 L 171.01 55.56 V 21 H 178.4 V 75 H 170.67 L 156.79 40.44 V 75 H 149.4 Z"/>
+  <path class="primary" fill-rule="evenodd" d="M 184.4 21 H 200.4 A 13 13 0 0 1 213.4 34 V 62 A 13 13 0 0 1 200.4 75 H 184.4 Z M 192.80 28.73 H 199.50 A 5.5 5.5 0 0 1 205.00 34.23 V 61.77 A 5.5 5.5 0 0 1 199.50 67.27 H 192.80 Z"/>
+  <path class="primary" fill-rule="evenodd" d="M 238.99 21 H 247.81 L 259.4 75 H 251.34 L 248.52 61.87 H 238.28 L 235.46 75 H 227.4 Z M 243.40 33.18 L 239.87 54.48 H 246.93 Z"/>
+  <path class="primary" fill-rule="evenodd" d="M 275.4 21 H 290.4 A 12 12 0 0 1 302.4 33 V 40.31999999999999 A 12 12 0 0 1 290.4 52.32 H 283.80 V 75 H 275.4 V 52.32 H 272.00 V 44.76 H 275.4 Z M 283.80 28.56 H 289.50 A 4.5 4.5 0 0 1 294.00 33.06 V 40.26 A 4.5 4.5 0 0 1 289.50 44.76 H 283.80 Z"/>
+  <path class="primary" d="M 308.4 21 H 316.80 V 67.10 H 332.4 V 75 H 308.4 Z"/>
+  <path class="primary" fill-rule="evenodd" d="M 347.4 21 H 357.4 A 10 10 0 0 1 367.4 31 V 65 A 10 10 0 0 1 357.4 75 H 347.4 A 10 10 0 0 1 337.4 65 V 31 A 10 10 0 0 1 347.4 21 Z M 348.80 28.73 H 356.00 A 3 3 0 0 1 359.00 31.73 V 64.27 A 3 3 0 0 1 356.00 67.27 H 348.80 A 3 3 0 0 1 345.80 64.27 V 31.73 A 3 3 0 0 1 348.80 28.73 Z"/>
+  <path class="primary" d="M 372.4 21 H 399.4 V 28.90 H 390.10 V 75 H 381.70 V 28.90 H 372.4 Z"/>
+</svg>

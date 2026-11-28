@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 96" fill="none">
+  <style>
+    .primary { fill: #042336; }
+    .accent { fill: #A84E36; }
+    .subtle { fill: #042336; opacity: 0.28; }
+  </style>
+  <path class="primary" d="M 18 23 H 45 V 30.53 H 26.19 V 45.00 H 41.22 V 52.53 H 26.19 V 73 H 18 Z"/>
+  <path class="primary" d="M 51 23 H 59.19 V 73 H 51 Z"/>
+  <path class="primary" d="M 65.19 23 H 72.97 L 91.66 55.00 V 23 H 99.19 V 73 H 91.41 L 72.72 41.00 V 73 H 65.19 Z"/>
+  <path class="primary" fill-rule="evenodd" d="M 105.19 23 H 114.19 A 25.00 25.00 0 0 1 114.19 73 H 105.19 Z M 113.38 30.53 V 65.47 H 114.19 A 17.47 17.47 0 0 0 114.19 30.53 Z"/>
+  <path class="primary" fill-rule="evenodd" d="M 166.98 23 H 176.40 L 189.19 73 H 180.84 L 177.82 61.21 H 165.56 L 162.54 73 H 154.19 Z M 171.69 34.06 L 167.40 54.00 H 175.98 Z"/>
+  <path class="primary" fill-rule="evenodd" d="M 206.19 23 H 224.19 A 15.00 15.00 0 0 1 224.19 53.00 H 216.69 V 73 H 206.19 Z M 216.69 32.45 V 43.55 H 224.19 A 5.55 5.55 0 0 0 224.19 32.45 Z"/>
+  <path class="primary" d="M 244.19 23 H 254.69 V 63.13 H 274.19 V 73 H 259.19 A 15 15 0 0 1 244.19 58.00 Z"/>
+  <path class="accent" d="M 305.19 23.00 A 25.0 25.0 0 0 1 327.64 59.00 L 316.19 59.00 L 316.19 37.00 L 305.19 37.00 Z"/>
+  <path class="primary" d="M 305.19 73.00 A 25.0 25.0 0 0 1 282.74 37.00 L 294.19 37.00 L 294.19 59.00 L 305.19 59.00 Z"/>
+  <path class="primary" d="M 336.19 23 H 370.19 V 32.87 H 358.44 V 73 H 347.94 V 32.87 H 336.19 Z"/>
+</svg>
