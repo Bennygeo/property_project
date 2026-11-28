@@ -28,6 +28,8 @@ export interface CoreDifferenceItem {
   badgeType: 'advantage' | 'neutral' | 'info';
 }
 
+export type SpecImpact = 'best' | 'warn' | 'diff' | 'neutral';
+
 export interface CompareSpecRow {
   category: 'Financials & Value' | 'Land & Dimensions' | 'Legal & Approvals' | 'Location & Accessibility' | 'Media & Verifications';
   label: string;
@@ -37,6 +39,8 @@ export interface CompareSpecRow {
   value2: string;
   value3: string;
   isDifferent: boolean;
+  impacts: [SpecImpact, SpecImpact, SpecImpact];
+  impactLabels: [string, string, string];
   advantageIndex?: 0 | 1 | 2 | null;
   advantageLabel?: string;
 }
@@ -423,6 +427,43 @@ export class CompareService {
     const cleanVal = (raw: any): string =>
       raw !== undefined && raw !== null && raw !== '' ? String(raw).trim() : '—';
 
+    const buildNumericImpacts = (
+      nums: number[],
+      prefer: 'min' | 'max',
+      bestLabel: string,
+      warnLabel: string
+    ): { impacts: [SpecImpact, SpecImpact, SpecImpact]; labels: [string, string, string]; advIdx: 0 | 1 | 2 | null; advNote: string } => {
+      const impacts: [SpecImpact, SpecImpact, SpecImpact] = ['neutral', 'neutral', 'neutral'];
+      const labels: [string, string, string] = ['', '', ''];
+      const valid = nums.map((v, i) => ({ v, i })).filter(x => x.i < selectedCount && x.v > 0);
+      if (valid.length < 2) {
+        return { impacts, labels, advIdx: null, advNote: '' };
+      }
+      const minVal = Math.min(...valid.map(x => x.v));
+      const maxVal = Math.max(...valid.map(x => x.v));
+      if (minVal === maxVal) {
+        return { impacts, labels, advIdx: null, advNote: '' };
+      }
+      const bestVal = prefer === 'min' ? minVal : maxVal;
+      const warnVal = prefer === 'min' ? maxVal : minVal;
+      const bestWinners: number[] = [];
+      for (const item of valid) {
+        if (item.v === bestVal) {
+          impacts[item.i] = 'best';
+          labels[item.i] = bestLabel;
+          bestWinners.push(item.i);
+        } else if (item.v === warnVal) {
+          impacts[item.i] = 'warn';
+          labels[item.i] = warnLabel;
+        } else {
+          impacts[item.i] = 'diff';
+          labels[item.i] = 'Mid Range';
+        }
+      }
+      const advIdx = bestWinners.length === 1 ? (bestWinners[0] as 0 | 1 | 2) : null;
+      return { impacts, labels, advIdx, advNote: advIdx !== null ? bestLabel : '' };
+    };
+
     const addRow = (
       category: CompareSpecRow['category'],
       label: string,
@@ -430,14 +471,26 @@ export class CompareService {
       v1Raw: any,
       v2Raw: any,
       v3Raw: any,
-      advIndex?: 0 | 1 | 2 | null,
-      advNote?: string
+      custom?: { impacts: [SpecImpact, SpecImpact, SpecImpact]; labels: [string, string, string]; advIdx?: 0 | 1 | 2 | null; advNote?: string }
     ) => {
       const s1 = cleanVal(v1Raw);
       const s2 = cleanVal(v2Raw);
       const s3 = cleanVal(v3Raw);
       const activeVals = [s1, s2, s3].slice(0, selectedCount).map(v => v.toLowerCase());
       const isDiff = selectedCount > 1 && new Set(activeVals).size > 1;
+      let impacts: [SpecImpact, SpecImpact, SpecImpact] = custom
+        ? [...custom.impacts] as [SpecImpact, SpecImpact, SpecImpact]
+        : ['neutral', 'neutral', 'neutral'];
+      const impactLabels: [string, string, string] = custom
+        ? [...custom.labels] as [string, string, string]
+        : ['', '', ''];
+
+      if (!custom && isDiff) {
+        for (let i = 0; i < selectedCount; i++) {
+          impacts[i] = 'diff';
+        }
+      }
+
       rows.push({
         category,
         label,
@@ -447,37 +500,29 @@ export class CompareService {
         value2: s2,
         value3: s3,
         isDifferent: isDiff,
-        advantageIndex: advIndex ?? null,
-        advantageLabel: advNote
+        impacts,
+        impactLabels,
+        advantageIndex: custom?.advIdx ?? null,
+        advantageLabel: custom?.advNote ?? ''
       });
     };
 
-    const pickUniqueMinIndex = (nums: number[]): 0 | 1 | 2 | null => {
-      const valid = nums.map((v, i) => ({ v, i })).filter((_, i) => i < selectedCount).filter(x => x.v > 0);
-      if (valid.length < 2) return null;
-      const minVal = Math.min(...valid.map(x => x.v));
-      const maxVal = Math.max(...valid.map(x => x.v));
-      if (minVal === maxVal) return null;
-      const winners = valid.filter(x => x.v === minVal);
-      return winners.length === 1 ? (winners[0].i as 0 | 1 | 2) : null;
-    };
-
-    const pickUniqueMaxIndex = (nums: number[]): 0 | 1 | 2 | null => {
-      const valid = nums.map((v, i) => ({ v, i })).filter((_, i) => i < selectedCount).filter(x => x.v > 0);
-      if (valid.length < 2) return null;
-      const minVal = Math.min(...valid.map(x => x.v));
-      const maxVal = Math.max(...valid.map(x => x.v));
-      if (minVal === maxVal) return null;
-      const winners = valid.filter(x => x.v === maxVal);
-      return winners.length === 1 ? (winners[0].i as 0 | 1 | 2) : null;
-    };
-
     // Financials
-    const priceAdv = pickUniqueMinIndex([parseNumericPrice(p1?.price), parseNumericPrice(p2?.price), parseNumericPrice(p3?.price)]);
-    addRow('Financials & Value', 'Total Price', 'payments', p1?.price, p2?.price, p3?.price, priceAdv, priceAdv !== null ? 'Lowest Price' : '');
+    const priceRes = buildNumericImpacts(
+      [parseNumericPrice(p1?.price), parseNumericPrice(p2?.price), parseNumericPrice(p3?.price)],
+      'min',
+      'Lowest Price',
+      'Higher Price'
+    );
+    addRow('Financials & Value', 'Total Price', 'payments', p1?.price, p2?.price, p3?.price, priceRes);
 
-    const rateAdv = pickUniqueMinIndex([parseNumericRate(p1?.pricePerSqFt), parseNumericRate(p2?.pricePerSqFt), parseNumericRate(p3?.pricePerSqFt)]);
-    addRow('Financials & Value', 'Rate / Sq.Ft', 'price_change', p1?.pricePerSqFt, p2?.pricePerSqFt, p3?.pricePerSqFt, rateAdv, rateAdv !== null ? 'Best Value' : '');
+    const rateRes = buildNumericImpacts(
+      [parseNumericRate(p1?.pricePerSqFt), parseNumericRate(p2?.pricePerSqFt), parseNumericRate(p3?.pricePerSqFt)],
+      'min',
+      'Best Value',
+      'Higher Rate'
+    );
+    addRow('Financials & Value', 'Rate / Sq.Ft', 'price_change', p1?.pricePerSqFt, p2?.pricePerSqFt, p3?.pricePerSqFt, rateRes);
 
     addRow('Financials & Value', 'Brokerage', 'percent', p1 ? (p1.badges?.brokerage || '0% Direct') : '', p2 ? (p2.badges?.brokerage || '0% Direct') : '', p3 ? (p3.badges?.brokerage || '0% Direct') : '');
     addRow('Financials & Value', 'Property Type', 'category', p1?.propertyType, p2?.propertyType, p3?.propertyType);
@@ -485,7 +530,7 @@ export class CompareService {
 
     // Land & Dimensions
     const sqftOf = (p: Property | null) => p?.plotSizeSqft || parseInt((p?.sqft || '').replace(/[^\d]/g, ''), 10) || 0;
-    const areaAdv = pickUniqueMaxIndex([sqftOf(p1), sqftOf(p2), sqftOf(p3)]);
+    const areaRes = buildNumericImpacts([sqftOf(p1), sqftOf(p2), sqftOf(p3)], 'max', 'Largest Area', 'Smaller Area');
     addRow(
       'Land & Dimensions',
       'Plot / Area (Sq.Ft)',
@@ -493,17 +538,22 @@ export class CompareService {
       p1?.sqft || (p1?.plotSizeSqft ? `${p1.plotSizeSqft} sq.ft` : ''),
       p2?.sqft || (p2?.plotSizeSqft ? `${p2.plotSizeSqft} sq.ft` : ''),
       p3?.sqft || (p3?.plotSizeSqft ? `${p3.plotSizeSqft} sq.ft` : ''),
-      areaAdv,
-      areaAdv !== null ? 'Largest Area' : ''
+      areaRes
     );
 
+    const centsNum = (p: Property | null) => {
+      const raw = p?.plotSizeCents || p?.masterDetails?.plotSizeCents || '';
+      const parsed = parseFloat(String(raw).replace(/[^\d.]/g, ''));
+      return isNaN(parsed) ? 0 : parsed;
+    };
     const centsOf = (p: Property | null) =>
       p?.plotSizeCents ? `${p.plotSizeCents} Cents` : (p?.masterDetails?.plotSizeCents ? `${p.masterDetails.plotSizeCents} Cents` : '');
-    addRow('Land & Dimensions', 'Land Extent (Cents)', 'straighten', centsOf(p1), centsOf(p2), centsOf(p3));
+    const centsRes = buildNumericImpacts([centsNum(p1), centsNum(p2), centsNum(p3)], 'max', 'Larger Extent', 'Smaller Extent');
+    addRow('Land & Dimensions', 'Land Extent (Cents)', 'straighten', centsOf(p1), centsOf(p2), centsOf(p3), centsRes);
 
     const roadOf = (p: Property | null) =>
       p?.roadWidthFt || (p?.plotDetails?.frontageRoadWidth ? parseInt(p.plotDetails.frontageRoadWidth, 10) : 0);
-    const roadAdv = pickUniqueMaxIndex([roadOf(p1), roadOf(p2), roadOf(p3)]);
+    const roadRes = buildNumericImpacts([roadOf(p1), roadOf(p2), roadOf(p3)], 'max', 'Widest Road', 'Narrower Road');
     addRow(
       'Land & Dimensions',
       'Access Road Width',
@@ -511,15 +561,36 @@ export class CompareService {
       roadOf(p1) ? `${roadOf(p1)} Feet` : '',
       roadOf(p2) ? `${roadOf(p2)} Feet` : '',
       roadOf(p3) ? `${roadOf(p3)} Feet` : '',
-      roadAdv,
-      roadAdv !== null ? 'Widest Road' : ''
+      roadRes
     );
 
     addRow('Land & Dimensions', 'Facing Direction', 'explore', p1?.facing || p1?.facingOrView, p2?.facing || p2?.facingOrView, p3?.facing || p3?.facingOrView);
 
     // Legal & Approvals
-    addRow('Legal & Approvals', 'Patta Classification', 'assignment', p1?.pattaType || p1?.plotDetails?.pattaStatus, p2?.pattaType || p2?.plotDetails?.pattaStatus, p3?.pattaType || p3?.plotDetails?.pattaStatus);
-    addRow('Legal & Approvals', 'DTCP / CMDA Sanction', 'verified', p1 ? (p1.dtcpApproved || 'Sanctioned') : '', p2 ? (p2.dtcpApproved || 'Sanctioned') : '', p3 ? (p3.dtcpApproved || 'Sanctioned') : '');
+    const pList = [p1, p2, p3];
+    const pattaFlags = pList.map((p, i) => i < selectedCount && ((p?.pattaType || p?.plotDetails?.pattaStatus || '').toLowerCase().includes('individual')));
+    const pattaAnyBest = pattaFlags.some(Boolean) && pattaFlags.slice(0, selectedCount).some(x => !x);
+    const pattaCustom = pattaAnyBest ? {
+      impacts: pattaFlags.map((ok, i) => i >= selectedCount ? 'neutral' : (ok ? 'best' : 'warn')) as [SpecImpact, SpecImpact, SpecImpact],
+      labels: pattaFlags.map((ok, i) => i >= selectedCount ? '' : (ok ? 'Individual Patta' : 'Check Patta')) as [string, string, string],
+      advIdx: pattaFlags.indexOf(true) as 0 | 1 | 2,
+      advNote: 'Individual Patta'
+    } : undefined;
+    addRow('Legal & Approvals', 'Patta Classification', 'assignment', p1?.pattaType || p1?.plotDetails?.pattaStatus, p2?.pattaType || p2?.plotDetails?.pattaStatus, p3?.pattaType || p3?.plotDetails?.pattaStatus, pattaCustom);
+
+    const dtcpFlags = pList.map((p, i) => {
+      if (i >= selectedCount || !p) return false;
+      const d = (p.dtcpApproved || 'Sanctioned').toLowerCase();
+      return d === 'yes' || d.includes('approved') || d.includes('sanctioned') || !!p.badges?.rera;
+    });
+    const dtcpAnyBest = dtcpFlags.some(Boolean) && dtcpFlags.slice(0, selectedCount).some(x => !x);
+    const dtcpCustom = dtcpAnyBest ? {
+      impacts: dtcpFlags.map((ok, i) => i >= selectedCount ? 'neutral' : (ok ? 'best' : 'warn')) as [SpecImpact, SpecImpact, SpecImpact],
+      labels: dtcpFlags.map((ok, i) => i >= selectedCount ? '' : (ok ? 'Approved' : 'Verify Sanction')) as [string, string, string],
+      advIdx: dtcpFlags.indexOf(true) as 0 | 1 | 2,
+      advNote: 'Approved'
+    } : undefined;
+    addRow('Legal & Approvals', 'DTCP / CMDA Sanction', 'verified', p1 ? (p1.dtcpApproved || 'Sanctioned') : '', p2 ? (p2.dtcpApproved || 'Sanctioned') : '', p3 ? (p3.dtcpApproved || 'Sanctioned') : '', dtcpCustom);
     addRow('Legal & Approvals', 'Approval / Sanction No.', 'numbers', p1?.dtcpApprovalNo || p1?.plotDetails?.layoutSanctionNo, p2?.dtcpApprovalNo || p2?.plotDetails?.layoutSanctionNo, p3?.dtcpApprovalNo || p3?.plotDetails?.layoutSanctionNo);
     addRow('Legal & Approvals', 'RERA Registration', 'gavel', p1 ? (p1.badges?.rera || p1.plotDetails?.reraLayoutNo || 'Applicable') : '', p2 ? (p2.badges?.rera || p2.plotDetails?.reraLayoutNo || 'Applicable') : '', p3 ? (p3.badges?.rera || p3.plotDetails?.reraLayoutNo || 'Applicable') : '');
     addRow(

@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { CompareService } from '../../../../core/services/compare.service';
+import { CompareService, CompareSpecRow } from '../../../../core/services/compare.service';
 import { PropertyService } from '../../../../core/services/property.service';
 import { Property } from '../../../../core/models/property.model';
 import { formatPriceIndian } from '../../../../core/utils/price-helper';
@@ -177,7 +177,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                 @if (compareService.coreDifferences().length > 0) {
                   <div class="cmp-diff-list">
                     @for (diff of compareService.coreDifferences(); track diff.title) {
-                      <div class="cmp-diff-row">
+                      <div class="cmp-diff-row" [class.has-winner]="diff.winnerIndex !== null" [class.is-neutral]="diff.winnerIndex === null">
                         <div class="cmp-diff-row-top">
                           <span class="cmp-diff-title">{{ diff.title }}</span>
                           <span class="cmp-diff-tag" [class.is-neutral]="diff.winnerIndex === null">
@@ -247,9 +247,11 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                   <span class="cmp-eyebrow">SPECIFICATION LEDGER</span>
                   <h3 class="cmp-heading">Detailed Comparison</h3>
                 </div>
-                @if (compareService.showOnlyDifferences()) {
-                  <span class="cmp-count-label">Showing {{ compareService.filteredComparisonSpecs().length }} differences</span>
-                }
+                <div class="cmp-legend-row">
+                  <span class="cmp-legend-item"><span class="cmp-dot is-best"></span>Better Value</span>
+                  <span class="cmp-legend-item"><span class="cmp-dot is-warn"></span>Higher Cost / Trade-off</span>
+                  <span class="cmp-legend-item"><span class="cmp-dot is-diff"></span>Differs</span>
+                </div>
               </div>
 
               <div class="cmp-table-wrap">
@@ -272,26 +274,40 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                     </tr>
                   </thead>
                   <tbody>
-                    @for (row of compareService.filteredComparisonSpecs(); track row.category + row.label) {
-                      <tr [class.is-diff]="row.isDifferent">
-                        <td class="cmp-td-label">
-                          <div class="cmp-label-wrap">
-                            <span class="material-symbols-outlined cmp-spec-ic">{{ row.icon }}</span>
-                            <div>
-                              <div class="cmp-spec-name">{{ row.label }}</div>
-                              <div class="cmp-spec-cat">{{ row.category }}</div>
-                            </div>
-                          </div>
-                        </td>
-                        @for (val of row.values; track $index) {
-                          <td class="cmp-td-val" [class.is-winner]="row.advantageIndex === $index">
-                            <div class="cmp-val-text">{{ val }}</div>
-                            @if (row.advantageIndex === $index && row.advantageLabel) {
-                              <span class="cmp-adv-tag">{{ row.advantageLabel }}</span>
-                            }
-                          </td>
-                        }
+                    @for (group of groupedComparisonSpecs(); track group.category) {
+                      <tr class="cmp-cat-row">
+                        <td colspan="4" class="cmp-cat-cell">{{ group.category }}</td>
                       </tr>
+                      @for (row of group.rows; track row.label) {
+                        <tr [class.is-diff]="row.isDifferent" [class.is-same]="!row.isDifferent">
+                          <td class="cmp-td-label">
+                            <div class="cmp-label-wrap">
+                              <span class="material-symbols-outlined cmp-spec-ic">{{ row.icon }}</span>
+                              <span class="cmp-spec-name">{{ row.label }}</span>
+                              @if (row.isDifferent) {
+                                <span class="cmp-diff-pill">Diff</span>
+                              }
+                            </div>
+                          </td>
+                          @for (val of row.values; track $index) {
+                            <td
+                              class="cmp-td-val"
+                              [class.impact-best]="row.impacts[$index] === 'best'"
+                              [class.impact-warn]="row.impacts[$index] === 'warn'"
+                              [class.impact-diff]="row.impacts[$index] === 'diff'">
+                              <div class="cmp-val-text">{{ val }}</div>
+                              @if (row.impactLabels[$index]) {
+                                <span
+                                  class="cmp-impact-tag"
+                                  [class.is-best]="row.impacts[$index] === 'best'"
+                                  [class.is-warn]="row.impacts[$index] === 'warn'">
+                                  {{ row.impactLabels[$index] }}
+                                </span>
+                              }
+                            </td>
+                          }
+                        </tr>
+                      }
                     }
                   </tbody>
                 </table>
@@ -681,12 +697,12 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       overflow-y: auto;
       flex: 1;
       background: #ffffff;
-      padding: 0 28px 28px;
+      padding: 0 40px 36px;
     }
 
     .cmp-section {
       position: relative;
-      padding: 2rem 0;
+      padding: 2.5rem 0;
 
       &::before {
         content: '';
@@ -758,7 +774,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .cmp-proj-col {
-      padding: 0 20px;
+      padding: 0 28px;
       border-right: 1px solid #ece6df;
       display: flex;
       flex-direction: column;
@@ -1075,12 +1091,21 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .cmp-diff-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 2.5rem;
+      gap: 0.5rem 3rem;
     }
 
     .cmp-diff-row {
-      padding: 0.9rem 0;
+      padding: 1rem 0 1rem 14px;
       border-bottom: 1px solid #ece6df;
+      border-left: 3px solid transparent;
+
+      &.has-winner {
+        border-left-color: #16a34a;
+      }
+
+      &.is-neutral {
+        border-left-color: #d97706;
+      }
     }
 
     .cmp-diff-row-top {
@@ -1088,23 +1113,27 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .cmp-diff-title {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: #000000;
     }
 
     .cmp-diff-tag {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: #8a6314;
+      color: #15803d;
+      background: #ecfdf5;
+      padding: 2px 8px;
+      border-radius: 9999px;
       white-space: nowrap;
 
       &.is-neutral {
-        color: #444444;
+        color: #92400e;
+        background: #fffbeb;
       }
     }
 
@@ -1255,6 +1284,40 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     /* 4. DETAILED SPECIFICATIONS LEDGER */
+    .cmp-legend-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cmp-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #222222;
+    }
+
+    .cmp-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+
+      &.is-best {
+        background: #22c55e;
+      }
+
+      &.is-warn {
+        background: #ef4444;
+      }
+
+      &.is-diff {
+        background: #f59e0b;
+      }
+    }
+
     .cmp-table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -1264,24 +1327,38 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      min-width: 720px;
+      min-width: 740px;
     }
 
     .cmp-table th,
     .cmp-table td {
-      padding: 13px 14px;
+      padding: 16px 18px;
       text-align: left;
       border-bottom: 1px solid #ece6df;
-      vertical-align: top;
+      vertical-align: middle;
     }
 
     .cmp-table thead th {
       background: #faf6ee;
       color: #000000;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       border-top: 1px solid #e6ddd2;
       border-bottom: 1px solid #ddd6d0;
+    }
+
+    .cmp-cat-row td {
+      padding: 18px 18px 8px;
+      background: #ffffff;
+      border-bottom: 1px solid #e6ddd2;
+    }
+
+    .cmp-cat-cell {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #8a6314;
     }
 
     .cmp-th-spec {
@@ -1319,49 +1396,79 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .cmp-label-wrap {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
     }
 
     .cmp-spec-ic {
       font-size: 17px;
       color: #8a6314;
-      margin-top: 1px;
+      flex-shrink: 0;
     }
 
     .cmp-spec-name {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: #000000;
     }
 
-    .cmp-spec-cat {
-      font-size: 0.7rem;
-      color: #555555;
-      margin-top: 1px;
+    .cmp-diff-pill {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
     }
 
     .cmp-td-val {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: #000000;
-      line-height: 1.4;
+      line-height: 1.45;
+      border-left: 3px solid transparent;
 
-      &.is-winner {
-        background: #faf6ee77;
+      &.impact-best {
+        background: #f0fdf4;
+        border-left-color: #22c55e;
+      }
+
+      &.impact-warn {
+        background: #fef2f2;
+        border-left-color: #ef4444;
+      }
+
+      &.impact-diff {
+        background: #fffbeb70;
       }
     }
 
+    tr.is-same .cmp-val-text {
+      color: #444444;
+      font-weight: 400;
+    }
+
     .cmp-val-text {
-      font-weight: 500;
+      font-weight: 600;
       color: #000000;
     }
 
-    .cmp-adv-tag {
+    .cmp-impact-tag {
       display: inline-block;
       margin-top: 4px;
       font-size: 0.68rem;
       font-weight: 700;
-      color: #8a6314;
+      color: #6b7280;
+
+      &.is-best {
+        color: #15803d;
+      }
+
+      &.is-warn {
+        color: #b91c1c;
+      }
     }
 
     /* 5. TALK TO FIND A PLOT EXPERT — FLOATING WHATSAPP WIDGET */
@@ -1886,6 +1993,21 @@ export class PropertyCompareModalComponent {
   ];
 
   readonly expertWaMessage = signal<string>('📞 Book free 15-min comparison call');
+
+  readonly groupedComparisonSpecs = computed<{ category: string; rows: CompareSpecRow[] }[]>(() => {
+    const groups: { category: string; rows: CompareSpecRow[] }[] = [];
+    const byCat = new Map<string, CompareSpecRow[]>();
+    for (const row of this.compareService.filteredComparisonSpecs()) {
+      let list = byCat.get(row.category);
+      if (!list) {
+        list = [];
+        byCat.set(row.category, list);
+        groups.push({ category: row.category, rows: list });
+      }
+      list.push(row);
+    }
+    return groups;
+  });
 
   openSlotPicker(slotIndex: number): void {
     this.pickerQuery.set('');
