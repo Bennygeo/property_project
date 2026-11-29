@@ -611,23 +611,8 @@ interface TextCompareRow {
             <section class="cmp-section cmp-one-enquiry-section">
               <div class="cmp-one-enquiry-strip">
                 <div class="cmp-oe-icon-wrap" aria-hidden="true">
-                  <svg class="cmp-oe-q-svg" viewBox="0 0 120 124" fill="none">
-                    <defs>
-                      <linearGradient id="oeBubbleGrad" x1="60" y1="16" x2="60" y2="108" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#4a3527"/>
-                        <stop offset="100%" stop-color="#2b1e15"/>
-                      </linearGradient>
-                    </defs>
-                    <!-- Gold Sparkles -->
-                    <path d="M18 28L20.5 34L26.5 36.5L20.5 39L18 45L15.5 39L9.5 36.5L15.5 34L18 28Z" fill="#c9a23f"/>
-                    <path d="M102 18L104 23L109 25L104 27L102 32L100 27L95 25L100 23L102 18Z" fill="#e3c363"/>
-                    <!-- Espresso Rounded Speech Bubble with Tail -->
-                    <path d="M60 16C34.6 16 14 33.9 14 56C14 68.5 20.6 79.7 31 87L26 106L46.5 94.2C50.8 95.4 55.3 96 60 96C85.4 96 106 78.1 106 56C106 33.9 85.4 16 60 16Z" fill="url(#oeBubbleGrad)"/>
-                    <!-- Brushed Gold Inner Ring -->
-                    <path d="M60 22C38 22 20 37.2 20 56C20 66.8 25.9 76.4 35.1 82.6L32.2 95.2L45.8 87.6C50.3 89.2 55.1 90 60 90C82 90 100 74.8 100 56C100 37.2 82 22 60 22Z" stroke="#c9a23f" stroke-width="3" fill="none"/>
-                    <!-- Crisp Bold White Question Mark -->
-                    <path d="M51 46.5C51 40.7 55.2 36.8 61.1 36.8C67.1 36.8 71.2 40.5 71.2 45.7C71.2 49.8 68.8 52.3 64.9 54.9C62.1 56.8 61.2 58.3 61.2 61.5V63.2H55.6V61.1C55.6 56.3 57.3 53.7 61 51.2C64 49.2 65.4 47.8 65.4 45.7C65.4 43.3 63.6 41.7 61 41.7C58.2 41.7 56.4 43.6 56.4 46.5H51ZM58.4 74.8C56.4 74.8 54.9 73.3 54.9 71.3C54.9 69.3 56.4 67.8 58.4 67.8C60.4 67.8 61.9 69.3 61.9 71.3C61.9 73.3 60.4 74.8 58.4 74.8Z" fill="#ffffff"/>
-                  </svg>
+                  <img src="assets/enquiry-question-icon.png" alt="" class="cmp-oe-q-img" loading="lazy" />
+                  <span class="cmp-oe-floor-shadow"></span>
                 </div>
                 <div>
                   <span class="cmp-eyebrow">ONE ENQUIRY, ALL COMPARED PROJECTS</span>
@@ -1706,7 +1691,7 @@ interface TextCompareRow {
     .cmp-wa-send-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: #25d366; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; svg { width: 17px; height: 17px; } &:hover { background: #1ebe57; } }
 
     /* ONE ENQUIRY & FULL REPORT BARS */
-    .cmp-one-enquiry-section { padding-top: 4.5rem; padding-bottom: 2.5rem; }
+    .cmp-one-enquiry-section { padding-top: 5rem; padding-bottom: 2.5rem; }
 
     .cmp-one-enquiry-strip {
       position: relative;
@@ -1723,18 +1708,31 @@ interface TextCompareRow {
     .cmp-oe-icon-wrap {
       position: relative;
       align-self: stretch;
-      min-height: 145px;
+      min-height: 120px;
       pointer-events: none;
     }
 
-    .cmp-oe-q-svg {
+    .cmp-oe-q-img {
       position: absolute;
-      bottom: -1.1rem;
+      top: -64px;
       left: 50%;
       transform: translateX(-50%);
-      width: 164px;
-      height: 170px;
-      filter: drop-shadow(0 8px 16px rgba(61, 43, 31, 0.14));
+      height: 178px;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+    }
+
+    .cmp-oe-floor-shadow {
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(61, 43, 31, 0.16);
+      filter: blur(1px);
     }
 
     .cmp-oe-sub {
@@ -1801,7 +1799,8 @@ interface TextCompareRow {
       .cmp-wa-stage { position: relative; right: auto; bottom: auto; width: 100%; max-width: 390px; margin: 1.5rem auto 0; text-align: left; }
       .cmp-one-enquiry-strip { grid-template-columns: 1fr; text-align: center; padding: 6.5rem 1.25rem 1.5rem; }
       .cmp-oe-icon-wrap { position: static; min-height: 0; }
-      .cmp-oe-q-svg { top: -46px; bottom: auto; width: 120px; height: 124px; }
+      .cmp-oe-q-img { top: -54px; bottom: auto; height: 124px; }
+      .cmp-oe-floor-shadow { display: none; }
     }
   `]
 })
