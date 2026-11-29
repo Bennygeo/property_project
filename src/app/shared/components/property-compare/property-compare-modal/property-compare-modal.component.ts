@@ -1,10 +1,23 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { CompareService, CompareSpecRow } from '../../../../core/services/compare.service';
+import { CompareService, SpecImpact, parseNumericPrice, parseNumericRate, formatPriceLakhsOrCrores } from '../../../../core/services/compare.service';
 import { PropertyService } from '../../../../core/services/property.service';
 import { Property } from '../../../../core/models/property.model';
 import { formatPriceIndian } from '../../../../core/utils/price-helper';
+
+interface FactRow {
+  label: string;
+  values: [string, string, string];
+  impacts: [SpecImpact, SpecImpact, SpecImpact];
+  impactLabels: [string, string, string];
+  isDifferent: boolean;
+}
+
+interface TextCompareRow {
+  label: string;
+  values: [string, string, string];
+}
 
 @Component({
   selector: 'app-property-compare-modal',
@@ -15,12 +28,12 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       <div class="compare-backdrop" (click)="onBackdropClick($event)">
         <div class="compare-modal-card" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
 
-          <!-- STICKY TOP BAR -->
+          <!-- 1. STICKY TOP HEADER -->
           <header class="cmp-header">
             <div class="cmp-header-left">
-              <span class="cmp-eyebrow">PROJECT COMPARISON</span>
+              <span class="cmp-eyebrow">COMPARE PROJECTS &bull; MAX 3</span>
               <div class="cmp-title-row">
-                <h2 id="compare-modal-title" class="cmp-title">Compare Projects</h2>
+                <h2 id="compare-modal-title" class="cmp-title">{{ dynamicHeaderTitle() }}</h2>
                 @if (!compareService.isAdminContext()) {
                   <span class="cmp-quota-chip">
                     {{ compareService.activePlanName() }} &bull; {{ compareService.comparisonsUsed() }}/{{ compareService.comparisonLimit() }} Used
@@ -30,7 +43,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
             </div>
 
             <div class="cmp-header-controls">
-              <label class="cmp-diff-toggle" title="Show only specifications that differ">
+              <label class="cmp-diff-toggle" title="Show only differing rows">
                 <input
                   type="checkbox"
                   [checked]="compareService.showOnlyDifferences()"
@@ -39,12 +52,10 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                 <span class="cmp-toggle-text">Differences Only</span>
               </label>
 
-              @if (compareService.selectedProperties().length >= 2) {
-                <button type="button" class="cmp-btn-outline" (click)="compareService.swapProperties()" title="Rotate project columns">
-                  <span class="material-symbols-outlined">swap_horiz</span>
-                  <span class="cmp-btn-label">Swap</span>
-                </button>
-              }
+              <a [href]="reportWhatsAppUrl" target="_blank" rel="noopener" class="cmp-btn-outline">
+                <span class="material-symbols-outlined">download</span>
+                <span>Download Report</span>
+              </a>
 
               <button type="button" class="cmp-btn-close" (click)="compareService.closeCompare()" aria-label="Close comparison">
                 <span class="material-symbols-outlined">close</span>
@@ -52,11 +63,11 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
             </div>
           </header>
 
-          <!-- SCROLLABLE EDITORIAL BODY (PURE WHITE, NO NESTED BOXES) -->
+          <!-- SCROLLABLE EDITORIAL BODY -->
           <div class="cmp-scroll-body">
 
-            <!-- 1. THREE-COLUMN PROJECT HEADER GRID -->
-            <section class="cmp-section">
+            <!-- 2. 3-COLUMN PROJECT HERO STRIP -->
+            <section class="cmp-section cmp-hero-section">
               <div class="cmp-projects-grid">
                 @for (slot of compareService.propertySlots(); track $index) {
                   @if (slot; as prop) {
@@ -71,7 +82,6 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
                       <div class="cmp-proj-photo-wrap" [routerLink]="['/property', prop.id]" (click)="compareService.closeCompare()">
                         <img [src]="prop.imageUrl" [alt]="prop.projectName || prop.title" (error)="onImgError($event)" class="cmp-proj-photo" loading="lazy" />
-                        <span class="cmp-proj-type-tag">{{ prop.propertyType }}</span>
                       </div>
 
                       <h3 class="cmp-proj-title">
@@ -80,27 +90,24 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                         </a>
                       </h3>
 
-                      <div class="cmp-proj-price-row">
-                        <span class="cmp-proj-price">{{ formatPriceIndian(prop.price) }}</span>
-                        @if (prop.pricePerSqFt) {
-                          <span class="cmp-proj-rate">{{ prop.pricePerSqFt }}</span>
-                        }
+                      <p class="cmp-proj-loc">{{ prop.locality }}, {{ prop.city }}</p>
+
+                      <!-- Split Price Range | Sq.ft Bar -->
+                      <div class="cmp-split-price-bar">
+                        <div class="cmp-sp-left">
+                          <span class="cmp-sp-lbl">PRICE RANGE</span>
+                          <span class="cmp-sp-val">{{ formatPriceIndian(prop.price) }}</span>
+                        </div>
+                        <div class="cmp-sp-right">
+                          <span class="cmp-sp-lbl">SQ.FT</span>
+                          <span class="cmp-sp-val">{{ prop.pricePerSqFt || '—' }}</span>
+                        </div>
                       </div>
 
-                      <p class="cmp-proj-meta">
-                        <span class="material-symbols-outlined">location_on</span>
-                        <span>{{ prop.locality }}, {{ prop.city }}</span>
-                        @if (isValidDistance(prop.distanceKm)) {
-                          <span class="cmp-dist-tag">{{ prop.distanceKm }} km</span>
-                        }
+                      <p class="cmp-proj-status">
+                        <span class="cmp-status-lbl">Status:</span>
+                        <span>{{ prop.projectStatus || prop.project_status || prop.status || 'Ready to Move' }}</span>
                       </p>
-
-                      @if (prop.developerName || prop.masterDetails?.developer || prop.developer?.name) {
-                        <p class="cmp-proj-meta">
-                          <span class="material-symbols-outlined">corporate_fare</span>
-                          <span>{{ prop.developerName || prop.masterDetails?.developer || prop.developer?.name }}</span>
-                        </p>
-                      }
 
                       <div class="cmp-proj-actions">
                         <a [routerLink]="['/property', prop.id]" (click)="compareService.closeCompare()" class="cmp-btn-primary">
@@ -110,7 +117,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                       </div>
                     </article>
                   } @else {
-                    <div class="cmp-proj-col cmp-proj-empty" [class.is-picking]="activePickerSlot() === $index">
+                    <div class="cmp-proj-col cmp-proj-empty">
                       @if (activePickerSlot() === $index) {
                         <div class="cmp-picker-panel" (click)="$event.stopPropagation()">
                           <div class="cmp-picker-head">
@@ -123,7 +130,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                             <input
                               type="text"
                               class="cmp-picker-input"
-                              placeholder="Search project, locality or builder..."
+                              placeholder="Search project, locality..."
                               [value]="pickerQuery()"
                               (input)="pickerQuery.set($any($event.target).value)" />
                           </div>
@@ -134,17 +141,16 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                                 <img [src]="cand.imageUrl" [alt]="cand.title" (error)="onImgError($event)" class="cmp-picker-thumb" />
                                 <div class="cmp-picker-info">
                                   <span class="cmp-picker-name">{{ cand.projectName || cand.title }}</span>
-                                  <span class="cmp-picker-sub">{{ cand.locality }}, {{ cand.city }} &bull; {{ formatPriceIndian(cand.price) }}</span>
+                                  <span class="cmp-picker-sub">{{ cand.locality }} &bull; {{ formatPriceIndian(cand.price) }}</span>
                                 </div>
                                 <span class="material-symbols-outlined cmp-picker-add-ic">add_circle</span>
                               </button>
                             } @empty {
-                              <p class="cmp-picker-empty">No matching projects loaded. Browse search to add any project.</p>
+                              <p class="cmp-picker-empty">No matching projects loaded.</p>
                             }
                           </div>
 
                           <button type="button" class="cmp-btn-outline cmp-picker-browse" (click)="compareService.closeCompare()">
-                            <span class="material-symbols-outlined">travel_explore</span>
                             <span>Browse All Projects</span>
                           </button>
                         </div>
@@ -153,8 +159,8 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                           <span class="cmp-empty-plus">
                             <span class="material-symbols-outlined">add</span>
                           </span>
-                          <span class="cmp-empty-title">Add Project {{ $index + 1 }}</span>
-                          <span class="cmp-empty-sub">Click here to select a project and compare side-by-side</span>
+                          <span class="cmp-empty-title">Add a Project</span>
+                          <span class="cmp-empty-sub">Click to pick a project for Slot 0{{ $index + 1 }}</span>
                         </button>
                       }
                     </div>
@@ -163,42 +169,260 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
               </div>
             </section>
 
-            <!-- 2. CORE DIFFERENCES (EDITORIAL FLAT LEDGER) -->
-            @if (compareService.selectedProperties().length >= 2) {
-              <section class="cmp-section">
-                <div class="cmp-section-head">
-                  <div>
-                    <span class="cmp-eyebrow">KEY TAKEAWAYS</span>
-                    <h3 class="cmp-heading">Core Differences</h3>
-                  </div>
-                  <span class="cmp-count-label">{{ compareService.coreDifferences().length }} Differences Detected</span>
+            <!-- 3. FACTS IN ONE PLACE -->
+            <section class="cmp-section">
+              <div class="cmp-section-head">
+                <div>
+                  <span class="cmp-eyebrow">OVERVIEW MATRIX</span>
+                  <h3 class="cmp-heading">Facts In One Place</h3>
                 </div>
+                <div class="cmp-legend-row">
+                  <span class="cmp-legend-item"><span class="cmp-dot is-best"></span>Better Value</span>
+                  <span class="cmp-legend-item"><span class="cmp-dot is-warn"></span>Higher Cost / Trade-off</span>
+                  <span class="cmp-legend-item"><span class="cmp-dot is-diff"></span>Differs</span>
+                </div>
+              </div>
 
-                @if (compareService.coreDifferences().length > 0) {
-                  <div class="cmp-diff-list">
-                    @for (diff of compareService.coreDifferences(); track diff.title) {
-                      <div class="cmp-diff-row" [class.has-winner]="diff.winnerIndex !== null" [class.is-neutral]="diff.winnerIndex === null">
-                        <div class="cmp-diff-row-top">
-                          <span class="cmp-diff-title">{{ diff.title }}</span>
-                          <span class="cmp-diff-tag" [class.is-neutral]="diff.winnerIndex === null">
-                            @if (diff.winnerName) {
-                              {{ diff.winnerName }} &bull; {{ diff.badgeText }}
-                            } @else {
-                              {{ diff.badgeText }}
+              <div class="cmp-table-wrap">
+                <table class="cmp-table">
+                  <thead>
+                    <tr>
+                      <th class="cmp-th-spec">Fact</th>
+                      @for (slot of compareService.propertySlots(); track $index) {
+                        <th class="cmp-th-proj">
+                          @if (slot; as p) {
+                            <span>{{ p.projectName || p.title }}</span>
+                          } @else {
+                            <button type="button" class="cmp-th-add-btn" (click)="openSlotPicker($index)">+ Add Project</button>
+                          }
+                        </th>
+                      }
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of filteredFactRows(); track row.label) {
+                      <tr [class.is-diff]="row.isDifferent" [class.is-same]="!row.isDifferent">
+                        <td class="cmp-td-label">
+                          <div class="cmp-label-wrap">
+                            <span class="cmp-spec-name">{{ row.label }}</span>
+                            @if (row.isDifferent) {
+                              <span class="cmp-diff-pill">Diff</span>
                             }
-                          </span>
-                        </div>
-                        <p class="cmp-diff-summary">{{ diff.summary }}</p>
-                      </div>
+                          </div>
+                        </td>
+                        @for (val of row.values; track $index) {
+                          <td
+                            class="cmp-td-val"
+                            [class.impact-best]="row.impacts[$index] === 'best'"
+                            [class.impact-warn]="row.impacts[$index] === 'warn'"
+                            [class.impact-diff]="row.impacts[$index] === 'diff'">
+                            <div class="cmp-val-text">{{ val }}</div>
+                            @if (row.impactLabels[$index]) {
+                              <span
+                                class="cmp-impact-tag"
+                                [class.is-best]="row.impacts[$index] === 'best'"
+                                [class.is-warn]="row.impacts[$index] === 'warn'">
+                                {{ row.impactLabels[$index] }}
+                              </span>
+                            }
+                          </td>
+                        }
+                      </tr>
                     }
-                  </div>
-                } @else {
-                  <p class="cmp-identical-note">Selected projects share very similar pricing, plot dimensions, and statutory approvals.</p>
-                }
-              </section>
-            }
+                  </tbody>
+                </table>
+              </div>
+            </section>
 
-            <!-- 3. FIRST ATTACHED REF: SEE IT IN PERSON — COORDINATED SITE VISIT BANNER (AFTER CORE DIFFERENCES) -->
+            <!-- 4. DOWNLOAD REPORT BANNER (PDF TO WHATSAPP) -->
+            <section class="cmp-section cmp-banner-section">
+              <div class="cmp-report-strip">
+                <a [href]="reportWhatsAppUrl" target="_blank" rel="noopener" class="cmp-report-btn-box">
+                  <span class="material-symbols-outlined">download</span>
+                  <div>
+                    <div class="cmp-report-btn-title">Download Report</div>
+                    <div class="cmp-report-btn-sub">PDF to WhatsApp</div>
+                  </div>
+                </a>
+                <p class="cmp-report-desc">
+                  Comparison report covering <strong>Price, Amenities &amp; Developer</strong> — perfect for sharing with family, friends and relatives.
+                </p>
+              </div>
+            </section>
+
+            <!-- 5. UNIT DETAILS (FACING FILTER + FLOOR PLAN DROPDOWN + DYNAMIC AREA & PRICE) -->
+            <section class="cmp-section">
+              <div class="cmp-section-head">
+                <div>
+                  <span class="cmp-eyebrow">PLOT CONFIGURATIONS</span>
+                  <h3 class="cmp-heading">Unit Details</h3>
+                </div>
+                <div class="cmp-facing-tabs" role="tablist" aria-label="Filter by plot facing">
+                  @for (tab of facingTabs; track tab) {
+                    <button
+                      type="button"
+                      class="cmp-facing-tab"
+                      [class.active]="selectedFacingFilter() === tab"
+                      (click)="selectedFacingFilter.set(tab)">
+                      {{ tab }}
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <div class="cmp-table-wrap">
+                <table class="cmp-table">
+                  <thead>
+                    <tr>
+                      <th class="cmp-th-spec">Unit Spec</th>
+                      @for (slot of compareService.propertySlots(); track $index) {
+                        <th class="cmp-th-proj">{{ slot ? (slot.projectName || slot.title) : ('Project 0' + ($index + 1)) }}</th>
+                      }
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Floor Plan Selector -->
+                    <tr>
+                      <td class="cmp-td-label"><span class="cmp-spec-name">Floor Plan</span></td>
+                      @for (slot of compareService.propertySlots(); track $index) {
+                        <td class="cmp-td-val">
+                          @if (slot; as p) {
+                            <select
+                              class="cmp-size-select"
+                              [attr.aria-label]="'Select plot size for ' + (p.projectName || p.title)"
+                              [value]="getSelectedPlotSize($index)"
+                              (change)="setSelectedPlotSize($index, $any($event.target).value)">
+                              @for (sz of getPlotSizeOptions(p); track sz) {
+                                <option [value]="sz">{{ sz | number:'1.0-0' }} sq.ft</option>
+                              }
+                            </select>
+                          } @else {
+                            <span class="cmp-muted">—</span>
+                          }
+                        </td>
+                      }
+                    </tr>
+
+                    <!-- Area -->
+                    <tr>
+                      <td class="cmp-td-label"><span class="cmp-spec-name">Area</span></td>
+                      @for (slot of compareService.propertySlots(); track $index) {
+                        <td class="cmp-td-val">
+                          @if (slot; as p) {
+                            <div class="cmp-val-text">{{ getSelectedPlotSize($index) | number:'1.0-0' }} sq.ft</div>
+                            <div class="cmp-sub-note">
+                              {{ getCentsText(getSelectedPlotSize($index)) }}
+                              @if (selectedFacingFilter() !== 'All') {
+                                &bull; {{ getFacingNote(p) }}
+                              }
+                            </div>
+                          } @else {
+                            <span class="cmp-muted">—</span>
+                          }
+                        </td>
+                      }
+                    </tr>
+
+                    <!-- Price (Acc. to sq.ft selected) -->
+                    <tr>
+                      <td class="cmp-td-label">
+                        <span class="cmp-spec-name">Price</span>
+                        <div class="cmp-sub-note">Acc. to sq.ft selected</div>
+                      </td>
+                      @for (slot of compareService.propertySlots(); track $index) {
+                        <td
+                          class="cmp-td-val"
+                          [class.impact-best]="unitPriceImpacts()[$index] === 'best'"
+                          [class.impact-warn]="unitPriceImpacts()[$index] === 'warn'">
+                          @if (slot) {
+                            <div class="cmp-val-text">{{ getComputedUnitPriceText($index) }}</div>
+                            @if (unitPriceImpacts()[$index] === 'best') {
+                              <span class="cmp-impact-tag is-best">Lowest for selected size</span>
+                            } @else if (unitPriceImpacts()[$index] === 'warn') {
+                              <span class="cmp-impact-tag is-warn">Highest for selected size</span>
+                            }
+                          } @else {
+                            <span class="cmp-muted">—</span>
+                          }
+                        </td>
+                      }
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 6. AMENITIES -->
+            <section class="cmp-section">
+              <div class="cmp-section-head">
+                <div>
+                  <span class="cmp-eyebrow">INFRASTRUCTURE &amp; LIFESTYLE</span>
+                  <h3 class="cmp-heading">Amenities</h3>
+                </div>
+              </div>
+
+              <div class="cmp-table-wrap">
+                <table class="cmp-table">
+                  <thead>
+                    <tr>
+                      <th class="cmp-th-spec">Feature</th>
+                      @for (slot of compareService.propertySlots(); track $index) {
+                        <th class="cmp-th-proj">{{ slot ? (slot.projectName || slot.title) : ('Project 0' + ($index + 1)) }}</th>
+                      }
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="cmp-td-label"><span class="cmp-spec-name">Total</span></td>
+                      @for (slot of compareService.propertySlots(); track $index) {
+                        <td
+                          class="cmp-td-val"
+                          [class.impact-best]="amenityTotalImpacts()[$index] === 'best'"
+                          [class.impact-warn]="amenityTotalImpacts()[$index] === 'warn'">
+                          @if (slot; as p) {
+                            <div class="cmp-val-text">{{ getAmenitiesList(p).length }} Amenities</div>
+                          } @else {
+                            <span class="cmp-muted">—</span>
+                          }
+                        </td>
+                      }
+                    </tr>
+
+                    <tr>
+                      <td class="cmp-td-label"><span class="cmp-spec-name">Open Space</span></td>
+                      @for (slot of compareService.propertySlots(); track $index) {
+                        <td class="cmp-td-val">
+                          @if (slot; as p) {
+                            <div class="cmp-val-text">{{ p.parks || '35% – 50% OSR / Open Space' }}</div>
+                          } @else {
+                            <span class="cmp-muted">—</span>
+                          }
+                        </td>
+                      }
+                    </tr>
+
+                    <tr>
+                      <td class="cmp-td-label"><span class="cmp-spec-name">Amenities</span></td>
+                      @for (slot of compareService.propertySlots(); track $index) {
+                        <td class="cmp-td-val">
+                          @if (slot; as p) {
+                            <div class="cmp-amenities-list">
+                              @for (am of getAmenitiesList(p); track am) {
+                                <span class="cmp-amenity-chip">{{ am }}</span>
+                              }
+                            </div>
+                          } @else {
+                            <span class="cmp-muted">—</span>
+                          }
+                        </td>
+                      }
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 7. SEE IT IN PERSON — COORDINATED SITE VISIT BANNER -->
             <section class="cmp-section cmp-sv-banner-section">
               <div class="cmp-sv-banner-card">
                 <div class="cmp-sv-person-wrap" aria-hidden="true">
@@ -240,17 +464,12 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
               </div>
             </section>
 
-            <!-- 4. DETAILED SPECIFICATIONS MATRIX (HIGH-READABILITY FLAT LEDGER) -->
+            <!-- 8. LOCATION, CONNECTIVITY & NEIGHBOURHOOD -->
             <section class="cmp-section">
               <div class="cmp-section-head">
                 <div>
-                  <span class="cmp-eyebrow">SPECIFICATION LEDGER</span>
-                  <h3 class="cmp-heading">Detailed Comparison</h3>
-                </div>
-                <div class="cmp-legend-row">
-                  <span class="cmp-legend-item"><span class="cmp-dot is-best"></span>Better Value</span>
-                  <span class="cmp-legend-item"><span class="cmp-dot is-warn"></span>Higher Cost / Trade-off</span>
-                  <span class="cmp-legend-item"><span class="cmp-dot is-diff"></span>Differs</span>
+                  <span class="cmp-eyebrow">SURROUNDINGS &amp; ACCESS</span>
+                  <h3 class="cmp-heading">Location, Connectivity &amp; Neighbourhood</h3>
                 </div>
               </div>
 
@@ -258,63 +477,29 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                 <table class="cmp-table">
                   <thead>
                     <tr>
-                      <th class="cmp-th-spec">Specification</th>
+                      <th class="cmp-th-spec">Landmark / Access</th>
                       @for (slot of compareService.propertySlots(); track $index) {
-                        <th class="cmp-th-proj">
-                          @if (slot; as p) {
-                            <span class="cmp-th-slot">0{{ $index + 1 }}</span>
-                            <span>{{ p.projectName || p.title }}</span>
-                          } @else {
-                            <button type="button" class="cmp-th-add-btn" (click)="openSlotPicker($index)">
-                              + Add Project {{ $index + 1 }}
-                            </button>
-                          }
-                        </th>
+                        <th class="cmp-th-proj">{{ slot ? (slot.projectName || slot.title) : ('Project 0' + ($index + 1)) }}</th>
                       }
                     </tr>
                   </thead>
                   <tbody>
-                    @for (group of groupedComparisonSpecs(); track group.category) {
-                      <tr class="cmp-cat-row">
-                        <td colspan="4" class="cmp-cat-cell">{{ group.category }}</td>
-                      </tr>
-                      @for (row of group.rows; track row.label) {
-                        <tr [class.is-diff]="row.isDifferent" [class.is-same]="!row.isDifferent">
-                          <td class="cmp-td-label">
-                            <div class="cmp-label-wrap">
-                              <span class="material-symbols-outlined cmp-spec-ic">{{ row.icon }}</span>
-                              <span class="cmp-spec-name">{{ row.label }}</span>
-                              @if (row.isDifferent) {
-                                <span class="cmp-diff-pill">Diff</span>
-                              }
-                            </div>
+                    @for (row of connectivityRows(); track row.label) {
+                      <tr>
+                        <td class="cmp-td-label"><span class="cmp-spec-name">{{ row.label }}</span></td>
+                        @for (val of row.values; track $index) {
+                          <td class="cmp-td-val">
+                            <div class="cmp-val-text">{{ val }}</div>
                           </td>
-                          @for (val of row.values; track $index) {
-                            <td
-                              class="cmp-td-val"
-                              [class.impact-best]="row.impacts[$index] === 'best'"
-                              [class.impact-warn]="row.impacts[$index] === 'warn'"
-                              [class.impact-diff]="row.impacts[$index] === 'diff'">
-                              <div class="cmp-val-text">{{ val }}</div>
-                              @if (row.impactLabels[$index]) {
-                                <span
-                                  class="cmp-impact-tag"
-                                  [class.is-best]="row.impacts[$index] === 'best'"
-                                  [class.is-warn]="row.impacts[$index] === 'warn'">
-                                  {{ row.impactLabels[$index] }}
-                                </span>
-                              }
-                            </td>
-                          }
-                        </tr>
-                      }
+                        }
+                      </tr>
                     }
                   </tbody>
                 </table>
               </div>
             </section>
 
-            <!-- 5. SECOND ATTACHED REF: TALK TO FIND A PLOT EXPERT — INTERACTIVE WHATSAPP WIDGET (AT THE END) -->
+            <!-- 9. TALK TO FIND A PLOT EXPERT — INTERACTIVE WHATSAPP WIDGET -->
             <section class="cmp-section cmp-expert-banner-section">
               <div class="cmp-expert-split">
                 <div class="cmp-expert-copy">
@@ -394,12 +579,84 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
               </div>
             </section>
 
+            <!-- 10. ABOUT DEVELOPER -->
+            <section class="cmp-section">
+              <div class="cmp-section-head">
+                <div>
+                  <span class="cmp-eyebrow">PROMOTER TRACK RECORD</span>
+                  <h3 class="cmp-heading">About Developer</h3>
+                </div>
+              </div>
+
+              <div class="cmp-table-wrap">
+                <table class="cmp-table">
+                  <thead>
+                    <tr>
+                      <th class="cmp-th-spec">Credential</th>
+                      @for (slot of compareService.propertySlots(); track $index) {
+                        <th class="cmp-th-proj">{{ slot ? (slot.projectName || slot.title) : ('Project 0' + ($index + 1)) }}</th>
+                      }
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of developerRows(); track row.label) {
+                      <tr>
+                        <td class="cmp-td-label"><span class="cmp-spec-name">{{ row.label }}</span></td>
+                        @for (val of row.values; track $index) {
+                          <td class="cmp-td-val"><div class="cmp-val-text">{{ val }}</div></td>
+                        }
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 11. ONE ENQUIRY, ALL COMPARED PROJECTS -->
+            <section class="cmp-section">
+              <div class="cmp-one-enquiry-strip">
+                <div>
+                  <span class="cmp-eyebrow">ONE ENQUIRY, ALL COMPARED PROJECTS</span>
+                  <h3 class="cmp-heading">Got Questions?</h3>
+                  <p class="cmp-oe-sub">Get pricing, availability and offers from all compared projects — no repeated form fillings.</p>
+                </div>
+                <a [href]="oneEnquiryWhatsAppUrl" target="_blank" rel="noopener" class="cmp-btn-primary cmp-oe-btn">
+                  <svg class="cmp-wa-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.266-5.047-4.453-.141-.188-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375h.563c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"/>
+                  </svg>
+                  <span>Enquire Now</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- 12. FULL REPORT BOTTOM ACTION BAR -->
+            <section class="cmp-section cmp-full-report-section">
+              <div class="cmp-full-report-bar">
+                <div>
+                  <span class="cmp-eyebrow">FULL REPORT</span>
+                  <div class="cmp-fr-title">Download Detailed Comparison</div>
+                </div>
+                <div class="cmp-fr-actions">
+                  <a [href]="reportWhatsAppUrl" target="_blank" rel="noopener" class="cmp-btn-outline">
+                    <span class="material-symbols-outlined">download</span>
+                    <span>Download Report</span>
+                  </a>
+                  <a [href]="oneEnquiryWhatsAppUrl" target="_blank" rel="noopener" class="cmp-btn-outline">
+                    <span>Enquire Now</span>
+                  </a>
+                  <a [href]="siteVisitWhatsAppUrl" target="_blank" rel="noopener" class="cmp-btn-primary">
+                    <span>Schedule Site Visit</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+
           </div>
         </div>
       </div>
     }
 
-    <!-- UPGRADE PLAN MODAL (WHEN EXPLORER CLICKS COMPARE OR QUOTA LIMIT REACHED) -->
+    <!-- UPGRADE PLAN MODAL -->
     @if (compareService.isUpgradeModalOpen() && compareService.upgradePrompt(); as prompt) {
       <div class="compare-backdrop upgrade-backdrop" (click)="onUpgradeBackdropClick($event)">
         <div class="upgrade-modal-card" role="dialog" aria-modal="true" aria-labelledby="compare-upgrade-title">
@@ -426,14 +683,14 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
             <p class="upgrade-modal-desc">
               @if (prompt.reason === 'explorer') {
-                The <strong>{{ prompt.currentPlanName }}</strong> tier includes <strong>0 comparisons</strong>. Upgrade your plan to unlock side-by-side cadastral, pricing, road width, and DTCP/RERA comparisons.
+                The <strong>{{ prompt.currentPlanName }}</strong> tier includes <strong>0 comparisons</strong>. Upgrade your plan to unlock side-by-side comparisons.
               } @else {
-                You have used all <strong>{{ prompt.limit }}</strong> property comparisons included in your <strong>{{ prompt.currentPlanName }}</strong> plan. Upgrade to <strong>{{ prompt.recommendedPlanName }}</strong> to continue comparing plots side-by-side.
+                You have used all <strong>{{ prompt.limit }}</strong> property comparisons included in your <strong>{{ prompt.currentPlanName }}</strong> plan. Upgrade to <strong>{{ prompt.recommendedPlanName }}</strong> to continue.
               }
             </p>
 
             <div class="upgrade-tiers-list">
-              <div class="tier-row" [class.is-recommended]="prompt.recommendedPlanId === 'smart_buyer'" [class.is-current]="prompt.currentPlanId === 'smart_buyer'">
+              <div class="tier-row" [class.is-recommended]="prompt.recommendedPlanId === 'smart_buyer'">
                 <div class="tier-row-left">
                   <span class="tier-name">Smart Buyer</span>
                   <span class="tier-sub">5 Project Views &bull; Corridor Growth Report</span>
@@ -444,7 +701,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                 </div>
               </div>
 
-              <div class="tier-row" [class.is-recommended]="prompt.recommendedPlanId === 'priority_buyer'" [class.is-current]="prompt.currentPlanId === 'priority_buyer'">
+              <div class="tier-row" [class.is-recommended]="prompt.recommendedPlanId === 'priority_buyer'">
                 <div class="tier-row-left">
                   <span class="tier-name">Priority Buyer</span>
                   <span class="tier-sub">25 Project Views &bull; 1 Site Visit &bull; Advisor</span>
@@ -455,7 +712,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
                 </div>
               </div>
 
-              <div class="tier-row" [class.is-recommended]="prompt.recommendedPlanId === 'vip_concierge'" [class.is-current]="prompt.currentPlanId === 'vip_concierge'">
+              <div class="tier-row" [class.is-recommended]="prompt.recommendedPlanId === 'vip_concierge'">
                 <div class="tier-row-left">
                   <span class="tier-name">VIP Concierge</span>
                   <span class="tier-sub">50 Project Views &bull; 3 Site Visits &bull; Legal Escort</span>
@@ -508,7 +765,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       border-radius: 12px;
       border: 1px solid #ddd6d0;
       width: 100%;
-      max-width: 1240px;
+      max-width: 1260px;
       max-height: 94vh;
       display: flex;
       flex-direction: column;
@@ -522,7 +779,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 16px 28px;
+      padding: 18px 40px;
       background: #ffffff;
       border-bottom: 1px solid #ece6df;
       flex-shrink: 0;
@@ -531,7 +788,8 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     .cmp-header-left {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
+      min-width: 0;
     }
 
     .cmp-eyebrow {
@@ -552,7 +810,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .cmp-title {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: #000000;
       letter-spacing: -0.015em;
@@ -572,6 +830,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .cmp-diff-toggle {
@@ -585,17 +844,9 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       cursor: pointer;
       user-select: none;
 
-      input {
-        display: none;
-      }
-
-      input:checked + .cmp-toggle-track {
-        background: #3d2b1f;
-      }
-
-      input:checked + .cmp-toggle-track::after {
-        transform: translateX(14px);
-      }
+      input { display: none; }
+      input:checked + .cmp-toggle-track { background: #3d2b1f; }
+      input:checked + .cmp-toggle-track::after { transform: translateX(14px); }
     }
 
     .cmp-toggle-track {
@@ -629,24 +880,20 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       background: #ffffff;
       border: 1px solid #ddd6d0;
       color: #000000;
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
+      text-decoration: none;
       cursor: pointer;
+      white-space: nowrap;
 
-      .material-symbols-outlined {
-        font-size: 16px;
-      }
-
-      &:hover {
-        border-color: #3d2b1f;
-        background: #faf6ee;
-      }
+      .material-symbols-outlined { font-size: 16px; }
+      &:hover { border-color: #3d2b1f; background: #faf6ee; }
     }
 
     .cmp-btn-close {
@@ -660,11 +907,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       align-items: center;
       justify-content: center;
       cursor: pointer;
-
-      &:hover {
-        background: #faf6ee;
-        border-color: #3d2b1f;
-      }
+      &:hover { background: #faf6ee; border-color: #3d2b1f; }
     }
 
     .cmp-btn-primary {
@@ -681,28 +924,24 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.15s ease;
 
-      .material-symbols-outlined {
-        font-size: 16px;
-      }
-
-      &:hover {
-        background: #2b1e15;
-      }
+      .material-symbols-outlined { font-size: 16px; }
+      &:hover { background: #2b1e15; }
     }
 
-    /* SCROLL BODY & FADED SECTION DIVIDERS */
+    /* SCROLL BODY & AIRY SECTION DIVIDERS */
     .cmp-scroll-body {
       overflow-y: auto;
       flex: 1;
       background: #ffffff;
-      padding: 0 40px 36px;
+      padding: 0 40px 40px;
     }
 
     .cmp-section {
       position: relative;
-      padding: 2.5rem 0;
+      padding: 2.75rem 0;
 
       &::before {
         content: '';
@@ -711,14 +950,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
         right: 0;
         bottom: 0;
         height: 1px;
-        background: linear-gradient(
-          90deg,
-          rgba(221, 214, 208, 0) 0%,
-          rgba(180, 165, 152, 0.55) 18%,
-          rgba(138, 99, 20, 0.35) 50%,
-          rgba(180, 165, 152, 0.55) 82%,
-          rgba(221, 214, 208, 0) 100%
-        );
+        background: linear-gradient(90deg, rgba(221,214,208,0) 0%, rgba(180,165,152,0.55) 18%, rgba(138,99,20,0.35) 50%, rgba(180,165,152,0.55) 82%, rgba(221,214,208,0) 100%);
         pointer-events: none;
       }
 
@@ -729,12 +961,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
         right: 6%;
         bottom: -12px;
         height: 12px;
-        background: radial-gradient(
-          ellipse 70% 100% at 50% 0%,
-          rgba(61, 43, 31, 0.1) 0%,
-          rgba(61, 43, 31, 0.04) 48%,
-          rgba(61, 43, 31, 0) 80%
-        );
+        background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(61,43,31,0.1) 0%, rgba(61,43,31,0.04) 48%, rgba(61,43,31,0) 80%);
         pointer-events: none;
       }
 
@@ -748,25 +975,20 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 1.25rem;
+      gap: 16px;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
     }
 
     .cmp-heading {
       margin: 0.25rem 0 0;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 700;
       color: #000000;
       letter-spacing: -0.015em;
     }
 
-    .cmp-count-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #8a6314;
-    }
-
-    /* 1. 3-COLUMN PROJECTS HEADER GRID (NO NESTED BOXES) */
+    /* 2. 3-COLUMN PROJECT HERO STRIP */
     .cmp-projects-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -780,14 +1002,8 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       flex-direction: column;
       min-width: 0;
 
-      &:first-child {
-        padding-left: 0;
-      }
-
-      &:last-child {
-        padding-right: 0;
-        border-right: none;
-      }
+      &:first-child { padding-left: 0; }
+      &:last-child { padding-right: 0; border-right: none; }
     }
 
     .cmp-proj-top {
@@ -815,26 +1031,19 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 2px 4px;
 
-      .material-symbols-outlined {
-        font-size: 14px;
-      }
-
-      &:hover {
-        color: #dc2626;
-      }
+      .material-symbols-outlined { font-size: 14px; }
+      &:hover { color: #dc2626; }
     }
 
     .cmp-proj-photo-wrap {
-      position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
       border-radius: 8px;
       overflow: hidden;
       background: #f4ede0;
       cursor: pointer;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .cmp-proj-photo {
@@ -844,88 +1053,79 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       display: block;
     }
 
-    .cmp-proj-type-tag {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      background: rgba(61, 43, 31, 0.88);
-      color: #ffffff;
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 4px;
-    }
-
     .cmp-proj-title {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
+      margin: 0 0 4px;
+      font-size: 1.08rem;
       font-weight: 700;
       line-height: 1.3;
 
       a {
         color: #000000;
         text-decoration: none;
-
-        &:hover {
-          text-decoration: underline;
-        }
+        &:hover { text-decoration: underline; }
       }
     }
 
-    .cmp-proj-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
+    .cmp-proj-loc {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: #333333;
     }
 
-    .cmp-proj-price {
-      font-size: 1.15rem;
+    .cmp-split-price-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border: 1px solid #ddd6d0;
+      border-radius: 8px;
+      background: #faf6ee66;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .cmp-sp-left,
+    .cmp-sp-right {
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cmp-sp-right {
+      border-left: 1px solid #ddd6d0;
+      text-align: right;
+    }
+
+    .cmp-sp-lbl {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #8a6314;
+    }
+
+    .cmp-sp-val {
+      font-size: 0.88rem;
       font-weight: 700;
       color: #000000;
     }
 
-    .cmp-proj-rate {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #333333;
-    }
-
-    .cmp-proj-meta {
-      margin: 0 0 5px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+    .cmp-proj-status {
+      margin: 0 0 14px;
       font-size: 0.8rem;
       color: #222222;
-      line-height: 1.35;
-
-      .material-symbols-outlined {
-        font-size: 15px;
-        color: #8a6314;
-        flex-shrink: 0;
-      }
     }
 
-    .cmp-dist-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #3d2b1f;
-      background: #faf6ee;
-      padding: 1px 6px;
-      border-radius: 4px;
+    .cmp-status-lbl {
+      font-weight: 700;
+      color: #000000;
+      margin-right: 4px;
     }
 
     .cmp-proj-actions {
       margin-top: auto;
-      padding-top: 12px;
     }
 
-    /* CLICKABLE EMPTY SLOT + INLINE PICKER */
-    .cmp-proj-empty {
-      min-height: 290px;
-    }
+    /* CLICKABLE EMPTY SLOT + PICKER */
+    .cmp-proj-empty { min-height: 290px; }
 
     .cmp-empty-trigger {
       flex: 1;
@@ -940,12 +1140,8 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       text-align: center;
       padding: 24px 18px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
 
-      &:hover {
-        border-color: #3d2b1f;
-        background: #faf6ee66;
-      }
+      &:hover { border-color: #3d2b1f; background: #faf6ee66; }
     }
 
     .cmp-empty-plus {
@@ -994,12 +1190,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       border: 1px solid #ddd6d0;
       border-radius: 8px;
       padding: 6px 10px;
-      background: #ffffff;
-
-      .material-symbols-outlined {
-        font-size: 17px;
-        color: #555555;
-      }
+      .material-symbols-outlined { font-size: 17px; color: #555555; }
     }
 
     .cmp-picker-input {
@@ -1031,10 +1222,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       border-bottom: 1px solid #f0ebe4;
       background: #ffffff;
       cursor: pointer;
-
-      &:hover {
-        background: #faf6ee;
-      }
+      &:hover { background: #faf6ee; }
     }
 
     .cmp-picker-thumb {
@@ -1069,221 +1257,11 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       text-overflow: ellipsis;
     }
 
-    .cmp-picker-add-ic {
-      font-size: 18px;
-      color: #3d2b1f;
-      flex-shrink: 0;
-    }
+    .cmp-picker-add-ic { font-size: 18px; color: #3d2b1f; flex-shrink: 0; }
+    .cmp-picker-empty { margin: 12px 0; font-size: 0.78rem; color: #444444; text-align: center; }
+    .cmp-picker-browse { width: 100%; margin-top: auto; }
 
-    .cmp-picker-empty {
-      margin: 12px 0;
-      font-size: 0.78rem;
-      color: #444444;
-      text-align: center;
-    }
-
-    .cmp-picker-browse {
-      width: 100%;
-      margin-top: auto;
-    }
-
-    /* 2. CORE DIFFERENCES (FLAT EDITORIAL ROWS) */
-    .cmp-diff-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.5rem 3rem;
-    }
-
-    .cmp-diff-row {
-      padding: 1rem 0 1rem 14px;
-      border-bottom: 1px solid #ece6df;
-      border-left: 3px solid transparent;
-
-      &.has-winner {
-        border-left-color: #16a34a;
-      }
-
-      &.is-neutral {
-        border-left-color: #d97706;
-      }
-    }
-
-    .cmp-diff-row-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 5px;
-    }
-
-    .cmp-diff-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #000000;
-    }
-
-    .cmp-diff-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #15803d;
-      background: #ecfdf5;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      white-space: nowrap;
-
-      &.is-neutral {
-        color: #92400e;
-        background: #fffbeb;
-      }
-    }
-
-    .cmp-diff-summary {
-      margin: 0;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      color: #222222;
-    }
-
-    .cmp-identical-note {
-      margin: 0;
-      font-size: 0.9rem;
-      color: #222222;
-    }
-
-    /* 3. SEE IT IN PERSON — COORDINATED SITE VISIT BANNER */
-    .cmp-sv-banner-section {
-      padding-top: 4rem;
-      padding-bottom: 2.25rem;
-    }
-
-    .cmp-sv-banner-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: 200px minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 1.5rem;
-      background: #faf6eeaa;
-      border-radius: 12px;
-      padding: 1.5rem 2rem;
-      overflow: visible;
-    }
-
-    .cmp-sv-person-wrap {
-      position: relative;
-      align-self: stretch;
-      min-height: 160px;
-      pointer-events: none;
-    }
-
-    .cmp-sv-person-img {
-      position: absolute;
-      bottom: -1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      height: 240px;
-      width: auto;
-      max-width: none;
-      object-fit: contain;
-      filter: drop-shadow(0 6px 14px rgba(61, 43, 31, 0.12));
-    }
-
-    .cmp-sv-eyebrow {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #8a6314;
-      text-transform: uppercase;
-    }
-
-    .cmp-sv-title {
-      margin: 0.25rem 0 0.4rem;
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #000000;
-    }
-
-    .cmp-sv-sub {
-      margin: 0 0 0.85rem;
-      font-size: 0.88rem;
-      color: #222222;
-    }
-
-    .cmp-sv-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .cmp-sv-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #000000;
-      background: #ffffff;
-      border: 1px solid #e6ddd2;
-      border-radius: 9999px;
-      padding: 4px 10px;
-
-      .material-symbols-outlined {
-        font-size: 15px;
-        color: #8a6314;
-      }
-    }
-
-    .cmp-sv-cta-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .cmp-sv-wa-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 0.8rem 1.4rem;
-      border-radius: 8px;
-      background: #3d2b1f;
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(61, 43, 31, 0.18);
-
-      &:hover {
-        background: #2b1e15;
-      }
-    }
-
-    .cmp-wa-svg {
-      width: 18px;
-      height: 18px;
-      color: #25d366;
-    }
-
-    .cmp-sv-wa-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.74rem;
-      color: #333333;
-      font-weight: 500;
-    }
-
-    .cmp-green-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #25d366;
-    }
-
-    /* 4. DETAILED SPECIFICATIONS LEDGER */
+    /* LEGEND & TABLES */
     .cmp-legend-row {
       display: flex;
       align-items: center;
@@ -1304,18 +1282,9 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       width: 9px;
       height: 9px;
       border-radius: 50%;
-
-      &.is-best {
-        background: #22c55e;
-      }
-
-      &.is-warn {
-        background: #ef4444;
-      }
-
-      &.is-diff {
-        background: #f59e0b;
-      }
+      &.is-best { background: #22c55e; }
+      &.is-warn { background: #ef4444; }
+      &.is-diff { background: #f59e0b; }
     }
 
     .cmp-table-wrap {
@@ -1332,7 +1301,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .cmp-table th,
     .cmp-table td {
-      padding: 16px 18px;
+      padding: 18px 20px;
       text-align: left;
       border-bottom: 1px solid #ece6df;
       vertical-align: middle;
@@ -1347,35 +1316,8 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       border-bottom: 1px solid #ddd6d0;
     }
 
-    .cmp-cat-row td {
-      padding: 18px 18px 8px;
-      background: #ffffff;
-      border-bottom: 1px solid #e6ddd2;
-    }
-
-    .cmp-cat-cell {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #8a6314;
-    }
-
-    .cmp-th-spec {
-      width: 24%;
-    }
-
-    .cmp-th-proj {
-      width: 25.33%;
-    }
-
-    .cmp-th-slot {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #8a6314;
-      margin-right: 6px;
-    }
+    .cmp-th-spec { width: 22%; }
+    .cmp-th-proj { width: 26%; }
 
     .cmp-th-add-btn {
       background: transparent;
@@ -1383,27 +1325,16 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       color: #3d2b1f;
       font-size: 0.74rem;
       font-weight: 600;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 6px;
       cursor: pointer;
-
-      &:hover {
-        background: #3d2b1f;
-        color: #ffffff;
-        border-style: solid;
-      }
+      &:hover { background: #3d2b1f; color: #ffffff; border-style: solid; }
     }
 
     .cmp-label-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .cmp-spec-ic {
-      font-size: 17px;
-      color: #8a6314;
-      flex-shrink: 0;
     }
 
     .cmp-spec-name {
@@ -1421,28 +1352,17 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       background: #fef3c7;
       padding: 2px 6px;
       border-radius: 4px;
-      flex-shrink: 0;
     }
 
     .cmp-td-val {
       font-size: 0.88rem;
       color: #000000;
-      line-height: 1.45;
+      line-height: 1.5;
       border-left: 3px solid transparent;
 
-      &.impact-best {
-        background: #f0fdf4;
-        border-left-color: #22c55e;
-      }
-
-      &.impact-warn {
-        background: #fef2f2;
-        border-left-color: #ef4444;
-      }
-
-      &.impact-diff {
-        background: #fffbeb70;
-      }
+      &.impact-best { background: #f0fdf4; border-left-color: #22c55e; }
+      &.impact-warn { background: #fef2f2; border-left-color: #ef4444; }
+      &.impact-diff { background: #fffbeb70; }
     }
 
     tr.is-same .cmp-val-text {
@@ -1461,21 +1381,185 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       font-size: 0.68rem;
       font-weight: 700;
       color: #6b7280;
-
-      &.is-best {
-        color: #15803d;
-      }
-
-      &.is-warn {
-        color: #b91c1c;
-      }
+      &.is-best { color: #15803d; }
+      &.is-warn { color: #b91c1c; }
     }
 
-    /* 5. TALK TO FIND A PLOT EXPERT — FLOATING WHATSAPP WIDGET */
-    .cmp-expert-banner-section {
-      padding-top: 10.5rem;
-      padding-bottom: 2.5rem;
+    .cmp-sub-note {
+      font-size: 0.74rem;
+      color: #444444;
+      margin-top: 3px;
     }
+
+    .cmp-muted { color: #888888; }
+
+    /* DOWNLOAD REPORT STRIP */
+    .cmp-banner-section { padding: 2.25rem 0; }
+
+    .cmp-report-strip {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      background: #faf6ee;
+      border: 1px solid #e6ddd2;
+      border-radius: 12px;
+      padding: 1.4rem 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .cmp-report-btn-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #3d2b1f;
+      color: #ffffff;
+      padding: 0.85rem 1.35rem;
+      border-radius: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(61, 43, 31, 0.18);
+
+      .material-symbols-outlined { font-size: 22px; color: #eedb72; }
+      &:hover { background: #2b1e15; }
+    }
+
+    .cmp-report-btn-title { font-size: 0.9rem; font-weight: 700; }
+    .cmp-report-btn-sub { font-size: 0.72rem; color: #e6ddd2; }
+
+    .cmp-report-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #000000;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    /* UNIT DETAILS: FACING TABS + FLOOR PLAN SELECT */
+    .cmp-facing-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cmp-facing-tab {
+      background: #ffffff;
+      border: 1px solid #ddd6d0;
+      color: #000000;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+
+      &:hover { border-color: #3d2b1f; background: #faf6ee; }
+      &.active { background: #3d2b1f; border-color: #3d2b1f; color: #ffffff; }
+    }
+
+    .cmp-size-select {
+      width: 100%;
+      max-width: 210px;
+      padding: 8px 12px;
+      border: 1px solid #d5cbc0;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #000000;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* AMENITIES CHIPS */
+    .cmp-amenities-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cmp-amenity-chip {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #000000;
+      background: #faf6ee;
+      border: 1px solid #e6ddd2;
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+
+    /* SEE IT IN PERSON BANNER */
+    .cmp-sv-banner-section { padding-top: 4.5rem; padding-bottom: 2.5rem; }
+
+    .cmp-sv-banner-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1.5rem;
+      background: #faf6eeaa;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      overflow: visible;
+    }
+
+    .cmp-sv-person-wrap { position: relative; align-self: stretch; min-height: 160px; pointer-events: none; }
+
+    .cmp-sv-person-img {
+      position: absolute;
+      bottom: -1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 240px;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(61, 43, 31, 0.12));
+    }
+
+    .cmp-sv-eyebrow { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: #8a6314; text-transform: uppercase; }
+    .cmp-sv-title { margin: 0.25rem 0 0.4rem; font-size: 1.35rem; font-weight: 700; line-height: 1.25; color: #000000; }
+    .cmp-sv-sub { margin: 0 0 0.85rem; font-size: 0.88rem; color: #222222; }
+    .cmp-sv-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .cmp-sv-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #000000;
+      background: #ffffff;
+      border: 1px solid #e6ddd2;
+      border-radius: 9999px;
+      padding: 4px 10px;
+      .material-symbols-outlined { font-size: 15px; color: #8a6314; }
+    }
+
+    .cmp-sv-cta-col { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
+
+    .cmp-sv-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      background: #3d2b1f;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(61, 43, 31, 0.18);
+      &:hover { background: #2b1e15; }
+    }
+
+    .cmp-wa-svg { width: 18px; height: 18px; color: #25d366; }
+    .cmp-sv-wa-note { display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; color: #333333; font-weight: 500; }
+    .cmp-green-dot { width: 7px; height: 7px; border-radius: 50%; background: #25d366; }
+
+    /* TALK TO FIND A PLOT EXPERT — FLOATING WHATSAPP WIDGET */
+    .cmp-expert-banner-section { padding-top: 10.5rem; padding-bottom: 2.5rem; }
 
     .cmp-expert-split {
       position: relative;
@@ -1488,37 +1572,10 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
       overflow: visible;
     }
 
-    .cmp-expert-eyebrow {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #8a6314;
-      text-transform: uppercase;
-    }
-
-    .cmp-expert-title {
-      margin: 0.35rem 0 0.5rem;
-      font-size: 1.55rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #000000;
-    }
-
-    .cmp-expert-sub {
-      margin: 0;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      color: #222222;
-      max-width: 46ch;
-    }
-
-    .cmp-expert-trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
+    .cmp-expert-eyebrow { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: #8a6314; text-transform: uppercase; }
+    .cmp-expert-title { margin: 0.35rem 0 0.5rem; font-size: 1.55rem; font-weight: 700; line-height: 1.25; color: #000000; }
+    .cmp-expert-sub { margin: 0; font-size: 0.92rem; line-height: 1.5; color: #222222; max-width: 46ch; }
+    .cmp-expert-trust-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 
     .cmp-expert-trust-pill {
       font-size: 0.74rem;
@@ -1566,397 +1623,107 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
         pointer-events: none;
       }
 
-      &:hover .cmp-wa-widget {
-        transform: translateY(-4px);
-      }
+      &:hover .cmp-wa-widget { transform: translateY(-4px); }
     }
 
-    .cmp-wa-widget {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #ffffff;
-      border: 1px solid rgba(61, 43, 31, 0.12);
-      transition: transform 0.25s ease;
-    }
+    .cmp-wa-widget { position: relative; z-index: 2; width: 100%; border-radius: 14px; overflow: hidden; background: #ffffff; border: 1px solid rgba(61, 43, 31, 0.12); transition: transform 0.25s ease; }
+    .cmp-wa-header { background: #25d366; color: #ffffff; padding: 0.85rem 1rem; display: flex; align-items: center; gap: 0.75rem; }
+    .cmp-wa-avatar-wrap { position: relative; width: 42px; height: 42px; flex-shrink: 0; }
+    .cmp-wa-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; object-position: top center; background: #faf6ee; border: 2px solid rgba(255, 255, 255, 0.85); }
+    .cmp-wa-online-dot { position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: #4ade80; border: 2px solid #25d366; }
+    .cmp-wa-header-info { flex: 1; min-width: 0; }
+    .cmp-wa-name { font-size: 0.92rem; font-weight: 700; }
+    .cmp-wa-status { font-size: 0.72rem; color: rgba(255, 255, 255, 0.92); }
+    .cmp-wa-brand-icon { width: 20px; height: 20px; flex-shrink: 0; }
+    .cmp-wa-body { background-color: #efeae2; background-image: radial-gradient(rgba(61, 43, 31, 0.06) 1px, transparent 1px); background-size: 16px 16px; padding: 1rem; display: flex; flex-direction: column; gap: 0.65rem; }
+    .cmp-wa-bubble { background: #ffffff; border-radius: 0 12px 12px 12px; padding: 0.8rem 0.9rem 0.6rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); font-size: 0.84rem; line-height: 1.45; color: #000000; }
+    .cmp-wa-bubble-hi { margin: 0 0 0.35rem; font-weight: 600; }
+    .cmp-wa-bubble-text { margin: 0 0 0.3rem; color: #222222; }
+    .cmp-wa-bubble-time { display: block; text-align: right; font-size: 0.68rem; color: #555555; }
+    .cmp-wa-quick-list { display: flex; flex-direction: column; gap: 0.45rem; }
+    .cmp-wa-quick-pill { width: 100%; text-align: left; background: #ffffff; border: 1px solid #e2ddd5; border-radius: 9999px; padding: 0.55rem 0.9rem; font-size: 0.8rem; font-weight: 500; color: #000000; cursor: pointer; &:hover, &.active { border-color: #25d366; background: #f0fdf4; font-weight: 600; } }
+    .cmp-wa-composer { display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.75rem; background: #ffffff; border-top: 1px solid #ece8e1; }
+    .cmp-wa-composer-icon { width: 20px; height: 20px; color: #555555; flex-shrink: 0; }
+    .cmp-wa-input { flex: 1; min-width: 0; border: 1px solid #e5e7eb; background: #f0f2f5; border-radius: 9999px; padding: 0.5rem 0.85rem; font-size: 0.8rem; color: #000000; outline: none; &:focus { border-color: #25d366; background: #ffffff; } }
+    .cmp-wa-send-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: #25d366; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; svg { width: 17px; height: 17px; } &:hover { background: #1ebe57; } }
 
-    .cmp-wa-header {
-      background: #25d366;
-      color: #ffffff;
-      padding: 0.85rem 1rem;
+    /* ONE ENQUIRY & FULL REPORT BARS */
+    .cmp-one-enquiry-strip {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-    }
-
-    .cmp-wa-avatar-wrap {
-      position: relative;
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-    }
-
-    .cmp-wa-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
+      justify-content: space-between;
+      gap: 1.5rem;
       background: #faf6ee;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid #e6ddd2;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      flex-wrap: wrap;
     }
 
-    .cmp-wa-online-dot {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #4ade80;
-      border: 2px solid #25d366;
-    }
-
-    .cmp-wa-header-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .cmp-wa-name {
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .cmp-wa-status {
-      font-size: 0.72rem;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .cmp-wa-brand-icon {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    .cmp-wa-body {
-      background-color: #efeae2;
-      background-image: radial-gradient(rgba(61, 43, 31, 0.06) 1px, transparent 1px);
-      background-size: 16px 16px;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .cmp-wa-bubble {
-      background: #ffffff;
-      border-radius: 0 12px 12px 12px;
-      padding: 0.8rem 0.9rem 0.6rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-      font-size: 0.84rem;
-      line-height: 1.45;
-      color: #000000;
-    }
-
-    .cmp-wa-bubble-hi {
-      margin: 0 0 0.35rem;
-      font-weight: 600;
-    }
-
-    .cmp-wa-bubble-text {
-      margin: 0 0 0.3rem;
+    .cmp-oe-sub {
+      margin: 0.4rem 0 0;
+      font-size: 0.9rem;
       color: #222222;
     }
 
-    .cmp-wa-bubble-time {
-      display: block;
-      text-align: right;
-      font-size: 0.68rem;
-      color: #555555;
-    }
+    .cmp-oe-btn { padding: 0.85rem 1.6rem; font-size: 0.9rem; }
 
-    .cmp-wa-quick-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
+    .cmp-full-report-section { padding-bottom: 1rem; }
 
-    .cmp-wa-quick-pill {
-      width: 100%;
-      text-align: left;
-      background: #ffffff;
-      border: 1px solid #e2ddd5;
-      border-radius: 9999px;
-      padding: 0.55rem 0.9rem;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #000000;
-      cursor: pointer;
-
-      &:hover,
-      &.active {
-        border-color: #25d366;
-        background: #f0fdf4;
-        font-weight: 600;
-      }
-    }
-
-    .cmp-wa-composer {
+    .cmp-full-report-bar {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.65rem 0.75rem;
-      background: #ffffff;
-      border-top: 1px solid #ece8e1;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
     }
 
-    .cmp-wa-composer-icon {
-      width: 20px;
-      height: 20px;
-      color: #555555;
-      flex-shrink: 0;
-    }
-
-    .cmp-wa-input {
-      flex: 1;
-      min-width: 0;
-      border: 1px solid #e5e7eb;
-      background: #f0f2f5;
-      border-radius: 9999px;
-      padding: 0.5rem 0.85rem;
-      font-size: 0.8rem;
+    .cmp-fr-title {
+      font-size: 1.15rem;
+      font-weight: 700;
       color: #000000;
-      outline: none;
-
-      &:focus {
-        border-color: #25d366;
-        background: #ffffff;
-      }
+      margin-top: 2px;
     }
 
-    .cmp-wa-send-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: #25d366;
-      color: #ffffff;
-      display: inline-flex;
+    .cmp-fr-actions {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      cursor: pointer;
-
-      svg {
-        width: 17px;
-        height: 17px;
-      }
-
-      &:hover {
-        background: #1ebe57;
-      }
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* UPGRADE MODAL */
-    .upgrade-modal-card {
-      background: #ffffff;
-      color: #000000;
-      border-radius: 14px;
-      border: 1px solid #ddd6d0;
-      width: 100%;
-      max-width: 520px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
-    }
-
-    .upgrade-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 20px;
-      border-bottom: 1px solid #ece6df;
-    }
-
-    .upgrade-badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #8a6314;
-      background: #faf6ee;
-      border: 1px solid #e6ddd2;
-      padding: 4px 10px;
-      border-radius: 9999px;
-    }
-
-    .upgrade-modal-body {
-      padding: 20px 24px;
-      text-align: center;
-    }
-
-    .upgrade-hero-icon-wrap {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: #faf6ee;
-      color: #3d2b1f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .upgrade-modal-title {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #000000;
-    }
-
-    .upgrade-modal-desc {
-      margin: 0 0 16px;
-      font-size: 0.88rem;
-      color: #222222;
-      line-height: 1.5;
-    }
-
-    .upgrade-tiers-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-align: left;
-    }
-
-    .tier-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      border: 1px solid #e6ddd2;
-      border-radius: 10px;
-
-      &.is-recommended {
-        border-color: #3d2b1f;
-        background: #faf6ee;
-      }
-    }
-
-    .tier-row-left {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .tier-name {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #000000;
-    }
-
-    .tier-sub {
-      font-size: 0.74rem;
-      color: #444444;
-    }
-
-    .tier-row-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .tier-cmp-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 9999px;
-      background: #f4ede0;
-      color: #3d2b1f;
-    }
-
-    .tier-price {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #000000;
-    }
-
-    .upgrade-modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      padding: 14px 24px 20px;
-      border-top: 1px solid #ece6df;
-    }
+    .upgrade-modal-card { background: #ffffff; color: #000000; border-radius: 14px; border: 1px solid #ddd6d0; width: 100%; max-width: 520px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
+    .upgrade-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #ece6df; }
+    .upgrade-badge-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #8a6314; background: #faf6ee; border: 1px solid #e6ddd2; padding: 4px 10px; border-radius: 9999px; }
+    .upgrade-modal-body { padding: 20px 24px; text-align: center; }
+    .upgrade-hero-icon-wrap { width: 48px; height: 48px; margin: 0 auto 12px; border-radius: 50%; background: #faf6ee; color: #3d2b1f; display: flex; align-items: center; justify-content: center; }
+    .upgrade-modal-title { margin: 0 0 8px; font-size: 1.2rem; font-weight: 700; color: #000000; }
+    .upgrade-modal-desc { margin: 0 0 16px; font-size: 0.88rem; color: #222222; line-height: 1.5; }
+    .upgrade-tiers-list { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .tier-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border: 1px solid #e6ddd2; border-radius: 10px; &.is-recommended { border-color: #3d2b1f; background: #faf6ee; } }
+    .tier-row-left { display: flex; flex-direction: column; }
+    .tier-name { font-size: 0.88rem; font-weight: 700; color: #000000; }
+    .tier-sub { font-size: 0.74rem; color: #444444; }
+    .tier-row-right { display: flex; align-items: center; gap: 8px; }
+    .tier-cmp-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 9999px; background: #f4ede0; color: #3d2b1f; }
+    .tier-price { font-size: 0.9rem; font-weight: 700; color: #000000; }
+    .upgrade-modal-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px 20px; border-top: 1px solid #ece6df; }
 
     /* MOBILE / TABLET */
     @media (max-width: 1023px) {
-      .cmp-header {
-        padding: 14px 16px;
-      }
-
-      .cmp-scroll-body {
-        padding: 0 16px 24px;
-      }
-
-      .cmp-projects-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .cmp-proj-col {
-        padding: 0 0 20px;
-        border-right: none;
-        border-bottom: 1px solid #ece6df;
-      }
-
-      .cmp-diff-list {
-        grid-template-columns: 1fr;
-      }
-
-      .cmp-sv-banner-card {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 7.25rem 1.25rem 1.5rem;
-      }
-
-      .cmp-sv-person-wrap {
-        position: static;
-        min-height: 0;
-      }
-
-      .cmp-sv-person-img {
-        top: -50px;
-        bottom: auto;
-        height: 150px;
-      }
-
-      .cmp-sv-chips {
-        justify-content: center;
-      }
-
-      .cmp-expert-banner-section {
-        padding-top: 2rem;
-      }
-
-      .cmp-expert-split {
-        padding: 1.5rem 1.25rem;
-        text-align: center;
-      }
-
-      .cmp-expert-trust-row {
-        justify-content: center;
-      }
-
-      .cmp-wa-stage {
-        position: relative;
-        right: auto;
-        bottom: auto;
-        width: 100%;
-        max-width: 390px;
-        margin: 1.5rem auto 0;
-        text-align: left;
-      }
+      .cmp-header { padding: 14px 16px; }
+      .cmp-scroll-body { padding: 0 16px 24px; }
+      .cmp-projects-grid { grid-template-columns: 1fr; gap: 20px; }
+      .cmp-proj-col { padding: 0 0 20px; border-right: none; border-bottom: 1px solid #ece6df; }
+      .cmp-sv-banner-card { grid-template-columns: 1fr; text-align: center; padding: 7.25rem 1.25rem 1.5rem; }
+      .cmp-sv-person-wrap { position: static; min-height: 0; }
+      .cmp-sv-person-img { top: -50px; bottom: auto; height: 150px; }
+      .cmp-sv-chips { justify-content: center; }
+      .cmp-expert-banner-section { padding-top: 2rem; }
+      .cmp-expert-split { padding: 1.5rem 1.25rem; text-align: center; }
+      .cmp-expert-trust-row { justify-content: center; }
+      .cmp-wa-stage { position: relative; right: auto; bottom: auto; width: 100%; max-width: 390px; margin: 1.5rem auto 0; text-align: left; }
     }
   `]
 })
@@ -1967,47 +1734,275 @@ export class PropertyCompareModalComponent {
 
   readonly activePickerSlot = signal<number | null>(null);
   readonly pickerQuery = signal<string>('');
-
-  readonly availableProjects = computed<Property[]>(() => {
-    const selectedIds = new Set(this.compareService.selectedProperties().map(p => p.id));
-    const q = this.pickerQuery().trim().toLowerCase();
-    return this.propertyService.allProperties()
-      .filter(p => !selectedIds.has(p.id))
-      .filter(p => {
-        if (!q) return true;
-        return (
-          (p.projectName || '').toLowerCase().includes(q) ||
-          (p.title || '').toLowerCase().includes(q) ||
-          (p.locality || '').toLowerCase().includes(q) ||
-          (p.city || '').toLowerCase().includes(q) ||
-          (p.developerName || '').toLowerCase().includes(q)
-        );
-      })
-      .slice(0, 12);
-  });
+  readonly facingTabs = ['All', 'North', 'East', 'South', 'West', 'Corner'] as const;
+  readonly selectedFacingFilter = signal<string>('All');
+  readonly selectedPlotSizes = signal<Record<number, number>>({});
 
   readonly expertQuickReplies: string[] = [
     '📞 Book free 15-min comparison call',
     '📍 Which project has better appreciation?',
     '📄 Compare layout & legal approvals'
   ];
-
   readonly expertWaMessage = signal<string>('📞 Book free 15-min comparison call');
 
-  readonly groupedComparisonSpecs = computed<{ category: string; rows: CompareSpecRow[] }[]>(() => {
-    const groups: { category: string; rows: CompareSpecRow[] }[] = [];
-    const byCat = new Map<string, CompareSpecRow[]>();
-    for (const row of this.compareService.filteredComparisonSpecs()) {
-      let list = byCat.get(row.category);
-      if (!list) {
-        list = [];
-        byCat.set(row.category, list);
-        groups.push({ category: row.category, rows: list });
-      }
-      list.push(row);
-    }
-    return groups;
+  readonly dynamicHeaderTitle = computed<string>(() => {
+    const selected = this.compareService.selectedProperties();
+    if (selected.length === 0) return 'Compare Projects';
+    const names = selected.map(p => p.projectName || p.title);
+    return `Compare Projects: ${names.join(' vs ')}`;
   });
+
+  readonly availableProjects = computed<Property[]>(() => {
+    const selectedIds = new Set(this.compareService.selectedProperties().map(p => p.id));
+    const q = this.pickerQuery().trim().toLowerCase();
+    return this.propertyService.allProperties()
+      .filter(p => !selectedIds.has(p.id))
+      .filter(p => !q ||
+        (p.projectName || '').toLowerCase().includes(q) ||
+        (p.title || '').toLowerCase().includes(q) ||
+        (p.locality || '').toLowerCase().includes(q) ||
+        (p.city || '').toLowerCase().includes(q)
+      )
+      .slice(0, 12);
+  });
+
+  readonly factRows = computed<FactRow[]>(() => {
+    const slots = this.compareService.propertySlots();
+    const count = this.compareService.selectedProperties().length;
+    const clean = (v: any) => (v !== undefined && v !== null && String(v).trim() !== '' ? String(v).trim() : '—');
+
+    const numericImpacts = (nums: number[], prefer: 'min' | 'max', bestLbl: string, warnLbl: string) => {
+      const impacts: [SpecImpact, SpecImpact, SpecImpact] = ['neutral', 'neutral', 'neutral'];
+      const labels: [string, string, string] = ['', '', ''];
+      const valid = nums.map((v, i) => ({ v, i })).filter(x => x.i < count && x.v > 0);
+      if (valid.length < 2) return { impacts, labels };
+      const minV = Math.min(...valid.map(x => x.v));
+      const maxV = Math.max(...valid.map(x => x.v));
+      if (minV === maxV) return { impacts, labels };
+      const bestV = prefer === 'min' ? minV : maxV;
+      const warnV = prefer === 'min' ? maxV : minV;
+      for (const x of valid) {
+        if (x.v === bestV) { impacts[x.i] = 'best'; labels[x.i] = bestLbl; }
+        else if (x.v === warnV) { impacts[x.i] = 'warn'; labels[x.i] = warnLbl; }
+        else { impacts[x.i] = 'diff'; labels[x.i] = 'Mid Range'; }
+      }
+      return { impacts, labels };
+    };
+
+    const makeRow = (
+      label: string,
+      extractor: (p: Property) => any,
+      custom?: { impacts: [SpecImpact, SpecImpact, SpecImpact]; labels: [string, string, string] }
+    ): FactRow => {
+      const vals = slots.map(p => (p ? clean(extractor(p)) : '—')) as [string, string, string];
+      const active = vals.slice(0, count).map(v => v.toLowerCase());
+      const isDiff = count > 1 && new Set(active).size > 1;
+      const impacts: [SpecImpact, SpecImpact, SpecImpact] = custom
+        ? custom.impacts
+        : (isDiff ? (vals.map((_, i) => (i < count ? 'diff' : 'neutral')) as [SpecImpact, SpecImpact, SpecImpact]) : ['neutral', 'neutral', 'neutral']);
+      const impactLabels: [string, string, string] = custom ? custom.labels : ['', '', ''];
+      return { label, values: vals, impacts, impactLabels, isDifferent: isDiff };
+    };
+
+    const priceImp = numericImpacts(slots.map(p => parseNumericPrice(p?.price)), 'min', 'Lowest Price', 'Higher Price');
+    const rateImp = numericImpacts(slots.map(p => parseNumericRate(p?.pricePerSqFt)), 'min', 'Best Value', 'Higher Rate');
+
+    return [
+      makeRow('Status', p => p.projectStatus || p.project_status || p.status || 'Ready to Move'),
+      makeRow('RERA', p => {
+        const reg = p.rera_no || p.badges?.rera || p.plotDetails?.reraLayoutNo || p.reraDetails || p.rera_details;
+        return reg ? `Registered (${reg})` : 'Ongoing';
+      }),
+      makeRow('Possession', p => p.possessionDate || p.possession_date || 'Ready to Register'),
+      makeRow('Developer', p => p.developerName || p.developer?.name || p.masterDetails?.developer || 'Registered Promoter'),
+      makeRow('Location', p => `${p.locality || ''}${p.city ? ', ' + p.city : ''}`),
+      makeRow('Land Area', p => p.totalLayoutArea || p.total_layout_area || (p.plotSizeCents ? `${p.plotSizeCents} Cents` : p.sqft)),
+      makeRow('Price Range', p => formatPriceIndian(p.price), priceImp),
+      makeRow('Sq.ft Price', p => p.pricePerSqFt, rateImp),
+      makeRow('No. of Units', p => p.totalUnits || p.total_units || p.totalPlots || p.total_plots),
+      makeRow('Corner Plots', p => (p.cornerPlot || p.corner_plot ? 'Available' : 'On Request')),
+      makeRow('Inventory Status', p => (p.unitsSold || p.units_sold ? `${p.unitsSold || p.units_sold} Sold` : 'Plots Available')),
+      makeRow('Open Space', p => p.parks || 'OSR / Open Park')
+    ];
+  });
+
+  readonly filteredFactRows = computed<FactRow[]>(() => {
+    const all = this.factRows();
+    return this.compareService.showOnlyDifferences() ? all.filter(r => r.isDifferent) : all;
+  });
+
+  readonly unitPriceImpacts = computed<[SpecImpact, SpecImpact, SpecImpact]>(() => {
+    const slots = this.compareService.propertySlots();
+    const count = this.compareService.selectedProperties().length;
+    const impacts: [SpecImpact, SpecImpact, SpecImpact] = ['neutral', 'neutral', 'neutral'];
+    const prices = slots.map((p, i) => (p && i < count ? this.getComputedUnitPriceNum(i) : 0));
+    const valid = prices.map((v, i) => ({ v, i })).filter(x => x.v > 0);
+    if (valid.length < 2) return impacts;
+    const minV = Math.min(...valid.map(x => x.v));
+    const maxV = Math.max(...valid.map(x => x.v));
+    if (minV === maxV) return impacts;
+    for (const x of valid) {
+      if (x.v === minV) impacts[x.i] = 'best';
+      else if (x.v === maxV) impacts[x.i] = 'warn';
+    }
+    return impacts;
+  });
+
+  readonly amenityTotalImpacts = computed<[SpecImpact, SpecImpact, SpecImpact]>(() => {
+    const slots = this.compareService.propertySlots();
+    const count = this.compareService.selectedProperties().length;
+    const impacts: [SpecImpact, SpecImpact, SpecImpact] = ['neutral', 'neutral', 'neutral'];
+    const totals = slots.map((p, i) => (p && i < count ? this.getAmenitiesList(p).length : 0));
+    const valid = totals.map((v, i) => ({ v, i })).filter(x => x.v > 0);
+    if (valid.length < 2) return impacts;
+    const minV = Math.min(...valid.map(x => x.v));
+    const maxV = Math.max(...valid.map(x => x.v));
+    if (minV === maxV) return impacts;
+    for (const x of valid) {
+      if (x.v === maxV) impacts[x.i] = 'best';
+      else if (x.v === minV) impacts[x.i] = 'warn';
+    }
+    return impacts;
+  });
+
+  readonly connectivityRows = computed<TextCompareRow[]>(() => {
+    const slots = this.compareService.propertySlots();
+    const pickConn = (p: Property | null, keywords: string[], fallbackField?: string): string => {
+      if (!p) return '—';
+      if (fallbackField && fallbackField.trim()) return fallbackField.trim();
+      const matches = (p.connectivity || [])
+        .filter(c => keywords.some(k => `${c.category} ${c.title}`.toLowerCase().includes(k)))
+        .map(c => `${c.title}${c.distance ? ' (' + c.distance + ')' : ''}`);
+      return matches.length > 0 ? matches.slice(0, 3).join(', ') : '—';
+    };
+    const row = (label: string, keywords: string[], fieldFn?: (p: Property) => string | undefined): TextCompareRow => ({
+      label,
+      values: slots.map(p => pickConn(p, keywords, p && fieldFn ? fieldFn(p) : undefined)) as [string, string, string]
+    });
+
+    return [
+      row('Hospital', ['hospital', 'clinic', 'medical', 'health'], p => p.hospitals),
+      row('Hotel', ['hotel', 'resort']),
+      row('Bank', ['bank', 'atm', 'hdfc', 'icici', 'axis', 'sbi']),
+      row('School', ['school', 'college', 'university', 'academy'], p => p.schools),
+      row('Shopping Mall', ['mall', 'shopping', 'market', 'retail']),
+      row('Bus Stop / Post Office', ['bus', 'post office', 'transit']),
+      row('Railway Station', ['rail', 'station', 'metro'], p => p.railwayStation || p.railway_station),
+      row('Connecting Road', ['road', 'highway', 'omr', 'ecr', 'gst'], p => p.nearbyRoads || p.nearby_roads)
+    ];
+  });
+
+  readonly developerRows = computed<TextCompareRow[]>(() => {
+    const slots = this.compareService.propertySlots();
+    const yearNow = new Date().getFullYear();
+    const yearsOf = (p: Property | null): string => {
+      if (!p) return '—';
+      const est = p.developer?.establishedYear;
+      if (!est) return 'Verified Promoter';
+      const num = parseInt(est, 10);
+      if (!isNaN(num) && num > 1900 && num <= yearNow) {
+        return `${yearNow - num}+ Years (Est. ${num})`;
+      }
+      return est;
+    };
+    const deliveredOf = (p: Property | null): string => {
+      if (!p) return '—';
+      if (p.developer?.projectsCompleted) return p.developer.projectsCompleted;
+      if (p.developerProjectsCount) return `${p.developerProjectsCount} Projects`;
+      return '—';
+    };
+
+    return [
+      {
+        label: 'Developer',
+        values: slots.map(p => (p ? (p.developerName || p.developer?.name || p.masterDetails?.developer || 'Registered Promoter') : '—')) as [string, string, string]
+      },
+      {
+        label: 'Years in Business',
+        values: slots.map(p => yearsOf(p)) as [string, string, string]
+      },
+      {
+        label: 'Projects Delivered',
+        values: slots.map(p => deliveredOf(p)) as [string, string, string]
+      }
+    ];
+  });
+
+  getPlotSizeOptions(p: Property): number[] {
+    const raw = `${p.availablePlotSizes || p.available_plot_sizes || ''} ${p.sqft || ''} ${p.plotSizeSqft || ''}`;
+    const matches = (raw.match(/\d{3,5}/g) || []).map(Number).filter(n => n >= 400 && n <= 20000);
+    const base = Array.from(new Set(matches)).sort((a, b) => a - b);
+    if (base.length >= 2) return base.slice(0, 6);
+    if (base.length === 1) {
+      const v = base[0];
+      return Array.from(new Set([v, Math.max(600, v - 200), v + 300])).sort((a, b) => a - b);
+    }
+    return [800, 1200, 1500];
+  }
+
+  getSelectedPlotSize(slotIdx: number): number {
+    const custom = this.selectedPlotSizes()[slotIdx];
+    if (custom) return custom;
+    const p = this.compareService.propertySlots()[slotIdx];
+    return p ? this.getPlotSizeOptions(p)[0] : 1200;
+  }
+
+  setSelectedPlotSize(slotIdx: number, val: string): void {
+    const num = parseInt(val, 10);
+    if (!isNaN(num)) {
+      this.selectedPlotSizes.update(prev => ({ ...prev, [slotIdx]: num }));
+    }
+  }
+
+  getCentsText(sqft: number): string {
+    return `${(sqft / 435.6).toFixed(2)} Cents`;
+  }
+
+  getFacingNote(p: Property): string {
+    const tab = this.selectedFacingFilter();
+    if (tab === 'Corner') return p.cornerPlot || p.corner_plot ? 'Corner Plot Available' : 'On Request';
+    const f = (p.facing || p.facingOrView || '').toLowerCase();
+    return f.includes(tab.toLowerCase()) ? `${tab} Facing Match` : `Project: ${p.facing || p.facingOrView || 'All Facings'}`;
+  }
+
+  getComputedUnitPriceNum(slotIdx: number): number {
+    const p = this.compareService.propertySlots()[slotIdx];
+    if (!p) return 0;
+    const rate = parseNumericRate(p.pricePerSqFt);
+    const sqft = this.getSelectedPlotSize(slotIdx);
+    if (rate > 0 && sqft > 0) return rate * sqft;
+    return parseNumericPrice(p.price);
+  }
+
+  getComputedUnitPriceText(slotIdx: number): string {
+    const val = this.getComputedUnitPriceNum(slotIdx);
+    return val > 0 ? formatPriceLakhsOrCrores(val) : 'Price on Request';
+  }
+
+  getAmenitiesList(p: Property): string[] {
+    const items = new Set<string>();
+    for (const a of p.amenities || []) {
+      if (a && a.trim()) items.add(a.trim());
+    }
+    for (const a of p.amenitiesList || []) {
+      if (a?.name) items.add(a.name.trim());
+    }
+    const infra = [
+      p.internalRoads || p.internal_roads,
+      p.electricity,
+      p.water,
+      p.parks,
+      p.security,
+      p.streetLights || p.street_lights,
+      p.drainage
+    ];
+    for (const f of infra) {
+      if (f && String(f).trim() && !String(f).toLowerCase().includes('no')) {
+        items.add(String(f).trim());
+      }
+    }
+    return items.size > 0 ? Array.from(items) : ['Blacktop Roads', 'EB Power Supply', 'Street Lights'];
+  }
 
   openSlotPicker(slotIndex: number): void {
     this.pickerQuery.set('');
@@ -2036,17 +2031,26 @@ export class PropertyCompareModalComponent {
     window.open(`https://wa.me/919486140936?text=${encodeURIComponent(draft + listText)}`, '_blank', 'noopener');
   }
 
-  get siteVisitWhatsAppUrl(): string {
+  private get comparedProjectsSummary(): string {
     const selected = this.compareService.selectedProperties();
-    const listText = selected.length > 0
+    return selected.length > 0
       ? selected.map((p, i) => `${i + 1}) ${p.projectName || p.title} (REF: ${p.id})`).join(', ')
       : 'my shortlisted projects';
-    const msg = `Hi Find a Plot Concierge, I am comparing ${listText} and would like to schedule a coordinated site visit in one go. Please share available slots.`;
+  }
+
+  get siteVisitWhatsAppUrl(): string {
+    const msg = `Hi Find a Plot Concierge, I am comparing ${this.comparedProjectsSummary} and would like to schedule a coordinated site visit in one go. Please share available slots.`;
     return `https://wa.me/919486140936?text=${encodeURIComponent(msg)}`;
   }
 
-  isValidDistance(val: any): boolean {
-    return typeof val === 'number' && !isNaN(val) && isFinite(val) && val > 0;
+  get reportWhatsAppUrl(): string {
+    const msg = `Hi Find a Plot, please share the detailed PDF comparison report for: ${this.comparedProjectsSummary}.`;
+    return `https://wa.me/919486140936?text=${encodeURIComponent(msg)}`;
+  }
+
+  get oneEnquiryWhatsAppUrl(): string {
+    const msg = `Hi Find a Plot, I have questions regarding pricing, availability, and offers for all compared projects: ${this.comparedProjectsSummary}.`;
+    return `https://wa.me/919486140936?text=${encodeURIComponent(msg)}`;
   }
 
   onBackdropClick(event: MouseEvent): void {

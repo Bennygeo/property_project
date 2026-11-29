@@ -76,17 +76,17 @@
         <div class="banner-text">
           <div class="banner-title-row">
             <span class="banner-title">Administrative Comparison Tray</span>
-            <span class="badge-count" [class.full]="compareService.selectedProperties().length === 2">
-              {{ compareService.selectedProperties().length }}/2 Selected
+            <span class="badge-count" [class.full]="compareService.selectedProperties().length === 3">
+              {{ compareService.selectedProperties().length }}/3 Selected
             </span>
           </div>
           <p class="banner-subtitle">
             @if (compareService.selectedProperties().length === 0) {
-              Select any two properties using the "Compare" buttons below to perform granular side-by-side title, price and specification benchmarking.
+              Select up to three properties using the "Compare" buttons below to perform granular side-by-side title, price and specification benchmarking.
             } @else if (compareService.selectedProperties().length === 1) {
-              1 property selected: <strong>{{ compareService.propertyLeft()?.title }}</strong>. Select 1 more property to launch side-by-side comparison.
+              1 property selected: <strong>{{ compareService.propertyLeft()?.title }}</strong>. Select 1 or 2 more properties to launch side-by-side comparison.
             } @else {
-              Ready! Comparing <strong>{{ compareService.propertyLeft()?.title }}</strong> vs <strong>{{ compareService.propertyRight()?.title }}</strong>.
+              Ready! Comparing <strong>{{ compareService.selectedProperties().length }} projects</strong> side-by-side.
             }
           </p>
         </div>
