@@ -633,13 +633,33 @@ interface TextCompareRow {
                   <span class="cmp-eyebrow">ONE ENQUIRY, ALL COMPARED PROJECTS</span>
                   <h3 class="cmp-heading">Got Questions?</h3>
                   <p class="cmp-oe-sub">Get pricing, availability and offers from all compared projects — no repeated form fillings.</p>
+                  <div class="cmp-sv-chips">
+                    <span class="cmp-sv-chip">
+                      <span class="material-symbols-outlined">sell</span>
+                      <span>Pricing &amp; Offers</span>
+                    </span>
+                    <span class="cmp-sv-chip">
+                      <span class="material-symbols-outlined">event_available</span>
+                      <span>Live Availability</span>
+                    </span>
+                    <span class="cmp-sv-chip">
+                      <span class="material-symbols-outlined">verified_user</span>
+                      <span>No Repeated Forms</span>
+                    </span>
+                  </div>
                 </div>
-                <a [href]="oneEnquiryWhatsAppUrl" target="_blank" rel="noopener" class="cmp-btn-primary cmp-oe-btn">
-                  <svg class="cmp-wa-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.266-5.047-4.453-.141-.188-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375h.563c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"/>
-                  </svg>
-                  <span>Enquire Now</span>
-                </a>
+                <div class="cmp-sv-cta-col">
+                  <a [href]="oneEnquiryWhatsAppUrl" target="_blank" rel="noopener" class="cmp-sv-wa-btn">
+                    <svg class="cmp-wa-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.266-5.047-4.453-.141-.188-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375h.563c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"/>
+                    </svg>
+                    <span>Enquire Now</span>
+                  </a>
+                  <span class="cmp-sv-wa-note">
+                    <span class="cmp-green-dot" aria-hidden="true"></span>
+                    <span>via WhatsApp</span>
+                  </span>
+                </div>
               </div>
             </section>
 
@@ -1581,7 +1601,7 @@ interface TextCompareRow {
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 0.8rem 1.4rem;
+      padding: 0.6rem 1.4rem;
       border-radius: 8px;
       background: #3d2b1f;
       color: #ffffff;
@@ -1589,8 +1609,6 @@ interface TextCompareRow {
       font-weight: 500;
       text-decoration: none;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(61, 43, 31, 0.18);
-      &:hover { background: #2b1e15; }
     }
 
     .cmp-wa-svg { width: 18px; height: 18px; color: #25d366; }
@@ -1688,16 +1706,15 @@ interface TextCompareRow {
     .cmp-wa-send-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: #25d366; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; svg { width: 17px; height: 17px; } &:hover { background: #1ebe57; } }
 
     /* ONE ENQUIRY & FULL REPORT BARS */
-    .cmp-one-enquiry-section { padding-top: 4.25rem; }
+    .cmp-one-enquiry-section { padding-top: 4.5rem; padding-bottom: 2.5rem; }
 
     .cmp-one-enquiry-strip {
       position: relative;
       display: grid;
-      grid-template-columns: 112px minmax(0, 1fr) auto;
+      grid-template-columns: 200px minmax(0, 1fr) auto;
       align-items: center;
       gap: 1.5rem;
-      background: #faf6ee;
-      border: 1px solid #e6ddd2;
+      background: #faf6eeaa;
       border-radius: 12px;
       padding: 1.5rem 2rem;
       overflow: visible;
@@ -1705,40 +1722,26 @@ interface TextCompareRow {
 
     .cmp-oe-icon-wrap {
       position: relative;
-      width: 112px;
-      height: 84px;
+      align-self: stretch;
+      min-height: 145px;
       pointer-events: none;
-
-      &::after {
-        content: '';
-        position: absolute;
-        left: 10%;
-        right: 10%;
-        bottom: -10px;
-        height: 14px;
-        border-radius: 50%;
-        background: radial-gradient(ellipse at center, rgba(61, 43, 31, 0.24) 0%, rgba(61, 43, 31, 0) 75%);
-        filter: blur(3px);
-      }
     }
 
     .cmp-oe-q-svg {
       position: absolute;
-      bottom: -4px;
+      bottom: -1.1rem;
       left: 50%;
       transform: translateX(-50%);
-      width: 116px;
-      height: 120px;
-      filter: drop-shadow(0 8px 14px rgba(61, 43, 31, 0.16));
+      width: 164px;
+      height: 170px;
+      filter: drop-shadow(0 8px 16px rgba(61, 43, 31, 0.14));
     }
 
     .cmp-oe-sub {
-      margin: 0.4rem 0 0;
-      font-size: 0.9rem;
+      margin: 0.35rem 0 0.85rem;
+      font-size: 0.88rem;
       color: #222222;
     }
-
-    .cmp-oe-btn { padding: 0.85rem 1.6rem; font-size: 0.9rem; }
 
     .cmp-full-report-section { padding-bottom: 1rem; }
 
@@ -1796,10 +1799,9 @@ interface TextCompareRow {
       .cmp-expert-split { padding: 1.5rem 1.25rem; text-align: center; }
       .cmp-expert-trust-row { justify-content: center; }
       .cmp-wa-stage { position: relative; right: auto; bottom: auto; width: 100%; max-width: 390px; margin: 1.5rem auto 0; text-align: left; }
-      .cmp-one-enquiry-strip { grid-template-columns: 1fr; text-align: center; padding: 4.5rem 1.25rem 1.5rem; }
-      .cmp-oe-icon-wrap { position: static; width: auto; height: 0; }
-      .cmp-oe-q-svg { top: -48px; bottom: auto; width: 92px; height: 96px; }
-      .cmp-oe-btn { justify-self: center; }
+      .cmp-one-enquiry-strip { grid-template-columns: 1fr; text-align: center; padding: 6.5rem 1.25rem 1.5rem; }
+      .cmp-oe-icon-wrap { position: static; min-height: 0; }
+      .cmp-oe-q-svg { top: -46px; bottom: auto; width: 120px; height: 124px; }
     }
   `]
 })
