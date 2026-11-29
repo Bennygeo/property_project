@@ -797,7 +797,7 @@ interface TextCompareRow {
     .cmp-eyebrow {
       display: block;
       font-size: 0.7rem;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: #8a6314;
@@ -813,14 +813,14 @@ interface TextCompareRow {
     .cmp-title {
       margin: 0;
       font-size: 1.3rem;
-      font-weight: 700;
+      font-weight: 500;
       color: #000000;
       letter-spacing: -0.015em;
     }
 
     .cmp-quota-chip {
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #3d2b1f;
       background: #faf6ee;
       border: 1px solid #e6ddd2;
@@ -874,7 +874,7 @@ interface TextCompareRow {
 
     .cmp-toggle-text {
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #000000;
     }
 
@@ -889,7 +889,7 @@ interface TextCompareRow {
       padding: 8px 14px;
       border-radius: 8px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 500;
       text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
@@ -923,7 +923,7 @@ interface TextCompareRow {
       padding: 9px 16px;
       border-radius: 8px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 500;
       text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
@@ -985,7 +985,7 @@ interface TextCompareRow {
     .cmp-heading {
       margin: 0.25rem 0 0;
       font-size: 1.35rem;
-      font-weight: 700;
+      font-weight: 500;
       color: #000000;
       letter-spacing: -0.015em;
     }
@@ -1017,7 +1017,7 @@ interface TextCompareRow {
 
     .cmp-slot-label {
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: 0.09em;
       color: #8a6314;
       text-transform: uppercase;
@@ -1031,7 +1031,7 @@ interface TextCompareRow {
       border: none;
       color: #555555;
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
 
       .material-symbols-outlined { font-size: 14px; }
@@ -1058,7 +1058,7 @@ interface TextCompareRow {
     .cmp-proj-title {
       margin: 0 0 4px;
       font-size: 1.08rem;
-      font-weight: 700;
+      font-weight: 500;
       line-height: 1.3;
 
       a {
@@ -1099,14 +1099,14 @@ interface TextCompareRow {
 
     .cmp-sp-lbl {
       font-size: 0.62rem;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: 0.06em;
       color: #8a6314;
     }
 
     .cmp-sp-val {
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 500;
       color: #000000;
     }
 
@@ -1117,7 +1117,7 @@ interface TextCompareRow {
     }
 
     .cmp-status-lbl {
-      font-weight: 700;
+      font-weight: 500;
       color: #000000;
       margin-right: 4px;
     }
@@ -1160,7 +1160,7 @@ interface TextCompareRow {
 
     .cmp-empty-title {
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 500;
       color: #000000;
       margin-bottom: 4px;
     }
@@ -1244,7 +1244,7 @@ interface TextCompareRow {
 
     .cmp-picker-name {
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #000000;
       white-space: nowrap;
       overflow: hidden;
@@ -1276,7 +1276,7 @@ interface TextCompareRow {
       align-items: center;
       gap: 6px;
       font-size: 0.76rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #222222;
     }
 
@@ -1313,7 +1313,7 @@ interface TextCompareRow {
       background: #faf6ee;
       color: #000000;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 500;
       border-top: 1px solid #e6ddd2;
       border-bottom: 1px solid #ddd6d0;
     }
@@ -1326,7 +1326,7 @@ interface TextCompareRow {
       border: 1px dashed #8a6314;
       color: #3d2b1f;
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 500;
       padding: 4px 10px;
       border-radius: 6px;
       cursor: pointer;
@@ -1340,14 +1340,14 @@ interface TextCompareRow {
     }
 
     .cmp-spec-name {
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 400;
       color: #000000;
     }
 
     .cmp-diff-pill {
       font-size: 0.64rem;
-      font-weight: 700;
+      font-weight: 400;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: #92400e;
@@ -1357,7 +1357,8 @@ interface TextCompareRow {
     }
 
     .cmp-td-val {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
+      font-weight: 400;
       color: #000000;
       line-height: 1.5;
       border-left: 3px solid transparent;
@@ -1373,22 +1374,23 @@ interface TextCompareRow {
     }
 
     .cmp-val-text {
-      font-weight: 600;
+      font-weight: 400;
       color: #000000;
     }
 
     .cmp-impact-tag {
       display: inline-block;
       margin-top: 4px;
-      font-size: 0.68rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 400;
       color: #6b7280;
       &.is-best { color: #15803d; }
       &.is-warn { color: #b91c1c; }
     }
 
     .cmp-sub-note {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
+      font-weight: 400;
       color: #444444;
       margin-top: 3px;
     }
@@ -1429,7 +1431,7 @@ interface TextCompareRow {
       &:disabled { opacity: 0.7; cursor: wait; }
     }
 
-    .cmp-report-btn-title { font-size: 0.9rem; font-weight: 700; }
+    .cmp-report-btn-title { font-size: 0.9rem; font-weight: 500; }
     .cmp-report-btn-sub { font-size: 0.72rem; color: #e6ddd2; }
 
     .cmp-report-desc {
@@ -1439,6 +1441,7 @@ interface TextCompareRow {
       color: #000000;
       flex: 1;
       min-width: 240px;
+      strong { font-weight: 500; }
     }
 
     /* UNIT DETAILS: FACING TABS + FLOOR PLAN SELECT */
@@ -1454,7 +1457,7 @@ interface TextCompareRow {
       border: 1px solid #ddd6d0;
       color: #000000;
       font-size: 0.76rem;
-      font-weight: 600;
+      font-weight: 500;
       padding: 6px 12px;
       border-radius: 9999px;
       cursor: pointer;
@@ -1471,8 +1474,8 @@ interface TextCompareRow {
       border-radius: 8px;
       background: #ffffff;
       color: #000000;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 400;
       cursor: pointer;
     }
 
@@ -1485,7 +1488,7 @@ interface TextCompareRow {
 
     .cmp-amenity-chip {
       font-size: 0.74rem;
-      font-weight: 500;
+      font-weight: 400;
       color: #000000;
       background: #faf6ee;
       border: 1px solid #e6ddd2;
@@ -1522,8 +1525,8 @@ interface TextCompareRow {
       filter: drop-shadow(0 6px 14px rgba(61, 43, 31, 0.12));
     }
 
-    .cmp-sv-eyebrow { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: #8a6314; text-transform: uppercase; }
-    .cmp-sv-title { margin: 0.25rem 0 0.4rem; font-size: 1.35rem; font-weight: 700; line-height: 1.25; color: #000000; }
+    .cmp-sv-eyebrow { display: block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; color: #8a6314; text-transform: uppercase; }
+    .cmp-sv-title { margin: 0.25rem 0 0.4rem; font-size: 1.35rem; font-weight: 500; line-height: 1.25; color: #000000; }
     .cmp-sv-sub { margin: 0 0 0.85rem; font-size: 0.88rem; color: #222222; }
     .cmp-sv-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
@@ -1532,7 +1535,7 @@ interface TextCompareRow {
       align-items: center;
       gap: 5px;
       font-size: 0.76rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #000000;
       background: #ffffff;
       border: 1px solid #e6ddd2;
@@ -1553,7 +1556,7 @@ interface TextCompareRow {
       background: #3d2b1f;
       color: #ffffff;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 500;
       text-decoration: none;
       white-space: nowrap;
       box-shadow: 0 4px 12px rgba(61, 43, 31, 0.18);
@@ -1578,14 +1581,14 @@ interface TextCompareRow {
       overflow: visible;
     }
 
-    .cmp-expert-eyebrow { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: #8a6314; text-transform: uppercase; }
-    .cmp-expert-title { margin: 0.35rem 0 0.5rem; font-size: 1.55rem; font-weight: 700; line-height: 1.25; color: #000000; }
+    .cmp-expert-eyebrow { display: block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; color: #8a6314; text-transform: uppercase; }
+    .cmp-expert-title { margin: 0.35rem 0 0.5rem; font-size: 1.55rem; font-weight: 500; line-height: 1.25; color: #000000; }
     .cmp-expert-sub { margin: 0; font-size: 0.92rem; line-height: 1.5; color: #222222; max-width: 46ch; }
     .cmp-expert-trust-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 
     .cmp-expert-trust-pill {
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #000000;
       background: #ffffff;
       border: 1px solid #e6ddd2;
@@ -1638,16 +1641,16 @@ interface TextCompareRow {
     .cmp-wa-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; object-position: top center; background: #faf6ee; border: 2px solid rgba(255, 255, 255, 0.85); }
     .cmp-wa-online-dot { position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: #4ade80; border: 2px solid #25d366; }
     .cmp-wa-header-info { flex: 1; min-width: 0; }
-    .cmp-wa-name { font-size: 0.92rem; font-weight: 700; }
+    .cmp-wa-name { font-size: 0.92rem; font-weight: 500; }
     .cmp-wa-status { font-size: 0.72rem; color: rgba(255, 255, 255, 0.92); }
     .cmp-wa-brand-icon { width: 20px; height: 20px; flex-shrink: 0; }
     .cmp-wa-body { background-color: #efeae2; background-image: radial-gradient(rgba(61, 43, 31, 0.06) 1px, transparent 1px); background-size: 16px 16px; padding: 1rem; display: flex; flex-direction: column; gap: 0.65rem; }
     .cmp-wa-bubble { background: #ffffff; border-radius: 0 12px 12px 12px; padding: 0.8rem 0.9rem 0.6rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); font-size: 0.84rem; line-height: 1.45; color: #000000; }
-    .cmp-wa-bubble-hi { margin: 0 0 0.35rem; font-weight: 600; }
+    .cmp-wa-bubble-hi { margin: 0 0 0.35rem; font-weight: 500; }
     .cmp-wa-bubble-text { margin: 0 0 0.3rem; color: #222222; }
     .cmp-wa-bubble-time { display: block; text-align: right; font-size: 0.68rem; color: #555555; }
     .cmp-wa-quick-list { display: flex; flex-direction: column; gap: 0.45rem; }
-    .cmp-wa-quick-pill { width: 100%; text-align: left; background: #ffffff; border: 1px solid #e2ddd5; border-radius: 9999px; padding: 0.55rem 0.9rem; font-size: 0.8rem; font-weight: 500; color: #000000; cursor: pointer; &:hover, &.active { border-color: #25d366; background: #f0fdf4; font-weight: 600; } }
+    .cmp-wa-quick-pill { width: 100%; text-align: left; background: #ffffff; border: 1px solid #e2ddd5; border-radius: 9999px; padding: 0.55rem 0.9rem; font-size: 0.8rem; font-weight: 500; color: #000000; cursor: pointer; &:hover, &.active { border-color: #25d366; background: #f0fdf4; font-weight: 500; } }
     .cmp-wa-composer { display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.75rem; background: #ffffff; border-top: 1px solid #ece8e1; }
     .cmp-wa-composer-icon { width: 20px; height: 20px; color: #555555; flex-shrink: 0; }
     .cmp-wa-input { flex: 1; min-width: 0; border: 1px solid #e5e7eb; background: #f0f2f5; border-radius: 9999px; padding: 0.5rem 0.85rem; font-size: 0.8rem; color: #000000; outline: none; &:focus { border-color: #25d366; background: #ffffff; } }
@@ -1686,7 +1689,7 @@ interface TextCompareRow {
 
     .cmp-fr-title {
       font-size: 1.15rem;
-      font-weight: 700;
+      font-weight: 500;
       color: #000000;
       margin-top: 2px;
     }
@@ -1701,19 +1704,19 @@ interface TextCompareRow {
     /* UPGRADE MODAL */
     .upgrade-modal-card { background: #ffffff; color: #000000; border-radius: 14px; border: 1px solid #ddd6d0; width: 100%; max-width: 520px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
     .upgrade-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #ece6df; }
-    .upgrade-badge-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #8a6314; background: #faf6ee; border: 1px solid #e6ddd2; padding: 4px 10px; border-radius: 9999px; }
+    .upgrade-badge-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #8a6314; background: #faf6ee; border: 1px solid #e6ddd2; padding: 4px 10px; border-radius: 9999px; }
     .upgrade-modal-body { padding: 20px 24px; text-align: center; }
     .upgrade-hero-icon-wrap { width: 48px; height: 48px; margin: 0 auto 12px; border-radius: 50%; background: #faf6ee; color: #3d2b1f; display: flex; align-items: center; justify-content: center; }
-    .upgrade-modal-title { margin: 0 0 8px; font-size: 1.2rem; font-weight: 700; color: #000000; }
+    .upgrade-modal-title { margin: 0 0 8px; font-size: 1.2rem; font-weight: 500; color: #000000; }
     .upgrade-modal-desc { margin: 0 0 16px; font-size: 0.88rem; color: #222222; line-height: 1.5; }
     .upgrade-tiers-list { display: flex; flex-direction: column; gap: 8px; text-align: left; }
     .tier-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border: 1px solid #e6ddd2; border-radius: 10px; &.is-recommended { border-color: #3d2b1f; background: #faf6ee; } }
     .tier-row-left { display: flex; flex-direction: column; }
-    .tier-name { font-size: 0.88rem; font-weight: 700; color: #000000; }
+    .tier-name { font-size: 0.88rem; font-weight: 500; color: #000000; }
     .tier-sub { font-size: 0.74rem; color: #444444; }
     .tier-row-right { display: flex; align-items: center; gap: 8px; }
-    .tier-cmp-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 9999px; background: #f4ede0; color: #3d2b1f; }
-    .tier-price { font-size: 0.9rem; font-weight: 700; color: #000000; }
+    .tier-cmp-badge { font-size: 0.72rem; font-weight: 500; padding: 3px 8px; border-radius: 9999px; background: #f4ede0; color: #3d2b1f; }
+    .tier-price { font-size: 0.9rem; font-weight: 500; color: #000000; }
     .upgrade-modal-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px 20px; border-top: 1px solid #ece6df; }
 
     /* MOBILE / TABLET */
