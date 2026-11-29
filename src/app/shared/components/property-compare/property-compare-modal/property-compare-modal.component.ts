@@ -608,8 +608,27 @@ interface TextCompareRow {
             </section>
 
             <!-- 11. ONE ENQUIRY, ALL COMPARED PROJECTS -->
-            <section class="cmp-section">
+            <section class="cmp-section cmp-one-enquiry-section">
               <div class="cmp-one-enquiry-strip">
+                <div class="cmp-oe-icon-wrap" aria-hidden="true">
+                  <svg class="cmp-oe-q-svg" viewBox="0 0 120 124" fill="none">
+                    <defs>
+                      <linearGradient id="oeBubbleGrad" x1="60" y1="16" x2="60" y2="108" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#4a3527"/>
+                        <stop offset="100%" stop-color="#2b1e15"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Gold Sparkles -->
+                    <path d="M18 28L20.5 34L26.5 36.5L20.5 39L18 45L15.5 39L9.5 36.5L15.5 34L18 28Z" fill="#c9a23f"/>
+                    <path d="M102 18L104 23L109 25L104 27L102 32L100 27L95 25L100 23L102 18Z" fill="#e3c363"/>
+                    <!-- Espresso Rounded Speech Bubble with Tail -->
+                    <path d="M60 16C34.6 16 14 33.9 14 56C14 68.5 20.6 79.7 31 87L26 106L46.5 94.2C50.8 95.4 55.3 96 60 96C85.4 96 106 78.1 106 56C106 33.9 85.4 16 60 16Z" fill="url(#oeBubbleGrad)"/>
+                    <!-- Brushed Gold Inner Ring -->
+                    <path d="M60 22C38 22 20 37.2 20 56C20 66.8 25.9 76.4 35.1 82.6L32.2 95.2L45.8 87.6C50.3 89.2 55.1 90 60 90C82 90 100 74.8 100 56C100 37.2 82 22 60 22Z" stroke="#c9a23f" stroke-width="3" fill="none"/>
+                    <!-- Crisp Bold White Question Mark -->
+                    <path d="M51 46.5C51 40.7 55.2 36.8 61.1 36.8C67.1 36.8 71.2 40.5 71.2 45.7C71.2 49.8 68.8 52.3 64.9 54.9C62.1 56.8 61.2 58.3 61.2 61.5V63.2H55.6V61.1C55.6 56.3 57.3 53.7 61 51.2C64 49.2 65.4 47.8 65.4 45.7C65.4 43.3 63.6 41.7 61 41.7C58.2 41.7 56.4 43.6 56.4 46.5H51ZM58.4 74.8C56.4 74.8 54.9 73.3 54.9 71.3C54.9 69.3 56.4 67.8 58.4 67.8C60.4 67.8 61.9 69.3 61.9 71.3C61.9 73.3 60.4 74.8 58.4 74.8Z" fill="#ffffff"/>
+                  </svg>
+                </div>
                 <div>
                   <span class="cmp-eyebrow">ONE ENQUIRY, ALL COMPARED PROJECTS</span>
                   <h3 class="cmp-heading">Got Questions?</h3>
@@ -805,6 +824,7 @@ interface TextCompareRow {
 
     .cmp-title {
       margin: 0;
+      font-size: 1.1rem;
       font-size: 1.2rem;
       font-weight: 500;
       color: #000000;
@@ -977,6 +997,7 @@ interface TextCompareRow {
 
     .cmp-heading {
       margin: 0.25rem 0 0;
+      font-size: 1.35rem;
       font-size: 1.2rem;
       font-weight: 500;
       color: #000000;
@@ -1534,6 +1555,7 @@ interface TextCompareRow {
     }
 
     .cmp-sv-eyebrow { display: block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; color: #8a6314; text-transform: uppercase; }
+    .cmp-sv-title { margin: 0.25rem 0 0.4rem; font-size: 1.35rem; font-weight: 500; line-height: 1.25; color: #000000; }
     .cmp-sv-title { margin: 0.25rem 0 0.4rem; font-size: 1.2rem; font-weight: 500; line-height: 1.25; color: #000000; }
     .cmp-sv-sub { margin: 0 0 0.85rem; font-size: 0.88rem; color: #222222; }
     .cmp-sv-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -1576,7 +1598,7 @@ interface TextCompareRow {
     .cmp-green-dot { width: 7px; height: 7px; border-radius: 50%; background: #25d366; }
 
     /* TALK TO FIND A PLOT EXPERT — FLOATING WHATSAPP WIDGET */
-    .cmp-expert-banner-section { padding-top: 10.5rem; padding-bottom: 2.5rem; }
+    .cmp-expert-banner-section { padding-top: 10.5rem; padding-bottom: 2.5rem; margin-top: 36px; }
 
     .cmp-expert-split {
       position: relative;
@@ -1590,6 +1612,7 @@ interface TextCompareRow {
     }
 
     .cmp-expert-eyebrow { display: block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; color: #8a6314; text-transform: uppercase; }
+    .cmp-expert-title { margin: 0.35rem 0 0.5rem; font-size: 1.4rem; font-weight: 500; line-height: 1.25; color: #000000; }
     .cmp-expert-title { margin: 0.35rem 0 0.5rem; font-size: 1.2rem; font-weight: 500; line-height: 1.25; color: #000000; }
     .cmp-expert-sub { margin: 0; font-size: 0.92rem; line-height: 1.5; color: #222222; max-width: 46ch; }
     .cmp-expert-trust-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
@@ -1665,16 +1688,48 @@ interface TextCompareRow {
     .cmp-wa-send-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: #25d366; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; svg { width: 17px; height: 17px; } &:hover { background: #1ebe57; } }
 
     /* ONE ENQUIRY & FULL REPORT BARS */
+    .cmp-one-enquiry-section { padding-top: 4.25rem; }
+
     .cmp-one-enquiry-strip {
-      display: flex;
+      position: relative;
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) auto;
       align-items: center;
-      justify-content: space-between;
       gap: 1.5rem;
       background: #faf6ee;
       border: 1px solid #e6ddd2;
       border-radius: 12px;
       padding: 1.5rem 2rem;
-      flex-wrap: wrap;
+      overflow: visible;
+    }
+
+    .cmp-oe-icon-wrap {
+      position: relative;
+      width: 112px;
+      height: 84px;
+      pointer-events: none;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        bottom: -10px;
+        height: 14px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(61, 43, 31, 0.24) 0%, rgba(61, 43, 31, 0) 75%);
+        filter: blur(3px);
+      }
+    }
+
+    .cmp-oe-q-svg {
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 116px;
+      height: 120px;
+      filter: drop-shadow(0 8px 14px rgba(61, 43, 31, 0.16));
     }
 
     .cmp-oe-sub {
@@ -1741,6 +1796,10 @@ interface TextCompareRow {
       .cmp-expert-split { padding: 1.5rem 1.25rem; text-align: center; }
       .cmp-expert-trust-row { justify-content: center; }
       .cmp-wa-stage { position: relative; right: auto; bottom: auto; width: 100%; max-width: 390px; margin: 1.5rem auto 0; text-align: left; }
+      .cmp-one-enquiry-strip { grid-template-columns: 1fr; text-align: center; padding: 4.5rem 1.25rem 1.5rem; }
+      .cmp-oe-icon-wrap { position: static; width: auto; height: 0; }
+      .cmp-oe-q-svg { top: -48px; bottom: auto; width: 92px; height: 96px; }
+      .cmp-oe-btn { justify-self: center; }
     }
   `]
 })
