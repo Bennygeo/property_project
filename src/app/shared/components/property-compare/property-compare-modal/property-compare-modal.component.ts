@@ -2,6 +2,8 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { CompareService, SpecImpact, parseNumericPrice, parseNumericRate, formatPriceLakhsOrCrores } from '../../../../core/services/compare.service';
+import { CompareReportPdfService } from '../../../../core/services/compare-report-pdf.service';
+import { NotificationService } from '../../../../core/services/notification.service';
 import { PropertyService } from '../../../../core/services/property.service';
 import { Property } from '../../../../core/models/property.model';
 import { formatPriceIndian } from '../../../../core/utils/price-helper';
@@ -52,10 +54,10 @@ interface TextCompareRow {
                 <span class="cmp-toggle-text">Differences Only</span>
               </label>
 
-              <a [href]="reportWhatsAppUrl" target="_blank" rel="noopener" class="cmp-btn-outline">
+              <button type="button" class="cmp-btn-outline" (click)="downloadComparisonReport()" [disabled]="isDownloadingReport()">
                 <span class="material-symbols-outlined">download</span>
-                <span>Download Report</span>
-              </a>
+                <span>{{ isDownloadingReport() ? 'Generating...' : 'Download Report' }}</span>
+              </button>
 
               <button type="button" class="cmp-btn-close" (click)="compareService.closeCompare()" aria-label="Close comparison">
                 <span class="material-symbols-outlined">close</span>
@@ -234,16 +236,16 @@ interface TextCompareRow {
               </div>
             </section>
 
-            <!-- 4. DOWNLOAD REPORT BANNER (PDF TO WHATSAPP) -->
+            <!-- 4. DOWNLOAD REPORT BANNER (WATERMARKED PDF) -->
             <section class="cmp-section cmp-banner-section">
               <div class="cmp-report-strip">
-                <a [href]="reportWhatsAppUrl" target="_blank" rel="noopener" class="cmp-report-btn-box">
+                <button type="button" class="cmp-report-btn-box" (click)="downloadComparisonReport()" [disabled]="isDownloadingReport()">
                   <span class="material-symbols-outlined">download</span>
                   <div>
-                    <div class="cmp-report-btn-title">Download Report</div>
-                    <div class="cmp-report-btn-sub">PDF to WhatsApp</div>
+                    <div class="cmp-report-btn-title">{{ isDownloadingReport() ? 'Generating PDF...' : 'Download Report' }}</div>
+                    <div class="cmp-report-btn-sub">Watermarked PDF</div>
                   </div>
-                </a>
+                </button>
                 <p class="cmp-report-desc">
                   Comparison report covering <strong>Price, Amenities &amp; Developer</strong> — perfect for sharing with family, friends and relatives.
                 </p>
@@ -637,10 +639,10 @@ interface TextCompareRow {
                   <div class="cmp-fr-title">Download Detailed Comparison</div>
                 </div>
                 <div class="cmp-fr-actions">
-                  <a [href]="reportWhatsAppUrl" target="_blank" rel="noopener" class="cmp-btn-outline">
+                  <button type="button" class="cmp-btn-outline" (click)="downloadComparisonReport()" [disabled]="isDownloadingReport()">
                     <span class="material-symbols-outlined">download</span>
-                    <span>Download Report</span>
-                  </a>
+                    <span>{{ isDownloadingReport() ? 'Generating...' : 'Download Report' }}</span>
+                  </button>
                   <a [href]="oneEnquiryWhatsAppUrl" target="_blank" rel="noopener" class="cmp-btn-outline">
                     <span>Enquire Now</span>
                   </a>
@@ -1413,14 +1415,18 @@ interface TextCompareRow {
       gap: 12px;
       background: #3d2b1f;
       color: #ffffff;
+      border: none;
       padding: 0.85rem 1.35rem;
       border-radius: 10px;
       text-decoration: none;
+      text-align: left;
+      cursor: pointer;
       flex-shrink: 0;
       box-shadow: 0 4px 12px rgba(61, 43, 31, 0.18);
 
       .material-symbols-outlined { font-size: 22px; color: #eedb72; }
       &:hover { background: #2b1e15; }
+      &:disabled { opacity: 0.7; cursor: wait; }
     }
 
     .cmp-report-btn-title { font-size: 0.9rem; font-weight: 700; }
@@ -1731,9 +1737,12 @@ export class PropertyCompareModalComponent {
   readonly formatPriceIndian = formatPriceIndian;
   readonly compareService = inject(CompareService);
   private readonly propertyService = inject(PropertyService);
+  private readonly reportPdfService = inject(CompareReportPdfService);
+  private readonly notificationService = inject(NotificationService);
 
   readonly activePickerSlot = signal<number | null>(null);
   readonly pickerQuery = signal<string>('');
+  readonly isDownloadingReport = signal<boolean>(false);
   readonly facingTabs = ['All', 'North', 'East', 'South', 'West', 'Corner'] as const;
   readonly selectedFacingFilter = signal<string>('All');
   readonly selectedPlotSizes = signal<Record<number, number>>({});
@@ -2036,6 +2045,68 @@ export class PropertyCompareModalComponent {
     return selected.length > 0
       ? selected.map((p, i) => `${i + 1}) ${p.projectName || p.title} (REF: ${p.id})`).join(', ')
       : 'my shortlisted projects';
+  }
+
+  async downloadComparisonReport(): Promise<void> {
+    if (this.isDownloadingReport()) return;
+    const projects = this.compareService.selectedProperties();
+    if (projects.length === 0) return;
+
+    this.isDownloadingReport.set(true);
+    try {
+      const count = projects.length;
+      const sizes = Array.from({ length: count }, (_, i) => this.getSelectedPlotSize(i));
+      const areas = sizes.map(s => `${s.toLocaleString('en-IN')} sq.ft (${this.getCentsText(s)})`);
+      const prices = Array.from({ length: count }, (_, i) => this.getComputedUnitPriceText(i));
+      const impacts = this.unitPriceImpacts().slice(0, count);
+
+      await this.reportPdfService.downloadComparisonPdf({
+        projects,
+        factRows: this.filteredFactRows().map(r => ({
+          label: r.label,
+          values: r.values.slice(0, count),
+          impacts: r.impacts.slice(0, count),
+          impactLabels: r.impactLabels.slice(0, count)
+        })),
+        unitDetails: {
+          facingFilter: this.selectedFacingFilter(),
+          sizes,
+          areas,
+          prices,
+          impacts
+        },
+        amenities: {
+          totals: projects.map(p => `${this.getAmenitiesList(p).length} Amenities`),
+          openSpaces: projects.map(p => p.parks || '35% - 50% OSR / Open Space'),
+          lists: projects.map(p => this.getAmenitiesList(p).join(', '))
+        },
+        connectivityRows: this.connectivityRows().map(r => ({
+          label: r.label,
+          values: r.values.slice(0, count)
+        })),
+        developerRows: this.developerRows().map(r => ({
+          label: r.label,
+          values: r.values.slice(0, count)
+        }))
+      });
+
+      this.notificationService.show({
+        type: 'success',
+        title: 'Comparison Report Downloaded',
+        message: 'Your watermarked Find a Plot PDF comparison report has been saved.',
+        icon: 'download_done'
+      });
+    } catch (err) {
+      console.error('Failed to generate comparison PDF:', err);
+      this.notificationService.show({
+        type: 'warning',
+        title: 'Download Failed',
+        message: 'Could not generate the comparison PDF. Please try again.',
+        icon: 'error_outline'
+      });
+    } finally {
+      this.isDownloadingReport.set(false);
+    }
   }
 
   get siteVisitWhatsAppUrl(): string {
