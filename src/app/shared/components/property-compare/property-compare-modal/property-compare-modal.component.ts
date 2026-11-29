@@ -805,7 +805,7 @@ interface TextCompareRow {
 
     .cmp-title {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       font-weight: 500;
       color: #000000;
       letter-spacing: -0.015em;
@@ -977,7 +977,7 @@ interface TextCompareRow {
 
     .cmp-heading {
       margin: 0.25rem 0 0;
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       font-weight: 500;
       color: #000000;
       letter-spacing: -0.015em;
@@ -1534,7 +1534,7 @@ interface TextCompareRow {
     }
 
     .cmp-sv-eyebrow { display: block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; color: #8a6314; text-transform: uppercase; }
-    .cmp-sv-title { margin: 0.25rem 0 0.4rem; font-size: 1.35rem; font-weight: 500; line-height: 1.25; color: #000000; }
+    .cmp-sv-title { margin: 0.25rem 0 0.4rem; font-size: 1.2rem; font-weight: 500; line-height: 1.25; color: #000000; }
     .cmp-sv-sub { margin: 0 0 0.85rem; font-size: 0.88rem; color: #222222; }
     .cmp-sv-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
@@ -1590,7 +1590,7 @@ interface TextCompareRow {
     }
 
     .cmp-expert-eyebrow { display: block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; color: #8a6314; text-transform: uppercase; }
-    .cmp-expert-title { margin: 0.35rem 0 0.5rem; font-size: 1.55rem; font-weight: 500; line-height: 1.25; color: #000000; }
+    .cmp-expert-title { margin: 0.35rem 0 0.5rem; font-size: 1.2rem; font-weight: 500; line-height: 1.25; color: #000000; }
     .cmp-expert-sub { margin: 0; font-size: 0.92rem; line-height: 1.5; color: #222222; max-width: 46ch; }
     .cmp-expert-trust-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 
@@ -1696,7 +1696,7 @@ interface TextCompareRow {
     }
 
     .cmp-fr-title {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 500;
       color: #000000;
       margin-top: 2px;
