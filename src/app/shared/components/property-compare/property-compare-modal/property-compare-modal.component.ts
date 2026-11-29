@@ -33,7 +33,6 @@ interface TextCompareRow {
           <!-- 1. STICKY TOP HEADER -->
           <header class="cmp-header">
             <div class="cmp-header-left">
-              <span class="cmp-eyebrow">COMPARE PROJECTS &bull; MAX 3</span>
               <div class="cmp-title-row">
                 <h2 id="compare-modal-title" class="cmp-title">{{ dynamicHeaderTitle() }}</h2>
                 @if (!compareService.isAdminContext()) {
@@ -53,11 +52,6 @@ interface TextCompareRow {
                 <span class="cmp-toggle-track"></span>
                 <span class="cmp-toggle-text">Differences Only</span>
               </label>
-
-              <button type="button" class="cmp-btn-outline" (click)="downloadComparisonReport()" [disabled]="isDownloadingReport()">
-                <span class="material-symbols-outlined">download</span>
-                <span>{{ isDownloadingReport() ? 'Generating...' : 'Download Report' }}</span>
-              </button>
 
               <button type="button" class="cmp-btn-close" (click)="compareService.closeCompare()" aria-label="Close comparison">
                 <span class="material-symbols-outlined">close</span>
@@ -243,7 +237,6 @@ interface TextCompareRow {
                   <span class="material-symbols-outlined">download</span>
                   <div>
                     <div class="cmp-report-btn-title">{{ isDownloadingReport() ? 'Generating PDF...' : 'Download Report' }}</div>
-                    <div class="cmp-report-btn-sub">Watermarked PDF</div>
                   </div>
                 </button>
                 <p class="cmp-report-desc">
@@ -408,11 +401,11 @@ interface TextCompareRow {
                       @for (slot of compareService.propertySlots(); track $index) {
                         <td class="cmp-td-val">
                           @if (slot; as p) {
-                            <div class="cmp-amenities-list">
+                            <ul class="cmp-amenities-list">
                               @for (am of getAmenitiesList(p); track am) {
-                                <span class="cmp-amenity-chip">{{ am }}</span>
+                                <li class="cmp-amenity-item">{{ am }}</li>
                               }
-                            </div>
+                            </ul>
                           } @else {
                             <span class="cmp-muted">—</span>
                           }
@@ -812,7 +805,7 @@ interface TextCompareRow {
 
     .cmp-title {
       margin: 0;
-      font-size: 1.3rem;
+      font-size: 1.1rem;
       font-weight: 500;
       color: #000000;
       letter-spacing: -0.015em;
@@ -920,7 +913,7 @@ interface TextCompareRow {
       background: #3d2b1f;
       color: #ffffff;
       border: none;
-      padding: 9px 16px;
+      padding: 6px 16px;
       border-radius: 8px;
       font-size: 0.82rem;
       font-weight: 500;
@@ -1057,7 +1050,7 @@ interface TextCompareRow {
 
     .cmp-proj-title {
       margin: 0 0 4px;
-      font-size: 1.08rem;
+      font-size: 1rem;
       font-weight: 500;
       line-height: 1.3;
 
@@ -1418,7 +1411,7 @@ interface TextCompareRow {
       background: #3d2b1f;
       color: #ffffff;
       border: none;
-      padding: 0.85rem 1.35rem;
+      padding: 0.5rem 1.35rem;
       border-radius: 10px;
       text-decoration: none;
       text-align: left;
@@ -1436,7 +1429,7 @@ interface TextCompareRow {
 
     .cmp-report-desc {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       line-height: 1.5;
       color: #000000;
       flex: 1;
@@ -1479,21 +1472,36 @@ interface TextCompareRow {
       cursor: pointer;
     }
 
-    /* AMENITIES CHIPS */
+    /* AMENITIES LIST (BORDERLESS) */
     .cmp-amenities-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .cmp-amenity-chip {
-      font-size: 0.74rem;
+    .cmp-amenity-item {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.84rem;
       font-weight: 400;
+      line-height: 1.48;
       color: #000000;
-      background: #faf6ee;
-      border: 1px solid #e6ddd2;
-      border-radius: 6px;
-      padding: 3px 8px;
+      background: transparent;
+      border: none;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.56em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #8a6314;
+      }
     }
 
     /* SEE IT IN PERSON BANNER */
