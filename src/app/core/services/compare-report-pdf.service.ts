@@ -75,16 +75,6 @@ export class CompareReportPdfService {
     };
 
     const stampPageFrame = () => {
-      // Diagonal centered Find a Plot logo watermark
-      if (logos.watermarkLogo) {
-        doc.addImage(logos.watermarkLogo, 'PNG', (pageW - 140) / 2, (pageH - 105) / 2, 140, 105, undefined, 'FAST');
-      } else {
-        doc.setTextColor(235, 228, 218);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(42);
-        doc.text('FIND A PLOT', pageW / 2, pageH / 2, { align: 'center', angle: 30 });
-      }
-
       // Top gold accent strip
       doc.setFillColor(201, 162, 63);
       doc.rect(0, 0, pageW, 2.2, 'F');
@@ -288,10 +278,18 @@ export class CompareReportPdfService {
       drawTableRow(row.label, row.values);
     }
 
-    // Stamp Page X of Y on all pages
+    // Stamp transparent Find a Plot watermark over all content + Page X of Y on every page
     const totalPages = doc.getNumberOfPages();
     for (let p = 1; p <= totalPages; p++) {
       doc.setPage(p);
+      if (logos.watermarkLogo) {
+        doc.addImage(logos.watermarkLogo, 'PNG', (pageW - 140) / 2, (pageH - 105) / 2, 140, 105, undefined, 'FAST');
+      } else {
+        doc.setTextColor(235, 228, 218);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(42);
+        doc.text('FIND A PLOT', pageW / 2, pageH / 2, { align: 'center', angle: 30 });
+      }
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8);
       doc.setTextColor(110, 95, 82);
