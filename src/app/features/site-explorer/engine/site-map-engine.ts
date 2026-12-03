@@ -502,11 +502,14 @@ export class SiteMapEngine {
   }
 
   private bindPointer(): void {
+    const isPinTarget = (e: Event) => !!(e.target as HTMLElement | null)?.closest('.sx-site-pin');
     this.on('pointerdown', (e: PointerEvent) => {
+      if (isPinTarget(e)) return;
       this.down = { x: e.clientX, y: e.clientY, t: performance.now() };
       this.stopTween();
     });
     this.on('pointerup', (e: PointerEvent) => {
+      if (isPinTarget(e)) return;
       const d = this.down;
       this.down = null;
       if (!d || e.button > 0) return;

@@ -140,6 +140,8 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   }
   areaMin = signal(Math.floor(Math.min(...MOCK_PROJECTS[0].plots.map(p => p.areaFt2))));
   areaMax = signal(Math.ceil(Math.max(...MOCK_PROJECTS[0].plots.map(p => p.areaFt2))));
+  sizeBucket = signal<'all' | 'compact' | 'medium' | 'large'>('all');
+  expandedProjectId = signal<string>(MOCK_PROJECTS[0].id);
   zoneFilter = signal<Set<ZoneId>>(new Set());
   statusFilter = signal<Set<PlotStatus>>(new Set());
   facingFilter = signal<Set<string>>(new Set());
@@ -152,15 +154,46 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   get plotsById(): Map<string, Plot> {
     return this.plotsByIdSignal();
   }
+  drawerHasFilter = computed(
+    () =>
+      this.statusFilter().size > 0 ||
+      this.facingFilter().size > 0 ||
+      this.sizeBucket() !== 'all' ||
+      this.cornerOnly()
+  );
+
+  private plotMatchesDrawerFilters(plot: Plot, status: PlotStatus): boolean {
+    const statuses = this.statusFilter();
+    const facings = this.facingFilter();
+    const bucket = this.sizeBucket();
+    if (statuses.size && !statuses.has(status)) return false;
+    if (facings.size && !facings.has(plot.facing.split('-')[0])) return false;
+    if (bucket === 'compact' && plot.areaFt2 >= 1000) return false;
+    if (bucket === 'medium' && (plot.areaFt2 < 1000 || plot.areaFt2 > 1250)) return false;
+    if (bucket === 'large' && plot.areaFt2 <= 1250) return false;
+    if (this.cornerOnly() && !plot.corner) return false;
+    return true;
+  }
+
   projectCards = computed(() => {
     const anchor = this.projects[0].origin;
     const active = this.activeProject();
     const activeStates = this.bookingService.plotStates();
+    // Subscribe to drawer filter signals
+    this.statusFilter();
+    this.facingFilter();
+    this.sizeBucket();
+    this.cornerOnly();
+
     return this.projects.map((proj, idx) => {
-      const avail =
-        proj.id === active.id
-          ? proj.plots.filter(p => (activeStates[p.id]?.status ?? p.status) === 'available').length
-          : proj.plots.filter(p => p.status === 'available').length;
+      const seats = proj.plots.map(plot => {
+        const status = proj.id === active.id ? (activeStates[plot.id]?.status ?? plot.status) : plot.status;
+        const matchesFilter = this.plotMatchesDrawerFilters(plot, status);
+        return { plot, status, matchesFilter };
+      });
+      const avail = seats.filter(s => s.status === 'available').length;
+      const matchingCount = seats.filter(s => s.matchesFilter).length;
+      const availableMatchingCount = seats.filter(s => s.matchesFilter && s.status === 'available').length;
       const minPrice = Math.min(...proj.plots.map(p => p.price));
       const distKm = idx === 0 ? 0 : distanceKmBetween(anchor, proj.origin);
       return {
@@ -170,7 +203,10 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
         distanceKm: distKm,
         totalPlots: proj.plots.length,
         availablePlots: avail,
-        startingPrice: minPrice
+        matchingCount,
+        availableMatchingCount,
+        startingPrice: minPrice,
+        seats
       };
     });
   });
@@ -205,6 +241,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     () =>
       this.areaMin() > this.areaBounds[0] ||
       this.areaMax() < this.areaBounds[1] ||
+      this.sizeBucket() !== 'all' ||
       this.zoneFilter().size > 0 ||
       this.statusFilter().size > 0 ||
       this.facingFilter().size > 0 ||
@@ -214,8 +251,6 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
   filtered = computed(() => {
     const zones = this.zoneFilter();
-    const statuses = this.statusFilter();
-    const facings = this.facingFilter();
     const min = this.areaMin();
     const max = this.areaMax();
     return this.livePlots().filter(
@@ -223,9 +258,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
         p.areaFt2 >= min - 0.5 &&
         p.areaFt2 <= max + 0.5 &&
         (!zones.size || zones.has(p.zone)) &&
-        (!statuses.size || statuses.has(p.status)) &&
-        (!facings.size || facings.has(p.facing.split('-')[0])) &&
-        (!this.cornerOnly() || p.corner) &&
+        this.plotMatchesDrawerFilters(p, p.status) &&
         (!this.parkOnly() || p.parkFacing)
     );
   });
@@ -434,11 +467,37 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
   // ───────────────────────────── actions ─────────────────────────────
 
-  selectProject(projectId: string): void {
+  selectProject(projectId: string, fly = true): void {
     const target = this.projects.find(p => p.id === projectId);
     if (!target) return;
+    this.expandedProjectId.set(projectId);
     this.onEngineProjectActivated(projectId);
-    this.engine?.setActiveProject(projectId, true);
+    this.engine?.setActiveProject(projectId, fly);
+  }
+
+  toggleProjectExpand(projectId: string): void {
+    if (this.expandedProjectId() === projectId) {
+      this.expandedProjectId.set('');
+      return;
+    }
+    this.selectProject(projectId, true);
+  }
+
+  pickSeatPlot(projectId: string, plot: Plot, fly = false): void {
+    if (projectId !== this.activeProject().id) {
+      this.selectProject(projectId, fly);
+    }
+    this.selectedId.set(plot.id);
+    this.engine?.select(plot.id, fly);
+  }
+
+  bookSeatPlot(projectId: string, plot: Plot): void {
+    if (projectId !== this.activeProject().id) {
+      this.selectProject(projectId, false);
+    }
+    this.selectedId.set(plot.id);
+    this.engine?.select(plot.id, false);
+    this.openBooking(plot);
   }
 
   showAllProjects(): void {
@@ -451,11 +510,13 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   private onEngineProjectActivated(projectId: string): void {
     const target = this.projects.find(p => p.id === projectId);
     if (!target) return;
+    this.expandedProjectId.set(projectId);
     if (target.id !== this.activeProject().id) {
       this.activeProject.set(target);
       this.selectedId.set(null);
       this.hover.set(null);
-      this.resetFilters();
+      this.areaMin.set(this.areaBounds[0]);
+      this.areaMax.set(this.areaBounds[1]);
       void this.bookingService.init(target.id, target.plots);
     }
   }
@@ -567,6 +628,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   resetFilters(): void {
     this.areaMin.set(this.areaBounds[0]);
     this.areaMax.set(this.areaBounds[1]);
+    this.sizeBucket.set('all');
     this.zoneFilter.set(new Set());
     this.statusFilter.set(new Set());
     this.facingFilter.set(new Set());

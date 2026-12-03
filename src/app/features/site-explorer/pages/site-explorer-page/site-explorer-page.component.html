@@ -45,26 +45,111 @@
       </button>
     </div>
 
+    <!-- Interactive Layout Filter Bar (applies across all 6 projects) -->
+    <div class="sx-drawer-filters">
+      <div class="sx-df-row">
+        <span class="sx-df-lbl">Facing</span>
+        <div class="sx-df-chips">
+          @for (f of facings; track f) {
+            <button
+              type="button"
+              class="sx-df-chip"
+              [class.is-active]="facingFilter().has(f)"
+              (click)="toggleFacing(f)">
+              {{ f[0] }}
+            </button>
+          }
+          <button
+            type="button"
+            class="sx-df-chip"
+            [class.is-active]="cornerOnly()"
+            (click)="cornerOnly.set(!cornerOnly())">
+            Corner
+          </button>
+        </div>
+      </div>
+
+      <div class="sx-df-row">
+        <span class="sx-df-lbl">Size ft²</span>
+        <div class="sx-df-chips">
+          <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'all'" (click)="sizeBucket.set('all')">All</button>
+          <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'compact'" (click)="sizeBucket.set('compact')">&lt;1000</button>
+          <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'medium'" (click)="sizeBucket.set('medium')">1k–1.25k</button>
+          <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'large'" (click)="sizeBucket.set('large')">1250+</button>
+          @if (drawerHasFilter()) {
+            <button type="button" class="sx-df-clear" (click)="resetFilters()">Reset</button>
+          }
+        </div>
+      </div>
+    </div>
+
     <div class="sx-drawer-list">
       @for (item of projectCards(); track item.id) {
-        <button
-          type="button"
-          class="sx-proj-item"
-          [class.is-active]="item.id === project.id"
-          (click)="selectProject(item.id)">
-          <div class="sx-proj-item-top">
-            <span class="sx-proj-item-dot" [class.is-active]="item.id === project.id"></span>
-            <strong class="sx-proj-item-name">{{ item.name }}</strong>
-            <span class="sx-open-pill">{{ item.availablePlots }} Open</span>
-          </div>
-          <div class="sx-proj-item-meta">
-            <span>{{ item.distanceKm === 0 ? 'Primary Site' : (item.distanceKm | number: '1.1-1') + ' km' }}</span>
-            <span>·</span>
-            <span>{{ item.totalPlots }} Plots</span>
-            <span>·</span>
-            <span class="sx-proj-price">{{ formatINR(item.startingPrice) }}+</span>
-          </div>
-        </button>
+        <div class="sx-proj-group" [class.is-expanded]="expandedProjectId() === item.id">
+          <button
+            type="button"
+            class="sx-proj-item"
+            [class.is-active]="item.id === project.id"
+            (click)="toggleProjectExpand(item.id)">
+            <div class="sx-proj-item-top">
+              <span class="sx-proj-item-dot" [class.is-active]="item.id === project.id"></span>
+              <strong class="sx-proj-item-name">{{ item.name }}</strong>
+              <span class="sx-open-pill">
+                {{ drawerHasFilter() ? (item.matchingCount + '/' + item.totalPlots + ' Match') : (item.availablePlots + ' Open') }}
+              </span>
+            </div>
+            <div class="sx-proj-item-meta">
+              <span>{{ item.distanceKm === 0 ? 'Primary Site' : (item.distanceKm | number: '1.1-1') + ' km' }}</span>
+              <span>·</span>
+              <span>{{ item.availablePlots }} Avail</span>
+              <span>·</span>
+              <span class="sx-proj-price">{{ formatINR(item.startingPrice) }}+</span>
+            </div>
+          </button>
+
+          @if (expandedProjectId() === item.id) {
+            <div class="sx-seat-panel">
+              <div class="sx-seat-grid" role="grid" aria-label="Plot numbers for {{ item.name }}">
+                @for (seat of item.seats; track seat.plot.id) {
+                  <button
+                    type="button"
+                    class="sx-seat-box"
+                    [class.st-available]="seat.status === 'available'"
+                    [class.st-hold]="seat.status === 'hold'"
+                    [class.st-booked]="seat.status === 'booked'"
+                    [class.st-reserved]="seat.status === 'reserved'"
+                    [class.st-sold]="seat.status === 'sold'"
+                    [class.is-selected]="selectedId() === seat.plot.id && item.id === project.id"
+                    [class.is-disabled]="!seat.matchesFilter"
+                    [disabled]="!seat.matchesFilter"
+                    (click)="pickSeatPlot(item.id, seat.plot, false)"
+                    title="Plot {{ seat.plot.no }} · {{ statusOf(seat.status).label }} · {{ seat.plot.areaFt2 | number: '1.0-0' }} ft² · {{ seat.plot.facing }} · {{ formatINR(seat.plot.price) }}">
+                    {{ seat.plot.no }}
+                  </button>
+                }
+              </div>
+
+              @if (item.id === project.id && selected(); as sp) {
+                <div class="sx-seat-action-bar">
+                  <div class="sx-seat-info">
+                    <strong>Plot #{{ sp.no }} · {{ formatINR(sp.price) }}</strong>
+                    <span>{{ sp.areaFt2 | number: '1.0-0' }} ft² · {{ sp.facing }} · {{ statusOf(sp.status).label }}</span>
+                  </div>
+                  <div class="sx-seat-btns">
+                    <button type="button" class="sx-seat-btn-view" (click)="pickSeatPlot(item.id, sp, true)">
+                      View Plot
+                    </button>
+                    @if (sp.status === 'available') {
+                      <button type="button" class="sx-seat-btn-book" (click)="bookSeatPlot(item.id, sp)">
+                        Book Now
+                      </button>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
       }
     </div>
 
