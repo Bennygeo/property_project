@@ -185,7 +185,8 @@
 
 .sx-site-pin:hover {
   background: #2a1d15;
-  transform: translate(-50%, -105%) scale(1.04);
+  border-color: #eedb72;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
 }
 
 .sx-site-pin-dot {

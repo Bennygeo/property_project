@@ -272,9 +272,8 @@ export class SiteMapEngine {
           `<button type="button" class="sx-site-pin ${isCurrent ? 'is-active' : ''}" title="Fly to ${proj.name}"><span class="sx-site-pin-dot"></span><span>${proj.name}</span></button>`
         );
         const btn = this.labels.get(key)?.el.querySelector('button');
-        btn?.addEventListener('pointerdown', e => e.stopPropagation());
-        btn?.addEventListener('pointerup', e => e.stopPropagation());
         btn?.addEventListener('click', e => {
+          e.preventDefault();
           e.stopPropagation();
           this.setActiveProject(proj.id, true);
           this.opts.onProjectActivate?.(proj.id);
