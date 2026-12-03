@@ -189,6 +189,11 @@
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
 }
 
+button.sx-site-pin:active:not(:disabled) {
+  transform: translate(-50%, -100%);
+  transition: none;
+}
+
 .sx-site-pin-dot {
   position: relative;
   width: 9px;
