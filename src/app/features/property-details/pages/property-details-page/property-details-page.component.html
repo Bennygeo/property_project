@@ -1430,7 +1430,7 @@
       <div class="med-footer-inner">
         <div class="med-brand-sig">
           <span class="med-eyebrow">PRESENTED BY FIND A PLOT</span>
-          <strong class="med-sig-title">The People Who Know This Site</strong>
+          <strong class="med-sig-title">{{ prop.projectName || prop.project_name || prop.masterDetails?.projectName || prop.title }}@if (prop.locality) { · {{ prop.locality }} }</strong>
         </div>
 
         <div class="med-interested-block">
