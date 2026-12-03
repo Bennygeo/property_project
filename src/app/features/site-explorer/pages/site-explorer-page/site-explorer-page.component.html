@@ -1,0 +1,1342 @@
+<div class="sx-root">
+  <!-- Full-bleed Map + Three.js Canvas Host -->
+  <div #mapHost class="sx-map-host"></div>
+
+  <!-- Loading Overlay -->
+  @if (loading()) {
+    <div class="sx-loading" role="status" aria-live="polite">
+      <div class="sx-loading-card">
+        <img src="logo.svg" alt="Find a Plot" class="sx-loading-logo" width="110" height="74" />
+        <div class="sx-spinner"></div>
+        <div class="sx-loading-title">{{ project.name }}</div>
+        <div class="sx-loading-sub">Preparing Site Masterplan &amp; Satellite Overlay…</div>
+      </div>
+    </div>
+  }
+
+  <!-- Top-Left: Find a Plot Brand, NEWS Compass & Map Mode Pill -->
+  <header class="sx-top-left">
+    <div class="sx-brand-card">
+      <div class="sx-brand-logo-wrap">
+        <img src="logo.svg" alt="Find a Plot" class="sx-brand-logo" width="56" height="38" />
+      </div>
+      <div class="sx-brand-divider" aria-hidden="true"></div>
+      <div class="sx-brand-meta">
+        <div class="sx-brand-eyebrow">FINDAPLOT · VERIFIED LAYOUT</div>
+        <div class="sx-brand-title">{{ project.name }}</div>
+        <div class="sx-brand-sub">
+          <span>{{ project.location }}</span>
+          <span class="sx-dot-sep">·</span>
+          <span class="sx-avail-pill">{{ availableCount() }} / {{ project.plots.length }} Available</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sx-top-chips">
+      <div class="sx-compass-wrap">
+        <button
+          type="button"
+          class="sx-compass-btn"
+          (click)="resetNorth()"
+          title="Reset North ({{ compassBearing().cardinal }} · {{ compassBearing().deg }}°)"
+          aria-label="Reset North, current heading {{ compassBearing().cardinal }} {{ compassBearing().deg }} degrees">
+          <span class="sx-compass-lubber" aria-hidden="true"></span>
+          <span class="sx-compass-dial" [style.transform]="compassStyle()">
+            <svg viewBox="0 0 80 80" class="sx-compass-svg" aria-hidden="true">
+              <circle cx="40" cy="40" r="35" fill="none" stroke="rgba(61,43,31,0.18)" stroke-width="1" />
+              <circle cx="40" cy="40" r="21" fill="none" stroke="rgba(61,43,31,0.12)" stroke-width="1" stroke-dasharray="2 3" />
+              <!-- Intercardinal ticks (NE, SE, SW, NW) -->
+              <line x1="64" y1="16" x2="60" y2="20" stroke="#8a7463" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="64" y1="64" x2="60" y2="60" stroke="#8a7463" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="16" y1="64" x2="20" y2="60" stroke="#8a7463" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="16" y1="16" x2="20" y2="20" stroke="#8a7463" stroke-width="1.5" stroke-linecap="round" />
+              <!-- East / West gold cross points -->
+              <polygon points="62,40 44,36 44,44" fill="#c9a23f" />
+              <polygon points="18,40 36,36 36,44" fill="#c9a23f" />
+              <!-- North red needle -->
+              <polygon points="40,17 45,40 40,36 35,40" fill="#dc2626" />
+              <!-- South espresso needle -->
+              <polygon points="40,63 45,40 40,44 35,40" fill="#3d2b1f" />
+              <circle cx="40" cy="40" r="3.2" fill="#faf6ee" stroke="#3d2b1f" stroke-width="1.5" />
+            </svg>
+            <span class="sx-cardinal sx-c-n">N</span>
+            <span class="sx-cardinal sx-c-e">E</span>
+            <span class="sx-cardinal sx-c-s">S</span>
+            <span class="sx-cardinal sx-c-w">W</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="sx-compass-readout"
+          (click)="resetNorth()"
+          title="Click to reset North">
+          {{ compassBearing().cardinal }} · {{ compassBearing().deg }}°
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="sx-mode-pill"
+        [class.sx-mode-google]="mode() === 'google'"
+        (click)="togglePanel('settings')"
+        title="Configure Google Maps API Key & Vector Map ID">
+        <span class="sx-mode-dot"></span>
+        <span>{{ mode() === 'google' ? 'Google Maps' : 'Satellite Preview · Connect Google Maps' }}</span>
+        <span class="material-symbols-outlined sx-icon-sm">tune</span>
+      </button>
+    </div>
+
+    <!-- Left-Side Nearby Projects Navigator (5 km radius) -->
+    <nav class="sx-projects-card" aria-label="Nearby plotted projects within 5 km">
+      <div class="sx-proj-head">
+        <div class="sx-proj-title-wrap">
+          <span class="sx-proj-pulse-dot" aria-hidden="true"></span>
+          <span class="sx-proj-title">Projects ({{ projectCards().length }})</span>
+        </div>
+        <div class="sx-proj-head-actions">
+          <button
+            type="button"
+            class="sx-proj-overview-btn"
+            (click)="showAllProjects()"
+            title="Zoom out to see all 6 blinking project dots within 5 km">
+            View All 5 km
+          </button>
+          <button
+            type="button"
+            class="sx-proj-toggle-btn"
+            (click)="projectsOpen.set(!projectsOpen())"
+            [attr.aria-expanded]="projectsOpen()"
+            title="Toggle project list">
+            <span class="material-symbols-outlined">{{ projectsOpen() ? 'expand_less' : 'expand_more' }}</span>
+          </button>
+        </div>
+      </div>
+
+      @if (projectsOpen()) {
+        <div class="sx-proj-list">
+          @for (item of projectCards(); track item.id) {
+            <button
+              type="button"
+              class="sx-proj-item"
+              [class.is-active]="item.id === project.id"
+              (click)="selectProject(item.id)">
+              <div class="sx-proj-item-top">
+                <span class="sx-proj-item-dot" [class.is-active]="item.id === project.id"></span>
+                <strong class="sx-proj-item-name">{{ item.name }}</strong>
+              </div>
+              <div class="sx-proj-item-meta">
+                <span>{{ item.distanceKm === 0 ? 'Primary Site' : (item.distanceKm | number: '1.1-1') + ' km' }}</span>
+                <span>·</span>
+                <span>{{ item.availablePlots }}/{{ item.totalPlots }} Avail</span>
+                <span>·</span>
+                <span class="sx-proj-price">{{ formatINR(item.startingPrice) }}+</span>
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </nav>
+  </header>
+
+  <!-- Top-Right: My Bookings, Shortlist, Layers & Settings -->
+  <div class="sx-top-right">
+    <button
+      type="button"
+      class="sx-pill-btn"
+      [class.sx-active]="panel() === 'bookings'"
+      (click)="togglePanel('bookings')"
+      title="My Plot Bookings">
+      <span class="material-symbols-outlined">confirmation_number</span>
+      <span>My Bookings</span>
+      @if (confirmedBookingsCount() > 0) {
+        <span class="sx-badge-count sx-badge-green">{{ confirmedBookingsCount() }}</span>
+      }
+    </button>
+
+    <button
+      type="button"
+      class="sx-pill-btn"
+      [class.sx-active]="panel() === 'shortlist'"
+      (click)="togglePanel('shortlist')"
+      title="Saved Shortlist">
+      <span class="material-symbols-outlined">favorite</span>
+      <span>Shortlist</span>
+      @if (shortlist().size > 0) {
+        <span class="sx-badge-count">{{ shortlist().size }}</span>
+      }
+    </button>
+
+    <button
+      type="button"
+      class="sx-icon-btn"
+      [class.sx-active]="panel() === 'layers'"
+      (click)="togglePanel('layers')"
+      title="Map & 3D Layers"
+      aria-label="Map and 3D Layers">
+      <span class="material-symbols-outlined">layers</span>
+    </button>
+
+    <button
+      type="button"
+      class="sx-icon-btn"
+      [class.sx-active]="panel() === 'settings'"
+      (click)="togglePanel('settings')"
+      title="Google Maps Settings"
+      aria-label="Google Maps Settings">
+      <span class="material-symbols-outlined">settings</span>
+    </button>
+  </div>
+
+  <!-- Measure HUD Bar -->
+  @if (measuring()) {
+    <div class="sx-measure-bar">
+      <span class="material-symbols-outlined sx-measure-icon">straighten</span>
+      <div class="sx-measure-stats">
+        @if (measure().points === 0) {
+          <span>Click points on the map to measure distance</span>
+        } @else if (measure().points === 1) {
+          <span>1 point placed — click next point</span>
+        } @else {
+          <strong>{{ measure().total | number: '1.2-2' }} m</strong>
+          <span class="sx-muted">({{ measure().total * 3.28084 | number: '1.1-1' }} ft · {{ measure().points }} pts)</span>
+        }
+      </div>
+      <div class="sx-measure-actions">
+        @if (measure().points > 0) {
+          <button type="button" class="sx-mini-btn" (click)="undoMeasure()">Undo</button>
+          <button type="button" class="sx-mini-btn" (click)="clearMeasure()">Clear</button>
+        }
+        <button type="button" class="sx-mini-btn sx-primary" (click)="toggleMeasure()">Done</button>
+      </div>
+    </div>
+  }
+
+  <!-- Right Vertical Tool Rail -->
+  <nav class="sx-tool-rail" aria-label="Map tools">
+    <button
+      type="button"
+      class="sx-rail-btn"
+      [class.sx-active]="measuring()"
+      (click)="toggleMeasure()"
+      title="Measure Distance (M)">
+      <span class="material-symbols-outlined">straighten</span>
+      <span class="sx-rail-lbl">Ruler</span>
+    </button>
+
+    <button
+      type="button"
+      class="sx-rail-btn"
+      [class.sx-active]="is3D()"
+      (click)="toggle3D()"
+      title="Toggle 2D / 3D Perspective (3)">
+      <span class="material-symbols-outlined">{{ is3D() ? 'view_in_ar' : 'map' }}</span>
+      <span class="sx-rail-lbl">{{ is3D() ? '3D' : '2D' }}</span>
+    </button>
+
+    <button type="button" class="sx-rail-btn" (click)="home()" title="Reset Camera Home (H)">
+      <span class="material-symbols-outlined">home</span>
+      <span class="sx-rail-lbl">Home</span>
+    </button>
+
+    <div class="sx-rail-divider"></div>
+
+    <button type="button" class="sx-rail-btn" (click)="zoomBy(0.8)" title="Zoom In">
+      <span class="material-symbols-outlined">add</span>
+    </button>
+    <button type="button" class="sx-rail-btn" (click)="zoomBy(-0.8)" title="Zoom Out">
+      <span class="material-symbols-outlined">remove</span>
+    </button>
+    <button type="button" class="sx-rail-btn" (click)="rotate(-30)" title="Rotate Left">
+      <span class="material-symbols-outlined">rotate_left</span>
+    </button>
+    <button type="button" class="sx-rail-btn" (click)="rotate(30)" title="Rotate Right">
+      <span class="material-symbols-outlined">rotate_right</span>
+    </button>
+
+    <div class="sx-rail-divider"></div>
+
+    <button
+      type="button"
+      class="sx-rail-btn"
+      [class.sx-active]="panel() === 'filters'"
+      (click)="togglePanel('filters')"
+      title="Filter Plots">
+      <span class="material-symbols-outlined">tune</span>
+      <span class="sx-rail-lbl">Filters</span>
+      @if (filtersActive()) {
+        <span class="sx-active-dot"></span>
+      }
+    </button>
+
+    <button
+      type="button"
+      class="sx-rail-btn"
+      [class.sx-active]="panel() === 'share'"
+      (click)="togglePanel('share')"
+      title="Share & QR Code">
+      <span class="material-symbols-outlined">qr_code_2</span>
+      <span class="sx-rail-lbl">Share</span>
+    </button>
+  </nav>
+
+  <!-- Hover Tooltip -->
+  @if (hover(); as h) {
+    <div
+      class="sx-tooltip"
+      [style.left.px]="h.x + 14"
+      [style.top.px]="h.y - 12">
+      <div class="sx-tt-head">
+        <strong>Plot {{ h.plot.no }}</strong>
+        <span class="sx-tt-status" [style.color]="statusOf(h.plot.status).color">
+          <span class="sx-dot" [style.background]="statusOf(h.plot.status).color"></span>
+          {{ statusOf(h.plot.status).label }}
+        </span>
+      </div>
+      <div class="sx-tt-row">
+        <span>{{ h.plot.areaFt2 | number: '1.0-0' }} ft² ({{ h.plot.areaM2 | number: '1.0-0' }} m²)</span>
+        <span>{{ h.plot.facing }}</span>
+      </div>
+      <div class="sx-tt-price">
+        <span>{{ zoneOf(h.plot.zone).label }}</span>
+        <strong>{{ formatINR(h.plot.price) }}</strong>
+      </div>
+    </div>
+  }
+
+  <!-- Selected Plot Card -->
+  @if (selected(); as p) {
+    <aside class="sx-plot-card" aria-label="Selected Plot Details">
+      <div class="sx-pc-head">
+        <div>
+          <div class="sx-pc-eyebrow">
+            <span class="sx-status-pill" [style.--st-color]="statusOf(p.status).color">
+              <span class="sx-dot" [style.background]="statusOf(p.status).color"></span>
+              {{ statusOf(p.status).label }}
+            </span>
+            <span class="sx-zone-pill" [style.--z-color]="zoneOf(p.zone).color">{{ zoneOf(p.zone).label }}</span>
+            @if (p.corner) {
+              <span class="sx-tag-pill">Corner</span>
+            }
+            @if (p.parkFacing) {
+              <span class="sx-tag-pill sx-park">Park Facing</span>
+            }
+          </div>
+          <h2 class="sx-pc-title">Plot {{ p.no }}</h2>
+        </div>
+
+        <div class="sx-pc-nav">
+          <button type="button" class="sx-mini-icon" (click)="stepPlot(-1)" title="Previous Plot (←)">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button type="button" class="sx-mini-icon" (click)="stepPlot(1)" title="Next Plot (→)">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+          <button
+            type="button"
+            class="sx-mini-icon"
+            [class.sx-hearted]="shortlist().has(p.id)"
+            (click)="toggleShortlist(p.id)"
+            title="Save to Shortlist">
+            <span class="material-symbols-outlined">{{ shortlist().has(p.id) ? 'favorite' : 'favorite_border' }}</span>
+          </button>
+          <button type="button" class="sx-mini-icon" (click)="selectPlot(null, false)" title="Close (Esc)">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sx-pc-price-row">
+        <div>
+          <div class="sx-pc-price">{{ formatINR(p.price) }}</div>
+          <div class="sx-pc-rate">₹{{ p.ratePerFt2 | number: '1.0-0' }}/ft² · Est. EMI {{ formatINR(emi()) }}/mo</div>
+        </div>
+      </div>
+
+      <div class="sx-pc-grid">
+        <div class="sx-pc-stat">
+          <span class="sx-stat-lbl">Area (ft²)</span>
+          <strong>{{ p.areaFt2 | number: '1.0-0' }} ft²</strong>
+        </div>
+        <div class="sx-pc-stat">
+          <span class="sx-stat-lbl">Area (m²)</span>
+          <strong>{{ p.areaM2 | number: '1.1-1' }} m²</strong>
+        </div>
+        <div class="sx-pc-stat">
+          <span class="sx-stat-lbl">Sq. Yards</span>
+          <strong>{{ p.areaM2 * M2_TO_SQYD | number: '1.0-0' }} yd²</strong>
+        </div>
+        <div class="sx-pc-stat">
+          <span class="sx-stat-lbl">Cents</span>
+          <strong>{{ p.areaM2 * M2_TO_CENTS | number: '1.2-2' }} ¢</strong>
+        </div>
+        <div class="sx-pc-stat">
+          <span class="sx-stat-lbl">Dimensions</span>
+          <strong>{{ p.width | number: '1.1-1' }} × {{ p.depth | number: '1.1-1' }} m</strong>
+        </div>
+        <div class="sx-pc-stat">
+          <span class="sx-stat-lbl">Facing</span>
+          <strong>{{ p.facing }}</strong>
+        </div>
+      </div>
+
+      @if (p.note) {
+        <div class="sx-pc-note">
+          <span class="material-symbols-outlined">info</span>
+          <span>{{ p.note }}</span>
+        </div>
+      }
+
+      <!-- Bus-ticket-style Booking / Hold Status Action -->
+      <div class="sx-pc-book-bar">
+        @if (p.status === 'available') {
+          <button type="button" class="sx-btn-book" (click)="openBooking(p)">
+            <span class="material-symbols-outlined">event_seat</span>
+            <span>Book Plot · Pay ₹{{ (p.advanceAmount ?? 25000) | number: '1.0-0' }} Advance</span>
+          </button>
+        } @else if (p.status === 'hold') {
+          @if (selectedState()?.holdBySelf) {
+            <div class="sx-hold-banner">
+              <span>Blocked for your payment · <strong>{{ bookingService.formatMMSS(selectedHoldRemainingSec()) }}</strong></span>
+              <div class="sx-hold-btns">
+                <button type="button" class="sx-mini-btn sx-primary" (click)="openBooking(p)">Resume Payment</button>
+                <button type="button" class="sx-mini-btn" (click)="abandonHoldAndClose()">Release</button>
+              </div>
+            </div>
+          } @else {
+            <div class="sx-locked-banner">
+              <span class="material-symbols-outlined">lock_clock</span>
+              <span>Locked by another buyer · Check back in <strong>{{ bookingService.formatMMSS(selectedHoldRemainingSec()) }}</strong></span>
+            </div>
+          }
+        } @else if (p.status === 'booked') {
+          @if (selectedState()?.bookedBySelf) {
+            <button type="button" class="sx-btn-cancel-sm" (click)="openCancelByPlotId(p.id)">
+              <span class="material-symbols-outlined">receipt_long</span>
+              <span>Booked by You · View / Cancel Booking</span>
+            </button>
+          } @else {
+            <div class="sx-locked-banner">
+              <span class="material-symbols-outlined">bookmark_added</span>
+              <span>Already Booked</span>
+            </div>
+          }
+        } @else {
+          <div class="sx-locked-banner sx-sold-banner">
+            <span class="material-symbols-outlined">verified</span>
+            <span>Sold Out</span>
+          </div>
+        }
+      </div>
+
+      <div class="sx-pc-actions">
+        <a
+          class="sx-btn-wa"
+          [href]="whatsappLink()"
+          target="_blank"
+          rel="noopener">
+          <span class="material-symbols-outlined">chat</span>
+          <span>Inquire Plot {{ p.no }}</span>
+        </a>
+        <button type="button" class="sx-btn-sec" (click)="togglePanel('share')">
+          <span class="material-symbols-outlined">share</span>
+          <span>Share</span>
+        </button>
+      </div>
+    </aside>
+  }
+
+  <!-- Bottom-Left: Interactive Legend -->
+  <div class="sx-legend" [class.sx-legend-shifted]="!!selected()">
+    @if (colorMode() === 'status') {
+      <div class="sx-legend-items">
+        @for (s of project.statuses; track s.id) {
+          <button
+            type="button"
+            class="sx-legend-chip"
+            [class.sx-dimmed]="!isLegendActive(s.id)"
+            (click)="legendClick(s.id)"
+            title="Click to filter by {{ s.label }}">
+            <span class="sx-dot" [style.background]="s.color"></span>
+            <span>{{ s.label }}</span>
+            <span class="sx-legend-cnt">{{ statusCounts()[s.id] ?? 0 }}</span>
+          </button>
+        }
+      </div>
+    } @else if (colorMode() === 'zone') {
+      <div class="sx-legend-items">
+        @for (z of project.zones; track z.id) {
+          <button
+            type="button"
+            class="sx-legend-chip"
+            [class.sx-dimmed]="!isLegendActive(z.id)"
+            (click)="legendClick(z.id)"
+            title="Click to filter by {{ z.label }}">
+            <span class="sx-dot" [style.background]="z.color"></span>
+            <span>{{ z.label }}</span>
+            <span class="sx-legend-cnt">{{ zoneCounts()[z.id] ?? 0 }}</span>
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="sx-price-legend">
+        <span>{{ formatINR(priceRange()[0]) }}</span>
+        <div class="sx-price-bar"></div>
+        <span>{{ formatINR(priceRange()[1]) }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- Bottom-Right: Color Mode Switch, Search & Action Dock -->
+  <footer class="sx-bottom-right">
+    <div class="sx-controls-row">
+      <!-- Color Mode Switch -->
+      <div class="sx-seg" role="group" aria-label="Color coding mode">
+        <button type="button" [class.sx-active]="colorMode() === 'status'" (click)="setColorMode('status')">Status</button>
+        <button type="button" [class.sx-active]="colorMode() === 'zone'" (click)="setColorMode('zone')">Zones</button>
+        <button type="button" [class.sx-active]="colorMode() === 'price'" (click)="setColorMode('price')">Price</button>
+      </div>
+
+      <!-- Plot Search -->
+      <div class="sx-search-wrap">
+        <span class="material-symbols-outlined sx-search-ico">search</span>
+        <input
+          #searchInput
+          type="text"
+          class="sx-search-input"
+          placeholder="Search plot # or facing (/)"
+          [value]="query()"
+          (input)="onSearch($any($event.target).value)"
+          (focus)="searchFocused.set(true)"
+          (blur)="searchFocused.set(false)"
+          (keydown.enter)="submitSearch()" />
+        @if (query()) {
+          <button type="button" class="sx-search-clear" (click)="onSearch('')" aria-label="Clear search">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        }
+
+        @if (searchFocused() && suggestions().length > 0) {
+          <div class="sx-suggestions">
+            @for (s of suggestions(); track s.id) {
+              <button
+                type="button"
+                class="sx-sug-item"
+                (mousedown)="pickSuggestion(s)">
+                <span class="sx-dot" [style.background]="statusOf(s.status).color"></span>
+                <strong>Plot {{ s.no }}</strong>
+                <span class="sx-muted">{{ s.areaFt2 | number: '1.0-0' }} ft² · {{ s.facing }}</span>
+                <span class="sx-sug-price">{{ formatINR(s.price) }}</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Action Dock -->
+    <div class="sx-dock">
+      <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'gallery'" (click)="togglePanel('gallery')">
+        <span class="material-symbols-outlined">photo_library</span>
+        <span>Gallery</span>
+      </button>
+      <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'brochure'" (click)="togglePanel('brochure')">
+        <span class="material-symbols-outlined">menu_book</span>
+        <span>Brochure</span>
+      </button>
+      <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'nearby'" (click)="togglePanel('nearby')">
+        <span class="material-symbols-outlined">near_me</span>
+        <span>Nearby</span>
+      </button>
+      <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'info'" (click)="togglePanel('info')">
+        <span class="material-symbols-outlined">info</span>
+        <span>Info</span>
+      </button>
+      <button type="button" class="sx-dock-btn" (click)="locateMe()" title="My GPS Location">
+        <span class="material-symbols-outlined">my_location</span>
+        <span>GPS</span>
+      </button>
+      <a class="sx-dock-btn" [href]="directionsUrl()" target="_blank" rel="noopener" title="Google Maps Directions">
+        <span class="material-symbols-outlined">directions</span>
+        <span>Route</span>
+      </a>
+      <a class="sx-dock-wa" [href]="whatsappLink()" target="_blank" rel="noopener">
+        <span class="material-symbols-outlined">chat</span>
+        <span>{{ selected() ? 'Inquire plot ' + selected()!.no : 'Inquire project' }}</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════ Modals & Side Panels ═══════════════════════ -->
+  @if (panel()) {
+    <div class="sx-backdrop" (click)="togglePanel(panel())"></div>
+
+    <!-- FILTERS PANEL -->
+    @if (panel() === 'filters') {
+      <section class="sx-modal sx-modal-md" aria-label="Filter Plots">
+        <div class="sx-modal-head">
+          <div>
+            <h3>Filter Plots</h3>
+            <p class="sx-muted">Match: <strong>{{ filtered().length }}</strong> / {{ project.plots.length }} plots</p>
+          </div>
+          <div class="sx-modal-head-acts">
+            <button type="button" class="sx-text-btn" (click)="resetFilters()">Reset</button>
+            <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sx-modal-body">
+          <!-- Area Histogram + Dual Range -->
+          <div class="sx-filter-sec">
+            <div class="sx-filter-lbl">
+              <span>Area Range</span>
+              <strong>{{ areaMin() | number: '1.0-0' }} – {{ areaMax() | number: '1.0-0' }} ft²</strong>
+            </div>
+            <div class="sx-hist">
+              @for (b of histogram(); track $index) {
+                <div class="sx-hist-bar" [class.sx-in]="b.active" [style.height.%]="b.h"></div>
+              }
+            </div>
+            <div class="sx-range-row">
+              <input
+                type="range"
+                [min]="areaBounds[0]"
+                [max]="areaBounds[1]"
+                [value]="areaMin()"
+                (input)="setAreaMin(+$any($event.target).value)" />
+              <input
+                type="range"
+                [min]="areaBounds[0]"
+                [max]="areaBounds[1]"
+                [value]="areaMax()"
+                (input)="setAreaMax(+$any($event.target).value)" />
+            </div>
+          </div>
+
+          <!-- Zones -->
+          <div class="sx-filter-sec">
+            <div class="sx-filter-lbl"><span>Zones</span></div>
+            <div class="sx-chips">
+              @for (z of project.zones; track z.id) {
+                <button
+                  type="button"
+                  class="sx-chip"
+                  [class.sx-on]="zoneFilter().has(z.id)"
+                  (click)="toggleZone(z.id)">
+                  <span class="sx-dot" [style.background]="z.color"></span>
+                  <span>{{ z.label }}</span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="sx-filter-sec">
+            <div class="sx-filter-lbl"><span>Availability Status</span></div>
+            <div class="sx-chips">
+              @for (s of project.statuses; track s.id) {
+                <button
+                  type="button"
+                  class="sx-chip"
+                  [class.sx-on]="statusFilter().has(s.id)"
+                  (click)="toggleStatus(s.id)">
+                  <span class="sx-dot" [style.background]="s.color"></span>
+                  <span>{{ s.label }}</span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Facing -->
+          <div class="sx-filter-sec">
+            <div class="sx-filter-lbl"><span>Facing</span></div>
+            <div class="sx-chips">
+              @for (f of facings; track f) {
+                <button
+                  type="button"
+                  class="sx-chip"
+                  [class.sx-on]="facingFilter().has(f)"
+                  (click)="toggleFacing(f)">
+                  <span>{{ f }}</span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Attributes -->
+          <div class="sx-filter-sec">
+            <div class="sx-filter-lbl"><span>Highlights</span></div>
+            <div class="sx-chips">
+              <button type="button" class="sx-chip" [class.sx-on]="cornerOnly()" (click)="cornerOnly.set(!cornerOnly())">
+                Corner Plots Only
+              </button>
+              <button type="button" class="sx-chip" [class.sx-on]="parkOnly()" (click)="parkOnly.set(!parkOnly())">
+                Park Facing Only
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- SHARE PANEL -->
+    @if (panel() === 'share') {
+      <section class="sx-modal sx-modal-sm" aria-label="Share Project">
+        <div class="sx-modal-head">
+          <h3>Share {{ selected() ? 'Plot ' + selected()!.no : project.name }}</h3>
+          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="sx-modal-body sx-share-body">
+          <div #qrHost class="sx-qr-box"></div>
+
+          <div class="sx-share-checks">
+            <label class="sx-check">
+              <input type="checkbox" [checked]="shareIncludeStatus()" (change)="shareIncludeStatus.set($any($event.target).checked)" />
+              <span>Include active status filters</span>
+            </label>
+            @if (selectedId()) {
+              <label class="sx-check">
+                <input type="checkbox" [checked]="shareIncludePlot()" (change)="shareIncludePlot.set($any($event.target).checked)" />
+                <span>Deep-link to Plot {{ selected()!.no }}</span>
+              </label>
+            }
+          </div>
+
+          <input type="text" class="sx-url-box" readonly [value]="shareUrl()" (click)="$any($event.target).select()" />
+
+          <div class="sx-share-btns">
+            <button type="button" class="sx-btn-pri" (click)="copyShare()">
+              <span class="material-symbols-outlined">content_copy</span>
+              <span>Copy Link</span>
+            </button>
+            <button type="button" class="sx-btn-sec" (click)="nativeShare()">
+              <span class="material-symbols-outlined">share</span>
+              <span>Share</span>
+            </button>
+            <button type="button" class="sx-btn-sec" (click)="downloadQr()">
+              <span class="material-symbols-outlined">download</span>
+              <span>QR PNG</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- GALLERY PANEL -->
+    @if (panel() === 'gallery') {
+      <section class="sx-modal sx-modal-lg" aria-label="Project Gallery">
+        <div class="sx-modal-head">
+          <h3>{{ project.name }} · Gallery</h3>
+          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="sx-modal-body">
+          <div class="sx-gallery-grid">
+            @for (g of project.gallery; track g.src) {
+              <button type="button" class="sx-gal-card" (click)="openLightbox($index)">
+                <img [src]="g.src" [alt]="g.title" loading="lazy" />
+                <div class="sx-gal-cap">
+                  <strong>{{ g.title }}</strong>
+                  <span>{{ g.caption }}</span>
+                </div>
+              </button>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- BROCHURE PANEL -->
+    @if (panel() === 'brochure') {
+      <section class="sx-modal sx-modal-lg" aria-label="Digital Brochure">
+        <div class="sx-modal-head">
+          <div>
+            <h3>{{ project.name }} · Digital Brochure</h3>
+            <p class="sx-muted">Page {{ brochurePage() + 1 }} of {{ brochurePages.length }} — {{ brochurePages[brochurePage()] }}</p>
+          </div>
+          <div class="sx-modal-head-acts">
+            <button type="button" class="sx-mini-icon" [disabled]="brochurePage() === 0" (click)="stepBrochure(-1)">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <button type="button" class="sx-mini-icon" [disabled]="brochurePage() === brochurePages.length - 1" (click)="stepBrochure(1)">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+            <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+        </div>
+        <div class="sx-modal-body sx-brochure-body">
+          <div class="sx-brochure-tabs">
+            @for (pg of brochurePages; track pg) {
+              <button type="button" [class.sx-active]="brochurePage() === $index" (click)="brochurePage.set($index)">{{ pg }}</button>
+            }
+          </div>
+
+          @switch (brochurePage()) {
+            @case (0) {
+              <div class="sx-brochure-hero">
+                <img [src]="project.gallery[0].src" [alt]="project.name" />
+                <div class="sx-brochure-hero-txt">
+                  <h4>{{ project.name }}</h4>
+                  <p>{{ project.tagline }}</p>
+                  <div class="sx-brochure-kpis">
+                    <div><strong>{{ project.totalAreaAcres }} Acres</strong><span>Total Extent</span></div>
+                    <div><strong>{{ project.plots.length }} Plots</strong><span>Gated Layout</span></div>
+                    <div><strong>{{ availableCount() }}</strong><span>Available Now</span></div>
+                    <div><strong>{{ project.rera }}</strong><span>RERA Reg.</span></div>
+                  </div>
+                </div>
+              </div>
+            }
+            @case (1) {
+              <div class="sx-brochure-list">
+                <h4>Key Highlights</h4>
+                <ul>
+                  @for (h of project.highlights; track h) {
+                    <li><span class="material-symbols-outlined">check_circle</span>{{ h }}</li>
+                  }
+                </ul>
+              </div>
+            }
+            @case (2) {
+              <div class="sx-amenity-grid">
+                @for (a of project.amenities; track a.id) {
+                  <div class="sx-amenity-card">
+                    <strong>{{ a.name }}</strong>
+                    <p>{{ a.description }}</p>
+                  </div>
+                }
+              </div>
+            }
+            @case (3) {
+              <div class="sx-amenity-grid">
+                @for (sp of project.specifications; track sp.title) {
+                  <div class="sx-amenity-card">
+                    <strong>{{ sp.title }}</strong>
+                    <p>{{ sp.detail }}</p>
+                  </div>
+                }
+              </div>
+            }
+            @case (4) {
+              <table class="sx-price-table">
+                <thead>
+                  <tr><th>Zone</th><th>Area Range</th><th>Base Rate</th><th>Starting Price</th><th>Available</th></tr>
+                </thead>
+                <tbody>
+                  @for (z of project.zones; track z.id) {
+                    <tr>
+                      <td><span class="sx-dot" [style.background]="z.color"></span> {{ z.label }}</td>
+                      <td>{{ zoneAreaRange(z.id) }}</td>
+                      <td>₹{{ z.ratePerFt2 | number: '1.0-0' }}/ft²</td>
+                      <td><strong>{{ formatINR(zoneMinPrice(z.id)) }}</strong></td>
+                      <td>{{ zoneAvailable(z.id) }} / {{ zonePlots(z.id).length }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+            @case (5) {
+              <div class="sx-amenity-grid">
+                @for (poi of nearby(); track poi.id) {
+                  <div class="sx-amenity-card">
+                    <strong>{{ poi.name }}</strong>
+                    <p>{{ poi.distanceKm | number: '1.1-1' }} km · ~{{ poi.driveMins }} min drive</p>
+                  </div>
+                }
+              </div>
+            }
+          }
+        </div>
+      </section>
+    }
+
+    <!-- NEARBY PANEL -->
+    @if (panel() === 'nearby') {
+      <section class="sx-modal sx-modal-sm" aria-label="Nearby Landmarks">
+        <div class="sx-modal-head">
+          <h3>Nearby Landmarks</h3>
+          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="sx-modal-body sx-poi-list">
+          @for (poi of nearby(); track poi.id) {
+            <div class="sx-poi-item sx-poi-static">
+              <span class="material-symbols-outlined sx-poi-ico">{{ poi.icon }}</span>
+              <div class="sx-poi-meta">
+                <strong>{{ poi.name }}</strong>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- LAYERS PANEL -->
+    @if (panel() === 'layers') {
+      <section class="sx-modal sx-modal-sm" aria-label="Map Layers">
+        <div class="sx-modal-head">
+          <h3>Map &amp; 3D Layers</h3>
+          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="sx-modal-body sx-layers-body">
+          <div class="sx-filter-sec">
+            <div class="sx-filter-lbl">
+              <span>Base Map Style</span>
+              @if (mode() === 'fallback') {
+                <span class="sx-muted">Google Maps only</span>
+              }
+            </div>
+            <div class="sx-seg sx-seg-full">
+              <button type="button" [disabled]="mode() === 'fallback'" [class.sx-active]="mapType() === 'satellite'" (click)="setMapType('satellite')">Satellite</button>
+              <button type="button" [disabled]="mode() === 'fallback'" [class.sx-active]="mapType() === 'hybrid'" (click)="setMapType('hybrid')">Hybrid</button>
+              <button type="button" [disabled]="mode() === 'fallback'" [class.sx-active]="mapType() === 'roadmap'" (click)="setMapType('roadmap')">Map</button>
+            </div>
+          </div>
+
+          <div class="sx-filter-sec">
+            <div class="sx-filter-lbl">
+              <span>Surroundings Dim</span>
+              <strong>{{ dim() * 100 | number: '1.0-0' }}%</strong>
+            </div>
+            <input type="range" min="0" max="0.85" step="0.05" [value]="dim()" (input)="dim.set(+$any($event.target).value)" />
+          </div>
+
+          <div class="sx-layer-toggles">
+            <label class="sx-switch-row">
+              <span>Plot &amp; Road Labels</span>
+              <input type="checkbox" [checked]="showLabels()" (change)="showLabels.set($any($event.target).checked)" />
+            </label>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- SHORTLIST PANEL -->
+    @if (panel() === 'shortlist') {
+      <section class="sx-modal sx-modal-sm" aria-label="Shortlisted Plots">
+        <div class="sx-modal-head">
+          <div>
+            <h3>Shortlisted Plots</h3>
+            <p class="sx-muted">{{ shortlistPlots().length }} saved · Total {{ formatINR(shortlistTotal()) }}</p>
+          </div>
+          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="sx-modal-body">
+          @if (shortlistPlots().length === 0) {
+            <p class="sx-empty">No plots shortlisted yet. Click any plot and tap the heart icon to save it.</p>
+          } @else {
+            <div class="sx-shortlist">
+              @for (sp of shortlistPlots(); track sp.id) {
+                <div class="sx-sl-row">
+                  <button type="button" class="sx-sl-main" (click)="selectPlot(sp.id, true)">
+                    <span class="sx-dot" [style.background]="statusOf(sp.status).color"></span>
+                    <div>
+                      <strong>Plot {{ sp.no }} · {{ zoneOf(sp.zone).label }}</strong>
+                      <span>{{ sp.areaFt2 | number: '1.0-0' }} ft² · {{ sp.facing }} · {{ formatINR(sp.price) }}</span>
+                    </div>
+                  </button>
+                  <button type="button" class="sx-mini-icon" (click)="toggleShortlist(sp.id)" title="Remove">
+                    <span class="material-symbols-outlined">delete_outline</span>
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- BOOKING & RAZORPAY DEMO MODAL -->
+    @if (panel() === 'book' && bookingPlot(); as bp) {
+      <section class="sx-modal sx-modal-md" aria-label="Book Plot">
+        <div class="sx-modal-head">
+          <div>
+            <h3>Book Plot {{ bp.no }} · Advance Payment</h3>
+            <p class="sx-muted">
+              Advance: <strong>₹{{ (bp.advanceAmount ?? 25000) | number: '1.0-0' }}</strong> · Total {{ formatINR(bp.price) }}
+            </p>
+          </div>
+          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div class="sx-modal-body sx-book-body">
+          @if (bookingError()) {
+            <div class="sx-err-banner">
+              <span class="material-symbols-outlined">error</span>
+              <span>{{ bookingError() }}</span>
+            </div>
+          }
+
+          @if (bookingStep() === 'form') {
+            <div class="sx-lock-notice">
+              <span class="material-symbols-outlined">timer</span>
+              <span>Proceeding immediately blocks Plot {{ bp.no }} for <strong>15:00 minutes</strong> to prevent duplicate bookings.</span>
+            </div>
+
+            <div class="sx-form-grid">
+              <label class="sx-field">
+                <span>Full Name</span>
+                <input type="text" [value]="buyerName()" (input)="buyerName.set($any($event.target).value)" placeholder="Enter buyer name" />
+              </label>
+              <label class="sx-field">
+                <span>Mobile Number</span>
+                <input type="tel" [value]="buyerPhone()" (input)="buyerPhone.set($any($event.target).value)" placeholder="10-digit mobile" />
+              </label>
+              <label class="sx-field sx-field-full">
+                <span>Email Address</span>
+                <input type="email" [value]="buyerEmail()" (input)="buyerEmail.set($any($event.target).value)" placeholder="buyer@example.com" />
+              </label>
+            </div>
+
+            <div class="sx-filter-sec">
+              <div class="sx-filter-lbl">
+                <span>Payment Method (Razorpay)</span>
+                <span class="sx-muted">Fee applies on cancellation</span>
+              </div>
+              <div class="sx-pay-grid">
+                @for (pm of paymentMethods; track pm.id) {
+                  <button
+                    type="button"
+                    class="sx-pay-opt"
+                    [class.sx-on]="paymentMethod() === pm.id"
+                    (click)="paymentMethod.set(pm.id)">
+                    <strong>{{ pm.label }}</strong>
+                    <span>{{ pm.feePct | number: '1.2-2' }}% gateway fee</span>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <p class="sx-fee-note">
+              Cancellation Policy: Razorpay gateway fee (based on method above) + 18% GST on gateway fee + ₹500 + 1.5% platform service charge will be deducted from the refund.
+            </p>
+
+            <div class="sx-share-btns">
+              <button type="button" class="sx-btn-book" [disabled]="bookingBusy()" (click)="lockAndProceedToRazorpay()">
+                <span class="material-symbols-outlined">lock</span>
+                <span>{{ bookingBusy() ? 'Locking Plot…' : 'Lock Plot (15 min) & Proceed to Razorpay' }}</span>
+              </button>
+            </div>
+          }
+
+          @if (bookingStep() === 'razorpay' && bookingService.activeHold(); as hold) {
+            <div class="sx-rzp-timer">
+              <span class="material-symbols-outlined">hourglass_top</span>
+              <span>Plot {{ hold.plotNo }} locked exclusively for you — expires in <strong>{{ bookingService.formatMMSS(bookingService.holdRemainingSec()) }}</strong></span>
+            </div>
+
+            <div class="sx-rzp-card">
+              <div class="sx-rzp-head">
+                <div>
+                  <span class="sx-rzp-badge">RAZORPAY TEST CHECKOUT</span>
+                  <h4>₹{{ hold.advanceAmount | number: '1.0-0' }}</h4>
+                </div>
+                <div class="sx-rzp-meta">
+                  <div>Order: <code>{{ hold.razorpayOrderId }}</code></div>
+                  <div>Key: <code>{{ hold.razorpayKeyId }}</code></div>
+                </div>
+              </div>
+
+              <div class="sx-rzp-details">
+                <div><span>Plot</span><strong>Plot {{ hold.plotNo }}</strong></div>
+                <div><span>Buyer</span><strong>{{ hold.buyerName }} ({{ hold.buyerPhone }})</strong></div>
+                <div><span>Method</span><strong>{{ paymentMethodLabel(hold.paymentMethod) }}</strong></div>
+              </div>
+
+              <div class="sx-rzp-actions">
+                <button type="button" class="sx-btn-book" [disabled]="bookingBusy()" (click)="payWithRazorpayDemo()">
+                  <span class="material-symbols-outlined">verified_user</span>
+                  <span>{{ bookingBusy() ? 'Verifying Payment…' : 'Pay ₹' + (hold.advanceAmount | number: '1.0-0') + ' (Test Success)' }}</span>
+                </button>
+                <div class="sx-rzp-sub-btns">
+                  <button type="button" class="sx-btn-sec" [disabled]="bookingBusy()" (click)="simulatePaymentFailure()">Simulate Failure</button>
+                  <button type="button" class="sx-btn-sec" [disabled]="bookingBusy()" (click)="abandonHoldAndClose()">Cancel &amp; Release Lock</button>
+                </div>
+              </div>
+            </div>
+          }
+
+          @if (bookingStep() === 'receipt' && confirmedBooking(); as bk) {
+            <div class="sx-receipt-card">
+              <div class="sx-receipt-ico">
+                <span class="material-symbols-outlined">check_circle</span>
+              </div>
+              <h4>Plot {{ bk.plotNo }} Booking Confirmed!</h4>
+              <p class="sx-muted">Your advance payment was verified and the plot is now reserved in your name.</p>
+
+              <div class="sx-rzp-details">
+                <div><span>Booking ID</span><strong>{{ bk.bookingId }}</strong></div>
+                <div><span>Payment ID</span><code>{{ bk.razorpayPaymentId }}</code></div>
+                <div><span>Advance Paid</span><strong>₹{{ bk.advanceAmount | number: '1.0-0' }}</strong></div>
+                <div><span>Payment Method</span><strong>{{ paymentMethodLabel(bk.paymentMethod) }}</strong></div>
+              </div>
+
+              <div class="sx-share-btns">
+                <button type="button" class="sx-btn-pri" (click)="togglePanel('bookings')">View My Bookings</button>
+                <button type="button" class="sx-btn-sec" (click)="togglePanel(null)">Back to Map</button>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- MY BOOKINGS PANEL -->
+    @if (panel() === 'bookings') {
+      <section class="sx-modal sx-modal-md" aria-label="My Bookings">
+        <div class="sx-modal-head">
+          <div>
+            <h3>My Plot Bookings</h3>
+            <p class="sx-muted">Session ID: <code>{{ bookingService.sessionId }}</code></p>
+          </div>
+          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="sx-modal-body">
+          @if (bookingService.bookings().length === 0) {
+            <p class="sx-empty">No bookings in this session yet. Select an Available plot to book with Razorpay.</p>
+          } @else {
+            <div class="sx-bookings-list">
+              @for (bk of bookingService.bookings(); track bk.bookingId) {
+                <div class="sx-bk-card" [class.sx-bk-cancelled]="bk.status === 'cancelled'">
+                  <div class="sx-bk-top">
+                    <div>
+                      <strong>Plot {{ bk.plotNo }} · {{ bk.bookingId }}</strong>
+                      <span class="sx-muted">{{ bk.buyerName }} · {{ paymentMethodLabel(bk.paymentMethod) }}</span>
+                    </div>
+                    <span class="sx-bk-badge" [class.sx-bk-badge-can]="bk.status === 'cancelled'">
+                      {{ bk.status === 'confirmed' ? 'Confirmed' : 'Cancelled' }}
+                    </span>
+                  </div>
+                  <div class="sx-bk-mid">
+                    <span>Advance: <strong>₹{{ bk.advanceAmount | number: '1.0-0' }}</strong></span>
+                    <span>Booked: {{ bk.createdAt | date: 'short' }}</span>
+                  </div>
+                  @if (bk.status === 'confirmed') {
+                    <div class="sx-bk-acts">
+                      <button type="button" class="sx-btn-sec" (click)="selectPlot(bk.plotId, true)">Locate on Map</button>
+                      <button type="button" class="sx-btn-danger" (click)="openCancelModal(bk)">Cancel Booking</button>
+                    </div>
+                  } @else if (bk.cancellation; as c) {
+                    <div class="sx-bk-refund">
+                      Refunded <strong>₹{{ c.refundAmount | number: '1.0-0' }}</strong> (Deducted ₹{{ c.totalDeduction | number: '1.0-0' }}) · Ref: <code>{{ bk.refundId }}</code>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- CANCELLATION & REFUND BREAKDOWN MODAL -->
+    @if (panel() === 'cancel' && cancelTarget(); as bk) {
+      <section class="sx-modal sx-modal-md" aria-label="Cancel Booking">
+        <div class="sx-modal-head">
+          <div>
+            <h3>Cancel Booking · Plot {{ bk.plotNo }}</h3>
+            <p class="sx-muted">Booking ID: {{ bk.bookingId }}</p>
+          </div>
+          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="sx-modal-body">
+          @if (bookingError()) {
+            <div class="sx-err-banner">
+              <span class="material-symbols-outlined">error</span>
+              <span>{{ bookingError() }}</span>
+            </div>
+          }
+
+          @if (!cancelReceipt()) {
+            @if (cancelBreakdown(); as c) {
+              <div class="sx-cancel-table">
+                <div class="sx-ct-row">
+                  <span>Advance Amount Paid</span>
+                  <strong>₹{{ c.advanceAmount | number: '1.0-0' }}</strong>
+                </div>
+                <div class="sx-ct-row sx-deduct">
+                  <span>Less: Razorpay Fee ({{ c.paymentMethodLabel }} · {{ c.gatewayFeePct | number: '1.2-2' }}%)</span>
+                  <strong>− ₹{{ c.gatewayFeeAmount | number: '1.0-0' }}</strong>
+                </div>
+                <div class="sx-ct-row sx-deduct">
+                  <span>Less: GST on Gateway Fee (18%)</span>
+                  <strong>− ₹{{ c.gstAmount | number: '1.0-0' }}</strong>
+                </div>
+                <div class="sx-ct-row sx-deduct">
+                  <span>Less: Platform Service Charge (₹500 + 1.5%)</span>
+                  <strong>− ₹{{ c.serviceChargeAmount | number: '1.0-0' }}</strong>
+                </div>
+                <div class="sx-ct-row sx-ct-sub">
+                  <span>Total Deductions</span>
+                  <strong>₹{{ c.totalDeduction | number: '1.0-0' }}</strong>
+                </div>
+                <div class="sx-ct-row sx-ct-total">
+                  <span>Net Refundable Amount</span>
+                  <strong>₹{{ c.refundAmount | number: '1.0-0' }}</strong>
+                </div>
+              </div>
+
+              <div class="sx-share-btns">
+                <button type="button" class="sx-btn-danger" [disabled]="bookingBusy()" (click)="confirmCancelBooking()">
+                  {{ bookingBusy() ? 'Processing Refund…' : 'Confirm Cancellation & Initiate Refund' }}
+                </button>
+                <button type="button" class="sx-btn-sec" (click)="togglePanel('bookings')">Keep Booking</button>
+              </div>
+            }
+          } @else {
+            @if (cancelReceipt(); as r) {
+              <div class="sx-receipt-card">
+                <div class="sx-receipt-ico sx-ico-amber">
+                  <span class="material-symbols-outlined">currency_rupee</span>
+                </div>
+                <h4>Booking Cancelled · Plot {{ r.plotNo }} Released</h4>
+                <p class="sx-muted">Plot {{ r.plotNo }} is immediately Available for other buyers.</p>
+                <div class="sx-rzp-details">
+                  <div><span>Refund ID</span><code>{{ r.refundId }}</code></div>
+                  <div><span>Total Deducted</span><strong>₹{{ r.breakdown.totalDeduction | number: '1.0-0' }}</strong></div>
+                  <div><span>Net Refund Initiated</span><strong>₹{{ r.breakdown.refundAmount | number: '1.0-0' }}</strong></div>
+                </div>
+                <div class="sx-share-btns">
+                  <button type="button" class="sx-btn-pri" (click)="togglePanel(null)">Back to Map</button>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </section>
+    }
+
+    <!-- INFO PANEL -->
+    @if (panel() === 'info') {
+      <section class="sx-modal sx-modal-md" aria-label="Project Info">
+        <div class="sx-modal-head">
+          <div>
+            <h3>{{ project.name }}</h3>
+            <p class="sx-muted">by {{ project.developer }} · RERA {{ project.rera }}</p>
+          </div>
+          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="sx-modal-body sx-info-body">
+          <p>{{ project.tagline }} — {{ project.totalAreaAcres }} acres with {{ project.plots.length }} demarcated villa plots at {{ project.location }}.</p>
+          <ul class="sx-info-highlights">
+            @for (h of project.highlights; track h) {
+              <li><span class="material-symbols-outlined">verified</span>{{ h }}</li>
+            }
+          </ul>
+          <div class="sx-contact-grid">
+            <a [href]="'tel:' + project.contact.phone" class="sx-contact-chip">
+              <span class="material-symbols-outlined">call</span>{{ project.contact.phone }}
+            </a>
+            <a [href]="'mailto:' + project.contact.email" class="sx-contact-chip">
+              <span class="material-symbols-outlined">mail</span>{{ project.contact.email }}
+            </a>
+            <a [href]="whatsappLink()" target="_blank" rel="noopener" class="sx-contact-chip">
+              <span class="material-symbols-outlined">chat</span>WhatsApp Sales
+            </a>
+            <a [href]="directionsUrl()" target="_blank" rel="noopener" class="sx-contact-chip">
+              <span class="material-symbols-outlined">directions</span>Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- GOOGLE MAPS SETTINGS PANEL -->
+    @if (panel() === 'settings') {
+      <section class="sx-modal sx-modal-md" aria-label="Google Maps Settings">
+        <div class="sx-modal-head">
+          <div>
+            <h3>Google Maps 3D Overlay Settings</h3>
+            <p class="sx-muted">Current engine: <strong>{{ mode() === 'google' ? 'Google Maps WebGLOverlayView' : 'Satellite Preview (Esri Fallback)' }}</strong></p>
+          </div>
+          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="sx-modal-body sx-settings-body">
+          @if (modeNote()) {
+            <div class="sx-note-banner">
+              <span class="material-symbols-outlined">info</span>
+              <span>{{ modeNote() }}</span>
+            </div>
+          }
+
+          <label class="sx-field">
+            <span>Google Maps JavaScript API Key</span>
+            <input
+              type="text"
+              placeholder="AIza..."
+              [value]="apiKeyInput()"
+              (input)="apiKeyInput.set($any($event.target).value)" />
+          </label>
+
+          <label class="sx-field">
+            <span>Vector Map ID (required for 3D tilt &amp; WebGLOverlayView)</span>
+            <input
+              type="text"
+              placeholder="DEMO_MAP_ID"
+              [value]="mapIdInput()"
+              (input)="mapIdInput.set($any($event.target).value)" />
+          </label>
+
+          <ol class="sx-setup-steps">
+            <li>Enable <strong>Maps JavaScript API</strong> on a billing-enabled Google Cloud project.</li>
+            <li>Create a <strong>Vector Map ID</strong> in Google Cloud Console → Map Management (or keep <code>DEMO_MAP_ID</code> for testing).</li>
+            <li>Paste your API key above and click <strong>Save &amp; Reload</strong> (stored locally in your browser).</li>
+          </ol>
+
+          <div class="sx-share-btns">
+            <button type="button" class="sx-btn-pri" (click)="saveSettings()">Save &amp; Reload</button>
+            <button type="button" class="sx-btn-sec" (click)="clearKey()">Use Satellite Preview</button>
+          </div>
+        </div>
+      </section>
+    }
+  }
+
+  <!-- Lightbox for Gallery -->
+  @if (lightbox() !== null) {
+    <div class="sx-lightbox" (click)="lightbox.set(null)">
+      <button type="button" class="sx-lb-close" (click)="lightbox.set(null)" aria-label="Close">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <button type="button" class="sx-lb-nav sx-lb-prev" (click)="$event.stopPropagation(); stepLightbox(-1)" aria-label="Previous">
+        <span class="material-symbols-outlined">chevron_left</span>
+      </button>
+      <div class="sx-lb-stage" (click)="$event.stopPropagation()">
+        <img [src]="project.gallery[lightbox()!].src" [alt]="project.gallery[lightbox()!].title" />
+        <div class="sx-lb-cap">
+          <strong>{{ project.gallery[lightbox()!].title }}</strong>
+          <span>{{ project.gallery[lightbox()!].caption }}</span>
+        </div>
+      </div>
+      <button type="button" class="sx-lb-nav sx-lb-next" (click)="$event.stopPropagation(); stepLightbox(1)" aria-label="Next">
+        <span class="material-symbols-outlined">chevron_right</span>
+      </button>
+    </div>
+  }
+
+  <!-- Toast -->
+  @if (toast()) {
+    <div class="sx-toast" role="status">{{ toast() }}</div>
+  }
+</div>

@@ -1,0 +1,913 @@
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  HostListener,
+  OnDestroy,
+  ViewEncapsulation,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild
+} from '@angular/core';
+import { DatePipe, DecimalPipe } from '@angular/common';
+import { MOCK_PROJECTS, M2_TO_CENTS, M2_TO_SQYD, distanceKmBetween, formatINR } from '../../data/mock-project';
+import {
+  CancellationBreakdown,
+  ColorMode,
+  PaymentMethodId,
+  Plot,
+  PlotBookingRecord,
+  PlotStatus,
+  Poi,
+  SiteProject,
+  ZoneId
+} from '../../data/site-explorer.models';
+import { MapType, MeasureState, SiteMapEngine } from '../../engine/site-map-engine';
+import { GMAPS_KEY_STORAGE, GMAPS_MAPID_STORAGE, SITE_EXPLORER_CONFIG } from '../../site-explorer.config';
+import { PAYMENT_METHODS, PlotBookingService } from '../../services/plot-booking.service';
+
+type Panel =
+  | 'filters'
+  | 'share'
+  | 'gallery'
+  | 'brochure'
+  | 'info'
+  | 'layers'
+  | 'nearby'
+  | 'shortlist'
+  | 'settings'
+  | 'book'
+  | 'bookings'
+  | 'cancel'
+  | null;
+
+const SHORTLIST_KEY = 'sx.shortlist';
+const STATUS_CODES: Record<PlotStatus, string> = { available: 'A', booked: 'B', hold: 'H', reserved: 'R', sold: 'S' };
+const HIST_BINS = 18;
+
+@Component({
+  selector: 'app-site-explorer-page',
+  standalone: true,
+  imports: [DecimalPipe, DatePipe],
+  templateUrl: './site-explorer-page.component.html',
+  styleUrl: './site-explorer-page.component.css',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
+  readonly bookingService = inject(PlotBookingService);
+  readonly paymentMethods = PAYMENT_METHODS;
+  readonly projects = MOCK_PROJECTS;
+  activeProject = signal<SiteProject>(MOCK_PROJECTS[0]);
+  get project(): SiteProject {
+    return this.activeProject();
+  }
+  projectsOpen = signal(true);
+  readonly formatINR = formatINR;
+  readonly M2_TO_SQYD = M2_TO_SQYD;
+  readonly M2_TO_CENTS = M2_TO_CENTS;
+
+  private mapHost = viewChild.required<ElementRef<HTMLDivElement>>('mapHost');
+  private qrHost = viewChild<ElementRef<HTMLDivElement>>('qrHost');
+  private searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
+  private engine: SiteMapEngine | null = null;
+  private qr: any = null;
+  private toastTimer: any;
+
+  // ── engine / view state ──
+  loading = signal(true);
+  mode = signal<'google' | 'fallback'>('fallback');
+  modeNote = signal<string | null>(null);
+  heading = signal(0);
+  tilt = signal(0);
+  zoom = signal(17);
+  is3D = computed(() => this.tilt() > 5);
+
+  // ── interaction state ──
+  colorMode = signal<ColorMode>('status');
+  selectedId = signal<string | null>(null);
+  hover = signal<{ plot: Plot; x: number; y: number } | null>(null);
+  measuring = signal(false);
+  measure = signal<MeasureState>({ points: 0, segments: [], total: 0 });
+  panel = signal<Panel>(null);
+  lightbox = signal<number | null>(null);
+  brochurePage = signal(0);
+  query = signal('');
+  searchFocused = signal(false);
+  toast = signal<string | null>(null);
+  activePoi = signal<string | null>(null);
+  shortlist = signal<Set<string>>(new Set(JSON.parse(localStorage.getItem(SHORTLIST_KEY) || '[]')));
+
+  // ── layers ──
+  mapType = signal<MapType>('hybrid');
+  dim = signal(0);
+  showLabels = signal(true);
+
+  // ── settings ──
+  apiKeyInput = signal('');
+  mapIdInput = signal('');
+
+  // ── share ──
+  shareIncludeStatus = signal(true);
+  shareIncludePlot = signal(true);
+
+  // ── booking & cancellation state ──
+  bookingStep = signal<'form' | 'razorpay' | 'receipt'>('form');
+  bookingPlot = signal<Plot | null>(null);
+  buyerName = signal('Arun Kumar');
+  buyerPhone = signal('9876543210');
+  buyerEmail = signal('arun@example.com');
+  paymentMethod = signal<PaymentMethodId>('credit_card');
+  bookingBusy = signal(false);
+  bookingError = signal<string | null>(null);
+  confirmedBooking = signal<PlotBookingRecord | null>(null);
+  cancelTarget = signal<PlotBookingRecord | null>(null);
+  cancelReceipt = signal<{ bookingId: string; plotNo: number; refundId: string; breakdown: CancellationBreakdown } | null>(null);
+
+  // ── filters ──
+  private areaBoundsSignal = computed<[number, number]>(() => {
+    const plots = this.activeProject().plots;
+    return [
+      Math.floor(Math.min(...plots.map(p => p.areaFt2))),
+      Math.ceil(Math.max(...plots.map(p => p.areaFt2)))
+    ];
+  });
+  get areaBounds(): [number, number] {
+    return this.areaBoundsSignal();
+  }
+  areaMin = signal(Math.floor(Math.min(...MOCK_PROJECTS[0].plots.map(p => p.areaFt2))));
+  areaMax = signal(Math.ceil(Math.max(...MOCK_PROJECTS[0].plots.map(p => p.areaFt2))));
+  zoneFilter = signal<Set<ZoneId>>(new Set());
+  statusFilter = signal<Set<PlotStatus>>(new Set());
+  facingFilter = signal<Set<string>>(new Set());
+  cornerOnly = signal(false);
+  parkOnly = signal(false);
+
+  readonly facings = ['North', 'East', 'South', 'West'];
+
+  plotsByIdSignal = computed(() => new Map(this.activeProject().plots.map(p => [p.id, p])));
+  get plotsById(): Map<string, Plot> {
+    return this.plotsByIdSignal();
+  }
+  projectCards = computed(() => {
+    const anchor = this.projects[0].origin;
+    const active = this.activeProject();
+    const activeStates = this.bookingService.plotStates();
+    return this.projects.map((proj, idx) => {
+      const avail =
+        proj.id === active.id
+          ? proj.plots.filter(p => (activeStates[p.id]?.status ?? p.status) === 'available').length
+          : proj.plots.filter(p => p.status === 'available').length;
+      const minPrice = Math.min(...proj.plots.map(p => p.price));
+      const distKm = idx === 0 ? 0 : distanceKmBetween(anchor, proj.origin);
+      return {
+        id: proj.id,
+        name: proj.name,
+        location: proj.location,
+        distanceKm: distKm,
+        totalPlots: proj.plots.length,
+        availablePlots: avail,
+        startingPrice: minPrice
+      };
+    });
+  });
+  livePlots = computed(() => {
+    const states = this.bookingService.plotStates();
+    return this.activeProject().plots.map(p => ({ ...p, status: states[p.id]?.status ?? p.status }));
+  });
+  selected = computed(() => {
+    const id = this.selectedId();
+    if (!id) return null;
+    const base = this.plotsById.get(id);
+    if (!base) return null;
+    const st = this.bookingService.plotStates()[id]?.status ?? base.status;
+    return { ...base, status: st };
+  });
+  selectedState = computed(() => {
+    const id = this.selectedId();
+    return id ? this.bookingService.plotStates()[id] ?? null : null;
+  });
+  selectedHoldRemainingSec = computed(() => {
+    const st = this.selectedState();
+    if (!st || st.status !== 'hold' || !st.holdExpiresAt) return 0;
+    return Math.max(0, Math.ceil((st.holdExpiresAt - this.bookingService.now()) / 1000));
+  });
+  cancelBreakdown = computed(() => {
+    const bk = this.cancelTarget();
+    return bk ? this.bookingService.calculateCancellationBreakdown(bk.advanceAmount, bk.paymentMethod) : null;
+  });
+  confirmedBookingsCount = computed(() => this.bookingService.bookings().filter(b => b.status === 'confirmed').length);
+
+  filtersActive = computed(
+    () =>
+      this.areaMin() > this.areaBounds[0] ||
+      this.areaMax() < this.areaBounds[1] ||
+      this.zoneFilter().size > 0 ||
+      this.statusFilter().size > 0 ||
+      this.facingFilter().size > 0 ||
+      this.cornerOnly() ||
+      this.parkOnly()
+  );
+
+  filtered = computed(() => {
+    const zones = this.zoneFilter();
+    const statuses = this.statusFilter();
+    const facings = this.facingFilter();
+    const min = this.areaMin();
+    const max = this.areaMax();
+    return this.livePlots().filter(
+      p =>
+        p.areaFt2 >= min - 0.5 &&
+        p.areaFt2 <= max + 0.5 &&
+        (!zones.size || zones.has(p.zone)) &&
+        (!statuses.size || statuses.has(p.status)) &&
+        (!facings.size || facings.has(p.facing.split('-')[0])) &&
+        (!this.cornerOnly() || p.corner) &&
+        (!this.parkOnly() || p.parkFacing)
+    );
+  });
+
+  histogram = computed(() => {
+    const [lo, hi] = this.areaBounds;
+    const step = (hi - lo) / HIST_BINS;
+    const bins = new Array(HIST_BINS).fill(0);
+    for (const p of this.project.plots) bins[Math.min(HIST_BINS - 1, Math.floor((p.areaFt2 - lo) / step))]++;
+    const max = Math.max(...bins);
+    return bins.map((c, i) => {
+      const from = lo + i * step;
+      return { h: (c / max) * 100, active: from + step >= this.areaMin() && from <= this.areaMax(), count: c };
+    });
+  });
+
+  statusCounts = computed(() => {
+    const m: Record<string, number> = {};
+    for (const p of this.livePlots()) m[p.status] = (m[p.status] ?? 0) + 1;
+    return m;
+  });
+
+  zoneCounts = computed(() => {
+    const m: Record<string, number> = {};
+    for (const p of this.project.plots) m[p.zone] = (m[p.zone] ?? 0) + 1;
+    return m;
+  });
+
+  availableCount = computed(() => this.statusCounts()['available'] ?? 0);
+
+  suggestions = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    if (!q) return [];
+    return this.project.plots
+      .filter(p => String(p.no).startsWith(q.replace(/^plot\s*/, '')) || p.facing.toLowerCase().startsWith(q))
+      .slice(0, 6);
+  });
+
+  shortlistPlots = computed(() => [...this.shortlist()].map(id => this.plotsById.get(id)!).filter(Boolean));
+
+  priceRange = computed(() => {
+    const prices = this.project.plots.map(p => p.price);
+    return [Math.min(...prices), Math.max(...prices)];
+  });
+
+  nearby = computed(() =>
+    this.project.pois.map(p => ({ ...p, distanceKm: Math.hypot(p.offset.x, p.offset.y) / 1000 })).sort((a, b) => a.distanceKm - b.distanceKm)
+  );
+
+  emi = computed(() => {
+    const p = this.selected();
+    if (!p) return 0;
+    const principal = p.price * 0.8;
+    const r = 0.0875 / 12;
+    const n = 15 * 12;
+    return (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  });
+
+  whatsappLink = computed(() => {
+    const p = this.selected();
+    const text = p
+      ? `Hi, I'm interested in Plot ${p.no} (${Math.round(p.areaFt2).toLocaleString('en-IN')} ft², ${p.facing} facing) at ${this.project.name}. Please share details.`
+      : `Hi, I'd like to know more about ${this.project.name}.`;
+    return `https://wa.me/${this.project.contact.whatsapp}?text=${encodeURIComponent(text)}`;
+  });
+
+  shareUrl = computed(() => {
+    const url = new URL(window.location.href.split('?')[0]);
+    if (this.shareIncludePlot() && this.selectedId()) url.searchParams.set('plot', String(this.selected()!.no));
+    url.searchParams.set('color', this.colorMode());
+    url.searchParams.set('view', this.is3D() ? '3d' : '2d');
+    if (this.shareIncludeStatus() && this.statusFilter().size) {
+      url.searchParams.set('status', [...this.statusFilter()].map(s => STATUS_CODES[s]).join(''));
+    }
+    return url.toString();
+  });
+
+  brochurePages = ['Overview', 'Masterplan', 'Amenities', 'Specifications', 'Price List', 'Location'];
+
+  constructor() {
+    // Push filter + colour state into the 3D engine.
+    effect(() => {
+      const visible = this.filtersActive() ? new Set(this.filtered().map(p => p.id)) : null;
+      this.engine?.setVisible(visible);
+    });
+    effect(() => this.engine?.setColorMode(this.colorMode()));
+    effect(() => this.engine?.setDim(this.dim()));
+    effect(() => {
+      this.engine?.setLayer('labels', this.showLabels());
+    });
+    effect(() => localStorage.setItem(SHORTLIST_KEY, JSON.stringify([...this.shortlist()])));
+    effect(() => {
+      const states = this.bookingService.plotStates();
+      const map: Record<string, PlotStatus> = {};
+      for (const [id, st] of Object.entries(states)) map[id] = st.status;
+      this.engine?.setPlotStatuses(map);
+    });
+    effect(() => {
+      const url = this.shareUrl();
+      if (this.panel() === 'share') this.renderQr(url);
+    });
+  }
+
+  // ───────────────────────────── lifecycle ─────────────────────────────
+
+  async ngAfterViewInit(): Promise<void> {
+    this.readUrlState();
+    await this.bookingService.init(this.project.id, this.project.plots);
+    await this.startEngine();
+  }
+
+  ngOnDestroy(): void {
+    this.engine?.dispose();
+    clearTimeout(this.toastTimer);
+  }
+
+  private resolveKeys(): { key: string; mapId: string } {
+    const params = new URLSearchParams(window.location.search);
+    const urlKey = params.get('gmapsKey');
+    const urlMap = params.get('mapId');
+    if (urlKey) localStorage.setItem(GMAPS_KEY_STORAGE, urlKey);
+    if (urlMap) localStorage.setItem(GMAPS_MAPID_STORAGE, urlMap);
+    return {
+      key: urlKey || localStorage.getItem(GMAPS_KEY_STORAGE) || SITE_EXPLORER_CONFIG.googleMapsApiKey,
+      mapId: urlMap || localStorage.getItem(GMAPS_MAPID_STORAGE) || SITE_EXPLORER_CONFIG.googleMapId
+    };
+  }
+
+  private async startEngine(): Promise<void> {
+    this.loading.set(true);
+    this.engine?.dispose();
+    const { key, mapId } = this.resolveKeys();
+    this.apiKeyInput.set(key);
+    this.mapIdInput.set(mapId);
+
+    const engine = new SiteMapEngine(this.mapHost().nativeElement, this.projects, this.activeProject().id, {
+      apiKey: key,
+      mapId,
+      onPlotClick: id => this.selectPlot(id, false),
+      onPlotHover: (id, x, y) => {
+        if (!id) {
+          this.hover.set(null);
+          return;
+        }
+        const base = this.plotsById.get(id)!;
+        const st = this.bookingService.plotStates()[id]?.status ?? base.status;
+        this.hover.set({ plot: { ...base, status: st }, x, y });
+      },
+      onView: v => {
+        this.heading.set(v.heading);
+        this.tilt.set(v.tilt);
+        this.zoom.set(v.zoom);
+      },
+      onMeasure: m => this.measure.set(m),
+      onProjectActivate: projectId => this.onEngineProjectActivated(projectId),
+      onGoogleError: msg => {
+        this.modeNote.set(msg);
+        this.showToast(msg, 7000);
+      }
+    });
+    this.engine = engine;
+    const res = await engine.init();
+    this.mode.set(res.mode);
+    if (res.error) this.modeNote.set(res.error);
+    else if (res.mode === 'fallback') this.modeNote.set(key ? null : 'No Google Maps API key configured — showing satellite preview.');
+
+    // Apply current state to the fresh engine.
+    engine.setColorMode(this.colorMode());
+    engine.setDim(this.dim());
+    engine.setVisible(this.filtersActive() ? new Set(this.filtered().map(p => p.id)) : null);
+    engine.setLayer('labels', this.showLabels());
+    if (res.mode === 'google') engine.setMapType(this.mapType());
+
+    const params = new URLSearchParams(window.location.search);
+    setTimeout(() => {
+      this.loading.set(false);
+      if (params.get('view') === '3d') engine.set3D(true);
+      const plotNo = params.get('plot');
+      const plot = plotNo ? this.project.plots.find(p => String(p.no) === plotNo) : null;
+      if (plot) setTimeout(() => this.selectPlot(plot.id, true), 900);
+    }, 350);
+  }
+
+  private readUrlState(): void {
+    const params = new URLSearchParams(window.location.search);
+    const color = params.get('color') as ColorMode | null;
+    if (color && ['status', 'zone', 'price'].includes(color)) this.colorMode.set(color);
+    const st = params.get('status');
+    if (st) {
+      const inv = Object.fromEntries(Object.entries(STATUS_CODES).map(([k, v]) => [v, k])) as Record<string, PlotStatus>;
+      this.statusFilter.set(new Set(st.split('').map(c => inv[c]).filter(Boolean)));
+    }
+  }
+
+  // ───────────────────────────── actions ─────────────────────────────
+
+  selectProject(projectId: string): void {
+    const target = this.projects.find(p => p.id === projectId);
+    if (!target) return;
+    this.onEngineProjectActivated(projectId);
+    this.engine?.setActiveProject(projectId, true);
+  }
+
+  showAllProjects(): void {
+    this.selectedId.set(null);
+    this.hover.set(null);
+    this.engine?.select(null, false);
+    this.engine?.showAllProjects();
+  }
+
+  private onEngineProjectActivated(projectId: string): void {
+    const target = this.projects.find(p => p.id === projectId);
+    if (!target) return;
+    if (target.id !== this.activeProject().id) {
+      this.activeProject.set(target);
+      this.selectedId.set(null);
+      this.hover.set(null);
+      this.resetFilters();
+      void this.bookingService.init(target.id, target.plots);
+    }
+  }
+
+  selectPlot(id: string | null, fly = true): void {
+    if (this.measuring()) return;
+    this.selectedId.set(id);
+    this.engine?.select(id, fly || !!id);
+    if (id && this.panel() && this.panel() !== 'shortlist') this.panel.set(null);
+  }
+
+  stepPlot(dir: number): void {
+    const list = this.filtersActive() ? this.filtered() : this.project.plots;
+    if (!list.length) return;
+    const idx = list.findIndex(p => p.id === this.selectedId());
+    const next = list[(idx + dir + list.length) % list.length];
+    this.selectPlot(next.id);
+  }
+
+  togglePanel(p: Panel): void {
+    this.panel.set(this.panel() === p ? null : p);
+    if (p === 'brochure') this.brochurePage.set(0);
+  }
+
+  toggle3D(): void {
+    this.engine?.set3D(!this.is3D());
+  }
+
+  toggleMeasure(): void {
+    const on = !this.measuring();
+    this.measuring.set(on);
+    if (on) {
+      this.selectPlot(null, false);
+      this.panel.set(null);
+    }
+    this.engine?.setMeasureMode(on);
+  }
+
+  home(): void {
+    this.engine?.home();
+  }
+
+  resetNorth(): void {
+    this.engine?.resetNorth();
+  }
+
+  rotate(deg: number): void {
+    this.engine?.rotateBy(deg);
+  }
+
+  zoomBy(d: number): void {
+    this.engine?.zoomBy(d);
+  }
+
+  undoMeasure(): void {
+    this.engine?.undoMeasure();
+  }
+
+  clearMeasure(): void {
+    this.engine?.clearMeasure();
+  }
+
+  setColorMode(m: ColorMode): void {
+    this.colorMode.set(m);
+  }
+
+  setMapType(t: MapType): void {
+    this.mapType.set(t);
+    this.engine?.setMapType(t);
+  }
+
+  toggleSet<T>(sig: { (): Set<T>; set(v: Set<T>): void }, value: T): void {
+    const next = new Set(sig());
+    next.has(value) ? next.delete(value) : next.add(value);
+    sig.set(next);
+  }
+
+  toggleZone(z: ZoneId): void {
+    this.toggleSet(this.zoneFilter, z);
+  }
+
+  toggleStatus(s: PlotStatus): void {
+    this.toggleSet(this.statusFilter, s);
+  }
+
+  toggleFacing(f: string): void {
+    this.toggleSet(this.facingFilter, f);
+  }
+
+  /** Legend click = quick filter on that status / zone. */
+  legendClick(id: string): void {
+    if (this.colorMode() === 'status') this.toggleStatus(id as PlotStatus);
+    else if (this.colorMode() === 'zone') this.toggleZone(id as ZoneId);
+  }
+
+  isLegendActive(id: string): boolean {
+    const set = this.colorMode() === 'status' ? (this.statusFilter() as Set<string>) : (this.zoneFilter() as Set<string>);
+    return !set.size || set.has(id);
+  }
+
+  setAreaMin(v: number): void {
+    this.areaMin.set(Math.min(v, this.areaMax() - 50));
+  }
+
+  setAreaMax(v: number): void {
+    this.areaMax.set(Math.max(v, this.areaMin() + 50));
+  }
+
+  resetFilters(): void {
+    this.areaMin.set(this.areaBounds[0]);
+    this.areaMax.set(this.areaBounds[1]);
+    this.zoneFilter.set(new Set());
+    this.statusFilter.set(new Set());
+    this.facingFilter.set(new Set());
+    this.cornerOnly.set(false);
+    this.parkOnly.set(false);
+  }
+
+  onSearch(value: string): void {
+    this.query.set(value);
+  }
+
+  submitSearch(): void {
+    const first = this.suggestions()[0];
+    if (first) this.pickSuggestion(first);
+    else if (this.query()) this.showToast(`No plot matches “${this.query()}”`);
+  }
+
+  pickSuggestion(p: Plot): void {
+    this.query.set('');
+    this.searchInput()?.nativeElement.blur();
+    this.selectPlot(p.id);
+  }
+
+  toggleShortlist(id: string): void {
+    const next = new Set(this.shortlist());
+    if (next.has(id)) {
+      next.delete(id);
+      this.showToast('Removed from shortlist');
+    } else {
+      next.add(id);
+      this.showToast('Added to shortlist ♥');
+    }
+    this.shortlist.set(next);
+  }
+
+  shortlistTotal = computed(() => this.shortlistPlots().reduce((s, p) => s + p.price, 0));
+
+  focusPoi(poi: Poi & { distanceKm: number }): void {
+    if (this.activePoi() === poi.id) {
+      this.activePoi.set(null);
+      this.engine?.showPoi(null);
+      this.engine?.home();
+      return;
+    }
+    this.activePoi.set(poi.id);
+    this.engine?.showPoi(poi);
+  }
+
+  locateMe(): void {
+    if (!navigator.geolocation) {
+      this.showToast('Geolocation is not supported on this device');
+      return;
+    }
+    this.showToast('Finding your location…');
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        const d = this.engine?.showUser(pos.coords.latitude, pos.coords.longitude) ?? 0;
+        this.showToast(d < 25000 ? `You are ${(d / 1000).toFixed(1)} km from the site` : `You are ${(d / 1000).toFixed(0)} km away — tap Directions to navigate`, 5000);
+      },
+      () => this.showToast('Location permission denied'),
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  directionsUrl(): string {
+    const { lat, lng } = this.project.origin;
+    return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+  }
+
+  async copyShare(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.shareUrl());
+      this.showToast('Link copied to clipboard');
+    } catch {
+      this.showToast('Copy failed — select the link manually');
+    }
+  }
+
+  async nativeShare(): Promise<void> {
+    const data = { title: this.project.name, text: this.project.tagline, url: this.shareUrl() };
+    if ((navigator as any).share) {
+      try {
+        await (navigator as any).share(data);
+      } catch {
+        /* cancelled */
+      }
+    } else {
+      this.copyShare();
+    }
+  }
+
+  downloadQr(): void {
+    this.qr?.download({ name: `${this.project.id}-qr`, extension: 'png' });
+  }
+
+  private async renderQr(url: string): Promise<void> {
+    const host = this.qrHost()?.nativeElement;
+    if (!host) {
+      setTimeout(() => this.panel() === 'share' && this.renderQr(url), 30);
+      return;
+    }
+    const QRCodeStyling = (await import('qr-code-styling')).default;
+    const options = {
+      width: 220,
+      height: 220,
+      type: 'svg' as const,
+      data: url,
+      margin: 6,
+      image: 'logo.svg',
+      qrOptions: { errorCorrectionLevel: 'H' as const },
+      dotsOptions: { type: 'rounded' as const, gradient: { type: 'linear' as const, rotation: 0.8, colorStops: [{ offset: 0, color: '#0f766e' }, { offset: 1, color: '#16a34a' }] } },
+      cornersSquareOptions: { type: 'extra-rounded' as const, color: '#0f3d3a' },
+      cornersDotOptions: { type: 'dot' as const, color: '#16a34a' },
+      backgroundOptions: { color: '#ffffff' },
+      imageOptions: { margin: 4, imageSize: 0.32, crossOrigin: 'anonymous', hideBackgroundDots: true }
+    };
+    if (!this.qr || !host.firstChild) {
+      host.innerHTML = '';
+      this.qr = new QRCodeStyling(options);
+      this.qr.append(host);
+    } else {
+      this.qr.update(options);
+    }
+  }
+
+  saveSettings(): void {
+    const key = this.apiKeyInput().trim();
+    const mapId = this.mapIdInput().trim() || 'DEMO_MAP_ID';
+    key ? localStorage.setItem(GMAPS_KEY_STORAGE, key) : localStorage.removeItem(GMAPS_KEY_STORAGE);
+    localStorage.setItem(GMAPS_MAPID_STORAGE, mapId);
+    // Google's script can only be loaded once per page — reload to switch keys cleanly.
+    const url = new URL(window.location.href);
+    url.searchParams.delete('gmapsKey');
+    url.searchParams.delete('mapId');
+    window.location.href = url.toString();
+  }
+
+  clearKey(): void {
+    this.apiKeyInput.set('');
+    this.saveSettings();
+  }
+
+  openLightbox(i: number): void {
+    this.lightbox.set(i);
+  }
+
+  stepLightbox(dir: number): void {
+    const n = this.project.gallery.length;
+    this.lightbox.set(((this.lightbox() ?? 0) + dir + n) % n);
+  }
+
+  stepBrochure(dir: number): void {
+    const n = this.brochurePages.length;
+    this.brochurePage.set(Math.min(n - 1, Math.max(0, this.brochurePage() + dir)));
+  }
+
+  zoneOf(id: ZoneId) {
+    return this.project.zones.find(z => z.id === id)!;
+  }
+
+  statusOf(id: PlotStatus) {
+    return this.project.statuses.find(s => s.id === id)!;
+  }
+
+  zonePlots(id: ZoneId): Plot[] {
+    return this.project.plots.filter(p => p.zone === id);
+  }
+
+  zoneMinPrice(id: ZoneId): number {
+    return Math.min(...this.zonePlots(id).map(p => p.price));
+  }
+
+  zoneAreaRange(id: ZoneId): string {
+    const a = this.zonePlots(id).map(p => p.areaFt2);
+    return `${Math.round(Math.min(...a)).toLocaleString('en-IN')} – ${Math.round(Math.max(...a)).toLocaleString('en-IN')} ft²`;
+  }
+
+  zoneAvailable(id: ZoneId): number {
+    return this.livePlots().filter(p => p.zone === id && p.status === 'available').length;
+  }
+
+  // ───────────────────────────── booking & cancellation ─────────────────────────────
+
+  openBooking(plot: Plot): void {
+    this.bookingError.set(null);
+    this.confirmedBooking.set(null);
+    this.bookingPlot.set(plot);
+    const active = this.bookingService.activeHold();
+    if (active && active.plotId === plot.id && active.holdExpiresAt > Date.now()) {
+      this.bookingStep.set('razorpay');
+    } else {
+      this.bookingStep.set('form');
+    }
+    this.panel.set('book');
+  }
+
+  async lockAndProceedToRazorpay(): Promise<void> {
+    const plot = this.bookingPlot();
+    if (!plot) return;
+    const name = this.buyerName().trim();
+    const phone = this.buyerPhone().trim();
+    const email = this.buyerEmail().trim();
+    if (!name || phone.length < 8) {
+      this.bookingError.set('Please enter your name and valid mobile number.');
+      return;
+    }
+
+    this.bookingBusy.set(true);
+    this.bookingError.set(null);
+    const res = await this.bookingService.startHold(plot, {
+      name,
+      phone,
+      email: email || 'buyer@example.com',
+      paymentMethod: this.paymentMethod()
+    });
+    this.bookingBusy.set(false);
+
+    if (!res.ok) {
+      this.bookingError.set(res.error);
+      return;
+    }
+
+    this.bookingStep.set('razorpay');
+    this.showToast(`Plot ${plot.no} locked for 15:00 minutes`);
+
+    // If a live Razorpay test key is configured on the server, open official Checkout SDK
+    const official = await this.bookingService.openOfficialRazorpayIfConfigured(res.hold);
+    if (official.handled) {
+      if (official.error) {
+        this.bookingError.set(official.error);
+        return;
+      }
+      if (official.paymentId && official.signature) {
+        await this.finishRazorpayBooking(official.paymentId, official.signature);
+      }
+    }
+  }
+
+  async payWithRazorpayDemo(): Promise<void> {
+    await this.finishRazorpayBooking();
+  }
+
+  private async finishRazorpayBooking(paymentId?: string, signature?: string): Promise<void> {
+    const hold = this.bookingService.activeHold();
+    if (!hold) {
+      this.bookingError.set('Your 15-minute hold expired. Please lock the plot again.');
+      this.bookingStep.set('form');
+      return;
+    }
+    this.bookingBusy.set(true);
+    this.bookingError.set(null);
+    const res = await this.bookingService.confirmBooking(hold, paymentId, signature);
+    this.bookingBusy.set(false);
+    if (!res.ok) {
+      this.bookingError.set(res.error);
+      return;
+    }
+    this.confirmedBooking.set(res.booking);
+    this.bookingStep.set('receipt');
+    this.showToast(`Plot ${res.booking.plotNo} booked successfully!`);
+  }
+
+  simulatePaymentFailure(): void {
+    this.bookingError.set('Razorpay Test Error: Bank declined authorization. Your 15-minute lock is still active — retry or switch method.');
+  }
+
+  async abandonHoldAndClose(): Promise<void> {
+    await this.bookingService.releaseHold();
+    this.panel.set(null);
+    this.showToast('Plot hold released');
+  }
+
+  openCancelModal(booking: PlotBookingRecord): void {
+    this.cancelTarget.set(booking);
+    this.cancelReceipt.set(null);
+    this.bookingError.set(null);
+    this.panel.set('cancel');
+  }
+
+  openCancelByPlotId(plotId: string): void {
+    const bk = this.bookingService.bookings().find(b => b.plotId === plotId && b.status === 'confirmed');
+    if (bk) {
+      this.openCancelModal(bk);
+    } else {
+      this.panel.set('bookings');
+    }
+  }
+
+  async confirmCancelBooking(): Promise<void> {
+    const bk = this.cancelTarget();
+    if (!bk) return;
+    this.bookingBusy.set(true);
+    this.bookingError.set(null);
+    const res = await this.bookingService.cancelBooking(bk.bookingId);
+    this.bookingBusy.set(false);
+    if (!res.ok) {
+      this.bookingError.set(res.error);
+      return;
+    }
+    this.cancelReceipt.set({
+      bookingId: bk.bookingId,
+      plotNo: bk.plotNo,
+      refundId: res.refundId,
+      breakdown: res.breakdown
+    });
+    this.showToast(`Booking ${bk.bookingId} cancelled · Plot ${bk.plotNo} is now Available`);
+  }
+
+  paymentMethodLabel(id: PaymentMethodId): string {
+    return PAYMENT_METHODS.find(m => m.id === id)?.label ?? id;
+  }
+
+  showToast(msg: string, ms = 2600): void {
+    this.toast.set(msg);
+    clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => this.toast.set(null), ms);
+  }
+
+  compassStyle = computed(() => `rotate(${-this.heading()}deg)`);
+  compassBearing = computed(() => {
+    const deg = ((Math.round(this.heading()) % 360) + 360) % 360;
+    const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    const cardinal = dirs[Math.round(deg / 45) % 8];
+    return { deg, cardinal };
+  });
+
+  // ───────────────────────────── keyboard ─────────────────────────────
+
+  @HostListener('document:keydown', ['$event'])
+  onKey(e: KeyboardEvent): void {
+    const tag = (e.target as HTMLElement)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      if (e.key === 'Escape') (e.target as HTMLElement).blur();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (this.lightbox() !== null) this.lightbox.set(null);
+      else if (this.panel()) this.panel.set(null);
+      else if (this.measuring()) this.toggleMeasure();
+      else this.selectPlot(null, false);
+    } else if (e.key === '/') {
+      e.preventDefault();
+      this.searchInput()?.nativeElement.focus();
+    } else if (this.lightbox() !== null && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      this.stepLightbox(e.key === 'ArrowRight' ? 1 : -1);
+    } else if (this.selectedId() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      this.stepPlot(e.key === 'ArrowRight' ? 1 : -1);
+    } else if (e.key.toLowerCase() === 'm') {
+      this.toggleMeasure();
+    } else if (e.key.toLowerCase() === 'h') {
+      this.home();
+    } else if (e.key === '3') {
+      this.toggle3D();
+    }
+  }
+}
