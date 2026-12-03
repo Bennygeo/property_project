@@ -65,7 +65,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   get project(): SiteProject {
     return this.activeProject();
   }
-  projectsOpen = signal(true);
+  projectsOpen = signal(typeof window !== 'undefined' ? window.innerWidth >= 1024 : true);
   readonly formatINR = formatINR;
   readonly M2_TO_SQYD = M2_TO_SQYD;
   readonly M2_TO_CENTS = M2_TO_CENTS;
@@ -255,6 +255,18 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   });
 
   availableCount = computed(() => this.statusCounts()['available'] ?? 0);
+  availableOnlyQuick = computed(() => this.statusFilter().size === 1 && this.statusFilter().has('available'));
+  soldAndBookedCount = computed(
+    () => (this.statusCounts()['booked'] ?? 0) + (this.statusCounts()['sold'] ?? 0) + (this.statusCounts()['reserved'] ?? 0)
+  );
+
+  toggleAvailableOnly(): void {
+    if (this.availableOnlyQuick()) {
+      this.statusFilter.set(new Set());
+    } else {
+      this.statusFilter.set(new Set(['available']));
+    }
+  }
 
   suggestions = computed(() => {
     const q = this.query().trim().toLowerCase();

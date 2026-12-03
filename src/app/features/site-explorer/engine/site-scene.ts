@@ -8,7 +8,7 @@ import { Amenity, ColorMode, Plot, PlotStatus, Rect, SiteProject, Vec2 } from '.
  */
 
 const FILTERED_COLOR = new THREE.Color('#5c564e');
-const SELECTED_COLOR = new THREE.Color('#6b8ea8');
+const SELECTED_COLOR = new THREE.Color('#0ea5e9');
 const WHITE = new THREE.Color('#ffffff');
 const PRICE_STOPS = ['#687d6e', '#72825a', '#9e865f', '#997355', '#8f6250'].map(c => new THREE.Color(c));
 
@@ -357,9 +357,26 @@ export class SiteScene {
         color.lerp(WHITE, 0.22);
       }
       v.top.color.copy(color);
-      v.top.opacity = isVisible ? 0.92 : 0.48;
+      if (!isVisible) {
+        v.top.opacity = 0.28;
+      } else if (id === selectedId) {
+        v.top.opacity = 0.94;
+      } else if (v.plot.status === 'available') {
+        v.top.opacity = 0.88;
+      } else if (v.plot.status === 'hold') {
+        v.top.opacity = 0.86;
+      } else {
+        v.top.opacity = 0.50;
+      }
       v.label.visible = isVisible || id === selectedId;
-      (v.outline.material as THREE.LineBasicMaterial).color.setHex(isVisible ? 0xd6ccbc : 0x7a7368);
+      const outlineHex = !isVisible
+        ? 0x64748b
+        : v.plot.status === 'available'
+          ? 0xffffff
+          : v.plot.status === 'hold'
+            ? 0xfef3c7
+            : 0x94a3b8;
+      (v.outline.material as THREE.LineBasicMaterial).color.setHex(outlineHex);
     }
 
     if (prevSelected !== selectedId) this.rebuildSelection();
@@ -375,7 +392,7 @@ export class SiteScene {
 
     const glow = new THREE.LineLoop(
       new THREE.BufferGeometry().setFromPoints(v.plot.polygon.map(p => new THREE.Vector3(p.x, p.y, z))),
-      new THREE.LineBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 1, depthTest: false })
+      new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 1, depthTest: false })
     );
     glow.renderOrder = 10;
     this.selectionGroup.add(glow);

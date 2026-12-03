@@ -1,6 +1,82 @@
-<div class="sx-root">
+<div class="sx-root" [class.sx-drawer-open]="projectsOpen()">
   <!-- Full-bleed Map + Three.js Canvas Host -->
   <div #mapHost class="sx-map-host"></div>
+
+  <!-- Sticky Left Hamburger Drawer: Live Projects Within 5 km -->
+  <aside class="sx-left-drawer" [class.is-open]="projectsOpen()" aria-label="Nearby plotted projects within 5 km">
+    <div class="sx-drawer-head">
+      <div class="sx-drawer-brand">
+        <img src="logo.svg" alt="Find a Plot" class="sx-drawer-logo" width="40" height="27" />
+        <div>
+          <div class="sx-live-badge">
+            <span class="sx-live-dot"></span>
+            <span>LIVE BOOKING OPEN</span>
+          </div>
+          <div class="sx-drawer-sub">6 Projects within 5 km</div>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="sx-drawer-close"
+        (click)="projectsOpen.set(false)"
+        title="Collapse project panel"
+        aria-label="Collapse project panel">
+        <span class="material-symbols-outlined">menu_open</span>
+      </button>
+    </div>
+
+    <div class="sx-drawer-tools">
+      <button
+        type="button"
+        class="sx-drawer-tool-btn"
+        (click)="showAllProjects()"
+        title="Zoom out to see all 6 blinking project dots within 5 km">
+        <span class="material-symbols-outlined">radar</span>
+        <span>View All 5 km</span>
+      </button>
+      <button
+        type="button"
+        class="sx-drawer-tool-btn"
+        [class.is-active]="availableOnlyQuick()"
+        (click)="toggleAvailableOnly()"
+        title="Highlight only available plots for instant booking">
+        <span class="material-symbols-outlined">check_circle</span>
+        <span>Available Only</span>
+      </button>
+    </div>
+
+    <div class="sx-drawer-list">
+      @for (item of projectCards(); track item.id) {
+        <button
+          type="button"
+          class="sx-proj-item"
+          [class.is-active]="item.id === project.id"
+          (click)="selectProject(item.id)">
+          <div class="sx-proj-item-top">
+            <span class="sx-proj-item-dot" [class.is-active]="item.id === project.id"></span>
+            <strong class="sx-proj-item-name">{{ item.name }}</strong>
+            <span class="sx-open-pill">{{ item.availablePlots }} Open</span>
+          </div>
+          <div class="sx-proj-item-meta">
+            <span>{{ item.distanceKm === 0 ? 'Primary Site' : (item.distanceKm | number: '1.1-1') + ' km' }}</span>
+            <span>·</span>
+            <span>{{ item.totalPlots }} Plots</span>
+            <span>·</span>
+            <span class="sx-proj-price">{{ formatINR(item.startingPrice) }}+</span>
+          </div>
+        </button>
+      }
+    </div>
+
+    <div class="sx-drawer-foot">
+      <div class="sx-drawer-legend-row">
+        <span><i class="sx-dot-em"></i>Available</span>
+        <span><i class="sx-dot-am"></i>On Hold</span>
+        <span><i class="sx-dot-sl"></i>Booked / Sold</span>
+      </div>
+      <div class="sx-drawer-note">15-min instant lock · 100% refundable token</div>
+    </div>
+  </aside>
 
   <!-- Loading Overlay -->
   @if (loading()) {
@@ -14,20 +90,37 @@
     </div>
   }
 
-  <!-- Top-Left: Find a Plot Brand, NEWS Compass & Map Mode Pill -->
+  <!-- Top-Left: Hamburger Toggle, Find a Plot Brand, NEWS Compass & Map Mode Pill -->
   <header class="sx-top-left">
-    <div class="sx-brand-card">
-      <div class="sx-brand-logo-wrap">
-        <img src="logo.svg" alt="Find a Plot" class="sx-brand-logo" width="56" height="38" />
-      </div>
-      <div class="sx-brand-divider" aria-hidden="true"></div>
-      <div class="sx-brand-meta">
-        <div class="sx-brand-eyebrow">FINDAPLOT · VERIFIED LAYOUT</div>
-        <div class="sx-brand-title">{{ project.name }}</div>
-        <div class="sx-brand-sub">
-          <span>{{ project.location }}</span>
-          <span class="sx-dot-sep">·</span>
-          <span class="sx-avail-pill">{{ availableCount() }} / {{ project.plots.length }} Available</span>
+    <div class="sx-brand-row">
+      <button
+        type="button"
+        class="sx-hamburger-btn"
+        [class.is-open]="projectsOpen()"
+        (click)="projectsOpen.set(!projectsOpen())"
+        title="Toggle nearby projects list"
+        aria-label="Toggle nearby projects list">
+        <span class="material-symbols-outlined">{{ projectsOpen() ? 'menu_open' : 'menu' }}</span>
+        <span class="sx-ham-dot" aria-hidden="true"></span>
+        <span class="sx-ham-lbl">Projects ({{ projectCards().length }})</span>
+      </button>
+
+      <div class="sx-brand-card">
+        <div class="sx-brand-logo-wrap">
+          <img src="logo.svg" alt="Find a Plot" class="sx-brand-logo" width="56" height="38" />
+        </div>
+        <div class="sx-brand-divider" aria-hidden="true"></div>
+        <div class="sx-brand-meta">
+          <div class="sx-brand-eyebrow">
+            <span class="sx-live-dot" aria-hidden="true"></span>
+            <span>LIVE BOOKING OPEN · VERIFIED LAYOUT</span>
+          </div>
+          <div class="sx-brand-title">{{ project.name }}</div>
+          <div class="sx-brand-sub">
+            <span>{{ project.location }}</span>
+            <span class="sx-dot-sep">·</span>
+            <span class="sx-avail-pill">{{ availableCount() }} / {{ project.plots.length }} Open Now</span>
+          </div>
         </div>
       </div>
     </div>
@@ -85,57 +178,6 @@
         <span class="material-symbols-outlined sx-icon-sm">tune</span>
       </button>
     </div>
-
-    <!-- Left-Side Nearby Projects Navigator (5 km radius) -->
-    <nav class="sx-projects-card" aria-label="Nearby plotted projects within 5 km">
-      <div class="sx-proj-head">
-        <div class="sx-proj-title-wrap">
-          <span class="sx-proj-pulse-dot" aria-hidden="true"></span>
-          <span class="sx-proj-title">Projects ({{ projectCards().length }})</span>
-        </div>
-        <div class="sx-proj-head-actions">
-          <button
-            type="button"
-            class="sx-proj-overview-btn"
-            (click)="showAllProjects()"
-            title="Zoom out to see all 6 blinking project dots within 5 km">
-            View All 5 km
-          </button>
-          <button
-            type="button"
-            class="sx-proj-toggle-btn"
-            (click)="projectsOpen.set(!projectsOpen())"
-            [attr.aria-expanded]="projectsOpen()"
-            title="Toggle project list">
-            <span class="material-symbols-outlined">{{ projectsOpen() ? 'expand_less' : 'expand_more' }}</span>
-          </button>
-        </div>
-      </div>
-
-      @if (projectsOpen()) {
-        <div class="sx-proj-list">
-          @for (item of projectCards(); track item.id) {
-            <button
-              type="button"
-              class="sx-proj-item"
-              [class.is-active]="item.id === project.id"
-              (click)="selectProject(item.id)">
-              <div class="sx-proj-item-top">
-                <span class="sx-proj-item-dot" [class.is-active]="item.id === project.id"></span>
-                <strong class="sx-proj-item-name">{{ item.name }}</strong>
-              </div>
-              <div class="sx-proj-item-meta">
-                <span>{{ item.distanceKm === 0 ? 'Primary Site' : (item.distanceKm | number: '1.1-1') + ' km' }}</span>
-                <span>·</span>
-                <span>{{ item.availablePlots }}/{{ item.totalPlots }} Avail</span>
-                <span>·</span>
-                <span class="sx-proj-price">{{ formatINR(item.startingPrice) }}+</span>
-              </div>
-            </button>
-          }
-        </div>
-      }
-    </nav>
   </header>
 
   <!-- Top-Right: My Bookings, Shortlist, Layers & Settings -->
@@ -391,7 +433,7 @@
         @if (p.status === 'available') {
           <button type="button" class="sx-btn-book" (click)="openBooking(p)">
             <span class="material-symbols-outlined">event_seat</span>
-            <span>Book Plot · Pay ₹{{ (p.advanceAmount ?? 25000) | number: '1.0-0' }} Advance</span>
+            <span>Book Plot Now · ₹{{ (p.advanceAmount ?? 25000) | number: '1.0-0' }} Refundable Token</span>
           </button>
         } @else if (p.status === 'hold') {
           @if (selectedState()?.holdBySelf) {

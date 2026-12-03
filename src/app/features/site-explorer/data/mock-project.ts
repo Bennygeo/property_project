@@ -41,11 +41,11 @@ export const ZONES: ZoneDef[] = [
 ];
 
 export const STATUSES: StatusDef[] = [
-  { id: 'available', label: 'Available', color: '#6f8258' },
-  { id: 'booked', label: 'Booked', color: '#a68a64' },
-  { id: 'hold', label: 'On Hold', color: '#87796b' },
-  { id: 'reserved', label: 'Reserved', color: '#6e7f7d' },
-  { id: 'sold', label: 'Sold', color: '#8f6250' }
+  { id: 'available', label: 'Available', color: '#10b981' },
+  { id: 'booked', label: 'Booked', color: '#64748b' },
+  { id: 'hold', label: 'On Hold', color: '#f59e0b' },
+  { id: 'reserved', label: 'Reserved', color: '#6366f1' },
+  { id: 'sold', label: 'Sold', color: '#475569' }
 ];
 
 function polygonArea(pts: Vec2[]): number {
