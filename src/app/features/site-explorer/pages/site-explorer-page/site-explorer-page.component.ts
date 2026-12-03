@@ -507,6 +507,13 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     this.engine?.showAllProjects();
   }
 
+  openProjectDetails(projectId?: string): void {
+    if (projectId && projectId !== this.activeProject().id) {
+      this.selectProject(projectId, false);
+    }
+    this.panel.set('info');
+  }
+
   private onEngineProjectActivated(projectId: string): void {
     const target = this.projects.find(p => p.id === projectId);
     if (!target) return;

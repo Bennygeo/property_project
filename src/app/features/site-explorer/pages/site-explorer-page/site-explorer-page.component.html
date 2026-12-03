@@ -109,6 +109,12 @@
 
           @if (expandedProjectId() === item.id) {
             <div class="sx-seat-panel">
+              <div class="sx-seat-panel-head">
+                <span>Select Plot Number</span>
+                <button type="button" class="sx-details-link-btn" (click)="openProjectDetails(item.id)">
+                  Project Details →
+                </button>
+              </div>
               <div class="sx-seat-grid" role="grid" aria-label="Plot numbers for {{ item.name }}">
                 @for (seat of item.seats; track seat.plot.id) {
                   <button
@@ -205,6 +211,9 @@
             <span>{{ project.location }}</span>
             <span class="sx-dot-sep">·</span>
             <span class="sx-avail-pill">{{ availableCount() }} / {{ project.plots.length }} Open Now</span>
+            <button type="button" class="sx-brand-details-btn" (click)="openProjectDetails()">
+              Details
+            </button>
           </div>
         </div>
       </div>
@@ -1350,38 +1359,167 @@
       </section>
     }
 
-    <!-- INFO PANEL -->
+    <!-- PROJECT DETAILS PANEL (Light Editorial — Property Details Reference) -->
     @if (panel() === 'info') {
-      <section class="sx-modal sx-modal-md" aria-label="Project Info">
-        <div class="sx-modal-head">
+      <section class="sx-modal sx-modal-lg sx-project-details-modal" aria-label="Project Details">
+        <div class="sx-pd-header">
           <div>
-            <h3>{{ project.name }}</h3>
-            <p class="sx-muted">by {{ project.developer }} · RERA {{ project.rera }}</p>
+            <div class="sx-pd-eyebrow">VERIFIED PLOTTED LAYOUT · RERA {{ project.rera }}</div>
+            <h2 class="sx-pd-title">{{ project.name }}</h2>
+            <div class="sx-pd-meta-line">
+              <span>By <strong>{{ project.developer }}</strong></span>
+              <span>·</span>
+              <span>{{ project.location }}</span>
+              <span>·</span>
+              <span>{{ project.totalAreaAcres }} Acres</span>
+            </div>
           </div>
-          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
+          <button type="button" class="sx-mini-icon" (click)="togglePanel(null)" title="Close">
             <span class="material-symbols-outlined">close</span>
           </button>
         </div>
-        <div class="sx-modal-body sx-info-body">
-          <p>{{ project.tagline }} — {{ project.totalAreaAcres }} acres with {{ project.plots.length }} demarcated villa plots at {{ project.location }}.</p>
-          <ul class="sx-info-highlights">
-            @for (h of project.highlights; track h) {
-              <li><span class="material-symbols-outlined">verified</span>{{ h }}</li>
-            }
-          </ul>
-          <div class="sx-contact-grid">
-            <a [href]="'tel:' + project.contact.phone" class="sx-contact-chip">
-              <span class="material-symbols-outlined">call</span>{{ project.contact.phone }}
-            </a>
-            <a [href]="'mailto:' + project.contact.email" class="sx-contact-chip">
-              <span class="material-symbols-outlined">mail</span>{{ project.contact.email }}
-            </a>
-            <a [href]="whatsappLink()" target="_blank" rel="noopener" class="sx-contact-chip">
-              <span class="material-symbols-outlined">chat</span>WhatsApp Sales
-            </a>
-            <a [href]="directionsUrl()" target="_blank" rel="noopener" class="sx-contact-chip">
-              <span class="material-symbols-outlined">directions</span>Open in Google Maps
-            </a>
+
+        <div class="sx-modal-body sx-pd-body">
+          <!-- Frameless Price & Specs Band (No Box-Inside-Box) -->
+          <div class="sx-pd-price-band">
+            <div class="sx-pd-price-row">
+              <div class="sx-pd-price-group">
+                <span class="sx-pd-price-main">Starting {{ formatINR(priceRange()[0]) }}</span>
+                <span class="sx-pd-price-range">up to {{ formatINR(priceRange()[1]) }}</span>
+              </div>
+              <span class="sx-pd-open-badge">
+                <span class="sx-live-dot" aria-hidden="true"></span>
+                <span>{{ availableCount() }} / {{ project.plots.length }} Plots Open</span>
+              </span>
+            </div>
+
+            <div class="sx-pd-specs-grid">
+              <div class="sx-pd-spec-cell">
+                <span class="sx-pd-spec-lbl">Approval</span>
+                <strong class="sx-pd-spec-val">DTCP / RERA</strong>
+              </div>
+              <div class="sx-pd-spec-cell">
+                <span class="sx-pd-spec-lbl">Plot Sizes</span>
+                <strong class="sx-pd-spec-val">{{ areaBounds[0] | number: '1.0-0' }} – {{ areaBounds[1] | number: '1.0-0' }} ft²</strong>
+              </div>
+              <div class="sx-pd-spec-cell">
+                <span class="sx-pd-spec-lbl">Total Extent</span>
+                <strong class="sx-pd-spec-val">{{ project.totalAreaAcres }} Acres</strong>
+              </div>
+              <div class="sx-pd-spec-cell">
+                <span class="sx-pd-spec-lbl">Inventory</span>
+                <strong class="sx-pd-spec-val">{{ project.plots.length }} Plots</strong>
+              </div>
+            </div>
+          </div>
+
+          <p class="sx-pd-tagline">{{ project.tagline }}</p>
+
+          <!-- Gallery Strip -->
+          @if (project.gallery.length > 0) {
+            <div class="sx-pd-section">
+              <div class="sx-pd-sec-eyebrow">SITE GALLERY</div>
+              <div class="sx-pd-gallery">
+                @for (g of project.gallery; track g.src; let i = $index) {
+                  <button type="button" class="sx-pd-thumb" (click)="openLightbox(i)">
+                    <img [src]="g.src" [alt]="g.title" loading="lazy" />
+                    <span>{{ g.title }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Key Highlights & Specifications -->
+          <div class="sx-pd-two-col">
+            <div class="sx-pd-section">
+              <div class="sx-pd-sec-eyebrow">KEY HIGHLIGHTS</div>
+              <ul class="sx-pd-highlights">
+                @for (h of project.highlights; track h) {
+                  <li><span class="material-symbols-outlined">check_circle</span><span>{{ h }}</span></li>
+                }
+              </ul>
+            </div>
+
+            <div class="sx-pd-section">
+              <div class="sx-pd-sec-eyebrow">INFRASTRUCTURE &amp; SPECS</div>
+              <div class="sx-pd-specs-list">
+                @for (sp of project.specifications; track sp.title) {
+                  <div class="sx-pd-spec-item">
+                    <strong>{{ sp.title }}</strong>
+                    <span>{{ sp.detail }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Zone Pricing Breakdown -->
+          <div class="sx-pd-section">
+            <div class="sx-pd-sec-eyebrow">ZONE PRICING</div>
+            <table class="sx-pd-table">
+              <thead>
+                <tr>
+                  <th>Zone</th>
+                  <th>Category</th>
+                  <th>Rate / ft²</th>
+                  <th>Plots</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (z of project.zones; track z.id) {
+                  <tr>
+                    <td><span class="sx-dot" [style.background]="z.color"></span> Zone {{ z.id }}</td>
+                    <td>{{ z.label }}</td>
+                    <td>₹{{ z.ratePerFt2 | number: '1.0-0' }}</td>
+                    <td>{{ zoneCounts()[z.id] ?? 0 }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Nearby Connectivity -->
+          @if (nearby().length > 0) {
+            <div class="sx-pd-section">
+              <div class="sx-pd-sec-eyebrow">CONNECTIVITY &amp; LANDMARKS</div>
+              <div class="sx-pd-poi-grid">
+                @for (poi of nearby(); track poi.id) {
+                  <div class="sx-pd-poi-item">
+                    <span class="material-symbols-outlined">{{ poi.icon }}</span>
+                    <div class="sx-pd-poi-txt">
+                      <strong>{{ poi.name }}</strong>
+                      <span>{{ poi.distanceKm | number: '1.1-1' }} km · {{ poi.driveMins }} min</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Editorial Concierge Footer -->
+          <div class="sx-pd-footer">
+            <div class="sx-pd-footer-sig">
+              <div class="sx-pd-sec-eyebrow">PRESENTED BY FIND A PLOT</div>
+              <strong>{{ project.name }}</strong>
+            </div>
+            <div class="sx-pd-footer-actions">
+              <a [href]="whatsappLink()" target="_blank" rel="noopener" class="sx-pd-btn-wa">
+                <span class="material-symbols-outlined">chat</span>
+                <span>WhatsApp</span>
+              </a>
+              <a [href]="'tel:' + project.contact.phone" class="sx-pd-btn-outline">
+                <span class="material-symbols-outlined">call</span>
+                <span>Call Sales</span>
+              </a>
+              <a [href]="directionsUrl()" target="_blank" rel="noopener" class="sx-pd-btn-outline">
+                <span class="material-symbols-outlined">directions</span>
+                <span>Route</span>
+              </a>
+              <button type="button" class="sx-pd-btn-book" (click)="togglePanel(null)">
+                <span>Explore &amp; Book Plots →</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
