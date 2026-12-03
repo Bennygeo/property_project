@@ -35,16 +35,7 @@
   }
 
   <!-- DESKTOP-ONLY CREATIVE SPLIT HERO + VERTICAL STORY GALLERY (1024px+) -->
-  <section class="desktop-story-hero" [class.is-guest-blurred]="isBlockedForGuest()"
-    [style.background]="desktopHeroTheme().base">
-    <div class="dsh-ambient-bg" aria-hidden="true">
-      <img [src]="displayedPhotoUrl()" alt="" class="dsh-ambient-img">
-      <div class="dsh-ambient-overlay"></div>
-      <span class="dsh-bokeh-orb orb-left" [style.background]="desktopHeroTheme().orbLeft"></span>
-      <span class="dsh-bokeh-orb orb-right" [style.background]="desktopHeroTheme().orbRight"></span>
-      <div class="dsh-grid-pattern"></div>
-    </div>
-
+  <section class="desktop-story-hero" [class.is-guest-blurred]="isBlockedForGuest()">
     <div class="max-w-content dsh-container">
       <!-- LEFT EDITORIAL COLUMN -->
       <div class="dsh-left-col">
@@ -53,7 +44,9 @@
             <span class="material-symbols-outlined">arrow_back</span>
             <span>Back</span>
           </button>
+          <span class="dsh-meta-sep" aria-hidden="true">·</span>
           <span class="dsh-type-pill">{{ prop.propertyType }}</span>
+          <span class="dsh-meta-sep" aria-hidden="true">·</span>
           <span class="dsh-maint-pill">
             {{ prop.masterDetails?.developerMaintenanceYears ? (prop.masterDetails?.developerMaintenanceYears +
             (prop.masterDetails?.developerMaintenanceYears === 1 ? ' Year Free Maintenance' : ' Years Free
