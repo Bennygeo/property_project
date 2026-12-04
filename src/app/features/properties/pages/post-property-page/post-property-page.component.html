@@ -1577,12 +1577,12 @@
   <!-- SPONSORED AD REUSABLE TEMPLATE (Supports Left or Right Side Display) -->
   <ng-template #postAdTemplate>
     <div class="post-ad-container" *ngIf="isAdVisible()">
-      <!-- CARD 1: 4K DRONE MAPPING SERVICE & FAST BUYER ACQUISITION -->
+      <!-- CARD 1: SITE EXPLORER GOOGLE MAPS DEMO & DEVELOPER ACTIVATION -->
       <div class="ad-card-sponsored">
         <div class="ad-card-header">
           <div class="ad-badge-group">
-            <span class="ad-tag">SPONSORED</span>
-            <span class="ad-label">4K Drone Registry Scan</span>
+            <span class="ad-tag">LIVE FEATURE</span>
+            <span class="ad-label">Site Explorer · Google Maps</span>
           </div>
           <div class="ad-header-actions">
             <button type="button" class="btn-ad-icon" (click)="toggleAdPosition()"
@@ -1596,58 +1596,60 @@
         </div>
 
         <!-- Banner Media with Overlay -->
-        <div class="ad-media-frame" (click)="openSampleShoot()">
-          <img src="plot-banner.jpg" alt="4K Cadastral Drone Survey" class="ad-media-img" loading="lazy"
-            decoding="async">
+        <a routerLink="/site-explorer" target="_blank" rel="noopener" class="ad-media-frame" style="display: block;">
+          <img src="site-explorer/gallery/01-aerial.jpg" alt="Site Explorer Google Maps Layout" class="ad-media-img"
+            loading="lazy" decoding="async">
           <div class="ad-overlay-badge">
-            <span class="material-symbols-outlined">videocam</span>
-            <span>Drone Survey Service</span>
+            <span class="material-symbols-outlined">map</span>
+            <span>Google Maps Plot View</span>
           </div>
-          <div class="ad-overlay-tag">Sell 3.8x Faster</div>
-        </div>
+          <div class="ad-overlay-tag">Live Booking Map</div>
+        </a>
 
         <!-- Ad Body Content -->
         <div class="ad-content">
           <div class="ad-pricing-row">
-            <span class="ad-price">Free 4K Scan <small>for verified deeds</small></span>
-            <span class="ad-rate">0% Brokerage</span>
+            <span class="ad-price">Interactive Plot Map <small>on Google Maps</small></span>
+            <span class="ad-rate">Live Demo</span>
           </div>
 
-          <h4 class="ad-title" (click)="openSampleShoot()">
-            Professional Aerial Drone Mapping
-          </h4>
+          <a routerLink="/site-explorer" target="_blank" rel="noopener" class="ad-title"
+            style="display: block; text-decoration: none;">
+            Turn Your Layout Into a Live Booking Map
+          </a>
           <p class="ad-locality">
-            <span class="material-symbols-outlined loc-icon">verified</span>
-            <span>Certified Cadastral Surveyors Across Tamil Nadu &amp; Karnataka</span>
+            <span class="material-symbols-outlined loc-icon">location_on</span>
+            <span>Exact Survey Boundaries &amp; Real-Time Plot Availability</span>
           </p>
 
           <div class="ad-usps-list">
             <div class="ad-usp-item">
               <span class="material-symbols-outlined usp-icon">task_alt</span>
-              <span>Accurate 4K Geo-Spatial Boundary Scan</span>
+              <span>Plot-by-Plot Overlay on Google Maps Satellite</span>
             </div>
             <div class="ad-usp-item">
               <span class="material-symbols-outlined usp-icon">task_alt</span>
-              <span>Instant High-Net-Worth Investor Matching</span>
+              <span>Live Available, On-Hold &amp; Booked Seat View</span>
             </div>
             <div class="ad-usp-item">
               <span class="material-symbols-outlined usp-icon">task_alt</span>
-              <span>100% Direct SRO Listing Badge</span>
+              <span>Direct Token Booking &amp; Site Visit Leads 24×7</span>
             </div>
           </div>
 
           <!-- Action Buttons -->
           <div class="ad-actions-stack">
-            <button type="button" class="btn-ad-primary" (click)="openSampleShoot()">
-              <span class="material-symbols-outlined">smart_display</span>
-              <span>View Sample 4K Drone Tour</span>
-            </button>
+            <a routerLink="/site-explorer" target="_blank" rel="noopener" class="btn-ad-primary"
+              style="text-decoration: none;">
+              <span class="material-symbols-outlined">explore</span>
+              <span>Try Live Site Explorer Demo</span>
+            </a>
 
             <a class="btn-ad-whatsapp"
-              href="https://wa.me/919486140936?text=Hi%2C%20I%20am%20posting%20a%20property%20and%20would%20like%20to%20inquire%20about%20the%20free%204K%20drone%20survey."
+              href="https://wa.me/919486140936?text=Hi%2C%20I%20am%20posting%20my%20layout%20and%20would%20like%20to%20enable%20the%20Interactive%20Site%20Explorer%20Google%20Map%20view."
               target="_blank" rel="noopener">
               <span class="material-symbols-outlined">chat</span>
-              <span>Book Drone Shoot</span>
+              <span>Enable Site Explorer for My Layout</span>
             </a>
           </div>
         </div>
