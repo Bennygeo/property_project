@@ -9,7 +9,6 @@ import { NotificationService } from '../../../../core/services/notification.serv
 import { HeaderComponent } from '../../../home/components/header/header.component';
 import { FooterComponent } from '../../../home/components/footer/footer.component';
 import { TopConciergeBarComponent } from '../../../home/components/top-concierge-bar/top-concierge-bar.component';
-import { PropertyCardComponent } from '../../../home/components/property-card/property-card.component';
 
 export interface UpcomingProjectItem {
   id?: string;
@@ -80,8 +79,7 @@ export interface BuilderDossier {
     FormsModule,
     TopConciergeBarComponent,
     HeaderComponent,
-    FooterComponent,
-    PropertyCardComponent
+    FooterComponent
   ],
   templateUrl: './builder-showcase-page.component.html',
   styleUrls: ['./builder-showcase-page.component.css']
@@ -102,10 +100,35 @@ export class BuilderShowcasePageComponent implements OnInit {
   readonly propertiesList = signal<Property[]>([]);
 
   // Filter & View State
-  readonly activeTab = signal<'properties' | 'projects' | 'amenities' | 'location' | 'upcoming' | 'credentials' | 'customize'>('properties');
+  readonly activeTab = signal<'all-projects' | 'infra' | 'credentials' | 'customize'>('all-projects');
+  readonly projectStatusFilter = signal<'all' | 'active' | 'upcoming'>('all');
   readonly selectedProjectFilter = signal<string>('all');
   readonly selectedSizeFilter = signal<string>('all');
   readonly sortBy = signal<string>('featured');
+
+  readonly sortedActiveProjects = computed<BuilderProjectSummary[]>(() => {
+    const raw = this.projectsList();
+    // Deduplicate by normalized project name so no duplicate project cards appear
+    const seen = new Set<string>();
+    const unique: BuilderProjectSummary[] = [];
+    for (const p of raw) {
+      const key = (p.name || '').trim().toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      unique.push(p);
+    }
+    const mode = this.sortBy();
+    if (mode === 'price-asc') {
+      return [...unique].sort((a, b) => this.parsePrice(a.startingPrice) - this.parsePrice(b.startingPrice));
+    }
+    if (mode === 'price-desc') {
+      return [...unique].sort((a, b) => this.parsePrice(b.startingPrice) - this.parsePrice(a.startingPrice));
+    }
+    if (mode === 'plots-desc') {
+      return [...unique].sort((a, b) => (b.propertyCount || 0) - (a.propertyCount || 0));
+    }
+    return unique;
+  });
 
   // Categorized Plotted Layout Amenities
   readonly amenityCategories = [
@@ -488,7 +511,7 @@ export class BuilderShowcasePageComponent implements OnInit {
     });
   }
 
-  setTab(tab: 'properties' | 'projects' | 'amenities' | 'location' | 'upcoming' | 'credentials' | 'customize'): void {
+  setTab(tab: 'all-projects' | 'infra' | 'credentials' | 'customize'): void {
     this.activeTab.set(tab);
   }
 
@@ -538,7 +561,7 @@ export class BuilderShowcasePageComponent implements OnInit {
           completedProjects: this.customEditForm.projectsCompleted,
           deliveredSqFt: this.customEditForm.deliveredSqFt
         } : null);
-        this.setTab('properties');
+        this.setTab('all-projects');
       }
     });
   }

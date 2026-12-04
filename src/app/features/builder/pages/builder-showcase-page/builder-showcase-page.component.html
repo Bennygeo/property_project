@@ -21,28 +21,6 @@
     </div>
   </nav>
 
-  <!-- Authorized Developer Banner -->
-  @if (isAuthorizedDeveloper()) {
-  <div class="max-w-content admin-notice-wrap">
-    <div class="active-plan-profile-banner">
-      <div class="banner-left">
-        <span class="material-symbols-outlined">shield_person</span>
-        <span>Authorized Developer Profile: <strong>{{ builderDossier()?.name || builderName() }}</strong></span>
-      </div>
-      <div class="banner-right-btns">
-        <button type="button" class="btn-profile-link" (click)="setTab('customize')">
-          <span class="material-symbols-outlined">tune</span>
-          <span>Customize Profile</span>
-        </button>
-        <a routerLink="/developer" class="btn-profile-link">
-          <span class="material-symbols-outlined">add_business</span>
-          <span>Developer Portal</span>
-        </a>
-      </div>
-    </div>
-  </div>
-  }
-
   @if (isLoading()) {
   <!-- SKELETON LOADER STATE -->
   <div class="builder-loading-state max-w-content">
@@ -52,400 +30,269 @@
   </div>
   } @else {
 
-  <!-- DEVELOPER HERO SECTION (TEXT OVERLAID DIRECTLY ON BACKGROUND IMAGE) -->
-  <header class="builder-hero-section">
+  <!-- OPTION 2: SLIM TEXT-FREE COVER BANNER + CRISP WHITE IDENTITY BAR -->
+  <header class="opt2-hero-wrap">
+    <div class="opt2-cover-banner"
+      [style.background-image]="'url(' + (builderDossier()?.coverImageUrl || defaultCoverImage) + ')'">
+    </div>
+
     <div class="max-w-content">
-
-      <!-- Unified Hero Container with Background Image & Overlaid Text -->
-      <div class="dev-hero-cover-container"
-        [style.background-image]="'url(' + (builderDossier()?.coverImageUrl || defaultCoverImage) + ')'">
-
-        <!-- Architectural Scrim Layer for Contrast -->
-        <div class="dev-cover-overlay"></div>
-
-        <!-- Overlaid Content Layer -->
-        <div class="dev-hero-overlaid-content">
-
-          <!-- Top Controls Row -->
-          <div class="dev-hero-top-bar">
-            @if (isAuthorizedDeveloper()) {
-            <button type="button" class="btn-change-cover" (click)="setTab('customize')"
-              title="Change Background Cover Photo">
-              <span class="material-symbols-outlined">wallpaper</span>
-              <span>Change Cover Photo</span>
-            </button>
+      <div class="opt2-identity-card">
+        <div class="opt2-identity-top">
+          <div class="opt2-logo-box">
+            @if (builderDossier()?.logoUrl) {
+            <img [src]="builderDossier()?.logoUrl" [alt]="builderDossier()?.name" class="opt2-logo-img"
+              (error)="onImgError($event)">
+            } @else {
+            <span class="material-symbols-outlined opt2-logo-fallback">apartment</span>
             }
           </div>
 
-          <!-- Identity Main Row -->
-          <div class="identity-main-row">
-
-            <!-- Logo Box -->
-            <div class="dev-logo-container">
-              @if (builderDossier()?.logoUrl) {
-              <img [src]="builderDossier()?.logoUrl" [alt]="builderDossier()?.name" class="dev-logo-image"
-                (error)="onImgError($event)">
-              } @else {
-              <div class="dev-logo-fallback">
-                <span class="material-symbols-outlined">apartment</span>
-              </div>
-              }
+          <div class="opt2-identity-info">
+            <div class="opt2-title-row">
+              <h1 class="opt2-dev-name">{{ builderDossier()?.name || builderName() }}</h1>
+              <span class="opt2-rera-pill">
+                <span class="material-symbols-outlined">verified</span>
+                <span>TNRERA: {{ builderDossier()?.reraNumber || 'Verified' }}</span>
+              </span>
             </div>
 
-            <!-- Identity Details & Badges -->
-            <div class="dev-identity-details">
-              <!-- Verification Badges -->
-              <div class="dev-badges-row">
-                <span class="badge-trust badge-rera">
-                  <span>TNRERA: {{ builderDossier()?.reraNumber || 'Registered' }}</span>
-                </span>
-              </div>
-
-              <h1 class="dev-hero-name">{{ builderDossier()?.name || builderName() }}</h1>
-
-              <!-- Architectural Spectrum Rule (Motif B) -->
-              <div class="header-spectrum-rule hero-spectrum-rule" aria-hidden="true"></div>
-
-              <p class="dev-hero-meta">
-                <span class="meta-item">
-                  <span class="material-symbols-outlined">location_on</span>
-                  <span>Active in <strong>{{ builderDossier()?.districts?.join(', ') || 'Tamil Nadu'
-                      }}</strong></span>
-                </span>
-                <span class="meta-sep">•</span>
-                <span class="meta-item">
-                  <span>Est. <strong>{{ builderDossier()?.estYear || '2016' }}</strong></span>
-                </span>
-                <span class="meta-sep">•</span>
-                <span class="meta-item">
-                  <span><strong>{{ builderDossier()?.complianceRating || '100%' }}</strong> Title Clearance</span>
-                </span>
-              </p>
+            <div class="opt2-meta-row">
+              <span>{{ builderDossier()?.districts?.join(', ') || 'Tamil Nadu' }}</span>
+              <span>·</span>
+              <span>Est. {{ builderDossier()?.estYear || '2016' }}</span>
+              <span>·</span>
+              <span><strong>{{ builderDossier()?.complianceRating || '100%' }}</strong> Title Clearance</span>
             </div>
 
-            <!-- Actions Row (Icon Only) -->
-            <div class="dev-hero-actions">
-              <a [href]="'https://wa.me/919486140936?text=Hi+Find+a+Plot%2C+I+am+interested+in+projects+by+' + (builderDossier()?.name || builderName())"
-                target="_blank" rel="noopener" class="btn-hero-icon btn-hero-chat"
-                title="Contact Developer" aria-label="Contact Developer">
-                <span class="material-symbols-outlined">chat</span>
-              </a>
-              <a routerLink="/search" [queryParams]="{ developer: builderDossier()?.rawName || builderName() }"
-                class="btn-hero-icon btn-hero-search"
-                title="Search in Registry" aria-label="Search in Registry">
-                <span class="material-symbols-outlined">search</span>
-              </a>
-                <button type="button" class="btn-hero-icon btn-hero-share" (click)="shareBuilderProfile()"
-                  title="Share Developer Portfolio" aria-label="Share Developer Portfolio">
-                  <span class="material-symbols-outlined">share</span>
-                </button>
-            </div>
+            @if (builderDossier()?.about) {
+            <p class="opt2-about">{{ builderDossier()?.about }}</p>
+            }
           </div>
 
-          <!-- About Developer Narrative & Verification Guarantees (Overlaid Below Developer Name) -->
-          @if (builderDossier()?.about) {
-          <div class="dev-identity-about-block">
-            <p class="about-body-text">
-              {{ builderDossier()?.about }}
-            </p>
+          <div class="opt2-actions">
+            @if (isAuthorizedDeveloper()) {
+            <a routerLink="/post-property" [queryParams]="{ developer: builderDossier()?.name || builderName() }"
+              class="opt2-btn-primary">
+              <span class="material-symbols-outlined">add</span>
+              <span>Add Project</span>
+            </a>
+            <button type="button" class="opt2-btn-outline"
+              (click)="setTab(activeTab() === 'customize' ? 'all-projects' : 'customize')">
+              <span class="material-symbols-outlined">tune</span>
+              <span>{{ activeTab() === 'customize' ? 'Back to Projects' : 'Customize' }}</span>
+            </button>
+            }
+            <a [href]="'https://wa.me/919486140936?text=Hi+Find+a+Plot%2C+I+am+interested+in+projects+by+' + (builderDossier()?.name || builderName())"
+              target="_blank" rel="noopener" class="opt2-btn-outline">
+              <span class="material-symbols-outlined">chat</span>
+              <span>Contact</span>
+            </a>
+            <button type="button" class="opt2-btn-icon" (click)="shareBuilderProfile()" title="Share Developer Profile"
+              aria-label="Share Developer Profile">
+              <span class="material-symbols-outlined">share</span>
+            </button>
           </div>
-          }
+        </div>
 
-          <!-- FIDUCIARY TRUST STRIP (4-COLUMN KPI ROW) -->
-          <div class="fiduciary-trust-strip" role="region" aria-label="Developer Performance Highlights">
-            <div class="trust-strip-item">
-              <span class="material-symbols-outlined trust-strip-icon">domain</span>
-              <div class="trust-strip-content">
-                <span class="trust-strip-title">{{ builderDossier()?.totalProjects || (projectsList().length +
-                  upcomingProjects().length) }} Projects</span>
-                <span class="trust-strip-desc">{{ projectsList().length }} Active • {{ upcomingProjects().length }}
-                  Upcoming</span>
-              </div>
-            </div>
-
-            <div class="trust-strip-item">
-              <span class="material-symbols-outlined trust-strip-icon">event_upcoming</span>
-              <div class="trust-strip-content">
-                <span class="trust-strip-title">{{ upcomingProjects().length }} Releases</span>
-                <span class="trust-strip-desc">Pre-Launch Land Corridors</span>
-              </div>
-            </div>
-
-            <div class="trust-strip-item">
-              <span class="material-symbols-outlined trust-strip-icon">straighten</span>
-              <div class="trust-strip-content">
-                <span class="trust-strip-title">{{ builderDossier()?.deliveredSqFt || '12M+ sq.ft' }}</span>
-                <span class="trust-strip-desc">{{ builderDossier()?.completedProjects || '25+ Layouts' }}
-                  Delivered</span>
-              </div>
-            </div>
-
-            <div class="trust-strip-item">
-              <span class="material-symbols-outlined trust-strip-icon">payments</span>
-              <div class="trust-strip-content">
-                <span class="trust-strip-title">{{ builderDossier()?.minPrice || '₹ 25 Lakhs' }}</span>
-                <span class="trust-strip-desc">Up to {{ builderDossier()?.maxPrice || '₹ 1.8 Cr' }}</span>
-              </div>
-            </div>
+        <div class="opt2-kpi-strip" role="region" aria-label="Developer Performance Highlights">
+          <div class="opt2-kpi-cell">
+            <span class="opt2-kpi-val">{{ sortedActiveProjects().length }}</span>
+            <span class="opt2-kpi-lbl">Active Projects</span>
           </div>
-
+          <div class="opt2-kpi-cell">
+            <span class="opt2-kpi-val">{{ upcomingProjects().length }}</span>
+            <span class="opt2-kpi-lbl">Upcoming Launches</span>
+          </div>
+          <div class="opt2-kpi-cell">
+            <span class="opt2-kpi-val">{{ builderDossier()?.deliveredSqFt || '12M+ sq.ft' }}</span>
+            <span class="opt2-kpi-lbl">Area Delivered</span>
+          </div>
+          <div class="opt2-kpi-cell">
+            <span class="opt2-kpi-val">{{ builderDossier()?.minPrice || '₹ 25 L' }}</span>
+            <span class="opt2-kpi-lbl">Starting Price</span>
+          </div>
         </div>
       </div>
-
     </div>
   </header>
 
-  <!-- IN-PAGE NAVIGATION TABS (RESTRICTED TO MAXWIDTH) -->
-  <div class="max-w-content dev-tabs-container">
-    <nav class="dev-tabs-wrapper" aria-label="Developer Showcase Sections">
-      <div class="dev-tabs-inner">
-        <button type="button" class="dev-tab-pill" [class.active]="activeTab() === 'properties'"
-          (click)="setTab('properties')">
-          <span class="material-symbols-outlined">terrain</span>
-          <span>Properties &amp; Plots</span>
-          <span class="tab-count-badge">{{ propertiesList().length }}</span>
-        </button>
+  <!-- CLEAN 3-TAB NAVIGATION BAR -->
+  <div class="max-w-content opt2-tabs-container">
+    <nav class="opt2-tabs-bar" aria-label="Developer Showcase Sections">
+      <button type="button" class="opt2-tab-btn" [class.active]="activeTab() === 'all-projects'"
+        (click)="setTab('all-projects')">
+        <span class="material-symbols-outlined">domain</span>
+        <span>All Projects</span>
+        <span class="opt2-tab-badge">{{ sortedActiveProjects().length + upcomingProjects().length }}</span>
+      </button>
 
-        <button type="button" class="dev-tab-pill" [class.active]="activeTab() === 'projects'"
-          (click)="setTab('projects')">
-          <span class="material-symbols-outlined">domain</span>
-          <span>Master Projects</span>
-          <span class="tab-count-badge">{{ projectsList().length }}</span>
-        </button>
+      <button type="button" class="opt2-tab-btn" [class.active]="activeTab() === 'infra'"
+        (click)="setTab('infra')">
+        <span class="material-symbols-outlined">architecture</span>
+        <span>Infrastructure &amp; Locations</span>
+      </button>
 
-        <button type="button" class="dev-tab-pill" [class.active]="activeTab() === 'amenities'"
-          (click)="setTab('amenities')">
-          <span class="material-symbols-outlined">architecture</span>
-          <span>Amenities &amp; Layout Infra</span>
-        </button>
-
-        <button type="button" class="dev-tab-pill" [class.active]="activeTab() === 'location'"
-          (click)="setTab('location')">
-          <span class="material-symbols-outlined">near_me</span>
-          <span>Location &amp; Commute</span>
-        </button>
-
-        <button type="button" class="dev-tab-pill" [class.active]="activeTab() === 'upcoming'"
-          (click)="setTab('upcoming')">
-          <span class="material-symbols-outlined">event_upcoming</span>
-          <span>Upcoming Projects</span>
-          <span class="tab-count-badge">{{ upcomingProjects().length }}</span>
-        </button>
-
-        <button type="button" class="dev-tab-pill" [class.active]="activeTab() === 'credentials'"
-          (click)="setTab('credentials')">
-          <span class="material-symbols-outlined">gavel</span>
-          <span>Cadastral Compliance</span>
-        </button>
-
-        @if (isAuthorizedDeveloper()) {
-        <button type="button" class="dev-tab-pill tab-customize" [class.active]="activeTab() === 'customize'"
-          (click)="setTab('customize')">
-          <span class="material-symbols-outlined">tune</span>
-          <span>Customize Profile</span>
-        </button>
-        }
-      </div>
+      <button type="button" class="opt2-tab-btn" [class.active]="activeTab() === 'credentials'"
+        (click)="setTab('credentials')">
+        <span class="material-symbols-outlined">gavel</span>
+        <span>Credentials</span>
+      </button>
     </nav>
   </div>
 
   <!-- MAIN PORTFOLIO CONTENT CONTAINER -->
   <main class="max-w-content dev-main-content">
 
-    <!-- TAB 1: ALL PROPERTIES & PLOTS (USING THE EXISTING PROPERTY-CARD COMPONENT) -->
-    @if (activeTab() === 'properties') {
-    <section class="dev-section" id="properties-view">
-      <div class="section-title-bar">
-        <div>
-          <h2 class="sub-hero-title">Properties &amp; Plotted Developments</h2>
-          <div class="header-spectrum-rule" aria-hidden="true"></div>
-          <p class="sub-hero-subtitle">Direct developer inventory with verified cadastral boundaries and statutory
-            clearances.</p>
-        </div>
-        <span class="count-pill">{{ filteredProperties().length }} Properties</span>
-      </div>
-
-      <!-- Filter & Sort Strip -->
-      <div class="dev-filter-toolbar">
-        <div class="filter-chips-list">
-          <button type="button" class="filter-chip-btn" [class.active]="selectedProjectFilter() === 'all'"
-            (click)="setProjectFilter('all')">
-            All Projects ({{ propertiesList().length }})
+    <!-- TAB 1: ALL PROJECTS (ACTIVE + UPCOMING DEDUPLICATED) -->
+    @if (activeTab() === 'all-projects') {
+    <section class="dev-section" id="all-projects-view">
+      <div class="opt2-toolbar">
+        <div class="opt2-filter-pills">
+          <button type="button" class="opt2-pill" [class.active]="projectStatusFilter() === 'all'"
+            (click)="projectStatusFilter.set('all')">
+            All ({{ sortedActiveProjects().length + upcomingProjects().length }})
           </button>
-          @for (proj of projectsList(); track proj.name) {
-          <button type="button" class="filter-chip-btn" [class.active]="selectedProjectFilter() === proj.name"
-            (click)="setProjectFilter(proj.name)">
-            {{ proj.name }} ({{ proj.propertyCount }})
+          <button type="button" class="opt2-pill" [class.active]="projectStatusFilter() === 'active'"
+            (click)="projectStatusFilter.set('active')">
+            Active ({{ sortedActiveProjects().length }})
           </button>
-          }
+          <button type="button" class="opt2-pill" [class.active]="projectStatusFilter() === 'upcoming'"
+            (click)="projectStatusFilter.set('upcoming')">
+            Upcoming ({{ upcomingProjects().length }})
+          </button>
         </div>
 
         <div class="filter-sort-group">
-          <label for="builder-sort-select">Sort By:</label>
+          <label for="builder-sort-select">Sort:</label>
           <select id="builder-sort-select" [value]="sortBy()" (change)="setSortBy($any($event.target).value)"
             class="sort-select">
-            <option value="featured">Featured First</option>
+            <option value="featured">Featured</option>
             <option value="price-asc">Price: Low to High</option>
             <option value="price-desc">Price: High to Low</option>
-            <option value="sqft-desc">Plot Extent: Largest</option>
+            <option value="plots-desc">Most Plots</option>
           </select>
         </div>
       </div>
 
-      <!-- Plot Size Bracket Filter Chips (Inspired by 99acres) -->
-      <div class="size-filter-strip">
-        <span class="size-filter-label">Plot Size Bracket:</span>
-        <div class="size-filter-chips">
-          <button type="button" class="size-chip-btn" [class.active]="selectedSizeFilter() === 'all'"
-            (click)="setSizeFilter('all')">
-            All Sizes
-          </button>
-          <button type="button" class="size-chip-btn" [class.active]="selectedSizeFilter() === 'compact'"
-            (click)="setSizeFilter('compact')">
-            &lt; 1,000 sq.ft (Compact)
-          </button>
-          <button type="button" class="size-chip-btn" [class.active]="selectedSizeFilter() === 'standard'"
-            (click)="setSizeFilter('standard')">
-            1,000 – 1,500 sq.ft (30×40 Standard)
-          </button>
-          <button type="button" class="size-chip-btn" [class.active]="selectedSizeFilter() === 'medium'"
-            (click)="setSizeFilter('medium')">
-            1,500 – 2,400 sq.ft (Corner / Premium)
-          </button>
-          <button type="button" class="size-chip-btn" [class.active]="selectedSizeFilter() === 'villa'"
-            (click)="setSizeFilter('villa')">
-            2,400+ sq.ft (Executive Villa Plots)
-          </button>
-        </div>
-      </div>
-
-      <!-- STANDARD SITE-WIDE PROPERTY CARD GRID -->
-      @if (filteredProperties().length > 0) {
-      <div class="results-grid">
-        @for (prop of filteredProperties(); track prop.id) {
-        <app-property-card [property]="prop" />
+      @if (sortedActiveProjects().length === 0 && upcomingProjects().length === 0) {
+      <div class="opt2-empty-state">
+        <span class="material-symbols-outlined">domain_add</span>
+        <h3>No Projects Listed Yet</h3>
+        <p>Start showcasing your plotted developments and villa communities to buyers.</p>
+        @if (isAuthorizedDeveloper()) {
+        <a routerLink="/post-property" [queryParams]="{ developer: builderDossier()?.name || builderName() }"
+          class="opt2-btn-primary">
+          <span class="material-symbols-outlined">add</span>
+          <span>Add Your First Project</span>
+        </a>
         }
       </div>
       } @else {
-      <div class="empty-state-box">
-        <span class="material-symbols-outlined empty-icon">search_off</span>
-        <h3 class="empty-title">No properties match the selected project or size filter</h3>
-        <p class="empty-desc">Try clearing the filters to explore all verified listings by this developer.</p>
-        <button type="button" class="btn-primary-action" (click)="setProjectFilter('all'); setSizeFilter('all')">
-          <span>View All Properties</span>
-        </button>
-      </div>
-      }
-
-      <!-- High-Trust Cadastral Master Layout Plan & Brochure Download Card -->
-      <div class="master-plan-download-banner">
-        <div class="mp-banner-left">
-          <h3 class="mp-banner-title">Download Official Cadastral Master Layout Plan &amp; Brochure</h3>
-          <p class="mp-banner-desc">Access the official high-resolution blueprint with individual survey numbers,
-            30–50ft road alignments, OSR park allocations, and statutory clearance orders for verified plotted
-            developments.</p>
-        </div>
-        <div class="mp-banner-right">
-          <button type="button" class="btn-primary-action btn-download-plan" (click)="requestMasterPlan()">
-            <span class="material-symbols-outlined">download</span>
-            <span>Download Master Layout Plan (PDF)</span>
-          </button>
-        </div>
-      </div>
-    </section>
-    }
-
-    <!-- TAB 2: MASTER PROJECTS PORTFOLIO -->
-    @if (activeTab() === 'projects') {
-    <section class="dev-section">
-      <div class="section-title-bar">
-        <div>
-          <h2 class="sub-hero-title">Master Projects Portfolio</h2>
-          <div class="header-spectrum-rule" aria-hidden="true"></div>
-          <p class="sub-hero-subtitle">Approved plotted communities, layout sanctions, and master cadastral
-            developments.</p>
-        </div>
-        <span class="count-pill">{{ projectsList().length }} Projects</span>
-      </div>
-
-      <div class="master-projects-grid">
-        @for (proj of projectsList(); track proj.name) {
-        <article class="master-project-card" [class.selected]="selectedProjectFilter() === proj.name">
-          <div class="project-media-wrap">
-            <img [src]="proj.thumbnail" [alt]="proj.name" (error)="onImgError($event)" loading="lazy" decoding="async">
-            <div class="project-media-gradient"></div>
-
-            <div class="project-top-badges">
-              @if (proj.reraNumber) {
-              <span class="badge-trust badge-rera-mini">
-                <span class="material-symbols-outlined">verified</span>
-                <span>{{ proj.reraNumber }}</span>
-              </span>
-              }
-              <span class="badge-trust badge-units-mini">{{ proj.propertyCount }} Plots</span>
-            </div>
-          </div>
-
-          <div class="project-card-body">
-            <div class="project-loc-tag">
-              <span class="material-symbols-outlined">location_on</span>
-              <span>{{ proj.locality }}, {{ proj.district }}</span>
+      <div class="opt2-project-grid">
+        @if (projectStatusFilter() !== 'upcoming') {
+          @for (proj of sortedActiveProjects(); track proj.name) {
+          <article class="opt2-proj-card">
+            <div class="opt2-proj-thumb">
+              <img [src]="proj.thumbnail || defaultCoverImage" [alt]="proj.name" (error)="onImgError($event)" loading="lazy">
+              <span class="opt2-status-tag is-active">ACTIVE</span>
             </div>
 
-            <h3 class="project-name-heading">{{ proj.name }}</h3>
-
-            <div class="project-specs-row">
-              <div class="proj-spec-col">
-                <span class="spec-label">Starting Price</span>
-                <strong class="spec-val-price">{{ proj.startingPrice }}</strong>
+            <div class="opt2-proj-body">
+              <div class="opt2-proj-head">
+                <h3 class="opt2-proj-title">{{ proj.name }}</h3>
+                @if (proj.reraNumber || proj.dtcpApprovalNo) {
+                <span class="opt2-proj-rera">{{ proj.reraNumber ? 'RERA' : 'DTCP' }}</span>
+                }
               </div>
-              <div class="proj-spec-col">
-                <span class="spec-label">Plot Extent</span>
-                <strong class="spec-val-area">{{ proj.startingSqft }}</strong>
+
+              <div class="opt2-proj-loc">
+                <span class="material-symbols-outlined">location_on</span>
+                <span>{{ proj.locality }}{{ proj.district ? ', ' + proj.district : '' }}</span>
+              </div>
+
+              <div class="opt2-proj-specs">
+                <span><strong>{{ proj.propertyCount }}</strong> Plots</span>
+                @if (proj.startingSqft) {
+                <span>·</span>
+                <span>{{ proj.startingSqft }} sq.ft+</span>
+                }
+              </div>
+
+              <div class="opt2-proj-foot">
+                <div class="opt2-proj-price">
+                  <span class="opt2-price-lbl">Starting</span>
+                  <strong>{{ proj.startingPrice || 'On Request' }}</strong>
+                </div>
+
+                <a [routerLink]="proj.samplePropertyId ? ['/property', proj.samplePropertyId] : ['/search']"
+                  [queryParams]="proj.samplePropertyId ? null : { developer: builderDossier()?.rawName || builderName() }"
+                  class="opt2-view-btn">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
               </div>
             </div>
+          </article>
+          }
+        }
 
-            @if (proj.highwayName) {
-            <div class="project-corridor-row">
-              <span class="material-symbols-outlined">add_road</span>
-              <span>{{ proj.highwayName }}</span>
+        @if (projectStatusFilter() !== 'active') {
+          @for (up of upcomingProjects(); track up.id || up.name) {
+          <article class="opt2-proj-card">
+            <div class="opt2-proj-thumb">
+              <img [src]="up.bannerUrl || defaultCoverImage" [alt]="up.name" (error)="onImgError($event)" loading="lazy">
+              <span class="opt2-status-tag is-upcoming">UPCOMING</span>
             </div>
-            }
 
-            <div class="project-card-actions">
-              <button type="button" class="btn-filter-project"
-                (click)="setProjectFilter(proj.name); setTab('properties')">
-                <span class="material-symbols-outlined">filter_list</span>
-                <span>View {{ proj.propertyCount }} Plots in this Project</span>
-              </button>
-              @if (proj.samplePropertyId) {
-              <a [routerLink]="['/property', proj.samplePropertyId]" class="btn-icon-action"
-                title="Open Master Dossier">
-                <span class="material-symbols-outlined">visibility</span>
-              </a>
-              }
+            <div class="opt2-proj-body">
+              <div class="opt2-proj-head">
+                <h3 class="opt2-proj-title">{{ up.name }}</h3>
+              </div>
+
+              <div class="opt2-proj-loc">
+                <span class="material-symbols-outlined">location_on</span>
+                <span>{{ up.locality || 'Tamil Nadu' }}{{ up.city ? ', ' + up.city : '' }}</span>
+              </div>
+
+              <div class="opt2-proj-specs">
+                <span>{{ up.expectedLaunch || 'Launching Soon' }}</span>
+                @if (up.totalUnits) {
+                <span>·</span>
+                <span>{{ up.totalUnits }}</span>
+                }
+              </div>
+
+              <div class="opt2-proj-foot">
+                <div class="opt2-proj-price">
+                  <span class="opt2-price-lbl">Expected</span>
+                  <strong>{{ up.startingPrice || 'Pre-Launch' }}</strong>
+                </div>
+
+                <a [href]="'https://wa.me/919486140936?text=Hi+Find+a+Plot%2C+I+want+pre-launch+details+for+' + up.name"
+                  target="_blank" rel="noopener" class="opt2-view-btn">
+                  <span>Enquire</span>
+                  <span class="material-symbols-outlined">chat</span>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+          }
         }
       </div>
+      }
     </section>
     }
 
-    <!-- TAB 3: CATEGORIZED AMENITIES & LAYOUT INFRASTRUCTURE (INSPIRED BY 99ACRES) -->
-    @if (activeTab() === 'amenities') {
+    <!-- TAB 2: INFRASTRUCTURE & LOCATIONS -->
+    @if (activeTab() === 'infra') {
     <section class="dev-section">
       <div class="section-title-bar">
         <div>
-          <h2 class="sub-hero-title">Amenities &amp; Layout Infrastructure</h2>
+          <h2 class="sub-hero-title">Layout Infrastructure &amp; Strategic Locations</h2>
           <div class="header-spectrum-rule" aria-hidden="true"></div>
-          <p class="sub-hero-subtitle">Master-planned internal infrastructure, statutory OSR green parks, and 24/7
-            security provisions.</p>
+          <p class="sub-hero-subtitle">Standardized engineering specifications and key corridor commute benchmarks.</p>
         </div>
-        <button type="button" class="btn-primary-action" (click)="requestMasterPlan()">
-          <span class="material-symbols-outlined">download</span>
-          <span>Download Infrastructure Specs</span>
-        </button>
       </div>
 
       <div class="amenities-categories-grid">
@@ -468,22 +315,8 @@
         </div>
         }
       </div>
-    </section>
-    }
 
-    <!-- TAB 4: STRATEGIC COMMUTE & PROXIMITY MATRIX (INSPIRED BY 99ACRES) -->
-    @if (activeTab() === 'location') {
-    <section class="dev-section">
-      <div class="section-title-bar">
-        <div>
-          <h2 class="sub-hero-title">Strategic Commute &amp; Proximity Highlights</h2>
-          <div class="header-spectrum-rule" aria-hidden="true"></div>
-          <p class="sub-hero-subtitle">Proximity to IT employment hubs, engineering universities, international
-            schools, and express corridors.</p>
-        </div>
-      </div>
-
-      <div class="connectivity-grid">
+      <div class="connectivity-grid" style="margin-top: 2rem;">
         @for (grp of connectivityHighlights; track grp.category) {
         <div class="connectivity-card">
           <div class="conn-header">
@@ -504,75 +337,6 @@
         </div>
         }
       </div>
-    </section>
-    }
-
-    <!-- TAB 5: UPCOMING PROJECTS PIPELINE -->
-    @if (activeTab() === 'upcoming') {
-    <section class="dev-section">
-      <div class="section-title-bar">
-        <div>
-          <h2 class="sub-hero-title">Upcoming Land Projects ({{ upcomingProjects().length }})</h2>
-          <div class="header-spectrum-rule" aria-hidden="true"></div>
-          <p class="sub-hero-subtitle">Future pipeline and pre-launch plotted sites across growth corridors.</p>
-        </div>
-        @if (isAuthorizedDeveloper()) {
-        <a routerLink="/developer" class="btn-secondary-action">
-          <span class="material-symbols-outlined">add_circle</span>
-          <span>Manage Upcoming Projects</span>
-        </a>
-        }
-      </div>
-
-      @if (upcomingProjects().length > 0) {
-      <div class="upcoming-showcase-grid">
-        @for (item of upcomingProjects(); track item.id || item.name) {
-        <article class="upcoming-showcase-card">
-          <div class="upcoming-media-frame">
-            <img
-              [src]="item.bannerUrl || 'assets/property-images/827321295O-1787826288162.jpg'"
-              [alt]="item.name" class="upcoming-banner-img">
-            <span class="upcoming-launch-badge">Expected Launch: {{ item.expectedLaunch }}</span>
-          </div>
-          <div class="upcoming-card-content">
-            <span class="upcoming-category-tag">{{ item.propertyType || 'Gated CMDA Plots' }}</span>
-            <h3 class="upcoming-title">{{ item.name }}</h3>
-            <p class="upcoming-location">
-              <span class="material-symbols-outlined">location_on</span>
-              <span>{{ item.locality }}, {{ item.city }}</span>
-            </p>
-            <p class="upcoming-desc">{{ item.description }}</p>
-
-            <div class="upcoming-specs-strip">
-              <div class="spec-cell">
-                <span class="s-label">Starting Price</span>
-                <span class="s-value">{{ item.startingPrice }}</span>
-              </div>
-              <div class="spec-cell">
-                <span class="s-label">Planned Extent</span>
-                <span class="s-value">{{ item.totalUnits }}</span>
-              </div>
-            </div>
-
-            <div class="upcoming-card-actions">
-              <a [href]="'https://wa.me/919486140936?text=Hi+Find+a+Plot%2C+I+want+to+register+interest+for+upcoming+project%3A+' + item.name"
-                target="_blank" rel="noopener" class="btn-primary-action full-width">
-                <span class="material-symbols-outlined">notification_add</span>
-                <span>Register Priority Interest</span>
-              </a>
-            </div>
-          </div>
-        </article>
-        }
-      </div>
-      } @else {
-      <div class="empty-state-box">
-        <span class="material-symbols-outlined empty-icon">event_upcoming</span>
-        <h3 class="empty-title">No Pre-Launch Projects Announced</h3>
-        <p class="empty-desc">New plotted developments and phase extensions by {{ builderDossier()?.name ||
-          builderName() }} will be announced here.</p>
-      </div>
-      }
     </section>
     }
 
@@ -849,7 +613,7 @@
           </div>
 
           <div class="form-btn-bar">
-            <button type="button" class="btn-secondary-action" (click)="setTab('properties')">Cancel</button>
+            <button type="button" class="btn-secondary-action" (click)="setTab('all-projects')">Cancel</button>
             <button type="submit" class="btn-primary-action" [disabled]="isSaving()">
               @if (isSaving()) {
               <span>Saving Customizations...</span>
