@@ -900,11 +900,26 @@
                       <span class="material-symbols-outlined block-icon">near_me</span>
                       <span>4. Nearby Facilities &amp; Distances (km)</span>
                     </h3>
-                    <span class="group-badge">NEARBY FACILITIES</span>
+                    <div class="block-heading-actions">
+                      <button type="button" class="btn-autofill-nearby" [disabled]="isAutoDetectingNearby()"
+                        (click)="autoGenerateNearbyFacilities(true)"
+                        title="Auto-detect nearby schools, hospitals, roads & transit from your Stage 2 location">
+                        <span class="material-symbols-outlined">{{ isAutoDetectingNearby() ? 'sync' : 'auto_fix_high' }}</span>
+                        <span>{{ isAutoDetectingNearby() ? 'Detecting Landmarks...' : 'Auto-Generate from Location' }}</span>
+                      </button>
+                      <span class="group-badge">NEARBY FACILITIES</span>
+                    </div>
                   </div>
                   <div class="block-draft-hatch" aria-hidden="true"></div>
                   <p class="section-subtext">Strategic growth corridor, transit stations, and social infrastructure
                     access.</p>
+
+                  @if (nearbyAutoFillNote(); as note) {
+                  <div class="autofill-status-banner">
+                    <span class="material-symbols-outlined">task_alt</span>
+                    <span>{{ note }}</span>
+                  </div>
+                  }
 
                   <div class="form-grid-3">
                     <div class="input-group">

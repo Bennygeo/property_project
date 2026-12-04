@@ -287,6 +287,9 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
       updated.add(next);
       return updated;
     });
+    if (next === 4 && !this.master.schoolsNearby && !this.master.hospitalNearby && !this.master.railwayStationNearby) {
+      void this.autoGenerateNearbyFacilities(false);
+    }
     this.currentStage.set(next);
     // Persist every stage transition to MySQL DB + localStorage
     this.persistStageDraft(true);
@@ -789,6 +792,217 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
   }
 
   // =========================================================================
+  // STAGE 4 AUTO-GENERATE NEARBY FACILITIES FROM LOCATION (Nominatim + Overpass + Corridor Inference)
+  readonly isAutoDetectingNearby = signal<boolean>(false);
+  readonly nearbyAutoFillNote = signal<string | null>(null);
+  private geoCoordsCache = new Map<string, { lat: number; lng: number }>();
+
+  private haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+    const rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad;
+    const dLng = (lng2 - lng1) * rad;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) ** 2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  async autoGenerateNearbyFacilities(overwrite = true): Promise<void> {
+    const m = this.master;
+    const locParts = [m.villageLocality, m.taluk, m.city, m.district, m.pincode]
+      .map(v => (v || '').trim())
+      .filter(Boolean);
+
+    if (locParts.length === 0) {
+      this.notificationService.show({
+        type: 'warning',
+        title: 'Location Needed',
+        message: 'Please enter Pincode or Locality in Stage 2 first so we can auto-detect nearby landmarks.',
+        icon: 'location_on'
+      });
+      return;
+    }
+
+    this.isAutoDetectingNearby.set(true);
+    this.nearbyAutoFillNote.set(null);
+
+    try {
+      const cacheKey = locParts.join('|').toLowerCase();
+      let lat = this.geoCoordsCache.get(cacheKey)?.lat ?? 0;
+      let lng = this.geoCoordsCache.get(cacheKey)?.lng ?? 0;
+
+      if (!lat || !lng) {
+        const queries = [
+          [m.villageLocality, m.city || m.district, 'Tamil Nadu', m.pincode].filter(Boolean).join(', '),
+          [m.city || m.district, m.pincode, 'India'].filter(Boolean).join(', ')
+        ];
+        for (const q of queries) {
+          if (!q) continue;
+          const res = await fetch(
+            `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`,
+            { headers: { Accept: 'application/json' } }
+          );
+          if (res.ok) {
+            const arr = (await res.json()) as Array<{ lat: string; lon: string }>;
+            if (arr?.length) {
+              lat = parseFloat(arr[0].lat);
+              lng = parseFloat(arr[0].lon);
+              this.geoCoordsCache.set(cacheKey, { lat, lng });
+              break;
+            }
+          }
+        }
+      }
+
+      const nearest: Record<string, { name: string; km: number }[]> = {
+        highway: [],
+        fuel: [],
+        bus: [],
+        school: [],
+        college: [],
+        hospital: [],
+        rail: [],
+        airport: []
+      };
+
+      if (lat && lng) {
+        const overpassQuery = `
+          [out:json][timeout:12];
+          (
+            way(around:10000,${lat},${lng})["highway"~"motorway|trunk|primary"]["name"];
+            nwr(around:7000,${lat},${lng})["amenity"~"fuel|school|college|university|hospital|clinic"]["name"];
+            nwr(around:5000,${lat},${lng})["highway"="bus_stop"];
+            nwr(around:5000,${lat},${lng})["amenity"="bus_station"];
+            nwr(around:12000,${lat},${lng})["railway"~"station|halt"]["name"];
+            nwr(around:45000,${lat},${lng})["aeroway"="aerodrome"]["name"];
+          );
+          out center 80;
+        `;
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 11000);
+          const ovRes = await fetch('https://overpass-api.de/api/interpreter', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'data=' + encodeURIComponent(overpassQuery),
+            signal: ctrl.signal
+          });
+          clearTimeout(timer);
+          if (ovRes.ok) {
+            const ovJson = (await ovRes.json()) as { elements?: Array<any> };
+            for (const el of ovJson.elements || []) {
+              const elLat = el.lat ?? el.center?.lat;
+              const elLng = el.lon ?? el.center?.lon;
+              if (!elLat || !elLng) continue;
+              const km = Math.max(0.2, Number((this.haversineKm(lat, lng, elLat, elLng) * 1.22).toFixed(1)));
+              const tags = el.tags || {};
+              const name = (tags.name || '').trim();
+              if (tags.highway && ['motorway', 'trunk', 'primary'].includes(tags.highway) && name) {
+                nearest['highway'].push({ name, km });
+              } else if (tags.amenity === 'fuel') {
+                nearest['fuel'].push({ name: name || 'Petrol Bunk', km });
+              } else if (tags.highway === 'bus_stop' || tags.amenity === 'bus_station') {
+                nearest['bus'].push({ name: name || 'Bus Stop', km });
+              } else if (tags.amenity === 'school' && name) {
+                nearest['school'].push({ name, km });
+              } else if ((tags.amenity === 'college' || tags.amenity === 'university') && name) {
+                nearest['college'].push({ name, km });
+              } else if ((tags.amenity === 'hospital' || tags.amenity === 'clinic') && name) {
+                nearest['hospital'].push({ name, km });
+              } else if (tags.railway && name) {
+                nearest['rail'].push({ name, km });
+              } else if (tags.aeroway === 'aerodrome' && name) {
+                nearest['airport'].push({ name, km });
+              }
+            }
+            for (const k of Object.keys(nearest)) {
+              const seen = new Set<string>();
+              nearest[k] = nearest[k]
+                .sort((a, b) => a.km - b.km)
+                .filter(item => {
+                  const low = item.name.toLowerCase();
+                  if (seen.has(low)) return false;
+                  seen.add(low);
+                  return true;
+                });
+            }
+          }
+        } catch {
+          // Overpass fallback handled cleanly below
+        }
+      }
+
+      const locBlob = `${m.villageLocality} ${m.taluk} ${m.city} ${m.district}`.toLowerCase();
+      const hwTop = nearest['highway'][0];
+      const hwBlob = (hwTop?.name || m.highwayName || '').toLowerCase();
+
+      const setIf = (key: keyof PropertyMasterData, val: any) => {
+        if (val === undefined || val === null || val === '') return;
+        if (overwrite || !m[key]) {
+          (m as any)[key] = val;
+        }
+      };
+
+      // Corridor & regional hub inference
+      let corridor = 'Highway Corridor';
+      let hubs = 'Regional Industrial & Commercial Hubs';
+      let growth = `Developing residential layout belt around ${m.villageLocality || m.city || 'the site'}`;
+      let upcoming = 'Road widening & civic infrastructure upgrades';
+
+      if (locBlob.includes('omr') || locBlob.includes('kelambakkam') || locBlob.includes('thiruporur') || locBlob.includes('siruseri') || locBlob.includes('padur') || locBlob.includes('navalur') || hwBlob.includes('old mahabalipuram') || hwBlob.includes('rajiv gandhi')) {
+        corridor = 'OMR';
+        hubs = 'SIPCOT IT Park Siruseri, Tidel Park Corridor';
+        growth = 'Rapidly expanding IT & villa plotted corridor';
+        upcoming = 'Chennai Metro Phase 2 (Siruseri – SIPCOT), OMR Elevated Corridor';
+      } else if (locBlob.includes('ecr') || locBlob.includes('mahabalipuram') || locBlob.includes('kovalam') || hwBlob.includes('east coast')) {
+        corridor = 'ECR';
+        hubs = 'ECR Coastal Commercial & IT Access';
+        growth = 'Premium coastal villa & second-home plotted belt';
+        upcoming = 'ECR 4-Lane Expansion & Coastal Highway';
+      } else if (locBlob.includes('guduvanchery') || locBlob.includes('chengalpattu') || locBlob.includes('maraimalai') || locBlob.includes('singaperumal') || locBlob.includes('tambaram') || locBlob.includes('urapakkam') || locBlob.includes('kilambakkam') || hwBlob.includes('gst') || hwBlob.includes('nh45') || hwBlob.includes('grand southern')) {
+        corridor = 'GST Road';
+        hubs = 'Mahindra World City, Estancia IT Park, MEPZ';
+        growth = 'High-demand gated residential townships along GST Road';
+        upcoming = 'Kilambakkam Bus Terminus & Tambaram–Chengalpattu Metro Extension';
+      } else if (locBlob.includes('oragadam') || locBlob.includes('sriperumbudur') || locBlob.includes('sunguvarchatram')) {
+        corridor = 'Industrial Corridor';
+        hubs = 'Oragadam Industrial & Auto Hub, SIPCOT Sriperumbudur';
+        growth = 'Industrial workforce housing & investment layout zone';
+        upcoming = 'Chennai–Bengaluru Expressway & Greenfield Airport Parandur';
+      } else if (locBlob.includes('avadi') || locBlob.includes('ambattur') || locBlob.includes('poonamallee') || locBlob.includes('tiruvallur') || locBlob.includes('veppampattu')) {
+        corridor = 'IT Corridor';
+        hubs = 'Pattabiram TIDEL Park, Ambattur Industrial Estate';
+        growth = 'Established suburban residential & plotted community belt';
+        upcoming = 'Poonamallee Metro Corridor & Outer Ring Road Connectivity';
+      }
+
+      setIf('corridor', corridor);
+      setIf('highwayName', hwTop ? hwTop.name : (corridor === 'OMR' ? 'OMR (Rajiv Gandhi Salai)' : corridor === 'GST Road' ? 'GST Road (NH45)' : `${m.city || m.district || 'Main'} Highway`));
+      setIf('highwayDistance', hwTop ? hwTop.km : 1.5);
+      setIf('petrolBunkDistance', nearest['fuel'][0]?.km ?? 1.4);
+      setIf('busStopDistance', nearest['bus'][0]?.km ?? 0.8);
+      setIf('airportDistance', nearest['airport'][0]?.km ?? 28);
+      setIf('schoolsNearby', nearest['school'].length ? nearest['school'].slice(0, 2).map(s => `${s.name} - ${s.km} km`).join(', ') : `Local Matriculation & CBSE Schools - 1.5 km`);
+      setIf('collegesNearby', nearest['college'][0] ? `${nearest['college'][0].name} - ${nearest['college'][0].km} km` : `Nearby Arts & Engineering Colleges - 5.5 km`);
+      setIf('hospitalNearby', nearest['hospital'][0] ? `${nearest['hospital'][0].name} - ${nearest['hospital'][0].km} km` : `Multi-Speciality Hospital - 2.5 km`);
+      setIf('railwayStationNearby', nearest['rail'][0] ? `${nearest['rail'][0].name} - ${nearest['rail'][0].km} km` : `${m.city || m.taluk || 'Nearest'} Railway Station - 4.0 km`);
+
+      const roadList = nearest['highway'].slice(0, 3).map(r => r.name);
+      setIf('nearbyRoads', roadList.length ? roadList.join(', ') : `${m.highwayName}, Local Main Road`);
+      setIf('employmentHubs', hubs);
+      setIf('residentialDevelopment', growth);
+      setIf('infrastructureProjects', upcoming);
+
+      const liveCount = ['highway', 'fuel', 'bus', 'school', 'college', 'hospital', 'rail', 'airport']
+        .filter(k => nearest[k].length > 0).length;
+      this.nearbyAutoFillNote.set(
+        liveCount > 0
+          ? `Auto-filled from OpenStreetMap (${liveCount} landmark categories detected near ${m.villageLocality || m.city || m.pincode}). You can fine-tune any field.`
+          : `Auto-filled corridor & baseline estimates for ${m.villageLocality || m.city || m.pincode}. Please verify distances.`
+      );
+    } finally {
+      this.isAutoDetectingNearby.set(false);
+    }
+  }
+
   // STAGE 2 HYBRID GEO AUTO-POPULATION (Pincode <-> Locality/City)
   // =========================================================================
   readonly isPincodeResolving = signal<boolean>(false);
