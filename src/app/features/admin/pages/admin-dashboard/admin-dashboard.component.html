@@ -1436,7 +1436,7 @@
                   <div class="form-field">
                     <label class="field-label">Electricity *</label>
                     <select class="field-select" [(ngModel)]="adminMaster.electricity" name="admElectricity">
-                      @for (opt of adminUtilityOptions; track opt) {
+                      @for (opt of adminElectricityOptions; track opt) {
                       <option [value]="opt">{{ opt }}</option>
                       }
                     </select>
@@ -1445,7 +1445,7 @@
                   <div class="form-field">
                     <label class="field-label">Water Connection *</label>
                     <select class="field-select" [(ngModel)]="adminMaster.waterConnection" name="admWater">
-                      @for (opt of adminUtilityOptions; track opt) {
+                      @for (opt of adminWaterOptions; track opt) {
                       <option [value]="opt">{{ opt }}</option>
                       }
                     </select>
@@ -1478,7 +1478,7 @@
                   <div class="form-field">
                     <label class="field-label">Street Lights *</label>
                     <select class="field-select" [(ngModel)]="adminMaster.streetLights" name="admStreetLights">
-                      @for (opt of adminYesNoOptions; track opt) {
+                      @for (opt of adminStreetLightOptions; track opt) {
                       <option [value]="opt">{{ opt }}</option>
                       }
                     </select>
@@ -1487,7 +1487,7 @@
                   <div class="form-field">
                     <label class="field-label">Compound Wall / Gated *</label>
                     <select class="field-select" [(ngModel)]="adminMaster.compoundWallGated" name="admCompoundWall">
-                      @for (opt of adminYesNoOptions; track opt) {
+                      @for (opt of adminCompoundWallOptions; track opt) {
                       <option [value]="opt">{{ opt }}</option>
                       }
                     </select>
@@ -1496,7 +1496,7 @@
                   <div class="form-field">
                     <label class="field-label">Park / Open Space *</label>
                     <select class="field-select" [(ngModel)]="adminMaster.park" name="admPark">
-                      @for (opt of adminYesNoOptions; track opt) {
+                      @for (opt of adminParkOptions; track opt) {
                       <option [value]="opt">{{ opt }}</option>
                       }
                     </select>

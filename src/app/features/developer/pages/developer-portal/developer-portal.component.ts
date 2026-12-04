@@ -23,6 +23,11 @@ import {
   MASTER_CORRIDOR_OPTIONS,
   MASTER_SUITED_FOR_OPTIONS,
   MASTER_UTILITY_OPTIONS,
+  MASTER_ELECTRICITY_OPTIONS,
+  MASTER_WATER_OPTIONS,
+  MASTER_STREET_LIGHT_OPTIONS,
+  MASTER_COMPOUND_WALL_OPTIONS,
+  MASTER_PARK_OPTIONS,
   MASTER_DRAINAGE_OPTIONS,
   MASTER_ROAD_TYPE_OPTIONS,
   MASTER_FLOOD_ZONE_OPTIONS,
@@ -237,6 +242,11 @@ export class DeveloperPortalComponent implements OnInit {
   readonly devCorridorOptions = MASTER_CORRIDOR_OPTIONS;
   readonly devSuitedForOptions = MASTER_SUITED_FOR_OPTIONS;
   readonly devUtilityOptions = MASTER_UTILITY_OPTIONS;
+  readonly devElectricityOptions = MASTER_ELECTRICITY_OPTIONS;
+  readonly devWaterOptions = MASTER_WATER_OPTIONS;
+  readonly devStreetLightOptions = MASTER_STREET_LIGHT_OPTIONS;
+  readonly devCompoundWallOptions = MASTER_COMPOUND_WALL_OPTIONS;
+  readonly devParkOptions = MASTER_PARK_OPTIONS;
   readonly devDrainageOptions = MASTER_DRAINAGE_OPTIONS;
   readonly devRoadTypeOptions = MASTER_ROAD_TYPE_OPTIONS;
   readonly devFloodZoneOptions = MASTER_FLOOD_ZONE_OPTIONS;

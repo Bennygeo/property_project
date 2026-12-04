@@ -211,8 +211,63 @@ export const MASTER_UTILITY_OPTIONS = [
   'Applied'
 ] as const;
 
+export const MASTER_ELECTRICITY_OPTIONS = [
+  'EB 3-Phase Underground',
+  'EB Overhead Lines',
+  'Available',
+  'Nearby',
+  'Applied',
+  'Not Available'
+] as const;
+
+export const MASTER_WATER_OPTIONS = [
+  'Sweet Ground Water (Borewell)',
+  'Overhead Tank (OHT) Supply',
+  'Corporation / Panchayat Water',
+  'Available',
+  'Nearby',
+  'Not Available'
+] as const;
+
+export const MASTER_STREET_LIGHT_OPTIONS = [
+  'EB Powered',
+  'Solar Powered',
+  'EB + Solar Hybrid',
+  'Provision Only',
+  'No'
+] as const;
+
+export const MASTER_COMPOUND_WALL_OPTIONS = [
+  'Fully Compounded & Gated',
+  'Gated with Security Arch',
+  'Barbed Wire / Fencing',
+  'Open Layout',
+  'No'
+] as const;
+
+export const MASTER_PARK_OPTIONS = [
+  'Landscaped OSR Park & Play Area',
+  'OSR Park Reserved',
+  'Children Play Area',
+  'No'
+] as const;
+
+export const MASTER_EXTRA_AMENITY_CHIPS = [
+  'CCTV Surveillance',
+  '24×7 Security Guard',
+  'Grand Entry Arch',
+  'Avenue Plantation',
+  'Rainwater Harvesting',
+  'Jogging / Walking Track',
+  'Plot Demarcation Stones',
+  'Overhead Water Tank',
+  'Temple',
+  'Clubhouse'
+] as const;
+
 export const MASTER_DRAINAGE_OPTIONS = [
   'Underground',
+  'Underground Stormwater + STP',
   'Open Drain',
   'Septic Tank',
   'Not Available'
@@ -221,6 +276,7 @@ export const MASTER_DRAINAGE_OPTIONS = [
 export const MASTER_ROAD_TYPE_OPTIONS = [
   'Tar Road',
   'Concrete',
+  'Paver Block',
   'Gravel / Metal',
   'Mud Road'
 ] as const;

@@ -1002,7 +1002,7 @@
               <label for="p-lights">Street Lights</label>
               <select id="p-lights" [(ngModel)]="devMaster.streetLights" name="devStreetLights" class="form-select">
                 <option value="">-- Select --</option>
-                @for (opt of devYesNoOptions; track opt) {
+                @for (opt of devStreetLightOptions; track opt) {
                 <option [value]="opt">{{ opt }}</option>
                 }
               </select>
@@ -1018,7 +1018,7 @@
               <label for="p-gated">Compound Wall / Gated</label>
               <select id="p-gated" [(ngModel)]="devMaster.compoundWallGated" name="devCompoundWall" class="form-select">
                 <option value="">-- Select --</option>
-                @for (opt of devYesNoOptions; track opt) {
+                @for (opt of devCompoundWallOptions; track opt) {
                 <option [value]="opt">{{ opt }}</option>
                 }
               </select>
@@ -1034,7 +1034,7 @@
               <label for="p-park">Park / Open Space</label>
               <select id="p-park" [(ngModel)]="devMaster.park" name="devPark" class="form-select">
                 <option value="">-- Select --</option>
-                @for (opt of devYesNoOptions; track opt) {
+                @for (opt of devParkOptions; track opt) {
                 <option [value]="opt">{{ opt }}</option>
                 }
               </select>

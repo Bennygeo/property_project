@@ -2568,3 +2568,35 @@
 .locality-suggestion-item:last-child {
   border-bottom: none !important;
 }
+
+
+/* Quick Infrastructure Amenity Chips */
+.infra-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.infra-chip-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #ddd6d0;
+  background: #ffffff;
+  color: #3d2b1f;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.infra-chip-btn:hover {
+  background: #faf6ee;
+  border-color: #3d2b1f;
+}
+
+.infra-chip-btn.active {
+  background: #3d2b1f;
+  border-color: #3d2b1f;
+  color: #ffffff;
+}

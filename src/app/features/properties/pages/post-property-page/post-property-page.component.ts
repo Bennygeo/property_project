@@ -12,6 +12,12 @@ import {
   MASTER_CORRIDOR_OPTIONS,
   MASTER_SUITED_FOR_OPTIONS,
   MASTER_UTILITY_OPTIONS,
+  MASTER_ELECTRICITY_OPTIONS,
+  MASTER_WATER_OPTIONS,
+  MASTER_STREET_LIGHT_OPTIONS,
+  MASTER_COMPOUND_WALL_OPTIONS,
+  MASTER_PARK_OPTIONS,
+  MASTER_EXTRA_AMENITY_CHIPS,
   MASTER_DRAINAGE_OPTIONS,
   MASTER_ROAD_TYPE_OPTIONS,
   MASTER_FLOOD_ZONE_OPTIONS,
@@ -1001,6 +1007,12 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
       readonly corridorOptions = MASTER_CORRIDOR_OPTIONS;
       readonly suitedForOptions = MASTER_SUITED_FOR_OPTIONS;
       readonly utilityOptions = MASTER_UTILITY_OPTIONS;
+      readonly electricityOptions = MASTER_ELECTRICITY_OPTIONS;
+      readonly waterOptions = MASTER_WATER_OPTIONS;
+      readonly streetLightOptions = MASTER_STREET_LIGHT_OPTIONS;
+      readonly compoundWallOptions = MASTER_COMPOUND_WALL_OPTIONS;
+      readonly parkOptions = MASTER_PARK_OPTIONS;
+      readonly extraAmenityChips = MASTER_EXTRA_AMENITY_CHIPS;
       readonly drainageOptions = MASTER_DRAINAGE_OPTIONS;
       readonly roadTypeOptions = MASTER_ROAD_TYPE_OPTIONS;
       readonly floodZoneOptions = MASTER_FLOOD_ZONE_OPTIONS;
@@ -1008,6 +1020,22 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
       readonly typeOptions = MASTER_TYPE_OPTIONS;
       readonly projectStageOptions = MASTER_PROJECT_STAGE_OPTIONS;
       readonly projectStatusOptions = MASTER_PROJECT_STATUS_OPTIONS;
+
+      hasOtherAmenity(label: string): boolean {
+        const raw = (this.master.otherAmenities || '').split(',').map(s => s.trim().toLowerCase());
+        return raw.includes(label.trim().toLowerCase());
+      }
+
+      toggleOtherAmenity(label: string): void {
+        const items = (this.master.otherAmenities || '')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+        const idx = items.findIndex(s => s.toLowerCase() === label.trim().toLowerCase());
+        if (idx >= 0) items.splice(idx, 1);
+        else items.push(label);
+        this.master.otherAmenities = items.join(', ');
+      }
       readonly approvalAuthorityOptions = MASTER_APPROVAL_AUTHORITY_OPTIONS;
 
       formatCurrencyAmount(val: number | null | undefined): string {
