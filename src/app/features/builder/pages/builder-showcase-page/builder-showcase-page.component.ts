@@ -231,6 +231,54 @@ export class BuilderShowcasePageComponent implements OnInit {
     return this.builderDossier()?.upcomingProjects || [];
   });
 
+  private isAmenityPresent(value?: string | boolean | null, unavailableTokens: string[] = []): boolean {
+    if (value === true) return true;
+    if (!value) return false;
+    const text = String(value).trim().toLowerCase();
+    if (!text) return false;
+    const negativeExact = new Set(['no', 'none', 'na', 'n/a', 'not available', 'nil', '-', '--', 'unavailable', 'false']);
+    if (negativeExact.has(text)) return false;
+    if (text.startsWith('no ') || text.includes('not available') || text.includes('unavailable')) return false;
+    for (const token of unavailableTokens) {
+      if (text.includes(token)) return false;
+    }
+    return true;
+  }
+
+  readonly allAmenitiesList = computed<{ key: string; label: string; available: boolean }[]>(() => {
+    const props = this.propertiesList();
+    const hasField = (fn: (p: Property) => boolean) => props.some(fn);
+    const hasKeyword = (kwList: string[]) =>
+      props.some(p => {
+        const blob = [
+          p.security,
+          p.parks,
+          p.drainage,
+          p.otherFacilities,
+          ...(Array.isArray(p.amenities) ? p.amenities : [])
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return kwList.some(kw => blob.includes(kw));
+      });
+
+    return [
+      { key: 'road', label: 'Blacktop Roads', available: hasField(p => this.isAmenityPresent(p.roadWidth || p.masterDetails?.roadWidth)) },
+      { key: 'eb', label: 'EB Power Supply', available: hasField(p => this.isAmenityPresent(p.electricity)) },
+      { key: 'water', label: 'Potable Water', available: hasField(p => this.isAmenityPresent(p.water)) },
+      { key: 'light', label: 'Street Lights', available: hasField(p => this.isAmenityPresent(p.streetLights, ['provision only'])) },
+      { key: 'drainage', label: 'Stormwater Drain', available: hasField(p => this.isAmenityPresent(p.drainage)) },
+      { key: 'trees', label: 'OSR / Landscaped Park', available: hasField(p => this.isAmenityPresent(p.parks)) },
+      { key: 'shield', label: 'Gated Security', available: hasField(p => this.isAmenityPresent(p.security, ['open layout'])) },
+      { key: 'wall', label: 'Compound Wall', available: hasKeyword(['compound', 'wall', 'fenc']) },
+      { key: 'cctv', label: 'CCTV Surveillance', available: hasKeyword(['cctv', 'camera', 'surveillance']) },
+      { key: 'play', label: "Children's Play Area", available: hasKeyword(['play', 'kids', 'park']) },
+      { key: 'stp', label: 'Underground STP', available: hasKeyword(['stp', 'sewage', 'underground']) },
+      { key: 'bank', label: 'Bank Loan Approved', available: props.length > 0 && hasField(p => p.masterDetails?.bankLoanApproved !== 'No') }
+    ];
+  });
+
   // In-page Customization form state
   readonly defaultCoverImage = 'assets/property-images/827321303O-1787826300267.jpg';
   readonly isUploadingCover = signal<boolean>(false);
