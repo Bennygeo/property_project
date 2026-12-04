@@ -267,7 +267,7 @@ export class BuilderShowcasePageComponent implements OnInit {
     { label: 'Warm Sandstone', value: '#fefce8', badge: 'Earth & Plotted' }
   ];
 
-  readonly defaultPageGradient = 'linear-gradient(135deg, #f2ece6 0%, #faf6ee 50%, #f2ece6 100%)';
+  readonly defaultPageGradient = '#ffffff';
 
   selectCoverPreset(url: string): void {
     this.customEditForm.coverImageUrl = url;

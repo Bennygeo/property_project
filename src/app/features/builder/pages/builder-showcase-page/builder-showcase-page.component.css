@@ -2607,3 +2607,26 @@
     background: #2b1e15;
   }
 }
+
+
+/* ───────────────────── Pure White Background & Flat Icons Override ───────────────────── */
+
+.builder-showcase-root {
+  background: #ffffff !important;
+}
+
+.builder-showcase-root .material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+}
+
+.builder-showcase-root .amenity-cat-icon,
+.builder-showcase-root .comp-icon-box,
+.builder-showcase-root .conn-icon {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: auto;
+  height: auto;
+  padding: 0;
+  color: #3d2b1f;
+}
