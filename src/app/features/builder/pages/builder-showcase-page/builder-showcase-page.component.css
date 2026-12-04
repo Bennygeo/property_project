@@ -2738,3 +2738,19 @@
     border-radius: 2px;
   }
 }
+
+.opt2-stacked-main {
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.opt2-stacked-section {
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid #ece6df;
+}
+
+.opt2-stacked-section:last-of-type {
+  border-bottom: none;
+}

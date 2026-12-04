@@ -117,36 +117,24 @@
     </div>
   </header>
 
-  <!-- CLEAN 3-TAB NAVIGATION BAR -->
-  <div class="max-w-content opt2-tabs-container">
-    <nav class="opt2-tabs-bar" aria-label="Developer Showcase Sections">
-      <button type="button" class="opt2-tab-btn" [class.active]="activeTab() === 'all-projects'"
-        (click)="setTab('all-projects')">
-        <span class="material-symbols-outlined">domain</span>
-        <span>All Projects</span>
-        <span class="opt2-tab-badge">{{ sortedActiveProjects().length + upcomingProjects().length }}</span>
-      </button>
+  <!-- MAIN PORTFOLIO CONTENT CONTAINER (STACKED ONE-AFTER-ONE SECTIONS) -->
+  <main class="max-w-content dev-main-content opt2-stacked-main">
 
-      <button type="button" class="opt2-tab-btn" [class.active]="activeTab() === 'infra'"
-        (click)="setTab('infra')">
-        <span class="material-symbols-outlined">architecture</span>
-        <span>Infrastructure &amp; Locations</span>
-      </button>
+    <!-- AUTHORIZED DEVELOPER CUSTOMIZATION PANEL (WHEN TOGGLED) -->
+    @if (activeTab() === 'customize' && isAuthorizedDeveloper()) {
+    <!-- handled below -->
+    } @else {
 
-      <button type="button" class="opt2-tab-btn" [class.active]="activeTab() === 'credentials'"
-        (click)="setTab('credentials')">
-        <span class="material-symbols-outlined">gavel</span>
-        <span>Credentials</span>
-      </button>
-    </nav>
-  </div>
+    <!-- SECTION 1: ALL PROJECTS (ACTIVE + UPCOMING DEDUPLICATED) -->
+    <section class="dev-section opt2-stacked-section" id="all-projects-view">
+      <div class="section-title-bar">
+        <div>
+          <h2 class="sub-hero-title">Projects Portfolio</h2>
+          <div class="header-spectrum-rule" aria-hidden="true"></div>
+          <p class="sub-hero-subtitle">Active plotted developments and upcoming pre-launch communities.</p>
+        </div>
+      </div>
 
-  <!-- MAIN PORTFOLIO CONTENT CONTAINER -->
-  <main class="max-w-content dev-main-content">
-
-    <!-- TAB 1: ALL PROJECTS (ACTIVE + UPCOMING DEDUPLICATED) -->
-    @if (activeTab() === 'all-projects') {
-    <section class="dev-section" id="all-projects-view">
       <div class="opt2-toolbar">
         <div class="opt2-filter-pills">
           <button type="button" class="opt2-pill" [class.active]="projectStatusFilter() === 'all'"
@@ -282,11 +270,9 @@
       </div>
       }
     </section>
-    }
 
-    <!-- TAB 2: INFRASTRUCTURE & LOCATIONS -->
-    @if (activeTab() === 'infra') {
-    <section class="dev-section">
+    <!-- SECTION 2: INFRASTRUCTURE & LOCATIONS -->
+    <section class="dev-section opt2-stacked-section" id="infra-view">
       <div class="section-title-bar">
         <div>
           <h2 class="sub-hero-title">Layout Infrastructure &amp; Strategic Locations</h2>
@@ -481,11 +467,9 @@
         }
       </div>
     </section>
-    }
 
-    <!-- TAB 4: CADASTRAL COMPLIANCE & LEGAL CLEARANCES -->
-    @if (activeTab() === 'credentials') {
-    <section class="dev-section">
+    <!-- SECTION 3: CADASTRAL COMPLIANCE & LEGAL CLEARANCES -->
+    <section class="dev-section opt2-stacked-section" id="credentials-view">
       <div class="section-title-bar">
         <div>
           <h2 class="sub-hero-title">Compliance &amp; Legal Sanctions</h2>
@@ -561,7 +545,7 @@
     </section>
     }
 
-    <!-- TAB 5: IN-PAGE DEVELOPER CUSTOMIZATION (DEVELOPER & SUPER ADMIN) -->
+    <!-- IN-PAGE DEVELOPER CUSTOMIZATION (DEVELOPER & SUPER ADMIN) -->
     @if (activeTab() === 'customize' && isAuthorizedDeveloper()) {
     <section class="dev-section">
       <div class="section-title-bar">
