@@ -1464,11 +1464,10 @@
           <div class="med-ad-strip">
             <span class="med-ad-eyebrow">PLOT LOAN PARTNER</span>
             <strong class="med-ad-strip-title">Plot Loans from 8.45% p.a.</strong>
-            <span class="med-ad-strip-sub">Up to 80% funding · Quick sanction</span>
-            <a [href]="prop.whatsappUrl || 'https://wa.me/919486140936'" target="_blank" rel="noopener"
-              class="med-ad-strip-link">
+            <span class="med-ad-strip-sub">Up to 80% funding · No CIBIL impact</span>
+            <button type="button" class="med-ad-strip-link" (click)="openLoanCalcModal()">
               Check Eligibility →
-            </a>
+            </button>
           </div>
         </div>
       </aside>
@@ -3086,6 +3085,60 @@
           </div>
         </div>
 
+        <!-- Optional Free Pre-Qualification Strip (Zero CIBIL Impact) -->
+        <div class="sv-qual-box">
+          <div class="sv-qual-head">
+            <span>Optional: Quick Budget &amp; Loan Pre-Check (Free · No PAN Needed)</span>
+          </div>
+          <div class="sv-qual-rows">
+            <div class="sv-qual-group">
+              <span class="sv-qual-lbl">Buying via</span>
+              <div class="sv-qual-chips">
+                <button type="button" class="sv-qual-chip" [class.active]="loanFundingMode() === 'loan'"
+                  (click)="loanFundingMode.set('loan')">Bank Plot Loan</button>
+                <button type="button" class="sv-qual-chip" [class.active]="loanFundingMode() === 'self'"
+                  (click)="loanFundingMode.set('self')">Self-Funded</button>
+              </div>
+            </div>
+
+            <div class="sv-qual-group">
+              <span class="sv-qual-lbl">Timeline</span>
+              <div class="sv-qual-chips">
+                <button type="button" class="sv-qual-chip" [class.active]="loanTimeline() === 'immediate'"
+                  (click)="loanTimeline.set('immediate')">0–30 Days</button>
+                <button type="button" class="sv-qual-chip" [class.active]="loanTimeline() === '1-3m'"
+                  (click)="loanTimeline.set('1-3m')">1–3 Months</button>
+                <button type="button" class="sv-qual-chip" [class.active]="loanTimeline() === 'exploring'"
+                  (click)="loanTimeline.set('exploring')">Exploring</button>
+              </div>
+            </div>
+
+            @if (loanFundingMode() === 'loan') {
+            <div class="sv-qual-group sv-qual-full">
+              <span class="sv-qual-lbl">Monthly Income</span>
+              <div class="sv-qual-chips">
+                <button type="button" class="sv-qual-chip" [class.active]="loanMonthlyIncome() === 60000"
+                  (click)="loanMonthlyIncome.set(60000)">&lt; ₹75k</button>
+                <button type="button" class="sv-qual-chip" [class.active]="loanMonthlyIncome() === 125000"
+                  (click)="loanMonthlyIncome.set(125000)">₹75k–1.5L</button>
+                <button type="button" class="sv-qual-chip" [class.active]="loanMonthlyIncome() === 200000"
+                  (click)="loanMonthlyIncome.set(200000)">₹1.5L–2.5L</button>
+                <button type="button" class="sv-qual-chip" [class.active]="loanMonthlyIncome() === 300000"
+                  (click)="loanMonthlyIncome.set(300000)">₹2.5L+</button>
+              </div>
+            </div>
+            }
+          </div>
+
+          @if (loanFundingMode() === 'loan') {
+          <div class="sv-qual-readout">
+            <span>Est. Plot Loan Eligible: <strong>{{ formatPriceIndian(loanEligibilitySummary().eligibleLoan) }}</strong></span>
+            <span>·</span>
+            <span>Est. EMI: <strong>₹{{ loanEligibilitySummary().estimatedEmi | number: '1.0-0' }}/mo</strong></span>
+          </div>
+          }
+        </div>
+
         <!-- Action Buttons Row -->
         <div class="sv-actions-row">
           <button type="submit" class="sv-btn-primary" [disabled]="isSubmittingPromptVisit()">
@@ -3110,6 +3163,119 @@
         </div>
       </form>
 
+    </div>
+  </div>
+  }
+
+  <!-- FREE PLOT LOAN ELIGIBILITY CALCULATOR MODAL (NO CIBIL IMPACT) -->
+  @if (isLoanCalcOpen() && property(); as prop) {
+  <div class="site-visit-backdrop" (click)="closeLoanCalcModal()">
+    <div class="site-visit-modal loan-calc-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true"
+      aria-labelledby="lc-modal-title">
+      <button type="button" class="sv-close-btn" (click)="closeLoanCalcModal()" aria-label="Close dialog">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+
+      <div class="lc-head">
+        <span class="lc-eyebrow">FREE PLOT LOAN ELIGIBILITY · NO CIBIL IMPACT</span>
+        <h3 id="lc-modal-title" class="lc-title">Check Your Plot Loan Eligibility</h3>
+        <p class="lc-sub">Instant bank FOIR estimate for <strong>{{ prop.projectName || prop.title }}</strong> ({{ formatPriceIndian(prop.price) }}) — no PAN or credit pull required.</p>
+      </div>
+
+      <div class="lc-controls">
+        <div class="lc-ctrl-group">
+          <span class="lc-lbl">Buying Mode</span>
+          <div class="sv-qual-chips">
+            <button type="button" class="sv-qual-chip" [class.active]="loanFundingMode() === 'loan'"
+              (click)="loanFundingMode.set('loan')">Bank Plot Loan</button>
+            <button type="button" class="sv-qual-chip" [class.active]="loanFundingMode() === 'self'"
+              (click)="loanFundingMode.set('self')">Self-Funded</button>
+          </div>
+        </div>
+
+        @if (loanFundingMode() === 'loan') {
+        <div class="lc-ctrl-group">
+          <div class="lc-lbl-row">
+            <span class="lc-lbl">Monthly Net Income</span>
+            <strong>₹{{ loanMonthlyIncome() | number: '1.0-0' }}/mo</strong>
+          </div>
+          <input type="range" class="lc-slider" min="35000" max="400000" step="5000" [value]="loanMonthlyIncome()"
+            (input)="loanMonthlyIncome.set(+$any($event.target).value)">
+          <div class="sv-qual-chips">
+            <button type="button" class="sv-qual-chip" [class.active]="loanMonthlyIncome() === 50000"
+              (click)="loanMonthlyIncome.set(50000)">₹50k</button>
+            <button type="button" class="sv-qual-chip" [class.active]="loanMonthlyIncome() === 100000"
+              (click)="loanMonthlyIncome.set(100000)">₹1L</button>
+            <button type="button" class="sv-qual-chip" [class.active]="loanMonthlyIncome() === 150000"
+              (click)="loanMonthlyIncome.set(150000)">₹1.5L</button>
+            <button type="button" class="sv-qual-chip" [class.active]="loanMonthlyIncome() === 250000"
+              (click)="loanMonthlyIncome.set(250000)">₹2.5L+</button>
+          </div>
+        </div>
+
+        <div class="lc-ctrl-group">
+          <span class="lc-lbl">Existing Monthly EMIs</span>
+          <div class="sv-qual-chips">
+            <button type="button" class="sv-qual-chip" [class.active]="loanExistingEmi() === 0"
+              (click)="loanExistingEmi.set(0)">None</button>
+            <button type="button" class="sv-qual-chip" [class.active]="loanExistingEmi() === 10000"
+              (click)="loanExistingEmi.set(10000)">₹10k</button>
+            <button type="button" class="sv-qual-chip" [class.active]="loanExistingEmi() === 25000"
+              (click)="loanExistingEmi.set(25000)">₹25k</button>
+            <button type="button" class="sv-qual-chip" [class.active]="loanExistingEmi() === 40000"
+              (click)="loanExistingEmi.set(40000)">₹40k+</button>
+          </div>
+        </div>
+        }
+
+        <div class="lc-ctrl-group">
+          <span class="lc-lbl">Buying Timeline</span>
+          <div class="sv-qual-chips">
+            <button type="button" class="sv-qual-chip" [class.active]="loanTimeline() === 'immediate'"
+              (click)="loanTimeline.set('immediate')">Within 30 Days</button>
+            <button type="button" class="sv-qual-chip" [class.active]="loanTimeline() === '1-3m'"
+              (click)="loanTimeline.set('1-3m')">1–3 Months</button>
+            <button type="button" class="sv-qual-chip" [class.active]="loanTimeline() === 'exploring'"
+              (click)="loanTimeline.set('exploring')">Exploring</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lc-result-band">
+        <div class="lc-res-grid">
+          <div class="lc-res-cell">
+            <span class="lc-res-lbl">Eligible Plot Loan</span>
+            <strong class="lc-res-val">{{ formatPriceIndian(loanEligibilitySummary().eligibleLoan) }}</strong>
+          </div>
+          <div class="lc-res-cell">
+            <span class="lc-res-lbl">Est. EMI (8.45% · 15y)</span>
+            <strong class="lc-res-val">₹{{ loanEligibilitySummary().estimatedEmi | number: '1.0-0' }}/mo</strong>
+          </div>
+          <div class="lc-res-cell">
+            <span class="lc-res-lbl">Down Payment (20%+)</span>
+            <strong class="lc-res-val">{{ formatPriceIndian(loanEligibilitySummary().downPaymentNeeded) }}</strong>
+          </div>
+        </div>
+        <div class="lc-status-pill" [class.is-good]="loanEligibilitySummary().isPlotCovered">
+          <span class="material-symbols-outlined">{{ loanEligibilitySummary().isPlotCovered ? 'check_circle' : 'info' }}</span>
+          <span>
+            {{ loanEligibilitySummary().isPlotCovered
+              ? 'Your income comfortably covers this plot (up to 80% LTV).'
+              : 'Higher down payment recommended based on current EMI capacity.' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="lc-actions">
+        <button type="button" class="sv-btn-primary" (click)="proceedFromLoanToSiteVisit()">
+          <span class="material-symbols-outlined">event_available</span>
+          <span>Schedule Site Visit with Pre-Check</span>
+        </button>
+        <a [href]="prop.whatsappUrl || 'https://wa.me/919486140936'" target="_blank" rel="noopener"
+          class="sv-btn-secondary lc-wa-link">
+          <span>Talk to Loan Desk</span>
+        </a>
+      </div>
     </div>
   </div>
   }

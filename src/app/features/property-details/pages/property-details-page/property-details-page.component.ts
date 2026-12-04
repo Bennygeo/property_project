@@ -1337,6 +1337,72 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
     this.isSiteVisitPromptOpen.set(true);
   }
 
+  // Free In-App Plot Loan Eligibility & Lead-Score Calculator
+  isLoanCalcOpen = signal(false);
+  loanFundingMode = signal<'loan' | 'self'>('loan');
+  loanMonthlyIncome = signal<number>(125000);
+  loanExistingEmi = signal<number>(10000);
+  loanTimeline = signal<'immediate' | '1-3m' | 'exploring'>('1-3m');
+
+  loanEligibilitySummary = computed(() => {
+    const prop = this.property();
+    const plotPrice = Number(prop?.price) || 3500000;
+    const mode = this.loanFundingMode();
+    const income = Math.max(0, this.loanMonthlyIncome());
+    const existingEmi = Math.max(0, this.loanExistingEmi());
+    const timeline = this.loanTimeline();
+
+    // Standard Indian bank plot-loan parameters: 8.45% p.a., 15 years, FOIR 55%, LTV 80%
+    const maxAffordableEmi = Math.max(0, income * 0.55 - existingEmi);
+    const r = 0.0845 / 12;
+    const n = 180;
+    const emiFactor = (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const incomeBasedLoan = Math.round(maxAffordableEmi / emiFactor);
+    const ltvCapLoan = Math.round(plotPrice * 0.80);
+
+    const eligibleLoan = mode === 'self' ? plotPrice : Math.min(incomeBasedLoan, ltvCapLoan);
+    const estimatedEmi = mode === 'self' ? 0 : Math.round(eligibleLoan * emiFactor);
+    const downPaymentNeeded = mode === 'self' ? plotPrice : Math.max(Math.round(plotPrice * 0.20), plotPrice - eligibleLoan);
+    const coverageRatio = ltvCapLoan > 0 ? Math.min(1, mode === 'self' ? 1 : incomeBasedLoan / ltvCapLoan) : 1;
+
+    const fundingPts = mode === 'self' ? 45 : Math.round(coverageRatio * 45);
+    const timelinePts = timeline === 'immediate' ? 35 : timeline === '1-3m' ? 22 : 10;
+    const healthPts = mode === 'self' || maxAffordableEmi >= 12000 ? 20 : maxAffordableEmi > 0 ? 12 : 4;
+    const score = Math.min(100, fundingPts + timelinePts + healthPts);
+    const tier: 'HOT' | 'WARM' | 'COLD' = score >= 75 ? 'HOT' : score >= 50 ? 'WARM' : 'COLD';
+
+    const timelineLabel = timeline === 'immediate' ? '0-30 days' : timeline === '1-3m' ? '1-3 months' : 'Exploring';
+    const leadSummaryNote =
+      mode === 'self'
+        ? `Lead Score: ${score}/100 (${tier}) · Self-Funded · Timeline: ${timelineLabel}`
+        : `Lead Score: ${score}/100 (${tier}) · Bank Loan (Income ₹${Math.round(income / 1000)}k/mo, Existing EMI ₹${Math.round(existingEmi / 1000)}k, Eligible: ${this.formatPriceIndian(eligibleLoan)}) · Timeline: ${timelineLabel}`;
+
+    return {
+      eligibleLoan,
+      incomeBasedLoan,
+      ltvCapLoan,
+      estimatedEmi,
+      downPaymentNeeded,
+      isPlotCovered: mode === 'self' || incomeBasedLoan >= ltvCapLoan * 0.85,
+      score,
+      tier,
+      leadSummaryNote
+    };
+  });
+
+  openLoanCalcModal(): void {
+    this.isLoanCalcOpen.set(true);
+  }
+
+  closeLoanCalcModal(): void {
+    this.isLoanCalcOpen.set(false);
+  }
+
+  proceedFromLoanToSiteVisit(): void {
+    this.isLoanCalcOpen.set(false);
+    this.openSiteVisitModal();
+  }
+
   closeSiteVisitPrompt(): void {
     this.isSiteVisitPromptOpen.set(false);
   }
@@ -1377,6 +1443,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
     this.isSubmittingPromptVisit.set(true);
 
     const currentUid = this.authService.currentUser()?.id;
+    const qualSummary = this.loanEligibilitySummary().leadSummaryNote;
     this.propertyService.submitSiteVisitLead({
       propertyId: prop.id,
       name,
@@ -1384,7 +1451,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
       userId: currentUid,
       date,
       slot,
-      notes: `High-Intent 50s Engagement Prompt for ${prop.title}`
+      notes: `Site Visit for ${prop.title} | ${qualSummary}`
     }).subscribe({
       next: () => {
         this.isSubmittingPromptVisit.set(false);

@@ -7736,3 +7736,241 @@
     gap: 3rem;
   }
 }
+
+
+/* ───────────────────── Free Plot Loan Eligibility & Qualification Styles ───────────────────── */
+
+.med-ad-strip-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sv-qual-box {
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #faf6ee;
+  border: 1px solid #e6ddd2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sv-qual-head {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #8a6314;
+}
+
+.sv-qual-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sv-qual-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  &.sv-qual-full {
+    grid-column: 1 / -1;
+  }
+}
+
+.sv-qual-lbl {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #3d2b1f;
+}
+
+.sv-qual-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sv-qual-chip {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #ddd6d0;
+  background: #ffffff;
+  color: #333333;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &.active {
+    background: #3d2b1f;
+    border-color: #3d2b1f;
+    color: #ffffff;
+  }
+}
+
+.sv-qual-readout {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid #e6ddd2;
+  font-size: 0.76rem;
+  color: #333333;
+
+  strong {
+    color: #047857;
+  }
+}
+
+.loan-calc-modal {
+  max-width: 560px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #faf6ee 100%) !important;
+  color: #000000;
+}
+
+.lc-head {
+  padding-right: 2rem;
+  margin-bottom: 1rem;
+}
+
+.lc-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a6314;
+  margin-bottom: 0.3rem;
+}
+
+.lc-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #000000;
+}
+
+.lc-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: #444444;
+  line-height: 1.45;
+}
+
+.lc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.lc-ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.lc-lbl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  strong {
+    font-size: 0.85rem;
+    color: #3d2b1f;
+  }
+}
+
+.lc-lbl {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #3d2b1f;
+}
+
+.lc-slider {
+  width: 100%;
+  accent-color: #3d2b1f;
+  cursor: pointer;
+}
+
+.lc-result-band {
+  border-top: 1px solid #e6ddd2;
+  border-bottom: 1px solid #e6ddd2;
+  padding: 0.9rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.lc-res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lc-res-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.lc-res-lbl {
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8a6314;
+}
+
+.lc-res-val {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #000000;
+}
+
+.lc-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #92400e;
+
+  .material-symbols-outlined {
+    font-size: 1rem;
+  }
+
+  &.is-good {
+    color: #047857;
+  }
+}
+
+.lc-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.lc-wa-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
