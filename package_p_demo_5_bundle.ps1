@@ -34,47 +34,8 @@ New-Item -ItemType Directory -Path "$stageDir\database_schemas" -Force | Out-Nul
 Write-Host "`n[Step 3/5] Copying compiled frontend, .htaccess, and assets..." -ForegroundColor Yellow
 Copy-Item -Recurse -Force "$baseDir\dist\property-registry\browser\*" "$stageDir\"
 
-# Ensure .htaccess has RewriteBase /p_demo_5/
-$htaccessContent = @"
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /p_demo_5/
-
-  # If an existing asset or directory is requested, serve directly
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
-
-  # All other routes go to index.html for Angular SPA client routing
-  RewriteRule ^ index.html [L]
-</IfModule>
-
-<IfModule mod_headers.c>
-  # 1. HTTP/2 RFC 7540 Compliance
-  Header unset Upgrade
-  Header unset Connection
-  Header unset Keep-Alive
-  Header unset Proxy-Connection
-  Header always unset Upgrade
-  Header always unset Connection
-
-  # 2. Fix malformed Expires header
-  Header unset Expires
-  Header always unset Expires
-
-  # 3. Cache control for static assets
-  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|gif|ico|webp|woff|woff2|ttf|eot)$">
-    Header set Cache-Control "max-age=31536000, public, immutable"
-  </FilesMatch>
-
-  # 4. No-cache for index.html
-  <FilesMatch "\.html$">
-    Header set Cache-Control "no-cache, no-store, must-revalidate"
-    Header set Pragma "no-cache"
-  </FilesMatch>
-</IfModule>
-"@
-Set-Content -Path "$stageDir\.htaccess" -Value $htaccessContent -Encoding UTF8
+# Copy fixed .htaccess from public/.htaccess (includes DirectorySlash Off & SPA fallback without -d 403)
+Copy-Item -Force "$baseDir\public\.htaccess" "$stageDir\.htaccess"
 
 # Copy backend PHP and SQL
 Write-Host "Copying backend PHP code and database files..." -ForegroundColor Yellow
@@ -139,12 +100,14 @@ if (Test-Path "C:\xampp\htdocs") {
     if (Test-Path $xamppHtdocsTarget) { Remove-Item -Recurse -Force $xamppHtdocsTarget }
     New-Item -ItemType Directory -Path $xamppHtdocsTarget -Force | Out-Null
     Copy-Item -Recurse -Force "$stageDir\*" "$xamppHtdocsTarget\"
+    Copy-Item -Force "$stageDir\.htaccess" "$xamppHtdocsTarget\.htaccess"
     Write-Host "Successfully deployed to local XAMPP at $xamppHtdocsTarget!" -ForegroundColor Green
 
     # Also deploy/sync uppercase target for URL compatibility
     if (Test-Path $xamppHtdocsUpperTarget) { Remove-Item -Recurse -Force $xamppHtdocsUpperTarget }
     New-Item -ItemType Directory -Path $xamppHtdocsUpperTarget -Force | Out-Null
     Copy-Item -Recurse -Force "$stageDir\*" "$xamppHtdocsUpperTarget\"
+    Copy-Item -Force "$stageDir\.htaccess" "$xamppHtdocsUpperTarget\.htaccess"
     Write-Host "Synced uppercase target: $xamppHtdocsUpperTarget" -ForegroundColor Green
 
     Write-Host "You can test locally at: http://localhost/p_demo_5/" -ForegroundColor Cyan
