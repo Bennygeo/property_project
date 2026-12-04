@@ -299,8 +299,31 @@
         @for (cat of amenityCategories; track cat.name) {
         <div class="amenity-category-card">
           <div class="amenity-cat-header">
-            <div class="amenity-cat-icon">
-              <span class="material-symbols-outlined">{{ cat.icon }}</span>
+            <div class="amenity-cat-icon" aria-hidden="true">
+              <svg class="opt2-flat-svg" viewBox="0 0 48 48" fill="none">
+                @switch (cat.icon) {
+                @case ('engineering') {
+                <path d="M12 6L4 42H44L36 6H12Z" fill="#eedb72" />
+                <path d="M16 6L8 42H40L32 6H16Z" fill="#334155" />
+                <rect x="22.5" y="9" width="3" height="6" rx="1.5" fill="#FFFFFF" />
+                <rect x="22.5" y="20" width="3" height="7" rx="1.5" fill="#FFFFFF" />
+                <rect x="22.5" y="32" width="3" height="7" rx="1.5" fill="#FFFFFF" />
+                }
+                @case ('shield') {
+                <path d="M24 5L8 12V23C8 33.5 14.8 41.8 24 44C33.2 41.8 40 33.5 40 23V12L24 5Z" fill="#165265" />
+                <path d="M24 9L12 14.2V23C12 31.2 17.2 37.8 24 39.8C30.8 37.8 36 31.2 36 23V14.2L24 9Z" fill="#10B981" />
+                <path d="M18.5 24.5L22.2 28.2L30 20.4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                }
+                @default {
+                <circle cx="35" cy="12" r="5" fill="#FBBF24" />
+                <path d="M18 10L8 26H28L18 10Z" fill="#10B981" />
+                <path d="M30 15L21 29H39L30 15Z" fill="#059669" />
+                <rect x="16" y="26" width="4" height="12" rx="1.5" fill="#3d2b1f" />
+                <rect x="28" y="29" width="4" height="9" rx="1.5" fill="#3d2b1f" />
+                <rect x="6" y="37" width="36" height="5" rx="2.5" fill="#65A30D" />
+                }
+                }
+              </svg>
             </div>
             <h3 class="amenity-cat-title">{{ cat.name }}</h3>
           </div>
@@ -320,7 +343,39 @@
         @for (grp of connectivityHighlights; track grp.category) {
         <div class="connectivity-card">
           <div class="conn-header">
-            <span class="material-symbols-outlined conn-icon">{{ grp.icon }}</span>
+            <svg class="opt2-flat-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              @switch (grp.icon) {
+              @case ('business_center') {
+              <rect x="8" y="10" width="20" height="32" rx="3" fill="#165265" />
+              <rect x="28" y="18" width="12" height="24" rx="2.5" fill="#3d2b1f" />
+              <rect x="12" y="15" width="4" height="4" rx="1" fill="#38BDF8" />
+              <rect x="20" y="15" width="4" height="4" rx="1" fill="#38BDF8" />
+              <rect x="12" y="23" width="4" height="4" rx="1" fill="#38BDF8" />
+              <rect x="20" y="23" width="4" height="4" rx="1" fill="#38BDF8" />
+              <rect x="32" y="23" width="4" height="4" rx="1" fill="#FBBF24" />
+              <rect x="32" y="31" width="4" height="4" rx="1" fill="#FBBF24" />
+              }
+              @case ('school') {
+              <path d="M24 9L4 19L24 29L44 19L24 9Z" fill="#3d2b1f" />
+              <path d="M12 24V34C12 37.5 17.4 40 24 40C30.6 40 36 37.5 36 34V24L24 30L12 24Z" fill="#165265" />
+              <rect x="40" y="19" width="3" height="14" rx="1.5" fill="#FBBF24" />
+              <circle cx="41.5" cy="34.5" r="2.5" fill="#F59E0B" />
+              }
+              @case ('local_hospital') {
+              <rect x="8" y="10" width="32" height="32" rx="6" fill="#E0F2FE" />
+              <rect x="8" y="36" width="32" height="6" rx="2" fill="#3d2b1f" />
+              <rect x="21" y="16" width="6" height="16" rx="1.5" fill="#EF4444" />
+              <rect x="16" y="21" width="16" height="6" rx="1.5" fill="#EF4444" />
+              }
+              @default {
+              <path d="M12 6L4 42H44L36 6H12Z" fill="#eedb72" />
+              <path d="M16 6L8 42H40L32 6H16Z" fill="#334155" />
+              <rect x="22.5" y="9" width="3" height="6" rx="1.5" fill="#FFFFFF" />
+              <rect x="22.5" y="20" width="3" height="7" rx="1.5" fill="#FFFFFF" />
+              <rect x="22.5" y="32" width="3" height="7" rx="1.5" fill="#FFFFFF" />
+              }
+              }
+            </svg>
             <h3 class="conn-title">{{ grp.category }}</h3>
           </div>
           <div class="conn-list">
@@ -353,8 +408,12 @@
 
       <div class="compliance-cards-grid">
         <div class="compliance-card">
-          <div class="comp-icon-box">
-            <span class="material-symbols-outlined">verified</span>
+          <div class="comp-icon-box" aria-hidden="true">
+            <svg class="opt2-flat-svg" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="18" fill="#D1FAE5" />
+              <circle cx="24" cy="24" r="13" fill="#10B981" />
+              <path d="M18 24.5L22 28.5L30.5 20" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </div>
           <h4 class="comp-card-title">TNRERA Statutory Registration</h4>
           <p class="comp-card-desc">Every active project under {{ builderDossier()?.name || builderName() }} is mapped
@@ -363,8 +422,12 @@
         </div>
 
         <div class="compliance-card">
-          <div class="comp-icon-box">
-            <span class="material-symbols-outlined">approval</span>
+          <div class="comp-icon-box" aria-hidden="true">
+            <svg class="opt2-flat-svg" viewBox="0 0 48 48" fill="none">
+              <rect x="7" y="9" width="34" height="30" rx="4" fill="#CCFBF1" />
+              <rect x="11" y="13" width="26" height="22" rx="2" fill="#3d2b1f" />
+              <path d="M16 18H22M16 18V24M32 30H26M32 30V24" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </div>
           <h4 class="comp-card-title">DTCP / CMDA Sanctions</h4>
           <p class="comp-card-desc">All layouts adhere to government roadway standards (30–60 ft wide bitumen tar
@@ -373,8 +436,15 @@
         </div>
 
         <div class="compliance-card">
-          <div class="comp-icon-box">
-            <span class="material-symbols-outlined">description</span>
+          <div class="comp-icon-box" aria-hidden="true">
+            <svg class="opt2-flat-svg" viewBox="0 0 48 48" fill="none">
+              <rect x="9" y="6" width="26" height="34" rx="4" fill="#FEF3C7" />
+              <rect x="14" y="13" width="16" height="3" rx="1.5" fill="#3d2b1f" />
+              <rect x="14" y="20" width="14" height="3" rx="1.5" fill="#8a6314" />
+              <rect x="14" y="27" width="10" height="3" rx="1.5" fill="#8a6314" />
+              <circle cx="33" cy="33" r="8" fill="#c9a23f" />
+              <path d="M29.5 33.2L32 35.7L36.5 31" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </div>
           <h4 class="comp-card-title">Revenue Patta Classification</h4>
           <p class="comp-card-desc">Direct freehold title deeds guaranteeing individual revenue patta generation upon
@@ -383,8 +453,16 @@
         </div>
 
         <div class="compliance-card">
-          <div class="comp-icon-box">
-            <span class="material-symbols-outlined">account_balance</span>
+          <div class="comp-icon-box" aria-hidden="true">
+            <svg class="opt2-flat-svg" viewBox="0 0 48 48" fill="none">
+              <path d="M24 6L6 15H42L24 6Z" fill="#3d2b1f" />
+              <circle cx="24" cy="11.5" r="2" fill="#FBBF24" />
+              <rect x="11" y="17" width="4.5" height="17" rx="1" fill="#CBD5E1" />
+              <rect x="21.75" y="17" width="4.5" height="17" rx="1" fill="#CBD5E1" />
+              <rect x="32.5" y="17" width="4.5" height="17" rx="1" fill="#CBD5E1" />
+              <rect x="7" y="34" width="34" height="4" rx="1.5" fill="#165265" />
+              <rect x="5" y="38" width="38" height="4" rx="1.5" fill="#3d2b1f" />
+            </svg>
           </div>
           <h4 class="comp-card-title">Pre-Approved Banking Partners</h4>
           <p class="comp-card-desc">Direct loan sanctions available through SBI, HDFC Bank, ICICI Bank, and Axis Bank
