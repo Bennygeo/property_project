@@ -746,15 +746,17 @@
                       </div>
                     </div>
 
-                    <!-- Project Mode: Price per sq.ft (Optional) -->
+                    <!-- Project Mode: Price per sq.ft (Auto-Calculated) -->
                     <div class="input-group">
                       <label class="input-label">
                         Price per sq.ft (₹)
-                        <span class="auto-calc-tag"
-                          style="background:#f4ede0;color: #333333;border-color:#cbd5e1;">Optional</span>
+                        <span class="auto-calc-tag">Auto: Price ÷ Min sq.ft</span>
                       </label>
-                      <input type="number" class="form-input" [(ngModel)]="master.pricePerSqft" name="pricePerSqft"
-                        (ngModelChange)="onPricePerSqftChange()" placeholder="e.g. 3200 (Optional)" />
+                      <div class="calc-box-wrapper">
+                        <input type="number" class="form-input auto-calc-field font-bold"
+                          [ngModel]="master.pricePerSqft" name="pricePerSqft" readonly />
+                        <span class="calc-unit-pill">₹ / sq.ft</span>
+                      </div>
                     </div>
 
                     <div class="input-group">

@@ -1324,9 +1324,7 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
         if (this.master.plotSizeSqft) {
           this.master.plotSizeCents = calculateCents(this.master.plotSizeSqft);
         }
-        if (this.master.priceFrom && min && (!this.master.pricePerSqft || this.master.pricePerSqft <= 0)) {
-          this.master.pricePerSqft = Math.round(this.master.priceFrom / min);
-        }
+        this.recalculateProjectPricePerSqft();
       }
 
   onPriceRangeChange(): void {
@@ -1334,12 +1332,18 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
         const to = this.master.priceTo;
         if (from && from > 0) {
           this.master.totalPrice = from;
-          if (this.master.minPlotSize && (!this.master.pricePerSqft || this.master.pricePerSqft <= 0)) {
-            this.master.pricePerSqft = Math.round(from / this.master.minPlotSize);
-          }
         } else if (to && to > 0) {
           this.master.totalPrice = to;
+        } else {
+          this.master.totalPrice = 0;
         }
+        this.recalculateProjectPricePerSqft();
+      }
+
+  private recalculateProjectPricePerSqft(): void {
+        const min = Number(this.master.minPlotSize || 0);
+        const from = Number(this.master.priceFrom || 0);
+        this.master.pricePerSqft = min > 0 && from > 0 ? Math.round(from / min) : 0;
       }
 
   getSoldPlotsCount(): number | null {
