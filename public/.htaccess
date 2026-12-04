@@ -1,10 +1,14 @@
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /p_demo_5/
 
-  # 1. If an existing asset or directory is requested, serve directly
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
+  # 1. If an existing file is requested, serve it directly
+  # (Do NOT match -d so physical asset folders like /site-explorer/ rewrite to index.html instead of 403)
+  RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
   # 2. Do not rewrite missing static assets (.js, .css, etc.) to index.html (return real 404)
