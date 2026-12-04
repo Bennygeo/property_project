@@ -1210,6 +1210,12 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
       readonly isDragging = signal<boolean>(false);
       readonly uploadedImages = signal<UploadedImageItem[]>([]);
       readonly isUploadingAny = computed(() => this.uploadedImages().some(img => img.isUploading));
+      readonly isUploadingLayoutPdf = signal<boolean>(false);
+      readonly layoutPdfFileName = signal<string>('');
+      readonly layoutPdfError = signal<string>('');
+      readonly isUploadingBrochure = signal<boolean>(false);
+      readonly brochureFileName = signal<string>('');
+      readonly brochureError = signal<string>('');
 
       // Comprehensive Property Master Data from Excel Schema
       master: PropertyMasterData = createBlankMasterData();
@@ -1610,6 +1616,104 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
           this.handleFiles(input.files);
           // Reset input value so same files can be re-selected if removed
           input.value = '';
+        }
+      }
+
+  onPdfSelected(event: Event, target: 'layoutPdf' | 'brochure'): void {
+        const input = event.target as HTMLInputElement;
+        const file = input.files?.[0];
+        input.value = '';
+        if (!file) return;
+
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        const setUploading = target === 'layoutPdf' ? this.isUploadingLayoutPdf : this.isUploadingBrochure;
+        const setFileName = target === 'layoutPdf' ? this.layoutPdfFileName : this.brochureFileName;
+        const setError = target === 'layoutPdf' ? this.layoutPdfError : this.brochureError;
+        const label = target === 'layoutPdf' ? 'Sanctioned Layout Plan PDF' : 'Project Brochure PDF';
+
+        if (!isPdf) {
+          setError.set('Please select a valid PDF (.pdf) file.');
+          this.notificationService.show({
+            type: 'error',
+            title: 'Invalid File Format',
+            message: `${label} must be a PDF document.`,
+            icon: 'error'
+          });
+          return;
+        }
+
+        if (file.size > 25 * 1024 * 1024) {
+          setError.set('PDF exceeds 25MB limit.');
+          this.notificationService.show({
+            type: 'error',
+            title: 'File Too Large',
+            message: `"${file.name}" exceeds the 25MB upload limit.`,
+            icon: 'error'
+          });
+          return;
+        }
+
+        setError.set('');
+        setUploading.set(true);
+        setFileName.set(file.name);
+
+        this.propertyService.uploadPropertyImage(file).subscribe({
+          next: (res) => {
+            setUploading.set(false);
+            if (res.success && res.url) {
+              this.master[target] = res.url;
+              this.formRevision.update(v => v + 1);
+              this.notificationService.show({
+                type: 'success',
+                title: 'PDF Uploaded',
+                message: `"${file.name}" uploaded successfully.`,
+                icon: 'picture_as_pdf'
+              });
+            } else {
+              setError.set(res.message || 'Upload failed.');
+              this.notificationService.show({
+                type: 'error',
+                title: 'Upload Failed',
+                message: res.message || `Failed to upload ${label}.`,
+                icon: 'error'
+              });
+            }
+          },
+          error: () => {
+            setUploading.set(false);
+            setError.set('Network error during upload.');
+            this.notificationService.show({
+              type: 'error',
+              title: 'Upload Error',
+              message: `Network error while uploading ${label}.`,
+              icon: 'error'
+            });
+          }
+        });
+      }
+
+  clearUploadedPdf(target: 'layoutPdf' | 'brochure'): void {
+        this.master[target] = '';
+        if (target === 'layoutPdf') {
+          this.layoutPdfFileName.set('');
+          this.layoutPdfError.set('');
+        } else {
+          this.brochureFileName.set('');
+          this.brochureError.set('');
+        }
+        this.formRevision.update(v => v + 1);
+      }
+
+  getPdfDisplayName(target: 'layoutPdf' | 'brochure'): string {
+        const storedName = target === 'layoutPdf' ? this.layoutPdfFileName() : this.brochureFileName();
+        if (storedName) return storedName;
+        const url = String(this.master[target] || '').trim();
+        if (!url) return '';
+        try {
+          const clean = url.split('?')[0];
+          return decodeURIComponent(clean.substring(clean.lastIndexOf('/') + 1)) || 'Uploaded Document.pdf';
+        } catch {
+          return 'Uploaded Document.pdf';
         }
       }
 

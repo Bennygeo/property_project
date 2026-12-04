@@ -1288,9 +1288,9 @@
                   <!-- Project Media & Statutory Documents Dossier -->
                   <div class="form-grid-2" style="margin-top: 1rem;">
                     <div class="input-group">
-                      <label class="input-label">Walkthrough Video URLs</label>
+                      <label class="input-label">Walkthrough / YouTube Video URL</label>
                       <input type="text" class="form-input font-mono" [(ngModel)]="master.videos" name="videos"
-                        placeholder="https://youtube.com/... or MP4 link" />
+                        placeholder="https://youtube.com/watch?v=... or youtu.be/..." />
                     </div>
 
                     <div class="input-group">
@@ -1300,15 +1300,71 @@
                     </div>
 
                     <div class="input-group">
-                      <label class="input-label">Sanctioned Layout Plan PDF URL</label>
-                      <input type="text" class="form-input font-mono" [(ngModel)]="master.layoutPdf" name="layoutPdf"
-                        placeholder="https://.../layout-plan.pdf" />
+                      <label class="input-label">Sanctioned Layout Plan PDF</label>
+                      <input #layoutPdfInput type="file" accept=".pdf,application/pdf" hidden
+                        (change)="onPdfSelected($event, 'layoutPdf')" />
+                      <div class="pdf-upload-card" [class.has-file]="!!master.layoutPdf">
+                        @if (isUploadingLayoutPdf()) {
+                        <div class="pdf-uploading-state">
+                          <span class="material-symbols-outlined">hourglass_top</span>
+                          <span>Uploading {{ layoutPdfFileName() || 'Layout Plan' }}...</span>
+                        </div>
+                        } @else if (master.layoutPdf) {
+                        <div class="pdf-uploaded-row">
+                          <div class="pdf-file-info">
+                            <span class="material-symbols-outlined pdf-icon">picture_as_pdf</span>
+                            <span class="pdf-filename" [title]="getPdfDisplayName('layoutPdf')">{{ getPdfDisplayName('layoutPdf') }}</span>
+                          </div>
+                          <div class="pdf-actions">
+                            <a [href]="master.layoutPdf" target="_blank" rel="noopener noreferrer" class="pdf-action-btn">View</a>
+                            <button type="button" class="pdf-action-btn" (click)="layoutPdfInput.click()">Replace</button>
+                            <button type="button" class="pdf-action-btn danger" (click)="clearUploadedPdf('layoutPdf')">Remove</button>
+                          </div>
+                        </div>
+                        } @else {
+                        <button type="button" class="pdf-upload-trigger" (click)="layoutPdfInput.click()">
+                          <span class="material-symbols-outlined">upload_file</span>
+                          <span>Upload Sanctioned Layout Plan (PDF)</span>
+                        </button>
+                        }
+                      </div>
+                      @if (layoutPdfError()) {
+                      <span class="pdf-error-text">{{ layoutPdfError() }}</span>
+                      }
                     </div>
 
                     <div class="input-group">
-                      <label class="input-label">Project Brochure PDF URL</label>
-                      <input type="text" class="form-input font-mono" [(ngModel)]="master.brochure" name="brochure"
-                        placeholder="https://.../brochure.pdf" />
+                      <label class="input-label">Project Brochure PDF</label>
+                      <input #brochurePdfInput type="file" accept=".pdf,application/pdf" hidden
+                        (change)="onPdfSelected($event, 'brochure')" />
+                      <div class="pdf-upload-card" [class.has-file]="!!master.brochure">
+                        @if (isUploadingBrochure()) {
+                        <div class="pdf-uploading-state">
+                          <span class="material-symbols-outlined">hourglass_top</span>
+                          <span>Uploading {{ brochureFileName() || 'Brochure' }}...</span>
+                        </div>
+                        } @else if (master.brochure) {
+                        <div class="pdf-uploaded-row">
+                          <div class="pdf-file-info">
+                            <span class="material-symbols-outlined pdf-icon">picture_as_pdf</span>
+                            <span class="pdf-filename" [title]="getPdfDisplayName('brochure')">{{ getPdfDisplayName('brochure') }}</span>
+                          </div>
+                          <div class="pdf-actions">
+                            <a [href]="master.brochure" target="_blank" rel="noopener noreferrer" class="pdf-action-btn">View</a>
+                            <button type="button" class="pdf-action-btn" (click)="brochurePdfInput.click()">Replace</button>
+                            <button type="button" class="pdf-action-btn danger" (click)="clearUploadedPdf('brochure')">Remove</button>
+                          </div>
+                        </div>
+                        } @else {
+                        <button type="button" class="pdf-upload-trigger" (click)="brochurePdfInput.click()">
+                          <span class="material-symbols-outlined">upload_file</span>
+                          <span>Upload Project Brochure (PDF)</span>
+                        </button>
+                        }
+                      </div>
+                      @if (brochureError()) {
+                      <span class="pdf-error-text">{{ brochureError() }}</span>
+                      }
                     </div>
 
                     <div class="input-group full-col">

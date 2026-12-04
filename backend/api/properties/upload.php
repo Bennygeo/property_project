@@ -101,9 +101,9 @@ if (is_array($uploadedFile['name'])) {
  * Validate and save a single uploaded file
  */
 function processSingleUpload(string $originalName, string $tmpPath, int $size, string $destDir): array {
-    $maxBytes = 15 * 1024 * 1024; // 15MB max
+    $maxBytes = 25 * 1024 * 1024; // 25MB max
     if ($size > $maxBytes) {
-        return ['success' => false, 'error' => "File '{$originalName}' exceeds 15MB limit"];
+        return ['success' => false, 'error' => "File '{$originalName}' exceeds 25MB limit"];
     }
 
     if (!is_uploaded_file($tmpPath)) {
@@ -115,20 +115,22 @@ function processSingleUpload(string $originalName, string $tmpPath, int $size, s
     $mimeType = $finfo->file($tmpPath);
 
     $allowedMimes = [
-        'image/jpeg' => 'jpg',
-        'image/jpg'  => 'jpg',
-        'image/png'  => 'png',
-        'image/webp' => 'webp',
-        'image/gif'  => 'gif',
-        'image/heic' => 'heic',
-        'image/avif' => 'avif'
+        'image/jpeg'      => 'jpg',
+        'image/jpg'       => 'jpg',
+        'image/png'       => 'png',
+        'image/webp'      => 'webp',
+        'image/gif'       => 'gif',
+        'image/heic'      => 'heic',
+        'image/avif'      => 'avif',
+        'application/pdf' => 'pdf',
+        'application/x-pdf' => 'pdf'
     ];
 
     if (!isset($allowedMimes[$mimeType])) {
-        // Also check extension fallback for cameras that report octet-stream
+        // Also check extension fallback for cameras/browsers that report octet-stream
         $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-        if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'avif'])) {
-            return ['success' => false, 'error' => "File '{$originalName}' is not a supported image format. Allowed: JPG, PNG, WEBP, GIF, AVIF, HEIC."];
+        if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'avif', 'pdf'])) {
+            return ['success' => false, 'error' => "File '{$originalName}' is not a supported format. Allowed: JPG, PNG, WEBP, GIF, AVIF, HEIC, PDF."];
         }
     } else {
         $ext = $allowedMimes[$mimeType];

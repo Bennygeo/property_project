@@ -2675,3 +2675,124 @@
   font-size: 17px;
   color: #059669;
 }
+
+.pdf-upload-card {
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #fafaf9;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.pdf-upload-card:hover {
+  border-color: #3d2b1f;
+  background: #faf6ee;
+}
+
+.pdf-upload-card.has-file {
+  border-style: solid;
+  border-color: #a7f3d0;
+  background: #f0fdf4;
+}
+
+.pdf-upload-trigger {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: #3d2b1f;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.4rem 0.5rem;
+  cursor: pointer;
+}
+
+.pdf-upload-trigger .material-symbols-outlined {
+  font-size: 19px;
+}
+
+.pdf-uploading-state {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #92400e;
+  padding: 0.35rem 0.25rem;
+}
+
+.pdf-uploaded-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pdf-file-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pdf-icon {
+  font-size: 19px;
+  color: #dc2626;
+  flex-shrink: 0;
+}
+
+.pdf-filename {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1e293b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pdf-action-btn {
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pdf-action-btn:hover {
+  border-color: #3d2b1f;
+  color: #3d2b1f;
+}
+
+.pdf-action-btn.danger:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.pdf-error-text {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #dc2626;
+  font-weight: 500;
+}
