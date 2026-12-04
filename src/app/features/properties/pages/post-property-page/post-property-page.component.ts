@@ -99,6 +99,7 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
   readonly router = inject(Router);
 
   readonly isAdminPrivilege = computed<boolean>(() => this.authService.isAdmin() || this.adminService.verifyAdminAccess());
+  readonly isProjectMode = computed<boolean>(() => this.isAdminPrivilege() || this.authService.isDeveloper());
 
   // =========================================================================
   // 7-STAGE INTERACTIVE STEPPER, DB DRAFT PERSISTENCE & REFRESH GUARD
@@ -386,18 +387,19 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
         reqStr(m.villageLocality, 'Village / Locality');
         break;
       case 3:
-        if (this.isAdminPrivilege()) {
+        if (this.isProjectMode()) {
           reqNum(m.minPlotSize, 'Min Plot Size');
           reqNum(m.maxPlotSize, 'Max Plot Size');
           reqNum(m.priceFrom, 'Starting Price');
           reqNum(m.priceTo, 'Max Price');
+          reqNum(m.totalPlots, 'Total Number of Plots');
         } else {
           reqStr(m.plotNo, 'Plot No.');
           reqNum(m.plotSizeSqft, 'Plot Size (sq.ft)');
           reqNum(m.pricePerSqft, 'Price per sq.ft');
+          reqStr(m.facing, 'Facing');
+          reqStr(m.cornerPlot, 'Corner Plot');
         }
-        reqStr(m.facing, 'Facing');
-        reqStr(m.cornerPlot, 'Corner Plot');
         reqStr(m.landUse, 'Land Use');
         break;
       case 4:
@@ -1340,6 +1342,52 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
         }
       }
 
+  getSoldPlotsCount(): number | null {
+    const raw = String(this.master.unitsSold ?? '').trim();
+    if (!raw) return null;
+    const match = raw.match(/\d+/);
+    if (!match) return null;
+    const parsed = parseInt(match[0], 10);
+    return Number.isFinite(parsed) ? Math.max(0, parsed) : null;
+  }
+
+  getAvailablePlotsCount(): number {
+    const total = Math.max(0, Number(this.master.totalPlots ?? 0) || 0);
+    const sold = this.getSoldPlotsCount() ?? 0;
+    return Math.max(0, total - sold);
+  }
+
+  onTotalPlotsChange(): void {
+    const total = Number(this.master.totalPlots ?? 0) || 0;
+    if (total > 0) {
+      if (!this.master.totalUnits || /^\d+\s+Plots$/i.test(this.master.totalUnits.trim())) {
+        this.master.totalUnits = `${total} Plots`;
+      }
+      this.syncAvailabilityFromInventory(total, this.getSoldPlotsCount() ?? 0);
+    }
+  }
+
+  onSoldPlotsChange(val: number | string | null): void {
+    if (val === null || val === '' || val === undefined) {
+      this.master.unitsSold = '';
+      this.syncAvailabilityFromInventory(Number(this.master.totalPlots ?? 0) || 0, 0);
+      return;
+    }
+    const sold = Math.max(0, Math.floor(Number(val) || 0));
+    this.master.unitsSold = `${sold} Plots Sold`;
+    this.syncAvailabilityFromInventory(Number(this.master.totalPlots ?? 0) || 0, sold);
+  }
+
+  private syncAvailabilityFromInventory(total: number, sold: number): void {
+    if (total <= 0) return;
+    const available = Math.max(0, total - sold);
+    if (available === 0) {
+      this.master.availability = 'Sold';
+    } else if (this.master.availability === 'Sold') {
+      this.master.availability = 'Available';
+    }
+  }
+
   onPlotSizeSqftChange(): void {
         this.master.plotSizeCents = calculateCents(this.master.plotSizeSqft);
         this.master.totalPrice = calculateTotalPrice(this.master.plotSizeSqft, this.master.pricePerSqft);
@@ -1721,7 +1769,7 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
       }
 
   onSubmit(): void {
-        const isAdmin = this.isAdminPrivilege();
+        const isAdmin = this.isProjectMode();
 
         // Synchronize master sheet fields with top-level listing properties
         if (!this.form.title.trim() && this.master.projectName) {

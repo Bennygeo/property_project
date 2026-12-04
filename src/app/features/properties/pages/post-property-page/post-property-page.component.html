@@ -680,9 +680,9 @@
                     <span class="group-badge">PLOT DETAILS</span>
                   </div>
                   <div class="block-draft-hatch" aria-hidden="true"></div>
-                  @if (isAdminPrivilege()) {
+                  @if (isProjectMode()) {
                   <p class="section-subtext">
-                    Admin Range Mode: Specify plot range (sq.ft) and price ranges. Plot No. and sq.ft rate are optional.
+                    Project Range Mode: Specify plot size range (sq.ft), price range, and plot inventory (total, sold, and available plots).
                   </p>
                   } @else {
                   <p class="section-subtext">
@@ -691,33 +691,22 @@
                   }
 
                   <div class="form-grid-3">
-                    @if (isAdminPrivilege()) {
-                    <!-- Admin Mode: Plot No. (Optional) -->
+                    @if (isProjectMode()) {
+                    <!-- Project Mode: Min Plot Size (sq.ft) -->
                     <div class="input-group">
-                      <label class="input-label">
-                        Plot / Unit No.
-                        <span class="auto-calc-tag"
-                          style="background:#f4ede0;color: #333333;border-color:#cbd5e1;">Optional</span>
-                      </label>
-                      <input type="text" class="form-input font-bold" [(ngModel)]="master.plotNo" name="plotNo"
-                        placeholder="e.g. A-12 (Optional)" />
-                    </div>
-
-                    <!-- Admin Mode: Min Plot Size (sq.ft) -->
-                    <div class="input-group">
-                      <label class="input-label">Min Plot Size (sq.ft) *</label>
+                      <label class="input-label">Min Plot Size / Starting Range (sq.ft) *</label>
                       <input type="number" class="form-input" [(ngModel)]="master.minPlotSize" name="minPlotSize"
                         (ngModelChange)="onPlotRangeChange()" placeholder="e.g. 500" required />
                     </div>
 
-                    <!-- Admin Mode: Max Plot Size (sq.ft) -->
+                    <!-- Project Mode: Max Plot Size (sq.ft) -->
                     <div class="input-group">
                       <label class="input-label">Max Plot Size (sq.ft) *</label>
                       <input type="number" class="form-input" [(ngModel)]="master.maxPlotSize" name="maxPlotSize"
                         (ngModelChange)="onPlotRangeChange()" placeholder="e.g. 2400" required />
                     </div>
 
-                    <!-- Admin Mode: Plot Extent Range Preview -->
+                    <!-- Project Mode: Plot Extent Range Preview -->
                     <div class="input-group">
                       <label class="input-label">
                         Plot Extent Range
@@ -728,6 +717,99 @@
                           [value]="getFormattedPlotRange()" readonly />
                         <span class="calc-unit-pill">{{ getPlotRangeCents() }}</span>
                       </div>
+                    </div>
+
+                    <!-- Project Mode: Price From * -->
+                    <div class="input-group">
+                      <label class="input-label">Starting Price / Price From (₹) *</label>
+                      <input type="number" class="form-input" [(ngModel)]="master.priceFrom" name="priceFrom"
+                        (ngModelChange)="onPriceRangeChange()" placeholder="e.g. 1500000" required />
+                    </div>
+
+                    <!-- Project Mode: Price To * -->
+                    <div class="input-group">
+                      <label class="input-label">Max Price / Price To (₹) *</label>
+                      <input type="number" class="form-input" [(ngModel)]="master.priceTo" name="priceTo"
+                        (ngModelChange)="onPriceRangeChange()" placeholder="e.g. 7200000" required />
+                    </div>
+
+                    <!-- Project Mode: Price Range Preview -->
+                    <div class="input-group">
+                      <label class="input-label">
+                        Price Range
+                        <span class="auto-calc-tag">Range Preview</span>
+                      </label>
+                      <div class="calc-box-wrapper">
+                        <input type="text" class="form-input auto-calc-field font-bold"
+                          [value]="getFormattedPriceRange()" readonly />
+                        <span class="calc-unit-pill highlight">{{ getFormattedPriceRange() }}</span>
+                      </div>
+                    </div>
+
+                    <!-- Project Mode: Price per sq.ft (Optional) -->
+                    <div class="input-group">
+                      <label class="input-label">
+                        Price per sq.ft (₹)
+                        <span class="auto-calc-tag"
+                          style="background:#f4ede0;color: #333333;border-color:#cbd5e1;">Optional</span>
+                      </label>
+                      <input type="number" class="form-input" [(ngModel)]="master.pricePerSqft" name="pricePerSqft"
+                        (ngModelChange)="onPricePerSqftChange()" placeholder="e.g. 3200 (Optional)" />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Land Use *</label>
+                      <select class="form-select" [(ngModel)]="master.landUse" name="landUse">
+                        <option value="">-- Select Land Use --</option>
+                        @for (opt of landUseOptions; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Total Layout Extent / Area</label>
+                      <input type="text" class="form-input" [(ngModel)]="master.totalLayoutArea" name="totalLayoutArea"
+                        placeholder="e.g. 14.5 Acres" />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Total Number of Plots *</label>
+                      <input type="number" min="1" class="form-input font-semibold" [(ngModel)]="master.totalPlots"
+                        name="totalPlots" (ngModelChange)="onTotalPlotsChange()" placeholder="e.g. 120" required />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Number of Sold / Booked Plots</label>
+                      <input type="number" min="0" class="form-input" [ngModel]="getSoldPlotsCount()"
+                        name="soldPlotsCount" (ngModelChange)="onSoldPlotsChange($event)" placeholder="e.g. 42" />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">
+                        Available Plots
+                        <span class="auto-calc-tag">Auto: Total - Sold</span>
+                      </label>
+                      <div class="calc-box-wrapper">
+                        <input type="number" class="form-input auto-calc-field font-bold"
+                          [value]="getAvailablePlotsCount()" readonly />
+                        <span class="calc-unit-pill highlight">{{ getAvailablePlotsCount() }} Available</span>
+                      </div>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Availability *</label>
+                      <select class="form-select" [(ngModel)]="master.availability" name="availability">
+                        @for (opt of availabilityOptions; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Total Units (Display)</label>
+                      <input type="text" class="form-input" [(ngModel)]="master.totalUnits" name="totalUnits"
+                        placeholder="e.g. 120 Villa Plots" />
                     </div>
                     } @else {
                     <!-- Standard User Mode: Plot No. * -->
@@ -756,7 +838,6 @@
                         <span class="calc-unit-pill">Cents</span>
                       </div>
                     </div>
-                    }
 
                     <div class="input-group">
                       <label class="input-label">Dimension (ft)</label>
@@ -794,45 +875,6 @@
                       </select>
                     </div>
 
-                    @if (isAdminPrivilege()) {
-                    <!-- Admin Mode: Price From * -->
-                    <div class="input-group">
-                      <label class="input-label">Starting Price / Price From (₹) *</label>
-                      <input type="number" class="form-input" [(ngModel)]="master.priceFrom" name="priceFrom"
-                        (ngModelChange)="onPriceRangeChange()" placeholder="e.g. 1500000" required />
-                    </div>
-
-                    <!-- Admin Mode: Price To * -->
-                    <div class="input-group">
-                      <label class="input-label">Max Price / Price To (₹) *</label>
-                      <input type="number" class="form-input" [(ngModel)]="master.priceTo" name="priceTo"
-                        (ngModelChange)="onPriceRangeChange()" placeholder="e.g. 7200000" required />
-                    </div>
-
-                    <!-- Admin Mode: Price Range Preview -->
-                    <div class="input-group">
-                      <label class="input-label">
-                        Price Range
-                        <span class="auto-calc-tag">Range Preview</span>
-                      </label>
-                      <div class="calc-box-wrapper">
-                        <input type="text" class="form-input auto-calc-field font-bold"
-                          [value]="getFormattedPriceRange()" readonly />
-                        <span class="calc-unit-pill highlight">{{ getFormattedPriceRange() }}</span>
-                      </div>
-                    </div>
-
-                    <!-- Admin Mode: Price per sq.ft (Optional) -->
-                    <div class="input-group">
-                      <label class="input-label">
-                        Price per sq.ft (₹)
-                        <span class="auto-calc-tag"
-                          style="background:#f4ede0;color: #333333;border-color:#cbd5e1;">Optional</span>
-                      </label>
-                      <input type="number" class="form-input" [(ngModel)]="master.pricePerSqft" name="pricePerSqft"
-                        (ngModelChange)="onPricePerSqftChange()" placeholder="e.g. 3200 (Optional)" />
-                    </div>
-                    } @else {
                     <!-- Standard User Mode: Price per sq.ft * -->
                     <div class="input-group">
                       <label class="input-label">Price per sq.ft (₹) *</label>
@@ -852,7 +894,6 @@
                         <span class="calc-unit-pill highlight">{{ getFormattedTotalPrice() }}</span>
                       </div>
                     </div>
-                    }
 
                     <div class="input-group">
                       <label class="input-label">Availability *</label>
@@ -862,30 +903,7 @@
                         }
                       </select>
                     </div>
-
-                    <div class="input-group">
-                      <label class="input-label">Total Layout Extent / Area</label>
-                      <input type="text" class="form-input" [(ngModel)]="master.totalLayoutArea" name="totalLayoutArea"
-                        placeholder="e.g. 14.5 Acres" />
-                    </div>
-
-                    <div class="input-group">
-                      <label class="input-label">Total Plots in Layout</label>
-                      <input type="number" class="form-input" [(ngModel)]="master.totalPlots" name="totalPlots"
-                        placeholder="e.g. 120" />
-                    </div>
-
-                    <div class="input-group">
-                      <label class="input-label">Total Units (Display)</label>
-                      <input type="text" class="form-input" [(ngModel)]="master.totalUnits" name="totalUnits"
-                        placeholder="e.g. 120 Villa Plots" />
-                    </div>
-
-                    <div class="input-group">
-                      <label class="input-label">Units Sold / Booked</label>
-                      <input type="text" class="form-input" [(ngModel)]="master.unitsSold" name="unitsSold"
-                        placeholder="e.g. 42 Plots Sold" />
-                    </div>
+                    }
                   </div>
                 </div>
                 }
