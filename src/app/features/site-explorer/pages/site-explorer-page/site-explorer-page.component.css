@@ -166,6 +166,11 @@
   transform: translate(-50%, -107%);
 }
 
+button.sx-3d-map-pin:active:not(:disabled) {
+  transform: translate(-50%, -100%);
+  transition: none;
+}
+
 .sx-html-label.sx-poi-dimmed {
   opacity: 0.25;
   pointer-events: none;
@@ -3354,6 +3359,11 @@ button.sx-site-pin:active:not(:disabled) {
   border-color: #3d2b1f;
 }
 
+button.sx-poi-cat-tile:active:not(:disabled) {
+  transform: none;
+  transition: none;
+}
+
 .sx-poi-cat-tile.is-active {
   background: #3d2b1f;
   border-color: #3d2b1f;
@@ -3410,6 +3420,11 @@ button.sx-site-pin:active:not(:disabled) {
 .sx-poi-card:hover {
   transform: translateY(-2px);
   border-color: #c9a23f;
+}
+
+button.sx-poi-card:active:not(:disabled) {
+  transform: none;
+  transition: none;
 }
 
 .sx-poi-card.sx-active {
