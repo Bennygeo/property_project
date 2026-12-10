@@ -176,63 +176,72 @@ button.sx-3d-map-pin:active:not(:disabled) {
   pointer-events: none;
 }
 
-.sx-pin-teardrop {
-  width: 32px;
-  height: 32px;
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  display: inline-grid;
-  place-items: center;
-  color: #ffffff;
-  border: 2px solid #faf6ee;
+.sx-poi-gold-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f5df86 0%, #c9a23f 100%);
+  border: 1.5px solid #3d2b1f;
+  color: #2b1e16;
   box-shadow: 0 4px 10px rgba(31, 21, 15, 0.34);
-  margin-bottom: -5px;
+  margin-bottom: 2px;
   z-index: 2;
 }
 
-.sx-pin-teardrop .material-symbols-outlined {
-  transform: rotate(45deg);
-  font-size: 17px;
+.sx-pin-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  flex-shrink: 0;
 }
 
-.sx-pin-illus {
-  width: 54px;
-  height: 40px;
-  filter: drop-shadow(0 4px 6px rgba(31, 21, 15, 0.45));
-  z-index: 1;
+.sx-pin-circle .material-symbols-outlined {
+  font-size: 15px;
 }
 
-.sx-3d-pin-label {
-  margin-top: 3px;
-  padding: 3px 9px;
-  border-radius: 8px;
-  background: rgba(250, 246, 238, 0.97);
-  border: 1px solid rgba(61, 43, 31, 0.3);
-  color: #3d2b1f;
-  font-size: 11px;
-  font-weight: 700;
+.sx-poi-pill-txt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.18;
+  text-align: left;
   white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  box-shadow: 0 3px 8px rgba(31, 21, 15, 0.24);
+}
+
+.sx-poi-pill-txt b {
+  font-size: 11px;
+  font-weight: 800;
+  color: #2b1e16;
 }
 
 .sx-pin-km {
   font-size: 10px;
   font-weight: 700;
-  color: #7c5812;
+  color: #4a3525;
 }
 
-.sx-html-label.is-selected .sx-pin-teardrop {
-  border-color: #eedb72;
-  transform: rotate(-45deg) scale(1.14);
+.sx-poi-3d-model {
+  width: 110px;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 7px rgba(20, 14, 10, 0.45));
+  z-index: 1;
 }
 
-.sx-html-label.is-selected .sx-3d-pin-label {
+.sx-html-label.is-selected .sx-poi-gold-pill {
   background: #3d2b1f;
+  border-color: #eedb72;
+}
+
+.sx-html-label.is-selected .sx-poi-pill-txt b {
   color: #eedb72;
-  border-color: #c9a23f;
 }
 
 .sx-html-label.is-selected .sx-pin-km {

@@ -235,59 +235,14 @@ export class SiteMapEngine {
     });
   }
 
-  private getPoiIllustrationSvg(category: string, icon: string): string {
+  private getPoiModelImage(category: string): string {
     switch (category) {
-      case 'school':
-        return `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="54" height="40" aria-hidden="true">
-          <rect x="6" y="14" width="36" height="19" rx="2" fill="#e2b488" stroke="#3d2b1f" stroke-width="1.5"/>
-          <polygon points="4,15 24,4 44,15" fill="#c2410c" stroke="#3d2b1f" stroke-width="1.5"/>
-          <rect x="20" y="21" width="8" height="12" rx="1" fill="#3d2b1f"/>
-          <rect x="10" y="19" width="6" height="5" fill="#faf6ee" stroke="#3d2b1f" stroke-width="1"/>
-          <rect x="32" y="19" width="6" height="5" fill="#faf6ee" stroke="#3d2b1f" stroke-width="1"/>
-          <circle cx="24" cy="11" r="2.2" fill="#eedb72"/>
-        </svg>`;
-      case 'college':
-        return `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="54" height="40" aria-hidden="true">
-          <rect x="5" y="16" width="38" height="17" rx="2" fill="#ede9fe" stroke="#3d2b1f" stroke-width="1.5"/>
-          <polygon points="3,16 24,5 45,16" fill="#5b21b6" stroke="#3d2b1f" stroke-width="1.5"/>
-          <rect x="11" y="18" width="4" height="13" fill="#c4b5fd"/>
-          <rect x="22" y="18" width="4" height="13" fill="#c4b5fd"/>
-          <rect x="33" y="18" width="4" height="13" fill="#c4b5fd"/>
-          <rect x="2" y="32" width="44" height="3" rx="1" fill="#3d2b1f"/>
-        </svg>`;
-      case 'hospital':
-        return `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="54" height="40" aria-hidden="true">
-          <rect x="8" y="8" width="32" height="25" rx="3" fill="#ffffff" stroke="#3d2b1f" stroke-width="1.5"/>
-          <rect x="21" y="12" width="6" height="12" rx="1" fill="#dc2626"/>
-          <rect x="18" y="15" width="12" height="6" rx="1" fill="#dc2626"/>
-          <rect x="19" y="26" width="10" height="7" fill="#93c5fd" stroke="#3d2b1f" stroke-width="1"/>
-        </svg>`;
-      case 'transit':
-        return `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="54" height="40" aria-hidden="true">
-          <rect x="9" y="7" width="30" height="22" rx="4" fill="#0f766e" stroke="#3d2b1f" stroke-width="1.5"/>
-          <rect x="13" y="11" width="22" height="9" rx="1.5" fill="#ccfbf1"/>
-          <circle cx="15" cy="24" r="2.2" fill="#eedb72"/>
-          <circle cx="33" cy="24" r="2.2" fill="#eedb72"/>
-          <rect x="13" y="29" width="4" height="4" rx="1" fill="#3d2b1f"/>
-          <rect x="31" y="29" width="4" height="4" rx="1" fill="#3d2b1f"/>
-        </svg>`;
-      case 'highway':
-        return `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="54" height="40" aria-hidden="true">
-          <path d="M16 33 L21 6 L27 6 L32 33 Z" fill="#334155" stroke="#3d2b1f" stroke-width="1.5"/>
-          <line x1="24" y1="9" x2="24" y2="30" stroke="#eedb72" stroke-width="2" stroke-dasharray="4 3"/>
-        </svg>`;
-      default:
-        return icon === 'temple_hindu'
-          ? `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="38" height="28" aria-hidden="true">
-              <polygon points="24,3 14,16 34,16" fill="#d97706" stroke="#3d2b1f" stroke-width="1.5"/>
-              <rect x="12" y="16" width="24" height="17" fill="#fde68a" stroke="#3d2b1f" stroke-width="1.5"/>
-              <rect x="20" y="23" width="8" height="10" fill="#3d2b1f"/>
-            </svg>`
-          : `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="38" height="28" aria-hidden="true">
-              <rect x="8" y="12" width="32" height="21" rx="3" fill="#d1fae5" stroke="#3d2b1f" stroke-width="1.5"/>
-              <polygon points="6,13 24,5 42,13" fill="#047857" stroke="#3d2b1f" stroke-width="1.5"/>
-              <rect x="19" y="21" width="10" height="12" fill="#3d2b1f"/>
-            </svg>`;
+      case 'school': return 'site-explorer/landmarks/school-3d.png';
+      case 'college': return 'site-explorer/landmarks/college-3d.png';
+      case 'hospital': return 'site-explorer/landmarks/hospital-3d.png';
+      case 'transit': return 'site-explorer/landmarks/transit-3d.png';
+      case 'highway': return 'site-explorer/landmarks/highway-3d.png';
+      default: return 'site-explorer/landmarks/shopping-3d.png';
     }
   }
 
@@ -302,7 +257,7 @@ export class SiteMapEngine {
       'site-origin-pin',
       new THREE.Vector3(off.x, off.y + 18, 2.2),
       `<div class="sx-our-project-pin">` +
-        `<span class="sx-op-dot"><span class="material-symbols-outlined">location_on</span></span>` +
+        `<span class="sx-op-dot"><span class="material-symbols-outlined">home</span></span>` +
         `<span>Our Project</span>` +
       `</div>`
     );
@@ -310,14 +265,16 @@ export class SiteMapEngine {
     for (const poi of this.activeProject.pois) {
       const key = `poi-mark-${poi.id}`;
       const estKm = +(Math.hypot(poi.offset.x, poi.offset.y) / 1000 * 1.25).toFixed(1);
-      const illus = this.getPoiIllustrationSvg(poi.category, poi.icon);
+      const modelSrc = this.getPoiModelImage(poi.category);
       this.setLabel(
         key,
-        new THREE.Vector3(off.x + poi.offset.x, off.y + poi.offset.y, 18),
+        new THREE.Vector3(off.x + poi.offset.x, off.y + poi.offset.y, 1.6),
         `<button type="button" class="sx-3d-map-pin sx-poi-cat-${poi.category}" data-poi-id="${poi.id}" data-poi-cat="${poi.category}" title="Click to calculate road route to ${poi.name}">` +
-          `<span class="sx-pin-teardrop sx-cat-${poi.category}"><span class="material-symbols-outlined">${poi.icon}</span></span>` +
-          illus +
-          `<span class="sx-3d-pin-label"><b>${poi.name}</b><small class="sx-pin-km">(${estKm.toFixed(1)} km)</small></span>` +
+          `<span class="sx-poi-gold-pill">` +
+            `<span class="sx-pin-circle sx-cat-${poi.category}"><span class="material-symbols-outlined">${poi.icon}</span></span>` +
+            `<span class="sx-poi-pill-txt"><b>${poi.name}</b><small class="sx-pin-km">(${estKm.toFixed(1)} km)</small></span>` +
+          `</span>` +
+          `<img class="sx-poi-3d-model" src="${modelSrc}" alt="${poi.name}" loading="lazy" />` +
         `</button>`
       );
       const entry = this.labels.get(key);
