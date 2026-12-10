@@ -538,7 +538,7 @@ export class SiteMapEngine {
       x: off.x + poi.offset.x * 0.5,
       y: off.y + poi.offset.y * 0.5,
       zoom: this.zoomForSpan(Math.max(distMeters * 1.45, 550)),
-      tilt: 38,
+      tilt: distMeters > 850 ? 18 : 38,
       heading: cur.heading
     }, 1100);
     this.driver.requestRender();

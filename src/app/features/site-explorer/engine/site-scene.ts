@@ -636,35 +636,36 @@ export class SiteScene {
     const frontageSpine: THREE.Vector3[] = this.project.id === 'samooha' || this.project.roads.some(r => r.id === 'r1')
       ? (firstOutLocalX < 0
           ? [
-              this.localToRoot(9.6, -37.5, 0.14),
-              this.localToRoot(-4.5, -38.5, 0.14),
-              this.localToRoot(-23.0, -20.4, 0.14),
-              this.localToRoot(-52.0, -21.5, 0.14)
+              this.localToRoot(9.6, -37.5, 0.18),
+              this.localToRoot(-4.5, -38.5, 0.18),
+              this.localToRoot(-23.0, -20.4, 0.18),
+              this.localToRoot(-52.0, -21.5, 0.18)
             ]
           : [
-              this.localToRoot(9.6, -37.5, 0.14),
-              this.localToRoot(29.0, -43.0, 0.14)
+              this.localToRoot(9.6, -37.5, 0.18),
+              this.localToRoot(29.0, -43.0, 0.18)
             ])
-      : [this.localToRoot(0, this.project.bounds.y0 - 4, 0.14)];
+      : [this.localToRoot(0, this.project.bounds.y0 - 4, 0.18)];
 
     const pathPts = [
       ...frontageSpine,
-      ...clipped.map(p => new THREE.Vector3(p.x, p.y, 0.14))
+      ...clipped.map(p => new THREE.Vector3(p.x, p.y, 0.18))
     ];
 
-    // Zoom-adaptive width: keeps ~8-10px visual stroke at any zoom (300m to 5km+)
-    const scale = THREE.MathUtils.clamp(Math.pow(2, 16.4 - zoom), 0.9, 9.0);
-    const casingHalf = 2.0 * scale;
-    const innerHalf = 1.15 * scale;
-    const pinOuterR = 3.0 * scale;
-    const pinInnerR = 1.75 * scale;
+    // True screen-pixel sizing via meters-per-pixel: ~9px gold stroke + ~15px espresso border at any zoom
+    const cosLat = Math.cos((this.project.origin.lat * Math.PI) / 180);
+    const mpp = (156543.03392 * cosLat) / Math.pow(2, zoom);
+    const casingHalf = THREE.MathUtils.clamp(7.5 * mpp, 2.2, 60);
+    const innerHalf = THREE.MathUtils.clamp(4.5 * mpp, 1.3, 36);
+    const pinOuterR = THREE.MathUtils.clamp(10.0 * mpp, 3.2, 72);
+    const pinInnerR = THREE.MathUtils.clamp(6.0 * mpp, 1.9, 44);
 
     const casingMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, side: THREE.DoubleSide, depthTest: true });
-    const innerMat = new THREE.MeshBasicMaterial({ color: 0xeedb72, side: THREE.DoubleSide, depthTest: true });
+    const innerMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, depthTest: true });
 
-    const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, casingHalf, 0.14), casingMat);
+    const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, casingHalf, 0.18), casingMat);
     casingMesh.renderOrder = 10;
-    const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, innerHalf, 0.15), innerMat);
+    const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, innerHalf, 0.195), innerMat);
     innerMesh.renderOrder = 11;
     this.poiGroup.add(casingMesh, innerMesh);
 
@@ -674,10 +675,10 @@ export class SiteScene {
     for (let i = 0; i < pathPts.length; i++) {
       const p = pathPts[i];
       const jo = new THREE.Mesh(jointOuterGeo, casingMat);
-      jo.position.set(p.x, p.y, 0.142);
+      jo.position.set(p.x, p.y, 0.182);
       jo.renderOrder = 10;
       const ji = new THREE.Mesh(jointInnerGeo, innerMat);
-      ji.position.set(p.x, p.y, 0.152);
+      ji.position.set(p.x, p.y, 0.197);
       ji.renderOrder = 11;
       this.poiGroup.add(jo, ji);
     }
@@ -687,10 +688,10 @@ export class SiteScene {
     const pinInnerMat = new THREE.MeshBasicMaterial({ color: 0xc9a23f, depthTest: true });
     for (const p of [pathPts[0], pathPts[pathPts.length - 1]]) {
       const outer = new THREE.Mesh(new THREE.CircleGeometry(pinOuterR, 24), pinOuterMat);
-      outer.position.set(p.x, p.y, 0.158);
+      outer.position.set(p.x, p.y, 0.205);
       outer.renderOrder = 12;
       const inner = new THREE.Mesh(new THREE.CircleGeometry(pinInnerR, 24), pinInnerMat);
-      inner.position.set(p.x, p.y, 0.162);
+      inner.position.set(p.x, p.y, 0.21);
       inner.renderOrder = 13;
       this.poiGroup.add(outer, inner);
     }
