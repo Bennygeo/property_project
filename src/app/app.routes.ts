@@ -50,13 +50,11 @@ export const routes: Routes = [
   },
   {
     path: 'developer/portal',
-    canActivate: [developerAuthGuard],
     redirectTo: 'developer',
     pathMatch: 'full'
   },
   {
     path: 'developer/post-project',
-    canActivate: [developerAuthGuard],
     redirectTo: 'developer',
     pathMatch: 'full'
   },
