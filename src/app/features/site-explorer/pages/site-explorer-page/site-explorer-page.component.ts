@@ -796,6 +796,9 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
     const origin = proj.origin;
     const cosLat = Math.cos((origin.lat * Math.PI) / 180);
+    // Start route from the layout's frontage road entrance (south edge) instead of inside Plot 12
+    const startLat = origin.lat + (proj.bounds.y0 - 6) / 111320;
+    const startLng = origin.lng;
     const destLat = origin.lat + poi.offset.y / 111320;
     const destLng = origin.lng + poi.offset.x / (111320 * cosLat);
     const toOffset = (lat: number, lng: number) => ({
@@ -833,7 +836,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
           const result: any = await new Promise((resolve, reject) => {
             directions.route(
               {
-                origin: { lat: origin.lat, lng: origin.lng },
+                origin: { lat: startLat, lng: startLng },
                 destination: { lat: destLat, lng: destLng },
                 travelMode: g.maps.TravelMode.DRIVING
               },
@@ -878,7 +881,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     try {
       const osrmUrl =
         `https://router.project-osrm.org/route/v1/driving/` +
-        `${origin.lng.toFixed(6)},${origin.lat.toFixed(6)};${destLng.toFixed(6)},${destLat.toFixed(6)}` +
+        `${startLng.toFixed(6)},${startLat.toFixed(6)};${destLng.toFixed(6)},${destLat.toFixed(6)}` +
         `?overview=full&geometries=geojson`;
       const resp = await fetch(osrmUrl);
       if (resp.ok) {
