@@ -542,11 +542,27 @@ export class SiteScene {
     return geo;
   }
 
+  private isInsideLayoutDrawing(p: THREE.Vector3): boolean {
+    const rad = (-this.project.rotationDeg * Math.PI) / 180;
+    const lx = p.x * Math.cos(rad) - p.y * Math.sin(rad);
+    const ly = p.x * Math.sin(rad) + p.y * Math.cos(rad);
+    const b = this.project.bounds;
+    return lx >= b.x0 - 6 && lx <= b.x1 + 6 && ly >= b.y0 - 14 && ly <= b.y1 + 6;
+  }
+
   setPoiLine(points: THREE.Vector3[] | null): void {
     this.poiGroup.clear();
     if (!points || points.length < 2) return;
 
-    const pathPts = points.map(p => new THREE.Vector3(p.x, p.y, 0.05));
+    // Strip any starting waypoints inside the layout drawing so the route never touches plots or roads
+    let firstOutsideIdx = 0;
+    while (firstOutsideIdx < points.length - 1 && this.isInsideLayoutDrawing(points[firstOutsideIdx])) {
+      firstOutsideIdx++;
+    }
+    const clipped = points.slice(firstOutsideIdx);
+    if (clipped.length < 2) return;
+
+    const pathPts = clipped.map(p => new THREE.Vector3(p.x, p.y, 0.05));
 
     // Render route at road-ground level (z=0.05, depthTest=true) so it never overlaps plots or internal labels
     const casingMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, side: THREE.DoubleSide, depthTest: true });
