@@ -550,11 +550,20 @@ export class SiteScene {
     return lx >= b.x0 - 6 && lx <= b.x1 + 6 && ly >= b.y0 - 14 && ly <= b.y1 + 6;
   }
 
+  private localToRoot(lx: number, ly: number, z: number): THREE.Vector3 {
+    const rad = (this.project.rotationDeg * Math.PI) / 180;
+    return new THREE.Vector3(
+      lx * Math.cos(rad) - ly * Math.sin(rad),
+      lx * Math.sin(rad) + ly * Math.cos(rad),
+      z
+    );
+  }
+
   setPoiLine(points: THREE.Vector3[] | null): void {
     this.poiGroup.clear();
     if (!points || points.length < 2) return;
 
-    // Strip any starting waypoints inside the layout drawing so the route never touches plots or roads
+    // Strip any starting waypoints inside the layout drawing so the route never touches plots
     let firstOutsideIdx = 0;
     while (firstOutsideIdx < points.length - 1 && this.isInsideLayoutDrawing(points[firstOutsideIdx])) {
       firstOutsideIdx++;
@@ -562,29 +571,51 @@ export class SiteScene {
     const clipped = points.slice(firstOutsideIdx);
     if (clipped.length < 2) return;
 
-    const pathPts = clipped.map(p => new THREE.Vector3(p.x, p.y, 0.05));
+    // Prepend the layout's 7.2m road entrance -> 7.0m existing frontage road spine
+    const radInv = (-this.project.rotationDeg * Math.PI) / 180;
+    const firstOut = clipped[0];
+    const firstOutLocalX = firstOut.x * Math.cos(radInv) - firstOut.y * Math.sin(radInv);
 
-    // Render route at road-ground level (z=0.05, depthTest=true) so it never overlaps plots or internal labels
+    const frontageSpine: THREE.Vector3[] = this.project.id === 'samooha' || this.project.roads.some(r => r.id === 'r1')
+      ? (firstOutLocalX < 0
+          ? [
+              this.localToRoot(9.6, -37.5, 0.14),
+              this.localToRoot(-4.5, -38.5, 0.14),
+              this.localToRoot(-23.0, -20.4, 0.14),
+              this.localToRoot(-52.0, -21.5, 0.14)
+            ]
+          : [
+              this.localToRoot(9.6, -37.5, 0.14),
+              this.localToRoot(29.0, -43.0, 0.14)
+            ])
+      : [this.localToRoot(0, this.project.bounds.y0 - 4, 0.14)];
+
+    const pathPts = [
+      ...frontageSpine,
+      ...clipped.map(p => new THREE.Vector3(p.x, p.y, 0.14))
+    ];
+
+    // Render route above the yellow frontage road (z=0.14) and strictly outside plots
     const casingMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, side: THREE.DoubleSide, depthTest: true });
     const innerMat = new THREE.MeshBasicMaterial({ color: 0xeedb72, side: THREE.DoubleSide, depthTest: true });
 
-    const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 2.3, 0.05), casingMat);
-    casingMesh.renderOrder = 2;
-    const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 1.25, 0.06), innerMat);
-    innerMesh.renderOrder = 3;
+    const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 2.0, 0.14), casingMat);
+    casingMesh.renderOrder = 10;
+    const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 1.05, 0.15), innerMat);
+    innerMesh.renderOrder = 11;
     this.poiGroup.add(casingMesh, innerMesh);
 
     // Smooth circular joint caps at vertices
-    const jointOuterGeo = new THREE.CircleGeometry(2.3, 14);
-    const jointInnerGeo = new THREE.CircleGeometry(1.25, 14);
+    const jointOuterGeo = new THREE.CircleGeometry(2.0, 14);
+    const jointInnerGeo = new THREE.CircleGeometry(1.05, 14);
     for (let i = 0; i < pathPts.length; i++) {
       const p = pathPts[i];
       const jo = new THREE.Mesh(jointOuterGeo, casingMat);
-      jo.position.set(p.x, p.y, 0.052);
-      jo.renderOrder = 2;
+      jo.position.set(p.x, p.y, 0.142);
+      jo.renderOrder = 10;
       const ji = new THREE.Mesh(jointInnerGeo, innerMat);
-      ji.position.set(p.x, p.y, 0.062);
-      ji.renderOrder = 3;
+      ji.position.set(p.x, p.y, 0.152);
+      ji.renderOrder = 11;
       this.poiGroup.add(jo, ji);
     }
 
@@ -592,12 +623,12 @@ export class SiteScene {
     const pinOuterMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, depthTest: true });
     const pinInnerMat = new THREE.MeshBasicMaterial({ color: 0xc9a23f, depthTest: true });
     for (const p of [pathPts[0], pathPts[pathPts.length - 1]]) {
-      const outer = new THREE.Mesh(new THREE.CircleGeometry(3.4, 24), pinOuterMat);
-      outer.position.set(p.x, p.y, 0.065);
-      outer.renderOrder = 4;
-      const inner = new THREE.Mesh(new THREE.CircleGeometry(2.0, 24), pinInnerMat);
-      inner.position.set(p.x, p.y, 0.07);
-      inner.renderOrder = 5;
+      const outer = new THREE.Mesh(new THREE.CircleGeometry(3.0, 24), pinOuterMat);
+      outer.position.set(p.x, p.y, 0.158);
+      outer.renderOrder = 12;
+      const inner = new THREE.Mesh(new THREE.CircleGeometry(1.7, 24), pinInnerMat);
+      inner.position.set(p.x, p.y, 0.162);
+      inner.renderOrder = 13;
       this.poiGroup.add(outer, inner);
     }
   }
