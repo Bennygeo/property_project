@@ -243,9 +243,10 @@ export class SiteMapEngine {
       this.setLabel(
         key,
         new THREE.Vector3(off.x + poi.offset.x, off.y + poi.offset.y, 1.4),
-        `<button type="button" class="sx-poi-marker sx-poi-cat-${poi.category}" data-poi-id="${poi.id}" title="Click to calculate distance to ${poi.name}">` +
-          `<span class="sx-3d-pin-badge sx-cat-${poi.category}"><span class="material-symbols-outlined">${poi.icon}</span></span>` +
-          `<span class="sx-poi-pin-name">${poi.name}</span>` +
+        `<button type="button" class="sx-3d-map-pin sx-poi-cat-${poi.category}" data-poi-id="${poi.id}" data-poi-cat="${poi.category}" title="Click to calculate road route to ${poi.name}">` +
+          `<span class="sx-3d-pin-head sx-cat-${poi.category}"><span class="material-symbols-outlined">${poi.icon}</span></span>` +
+          `<span class="sx-3d-pin-stem"></span>` +
+          `<span class="sx-3d-pin-label">${poi.name}</span>` +
         `</button>`
       );
       const entry = this.labels.get(key);
@@ -419,6 +420,18 @@ export class SiteMapEngine {
   undoMeasure(): void {
     this.measurePts.pop();
     this.syncMeasure();
+  }
+
+  setPoiCategoryFilter(filter: string): void {
+    for (const [key, entry] of this.labels) {
+      if (!key.startsWith('poi-mark-')) continue;
+      const btn = entry.el.querySelector('[data-poi-cat]') as HTMLElement | null;
+      const cat = btn?.getAttribute('data-poi-cat') || '';
+      const matches =
+        filter === 'all' ||
+        (filter === 'other' ? !['school', 'college', 'hospital', 'transit'].includes(cat) : cat === filter);
+      entry.el.classList.toggle('sx-poi-dimmed', !matches);
+    }
   }
 
   showPoi(poi: { id: string; name: string; category?: string; icon: string; offset: { x: number; y: number }; distanceKm: number; driveMins?: number; distanceText?: string; routeOffsets?: { x: number; y: number }[] } | null): void {

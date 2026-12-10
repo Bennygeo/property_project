@@ -512,39 +512,73 @@ export class SiteScene {
     this.poiGroup.clear();
   }
 
+  private buildRibbonGeometry(points: THREE.Vector3[], halfWidth: number, z: number): THREE.BufferGeometry {
+    const positions: number[] = [];
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[i];
+      const b = points[i + 1];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 0.01) continue;
+      const nx = (-dy / len) * halfWidth;
+      const ny = (dx / len) * halfWidth;
+
+      // Two triangles forming a thick segment quad
+      positions.push(
+        a.x + nx, a.y + ny, z,
+        a.x - nx, a.y - ny, z,
+        b.x + nx, b.y + ny, z,
+
+        b.x + nx, b.y + ny, z,
+        a.x - nx, a.y - ny, z,
+        b.x - nx, b.y - ny, z
+      );
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    return geo;
+  }
+
   setPoiLine(points: THREE.Vector3[] | null): void {
     this.poiGroup.clear();
     if (!points || points.length < 2) return;
 
     const pathPts = points.map(p => new THREE.Vector3(p.x, p.y, 1.15));
 
-    // Crisp gold road-following route path (no glow)
-    const underMat = new THREE.LineBasicMaterial({ color: 0x3d2b1f, depthTest: false });
-    const underLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pathPts.map(p => new THREE.Vector3(p.x, p.y, 1.13))), underMat);
-    underLine.renderOrder = 21;
-    this.poiGroup.add(underLine);
+    // Thick espresso outer stroke casing + thick gold inner route stroke (no glow)
+    const casingMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, side: THREE.DoubleSide, depthTest: false });
+    const innerMat = new THREE.MeshBasicMaterial({ color: 0xeedb72, side: THREE.DoubleSide, depthTest: false });
 
-    const lineGeo = new THREE.BufferGeometry().setFromPoints(pathPts);
-    const lineMat = new THREE.LineDashedMaterial({
-      color: 0xeedb72,
-      dashSize: 10,
-      gapSize: 5,
-      depthTest: false
-    });
-    const line = new THREE.Line(lineGeo, lineMat);
-    line.computeLineDistances();
-    line.renderOrder = 22;
-    this.poiGroup.add(line);
+    const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 6.2, 1.14), casingMat);
+    casingMesh.renderOrder = 21;
+    const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 3.6, 1.16), innerMat);
+    innerMesh.renderOrder = 22;
+    this.poiGroup.add(casingMesh, innerMesh);
 
-    // Clean espresso & gold endpoint discs at origin and destination
-    const outerMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, depthTest: false });
-    const innerMat = new THREE.MeshBasicMaterial({ color: 0xeedb72, depthTest: false });
+    // Smooth circular joint caps at vertices so thick turns have zero gaps
+    const jointOuterGeo = new THREE.CircleGeometry(6.2, 16);
+    const jointInnerGeo = new THREE.CircleGeometry(3.6, 16);
+    for (let i = 0; i < pathPts.length; i++) {
+      const p = pathPts[i];
+      const jo = new THREE.Mesh(jointOuterGeo, casingMat);
+      jo.position.set(p.x, p.y, 1.145);
+      jo.renderOrder = 21;
+      const ji = new THREE.Mesh(jointInnerGeo, innerMat);
+      ji.position.set(p.x, p.y, 1.165);
+      ji.renderOrder = 22;
+      this.poiGroup.add(jo, ji);
+    }
+
+    // Bold start & destination pin discs
+    const pinOuterMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, depthTest: false });
+    const pinInnerMat = new THREE.MeshBasicMaterial({ color: 0xc9a23f, depthTest: false });
     for (const p of [pathPts[0], pathPts[pathPts.length - 1]]) {
-      const outer = new THREE.Mesh(new THREE.CircleGeometry(4.5, 24), outerMat);
-      outer.position.set(p.x, p.y, 1.18);
+      const outer = new THREE.Mesh(new THREE.CircleGeometry(10, 24), pinOuterMat);
+      outer.position.set(p.x, p.y, 1.19);
       outer.renderOrder = 23;
-      const inner = new THREE.Mesh(new THREE.CircleGeometry(2.8, 24), innerMat);
-      inner.position.set(p.x, p.y, 1.2);
+      const inner = new THREE.Mesh(new THREE.CircleGeometry(6, 24), pinInnerMat);
+      inner.position.set(p.x, p.y, 1.21);
       inner.renderOrder = 24;
       this.poiGroup.add(outer, inner);
     }

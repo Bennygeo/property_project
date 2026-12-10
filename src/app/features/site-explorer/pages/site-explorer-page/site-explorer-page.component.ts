@@ -362,6 +362,31 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     return this.nearby().find(p => p.id === id) ?? null;
   });
 
+  poiCategoryCards = computed(() => {
+    const list = this.nearby();
+    const defs = [
+      { id: 'all' as const, label: 'All Nearby', icon: 'explore', catClass: 'all' },
+      { id: 'school' as const, label: 'Schools', icon: 'school', catClass: 'school' },
+      { id: 'college' as const, label: 'Colleges', icon: 'account_balance', catClass: 'college' },
+      { id: 'hospital' as const, label: 'Hospitals', icon: 'local_hospital', catClass: 'hospital' },
+      { id: 'transit' as const, label: 'Transit', icon: 'directions_bus', catClass: 'transit' },
+      { id: 'other' as const, label: 'Highways & More', icon: 'signpost', catClass: 'highway' }
+    ];
+    return defs.map(d => {
+      const matching = d.id === 'all'
+        ? list
+        : d.id === 'other'
+          ? list.filter(p => !['school', 'college', 'hospital', 'transit'].includes(p.category))
+          : list.filter(p => p.category === d.id);
+      const closest = matching[0];
+      return {
+        ...d,
+        count: matching.length,
+        closestText: closest ? `${closest.distanceText}` : '—'
+      };
+    });
+  });
+
   emi = computed(() => {
     const p = this.selected();
     if (!p) return 0;
@@ -737,6 +762,11 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     this.activePoi.set(null);
     this.engine?.showPoi(null);
     this.engine?.home();
+  }
+
+  setPoiCategory(cat: 'all' | 'school' | 'college' | 'hospital' | 'transit' | 'other'): void {
+    this.poiCategoryFilter.set(cat);
+    this.engine?.setPoiCategoryFilter(cat);
   }
 
   poiCategoryLabel(cat: Poi['category']): string {

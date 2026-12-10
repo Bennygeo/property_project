@@ -992,50 +992,59 @@
       </section>
     }
 
-    <!-- NEARBY PANEL -->
+    <!-- NEARBY PANEL (Interactive Category Tiles + 2-Column Landmark Cards) -->
     @if (panel() === 'nearby') {
-      <section class="sx-modal sx-modal-sm" aria-label="Nearby Landmarks">
+      <section class="sx-modal sx-modal-nearby" aria-label="Nearby Landmarks">
         <div class="sx-modal-head">
           <div>
-            <h3>Nearby Landmarks</h3>
-            <p class="sx-modal-sub">Click any 3D icon to calculate driving distance (km)</p>
+            <h3>Nearby Landmarks &amp; Road Routes</h3>
+            <p class="sx-modal-sub">Select a category or click any 3D landmark card to draw its road route &amp; distance</p>
           </div>
           <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
             <span class="material-symbols-outlined">close</span>
           </button>
         </div>
-        <div class="sx-poi-filter-row">
-          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'all'"
-            (click)="poiCategoryFilter.set('all')">All</button>
-          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'school'"
-            (click)="poiCategoryFilter.set('school')">Schools</button>
-          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'college'"
-            (click)="poiCategoryFilter.set('college')">Colleges</button>
-          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'hospital'"
-            (click)="poiCategoryFilter.set('hospital')">Hospitals</button>
-          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'transit'"
-            (click)="poiCategoryFilter.set('transit')">Transit</button>
-          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'other'"
-            (click)="poiCategoryFilter.set('other')">Others</button>
-        </div>
-        <div class="sx-modal-body sx-poi-list">
-          @for (poi of filteredNearby(); track poi.id) {
-            <button type="button" class="sx-poi-item" [class.sx-active]="activePoi() === poi.id"
-              (click)="focusPoi(poi)">
-              <span class="sx-3d-icon-btn sx-cat-{{ poi.category }}">
-                <span class="material-symbols-outlined">{{ poi.icon }}</span>
+
+        <div class="sx-poi-cat-grid">
+          @for (cat of poiCategoryCards(); track cat.id) {
+            <button type="button" class="sx-poi-cat-tile"
+              [class.is-active]="poiCategoryFilter() === cat.id"
+              (click)="setPoiCategory(cat.id)">
+              <span class="sx-3d-icon-btn sx-cat-{{ cat.catClass }}">
+                <span class="material-symbols-outlined">{{ cat.icon }}</span>
               </span>
-              <div class="sx-poi-meta">
-                <strong>{{ poi.name }}</strong>
-                <span>{{ poiCategoryLabel(poi.category) }}</span>
+              <div class="sx-cat-tile-txt">
+                <strong>{{ cat.label }}</strong>
+                <span>{{ cat.count }} {{ cat.count === 1 ? 'place' : 'places' }} · from {{ cat.closestText }}</span>
               </div>
-              <span class="sx-poi-dist-pill" [class.is-calculated]="activePoi() === poi.id || poi.source">
-                @if (poi.loading) {
-                  Calculating…
-                } @else {
-                  {{ poi.distanceText }} · {{ poi.driveMins }}m
-                }
-              </span>
+            </button>
+          }
+        </div>
+
+        <div class="sx-modal-body sx-poi-card-grid">
+          @for (poi of filteredNearby(); track poi.id) {
+            <button type="button" class="sx-poi-card" [class.sx-active]="activePoi() === poi.id"
+              (click)="focusPoi(poi)">
+              <div class="sx-poi-card-top">
+                <span class="sx-3d-icon-btn sx-cat-{{ poi.category }}">
+                  <span class="material-symbols-outlined">{{ poi.icon }}</span>
+                </span>
+                <span class="sx-poi-dist-pill" [class.is-calculated]="activePoi() === poi.id || poi.source">
+                  @if (poi.loading) {
+                    Routing…
+                  } @else {
+                    {{ poi.distanceText }} · {{ poi.driveMins }}m
+                  }
+                </span>
+              </div>
+              <strong class="sx-poi-card-name">{{ poi.name }}</strong>
+              <div class="sx-poi-card-foot">
+                <span class="sx-poi-cat-tag">{{ poiCategoryLabel(poi.category) }}</span>
+                <span class="sx-poi-route-cta">
+                  <span class="material-symbols-outlined">{{ activePoi() === poi.id ? 'route' : 'near_me' }}</span>
+                  <span>{{ activePoi() === poi.id ? 'Active Route' : 'Show Route' }}</span>
+                </span>
+              </div>
             </button>
           }
         </div>
