@@ -104,6 +104,7 @@ export class SiteScene {
   private selectionGroup = new THREE.Group();
   private measureGroup = new THREE.Group();
   private poiGroup = new THREE.Group();
+  private poiModelsGroup = new THREE.Group();
   private selectedOutline: THREE.LineLoop | null = null;
   private priceMin = 0;
   private priceMax = 1;
@@ -112,7 +113,7 @@ export class SiteScene {
   constructor(private project: SiteProject) {
     this.site.rotation.z = (project.rotationDeg * Math.PI) / 180;
     this.root.add(this.site);
-    this.root.add(this.measureGroup, this.poiGroup);
+    this.root.add(this.measureGroup, this.poiGroup, this.poiModelsGroup);
     this.site.add(this.selectionGroup);
     const prices = project.plots.map(p => p.price);
     this.priceMin = Math.min(...prices);
@@ -509,7 +510,117 @@ export class SiteScene {
   }
 
   private buildPoiMarkers(): void {
-    this.poiGroup.clear();
+    this.poiModelsGroup.clear();
+
+    const groundMat = new THREE.MeshLambertMaterial({ color: 0xe7e0d2 });
+    const darkTrimMat = new THREE.MeshLambertMaterial({ color: 0x3d2b1f });
+    const goldMat = new THREE.MeshLambertMaterial({ color: 0xc9a23f });
+
+    for (const poi of this.project.pois) {
+      const g = new THREE.Group();
+      g.position.set(poi.offset.x, poi.offset.y, 0);
+
+      // Subtle architectural plinth / plaza base
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(28, 22, 1.2), groundMat);
+      plinth.position.set(0, 0, 0.6);
+      g.add(plinth);
+
+      if (poi.category === 'school') {
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(22, 14, 9),
+          new THREE.MeshLambertMaterial({ color: 0xf4e3cc })
+        );
+        body.position.set(0, 0, 5.7);
+        const roof = new THREE.Mesh(
+          new THREE.ConeGeometry(16, 6, 4),
+          new THREE.MeshLambertMaterial({ color: 0xc2410c })
+        );
+        roof.rotation.x = Math.PI / 2;
+        roof.rotation.y = Math.PI / 4;
+        roof.position.set(0, 0, 13.2);
+        const clockTower = new THREE.Mesh(new THREE.BoxGeometry(5, 5, 14), darkTrimMat);
+        clockTower.position.set(0, 0, 8.2);
+        g.add(body, roof, clockTower);
+      } else if (poi.category === 'college') {
+        const mainHall = new THREE.Mesh(
+          new THREE.BoxGeometry(24, 16, 11),
+          new THREE.MeshLambertMaterial({ color: 0xede9fe })
+        );
+        mainHall.position.set(0, 0, 6.7);
+        const wingL = new THREE.Mesh(new THREE.BoxGeometry(7, 18, 8), new THREE.MeshLambertMaterial({ color: 0xddd6fe }));
+        wingL.position.set(-10, 0, 5.2);
+        const wingR = wingL.clone();
+        wingR.position.set(10, 0, 5.2);
+        const domeBase = new THREE.Mesh(
+          new THREE.CylinderGeometry(5.5, 6, 3.5, 16),
+          new THREE.MeshLambertMaterial({ color: 0x5b21b6 })
+        );
+        domeBase.rotation.x = Math.PI / 2;
+        domeBase.position.set(0, 0, 14);
+        const dome = new THREE.Mesh(
+          new THREE.SphereGeometry(5, 16, 12),
+          goldMat
+        );
+        dome.position.set(0, 0, 16);
+        g.add(mainHall, wingL, wingR, domeBase, dome);
+      } else if (poi.category === 'hospital') {
+        const tower = new THREE.Mesh(
+          new THREE.BoxGeometry(20, 16, 15),
+          new THREE.MeshLambertMaterial({ color: 0xffffff })
+        );
+        tower.position.set(0, 0, 8.7);
+        const roofBand = new THREE.Mesh(
+          new THREE.BoxGeometry(20.6, 16.6, 2),
+          new THREE.MeshLambertMaterial({ color: 0xdc2626 })
+        );
+        roofBand.position.set(0, 0, 15.5);
+        const crossMat = new THREE.MeshLambertMaterial({ color: 0xdc2626 });
+        const crossH = new THREE.Mesh(new THREE.BoxGeometry(9, 2.8, 1.2), crossMat);
+        crossH.position.set(0, 0, 17);
+        const crossV = new THREE.Mesh(new THREE.BoxGeometry(2.8, 9, 1.2), crossMat);
+        crossV.position.set(0, 0, 17);
+        g.add(tower, roofBand, crossH, crossV);
+      } else if (poi.category === 'transit') {
+        const shelter = new THREE.Mesh(
+          new THREE.BoxGeometry(22, 12, 7.5),
+          new THREE.MeshLambertMaterial({ color: 0x0f766e })
+        );
+        shelter.position.set(0, 0, 4.9);
+        const canopy = new THREE.Mesh(
+          new THREE.BoxGeometry(25, 15, 1.6),
+          new THREE.MeshLambertMaterial({ color: 0xccfbf1 })
+        );
+        canopy.position.set(0, 0, 9.5);
+        g.add(shelter, canopy);
+      } else if (poi.category === 'highway') {
+        const pillarL = new THREE.Mesh(new THREE.BoxGeometry(3, 3, 11), darkTrimMat);
+        pillarL.position.set(-9, 0, 6.7);
+        const pillarR = pillarL.clone();
+        pillarR.position.set(9, 0, 6.7);
+        const gantry = new THREE.Mesh(
+          new THREE.BoxGeometry(22, 3.6, 4),
+          new THREE.MeshLambertMaterial({ color: 0xd97706 })
+        );
+        gantry.position.set(0, 0, 12.2);
+        g.add(pillarL, pillarR, gantry);
+      } else {
+        const pavilion = new THREE.Mesh(
+          new THREE.BoxGeometry(20, 16, 10),
+          new THREE.MeshLambertMaterial({ color: 0xd1fae5 })
+        );
+        pavilion.position.set(0, 0, 6.2);
+        const roof = new THREE.Mesh(
+          new THREE.ConeGeometry(14, 5.5, 4),
+          new THREE.MeshLambertMaterial({ color: 0x047857 })
+        );
+        roof.rotation.x = Math.PI / 2;
+        roof.rotation.y = Math.PI / 4;
+        roof.position.set(0, 0, 14);
+        g.add(pavilion, roof);
+      }
+
+      this.poiModelsGroup.add(g);
+    }
   }
 
   private buildRibbonGeometry(points: THREE.Vector3[], halfWidth: number, z: number): THREE.BufferGeometry {

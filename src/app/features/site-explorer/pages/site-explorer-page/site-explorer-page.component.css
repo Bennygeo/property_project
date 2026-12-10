@@ -177,43 +177,45 @@ button.sx-3d-map-pin:active:not(:disabled) {
 }
 
 .sx-pin-teardrop {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
   display: inline-grid;
   place-items: center;
   color: #ffffff;
   border: 2px solid #faf6ee;
-  box-shadow: 0 3px 8px rgba(31, 21, 15, 0.32);
-  margin-bottom: -4px;
+  box-shadow: 0 4px 10px rgba(31, 21, 15, 0.34);
+  margin-bottom: -5px;
   z-index: 2;
 }
 
 .sx-pin-teardrop .material-symbols-outlined {
   transform: rotate(45deg);
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .sx-pin-illus {
-  filter: drop-shadow(0 3px 5px rgba(31, 21, 15, 0.45));
+  width: 54px;
+  height: 40px;
+  filter: drop-shadow(0 4px 6px rgba(31, 21, 15, 0.45));
   z-index: 1;
 }
 
 .sx-3d-pin-label {
-  margin-top: 2px;
-  padding: 2px 8px;
+  margin-top: 3px;
+  padding: 3px 9px;
   border-radius: 8px;
-  background: rgba(250, 246, 238, 0.96);
-  border: 1px solid rgba(61, 43, 31, 0.28);
+  background: rgba(250, 246, 238, 0.97);
+  border: 1px solid rgba(61, 43, 31, 0.3);
   color: #3d2b1f;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  box-shadow: 0 2px 6px rgba(31, 21, 15, 0.22);
+  gap: 5px;
+  box-shadow: 0 3px 8px rgba(31, 21, 15, 0.24);
 }
 
 .sx-pin-km {
