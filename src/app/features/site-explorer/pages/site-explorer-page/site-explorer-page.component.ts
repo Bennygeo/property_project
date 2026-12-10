@@ -746,7 +746,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
   shortlistTotal = computed(() => this.shortlistPlots().reduce((s, p) => s + p.price, 0));
 
-  focusPoi(poi: Poi & { distanceKm: number; distanceText?: string; driveMins: number }): void {
+  focusPoi(poi: Poi & { distanceKm: number; distanceText?: string; driveMins: number; routeOffsets?: { x: number; y: number }[] }): void {
     if (this.activePoi() === poi.id) {
       this.activePoi.set(null);
       this.engine?.showPoi(null);
@@ -754,8 +754,12 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       return;
     }
     this.activePoi.set(poi.id);
-    this.engine?.showPoi(poi);
-    void this.calculateGoogleDistance(poi);
+    if (poi.routeOffsets && poi.routeOffsets.length >= 2) {
+      this.engine?.showPoi(poi);
+    } else {
+      this.engine?.clearPoiRoute(poi.id);
+      void this.calculateGoogleDistance(poi);
+    }
   }
 
   clearActivePoi(): void {

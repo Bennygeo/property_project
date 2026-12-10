@@ -235,18 +235,89 @@ export class SiteMapEngine {
     });
   }
 
+  private getPoiIllustrationSvg(category: string, icon: string): string {
+    switch (category) {
+      case 'school':
+        return `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="38" height="28" aria-hidden="true">
+          <rect x="6" y="14" width="36" height="19" rx="2" fill="#e2b488" stroke="#3d2b1f" stroke-width="1.5"/>
+          <polygon points="4,15 24,4 44,15" fill="#c2410c" stroke="#3d2b1f" stroke-width="1.5"/>
+          <rect x="20" y="21" width="8" height="12" rx="1" fill="#3d2b1f"/>
+          <rect x="10" y="19" width="6" height="5" fill="#faf6ee" stroke="#3d2b1f" stroke-width="1"/>
+          <rect x="32" y="19" width="6" height="5" fill="#faf6ee" stroke="#3d2b1f" stroke-width="1"/>
+          <circle cx="24" cy="11" r="2.2" fill="#eedb72"/>
+        </svg>`;
+      case 'college':
+        return `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="38" height="28" aria-hidden="true">
+          <rect x="5" y="16" width="38" height="17" rx="2" fill="#ede9fe" stroke="#3d2b1f" stroke-width="1.5"/>
+          <polygon points="3,16 24,5 45,16" fill="#5b21b6" stroke="#3d2b1f" stroke-width="1.5"/>
+          <rect x="11" y="18" width="4" height="13" fill="#c4b5fd"/>
+          <rect x="22" y="18" width="4" height="13" fill="#c4b5fd"/>
+          <rect x="33" y="18" width="4" height="13" fill="#c4b5fd"/>
+          <rect x="2" y="32" width="44" height="3" rx="1" fill="#3d2b1f"/>
+        </svg>`;
+      case 'hospital':
+        return `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="38" height="28" aria-hidden="true">
+          <rect x="8" y="8" width="32" height="25" rx="3" fill="#ffffff" stroke="#3d2b1f" stroke-width="1.5"/>
+          <rect x="21" y="12" width="6" height="12" rx="1" fill="#dc2626"/>
+          <rect x="18" y="15" width="12" height="6" rx="1" fill="#dc2626"/>
+          <rect x="19" y="26" width="10" height="7" fill="#93c5fd" stroke="#3d2b1f" stroke-width="1"/>
+        </svg>`;
+      case 'transit':
+        return `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="38" height="28" aria-hidden="true">
+          <rect x="9" y="7" width="30" height="22" rx="4" fill="#0f766e" stroke="#3d2b1f" stroke-width="1.5"/>
+          <rect x="13" y="11" width="22" height="9" rx="1.5" fill="#ccfbf1"/>
+          <circle cx="15" cy="24" r="2.2" fill="#eedb72"/>
+          <circle cx="33" cy="24" r="2.2" fill="#eedb72"/>
+          <rect x="13" y="29" width="4" height="4" rx="1" fill="#3d2b1f"/>
+          <rect x="31" y="29" width="4" height="4" rx="1" fill="#3d2b1f"/>
+        </svg>`;
+      case 'highway':
+        return `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="38" height="28" aria-hidden="true">
+          <path d="M16 33 L21 6 L27 6 L32 33 Z" fill="#334155" stroke="#3d2b1f" stroke-width="1.5"/>
+          <line x1="24" y1="9" x2="24" y2="30" stroke="#eedb72" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>`;
+      default:
+        return icon === 'temple_hindu'
+          ? `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="38" height="28" aria-hidden="true">
+              <polygon points="24,3 14,16 34,16" fill="#d97706" stroke="#3d2b1f" stroke-width="1.5"/>
+              <rect x="12" y="16" width="24" height="17" fill="#fde68a" stroke="#3d2b1f" stroke-width="1.5"/>
+              <rect x="20" y="23" width="8" height="10" fill="#3d2b1f"/>
+            </svg>`
+          : `<svg class="sx-pin-illus" viewBox="0 0 48 36" width="38" height="28" aria-hidden="true">
+              <rect x="8" y="12" width="32" height="21" rx="3" fill="#d1fae5" stroke="#3d2b1f" stroke-width="1.5"/>
+              <polygon points="6,13 24,5 42,13" fill="#047857" stroke="#3d2b1f" stroke-width="1.5"/>
+              <rect x="19" y="21" width="10" height="12" fill="#3d2b1f"/>
+            </svg>`;
+    }
+  }
+
   private refreshPoiMarkers(): void {
-    for (const key of [...this.labels.keys()]) if (key.startsWith('poi-mark-')) this.removeLabel(key);
+    for (const key of [...this.labels.keys()]) {
+      if (key.startsWith('poi-mark-') || key === 'site-origin-pin') this.removeLabel(key);
+    }
     const off = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
+
+    // "Our Project" Gold Pill Pin at the layout center (matching reference)
+    this.setLabel(
+      'site-origin-pin',
+      new THREE.Vector3(off.x, off.y + 18, 2.2),
+      `<div class="sx-our-project-pin">` +
+        `<span class="sx-op-dot"><span class="material-symbols-outlined">location_on</span></span>` +
+        `<span>Our Project</span>` +
+      `</div>`
+    );
+
     for (const poi of this.activeProject.pois) {
       const key = `poi-mark-${poi.id}`;
+      const estKm = +(Math.hypot(poi.offset.x, poi.offset.y) / 1000 * 1.25).toFixed(1);
+      const illus = this.getPoiIllustrationSvg(poi.category, poi.icon);
       this.setLabel(
         key,
         new THREE.Vector3(off.x + poi.offset.x, off.y + poi.offset.y, 1.4),
         `<button type="button" class="sx-3d-map-pin sx-poi-cat-${poi.category}" data-poi-id="${poi.id}" data-poi-cat="${poi.category}" title="Click to calculate road route to ${poi.name}">` +
-          `<span class="sx-3d-pin-head sx-cat-${poi.category}"><span class="material-symbols-outlined">${poi.icon}</span></span>` +
-          `<span class="sx-3d-pin-stem"></span>` +
-          `<span class="sx-3d-pin-label">${poi.name}</span>` +
+          `<span class="sx-pin-teardrop sx-cat-${poi.category}"><span class="material-symbols-outlined">${poi.icon}</span></span>` +
+          illus +
+          `<span class="sx-3d-pin-label"><b>${poi.name}</b><small class="sx-pin-km">(${estKm.toFixed(1)} km)</small></span>` +
         `</button>`
       );
       const entry = this.labels.get(key);
@@ -434,6 +505,17 @@ export class SiteMapEngine {
     }
   }
 
+  clearPoiRoute(selectedPoiId: string | null = null): void {
+    for (const [key, entry] of this.labels) {
+      if (key.startsWith('poi-mark-')) {
+        entry.el.classList.toggle('is-selected', !!selectedPoiId && key === `poi-mark-${selectedPoiId}`);
+      }
+    }
+    this.content.setPoiLine(null);
+    this.removeLabel('poi-active');
+    this.driver.requestRender();
+  }
+
   showPoi(poi: { id: string; name: string; category?: string; icon: string; offset: { x: number; y: number }; distanceKm: number; driveMins?: number; distanceText?: string; routeOffsets?: { x: number; y: number }[] } | null): void {
     for (const [key, entry] of this.labels) {
       if (key.startsWith('poi-mark-')) {
@@ -448,14 +530,28 @@ export class SiteMapEngine {
       return;
     }
 
+    // Never draw a straight line before real road routeOffsets arrive
+    if (!poi.routeOffsets || poi.routeOffsets.length < 2) {
+      this.content.setPoiLine(null);
+      this.removeLabel('poi-active');
+      this.driver.requestRender();
+      return;
+    }
+
     const off = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
-    const routePts = poi.routeOffsets && poi.routeOffsets.length >= 2
-      ? poi.routeOffsets.map(pt => new THREE.Vector3(pt.x, pt.y, 0))
-      : [new THREE.Vector3(0, 0, 0), new THREE.Vector3(poi.offset.x, poi.offset.y, 0)];
+    const routePts = poi.routeOffsets.map(pt => new THREE.Vector3(pt.x, pt.y, 0));
     this.content.setPoiLine(routePts);
 
     const distLabel = poi.distanceText || `${poi.distanceKm.toFixed(1)} km`;
     const minsLabel = poi.driveMins ? `${poi.driveMins} min drive` : '';
+
+    // Update the pin's (X.X km) label with the exact calculated road distance
+    const pinEntry = this.labels.get(`poi-mark-${poi.id}`);
+    const kmEl = pinEntry?.el.querySelector('.sx-pin-km');
+    if (kmEl) {
+      kmEl.textContent = `(${distLabel})`;
+    }
+
     const midPt = routePts[Math.floor(routePts.length / 2)];
     const labelX = off.x + midPt.x;
     const labelY = off.y + midPt.y;

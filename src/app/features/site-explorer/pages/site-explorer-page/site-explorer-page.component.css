@@ -115,6 +115,38 @@
   color: #6b5647;
 }
 
+.sx-our-project-pin {
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3d778 0%, #c9a23f 100%);
+  border: 2px solid #3d2b1f;
+  color: #2b1e16;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(31, 21, 15, 0.35);
+}
+
+.sx-op-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: #dc2626;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+}
+
+.sx-op-dot .material-symbols-outlined {
+  font-size: 14px;
+}
+
 .sx-3d-map-pin {
   pointer-events: auto;
   cursor: pointer;
@@ -131,7 +163,7 @@
 }
 
 .sx-3d-map-pin:hover {
-  transform: translate(-50%, -108%);
+  transform: translate(-50%, -107%);
 }
 
 .sx-html-label.sx-poi-dimmed {
@@ -139,51 +171,65 @@
   pointer-events: none;
 }
 
-.sx-3d-pin-head {
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
+.sx-pin-teardrop {
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
   display: inline-grid;
   place-items: center;
   color: #ffffff;
   border: 2px solid #faf6ee;
-  border-bottom: 4px solid rgba(0, 0, 0, 0.35);
-  box-shadow: 0 4px 10px rgba(31, 21, 15, 0.32);
+  box-shadow: 0 3px 8px rgba(31, 21, 15, 0.32);
+  margin-bottom: -4px;
+  z-index: 2;
 }
 
-.sx-3d-pin-head .material-symbols-outlined {
-  font-size: 18px;
+.sx-pin-teardrop .material-symbols-outlined {
+  transform: rotate(45deg);
+  font-size: 15px;
 }
 
-.sx-3d-pin-stem {
-  width: 3px;
-  height: 9px;
-  background: #3d2b1f;
-  border-radius: 0 0 2px 2px;
+.sx-pin-illus {
+  filter: drop-shadow(0 3px 5px rgba(31, 21, 15, 0.45));
+  z-index: 1;
 }
 
 .sx-3d-pin-label {
   margin-top: 2px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: rgba(250, 246, 238, 0.96);
   border: 1px solid rgba(61, 43, 31, 0.28);
   color: #3d2b1f;
   font-size: 10.5px;
   font-weight: 700;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   box-shadow: 0 2px 6px rgba(31, 21, 15, 0.22);
 }
 
-.sx-html-label.is-selected .sx-3d-pin-head {
+.sx-pin-km {
+  font-size: 10px;
+  font-weight: 700;
+  color: #7c5812;
+}
+
+.sx-html-label.is-selected .sx-pin-teardrop {
   border-color: #eedb72;
-  transform: scale(1.12);
+  transform: rotate(-45deg) scale(1.14);
 }
 
 .sx-html-label.is-selected .sx-3d-pin-label {
   background: #3d2b1f;
   color: #eedb72;
   border-color: #c9a23f;
+}
+
+.sx-html-label.is-selected .sx-pin-km {
+  color: #faf6ee;
 }
 
 .sx-cat-all {
