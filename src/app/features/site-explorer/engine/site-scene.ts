@@ -140,6 +140,7 @@ export class SiteScene {
     this.buildPlots();
     this.buildRoadLabels();
     this.buildOuterDimensions();
+    this.buildOuterBoundary();
     this.buildPoiMarkers();
 
     this.site.add(this.labels);
@@ -506,6 +507,46 @@ export class SiteScene {
       );
       line.renderOrder = 19;
       this.measureGroup.add(line);
+    }
+  }
+
+  private buildOuterBoundary(): void {
+    const isSurvey = this.project.id === 'samooha' || this.project.roads.some(r => r.id === 'r1');
+    const b = this.project.bounds;
+    const rawPts: Vec2[] = isSurvey
+      ? [
+          { x: -35.2 + 6, y: 0 + 36 },
+          { x: 17.2 + 6, y: 0 + 36 },
+          { x: 19.9 + 6, y: -58.0 + 36 },
+          { x: 21.3 + 6, y: -58.0 + 36 },
+          { x: 21.3 + 6, y: -72.55 + 36 },
+          { x: -9.0 + 6, y: -72.0 + 36 },
+          { x: -27.0 + 6, y: -53.8 + 36 },
+          { x: -26.2 + 6, y: -50.2 + 36 },
+          { x: -26.2 + 6, y: -32.5 + 36 },
+          { x: -35.2 + 6, y: -32.5 + 36 },
+          { x: -35.2 + 6, y: 0 + 36 }
+        ]
+      : [
+          { x: b.x0 - 0.8, y: b.y0 - 0.8 },
+          { x: b.x1 + 0.8, y: b.y0 - 0.8 },
+          { x: b.x1 + 0.8, y: b.y1 + 0.8 },
+          { x: b.x0 - 0.8, y: b.y1 + 0.8 },
+          { x: b.x0 - 0.8, y: b.y0 - 0.8 }
+        ];
+
+    const pts3 = rawPts.map(p => new THREE.Vector3(p.x, p.y, 0.28));
+    const yellowMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, depthTest: false });
+    const ribbon = new THREE.Mesh(this.buildRibbonGeometry(pts3, 0.55, 0.28), yellowMat);
+    ribbon.renderOrder = 14;
+    this.site.add(ribbon);
+
+    const jointGeo = new THREE.CircleGeometry(0.55, 12);
+    for (let i = 0; i < pts3.length - 1; i++) {
+      const jo = new THREE.Mesh(jointGeo, yellowMat);
+      jo.position.set(pts3[i].x, pts3[i].y, 0.281);
+      jo.renderOrder = 14;
+      this.site.add(jo);
     }
   }
 
