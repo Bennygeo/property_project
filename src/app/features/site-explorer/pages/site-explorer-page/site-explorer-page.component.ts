@@ -105,7 +105,8 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     distanceText: string;
     driveMins: number;
     durationText: string;
-    source: 'google' | 'estimated';
+    routeOffsets?: { x: number; y: number }[];
+    source: 'google' | 'osrm' | 'estimated';
     loading?: boolean;
   }>>({});
   shortlist = signal<Set<string>>(new Set(JSON.parse(localStorage.getItem(SHORTLIST_KEY) || '[]')));
@@ -338,6 +339,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
         distanceText: cached?.distanceText ?? `${roadEstKm.toFixed(1)} km`,
         driveMins: cached?.driveMins ?? p.driveMins,
         durationText: cached?.durationText ?? `${p.driveMins} min`,
+        routeOffsets: cached?.routeOffsets,
         source: cached?.source ?? null,
         loading: !!cached?.loading
       };
@@ -753,14 +755,19 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     const proj = this.activeProject();
     const cacheKey = `${proj.id}:${poi.id}`;
     const existing = this.poiDistanceCache()[cacheKey];
-    if (existing && !existing.loading && existing.source === 'google') {
+    if (existing && !existing.loading && existing.routeOffsets && existing.routeOffsets.length >= 2) {
       this.engine?.showPoi({ ...poi, ...existing });
       return;
     }
 
     const origin = proj.origin;
+    const cosLat = Math.cos((origin.lat * Math.PI) / 180);
     const destLat = origin.lat + poi.offset.y / 111320;
-    const destLng = origin.lng + poi.offset.x / (111320 * Math.cos((origin.lat * Math.PI) / 180));
+    const destLng = origin.lng + poi.offset.x / (111320 * cosLat);
+    const toOffset = (lat: number, lng: number) => ({
+      x: (lng - origin.lng) * 111320 * cosLat,
+      y: (lat - origin.lat) * 111320
+    });
 
     const fallbackKm = +(Math.hypot(poi.offset.x, poi.offset.y) / 1000 * 1.25).toFixed(1);
     const fallbackMins = Math.max(1, Math.round(fallbackKm / 0.45));
@@ -772,45 +779,52 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
         distanceText: existing?.distanceText ?? `${fallbackKm.toFixed(1)} km`,
         driveMins: existing?.driveMins ?? fallbackMins,
         durationText: existing?.durationText ?? `${fallbackMins} mins`,
+        routeOffsets: existing?.routeOffsets,
         source: existing?.source ?? 'estimated',
         loading: true
       }
     }));
 
+    // 1. Try Google Maps Directions API (actual road route polyline + distance + duration)
     try {
       const g = (window as any).google;
       if (g?.maps) {
-        let ServiceCtor = g.maps.DistanceMatrixService;
-        if (!ServiceCtor && typeof g.maps.importLibrary === 'function') {
+        let DirectionsCtor = g.maps.DirectionsService;
+        if (!DirectionsCtor && typeof g.maps.importLibrary === 'function') {
           const routesLib = await g.maps.importLibrary('routes');
-          ServiceCtor = routesLib?.DistanceMatrixService || g.maps.DistanceMatrixService;
+          DirectionsCtor = routesLib?.DirectionsService || g.maps.DirectionsService;
         }
-        if (ServiceCtor) {
-          const service = new ServiceCtor();
-          const res: any = await new Promise((resolve, reject) => {
-            service.getDistanceMatrix(
+        if (DirectionsCtor) {
+          const directions = new DirectionsCtor();
+          const result: any = await new Promise((resolve, reject) => {
+            directions.route(
               {
-                origins: [{ lat: origin.lat, lng: origin.lng }],
-                destinations: [{ lat: destLat, lng: destLng }],
-                travelMode: g.maps.TravelMode.DRIVING,
-                unitSystem: g.maps.UnitSystem.METRIC
+                origin: { lat: origin.lat, lng: origin.lng },
+                destination: { lat: destLat, lng: destLng },
+                travelMode: g.maps.TravelMode.DRIVING
               },
-              (response: any, status: string) => {
-                if (status === 'OK' && response) resolve(response);
+              (res: any, status: string) => {
+                if (status === 'OK' && res?.routes?.[0]) resolve(res);
                 else reject(new Error(status));
               }
             );
           });
 
-          const el = res?.rows?.[0]?.elements?.[0];
-          if (el?.status === 'OK' && el.distance && el.duration) {
-            const km = +(el.distance.value / 1000).toFixed(2);
-            const mins = Math.max(1, Math.round(el.duration.value / 60));
+          const route = result.routes[0];
+          const leg = route.legs?.[0];
+          const rawPath: any[] = route.overview_path || [];
+          const routeOffsets = rawPath.map((pt: any) =>
+            toOffset(typeof pt.lat === 'function' ? pt.lat() : pt.lat, typeof pt.lng === 'function' ? pt.lng() : pt.lng)
+          );
+          if (leg?.distance && leg?.duration) {
+            const km = +(leg.distance.value / 1000).toFixed(2);
+            const mins = Math.max(1, Math.round(leg.duration.value / 60));
             const entry = {
               distanceKm: km,
-              distanceText: el.distance.text || `${km} km`,
+              distanceText: leg.distance.text || `${km} km`,
               driveMins: mins,
-              durationText: el.duration.text || `${mins} mins`,
+              durationText: leg.duration.text || `${mins} mins`,
+              routeOffsets,
               source: 'google' as const,
               loading: false
             };
@@ -823,7 +837,42 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
         }
       }
     } catch {
-      // Fallback cleanly to road-factor estimate when Google Maps key is not configured
+      // Fall through to OSRM real road routing
+    }
+
+    // 2. Real Road Route Fallback via OSRM (exact street geometry + distance + drive time)
+    try {
+      const osrmUrl =
+        `https://router.project-osrm.org/route/v1/driving/` +
+        `${origin.lng.toFixed(6)},${origin.lat.toFixed(6)};${destLng.toFixed(6)},${destLat.toFixed(6)}` +
+        `?overview=full&geometries=geojson`;
+      const resp = await fetch(osrmUrl);
+      if (resp.ok) {
+        const json = await resp.json();
+        const r = json?.routes?.[0];
+        const coords: [number, number][] = r?.geometry?.coordinates || [];
+        if (r && coords.length >= 2) {
+          const km = +(r.distance / 1000).toFixed(2);
+          const mins = Math.max(1, Math.round(r.duration / 60));
+          const routeOffsets = coords.map(([lng, lat]) => toOffset(lat, lng));
+          const entry = {
+            distanceKm: km,
+            distanceText: `${km.toFixed(1)} km`,
+            driveMins: mins,
+            durationText: `${mins} mins`,
+            routeOffsets,
+            source: 'osrm' as const,
+            loading: false
+          };
+          this.poiDistanceCache.update(c => ({ ...c, [cacheKey]: entry }));
+          if (this.activePoi() === poi.id) {
+            this.engine?.showPoi({ ...poi, ...entry });
+          }
+          return;
+        }
+      }
+    } catch {
+      // Final offline fallback below
     }
 
     const fallbackEntry = {

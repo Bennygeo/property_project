@@ -421,7 +421,7 @@ export class SiteMapEngine {
     this.syncMeasure();
   }
 
-  showPoi(poi: { id: string; name: string; category?: string; icon: string; offset: { x: number; y: number }; distanceKm: number; driveMins?: number; distanceText?: string } | null): void {
+  showPoi(poi: { id: string; name: string; category?: string; icon: string; offset: { x: number; y: number }; distanceKm: number; driveMins?: number; distanceText?: string; routeOffsets?: { x: number; y: number }[] } | null): void {
     for (const [key, entry] of this.labels) {
       if (key.startsWith('poi-mark-')) {
         entry.el.classList.toggle('is-selected', !!poi && key === `poi-mark-${poi.id}`);
@@ -436,15 +436,19 @@ export class SiteMapEngine {
     }
 
     const off = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
-    this.content.setPoiLine(new THREE.Vector3(poi.offset.x, poi.offset.y, 0));
+    const routePts = poi.routeOffsets && poi.routeOffsets.length >= 2
+      ? poi.routeOffsets.map(pt => new THREE.Vector3(pt.x, pt.y, 0))
+      : [new THREE.Vector3(0, 0, 0), new THREE.Vector3(poi.offset.x, poi.offset.y, 0)];
+    this.content.setPoiLine(routePts);
 
     const distLabel = poi.distanceText || `${poi.distanceKm.toFixed(1)} km`;
     const minsLabel = poi.driveMins ? `${poi.driveMins} min drive` : '';
-    const midX = off.x + poi.offset.x * 0.5;
-    const midY = off.y + poi.offset.y * 0.5;
+    const midPt = routePts[Math.floor(routePts.length / 2)];
+    const labelX = off.x + midPt.x;
+    const labelY = off.y + midPt.y;
     this.setLabel(
       'poi-active',
-      new THREE.Vector3(midX, midY, 1.8),
+      new THREE.Vector3(labelX, labelY, 1.8),
       `<div class="sx-poi-pin">
         <span class="sx-3d-pin-badge sx-cat-${poi.category || 'school'}"><span class="material-symbols-outlined">${poi.icon}</span></span>
         <div class="sx-poi-pin-txt">
@@ -457,8 +461,8 @@ export class SiteMapEngine {
     const distMeters = Math.hypot(poi.offset.x, poi.offset.y);
     const cur = this.driver.getCamera();
     this.flyTo({
-      x: midX,
-      y: midY,
+      x: off.x + poi.offset.x * 0.5,
+      y: off.y + poi.offset.y * 0.5,
       zoom: this.zoomForSpan(Math.max(distMeters * 1.45, 550)),
       tilt: 38,
       heading: cur.heading

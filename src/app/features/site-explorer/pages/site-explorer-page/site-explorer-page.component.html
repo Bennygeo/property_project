@@ -1059,7 +1059,7 @@
             } @else {
               <strong>{{ ap.distanceText }}</strong>
               <span>· {{ ap.durationText }} drive</span>
-              <span class="sx-poi-src-tag">{{ ap.source === 'google' ? 'Google Distance' : 'Road Est.' }}</span>
+              <span class="sx-poi-src-tag">{{ ap.source === 'google' ? 'Google Maps Route' : ap.source === 'osrm' ? 'Road Route' : 'Road Est.' }}</span>
             }
           </div>
         </div>

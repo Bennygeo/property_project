@@ -512,19 +512,23 @@ export class SiteScene {
     this.poiGroup.clear();
   }
 
-  setPoiLine(target: THREE.Vector3 | null): void {
+  setPoiLine(points: THREE.Vector3[] | null): void {
     this.poiGroup.clear();
-    if (!target) return;
+    if (!points || points.length < 2) return;
 
-    const start = new THREE.Vector3(0, 0, 1.15);
-    const end = new THREE.Vector3(target.x, target.y, 1.15);
+    const pathPts = points.map(p => new THREE.Vector3(p.x, p.y, 1.15));
 
-    // Crisp gold dashed route line (no glow)
-    const lineGeo = new THREE.BufferGeometry().setFromPoints([start, end]);
+    // Crisp gold road-following route path (no glow)
+    const underMat = new THREE.LineBasicMaterial({ color: 0x3d2b1f, depthTest: false });
+    const underLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pathPts.map(p => new THREE.Vector3(p.x, p.y, 1.13))), underMat);
+    underLine.renderOrder = 21;
+    this.poiGroup.add(underLine);
+
+    const lineGeo = new THREE.BufferGeometry().setFromPoints(pathPts);
     const lineMat = new THREE.LineDashedMaterial({
-      color: 0xc9a23f,
-      dashSize: 12,
-      gapSize: 6,
+      color: 0xeedb72,
+      dashSize: 10,
+      gapSize: 5,
       depthTest: false
     });
     const line = new THREE.Line(lineGeo, lineMat);
@@ -532,14 +536,14 @@ export class SiteScene {
     line.renderOrder = 22;
     this.poiGroup.add(line);
 
-    // Clean espresso & gold endpoint discs
+    // Clean espresso & gold endpoint discs at origin and destination
     const outerMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, depthTest: false });
     const innerMat = new THREE.MeshBasicMaterial({ color: 0xeedb72, depthTest: false });
-    for (const p of [start, end]) {
-      const outer = new THREE.Mesh(new THREE.CircleGeometry(4.2, 24), outerMat);
+    for (const p of [pathPts[0], pathPts[pathPts.length - 1]]) {
+      const outer = new THREE.Mesh(new THREE.CircleGeometry(4.5, 24), outerMat);
       outer.position.set(p.x, p.y, 1.18);
       outer.renderOrder = 23;
-      const inner = new THREE.Mesh(new THREE.CircleGeometry(2.6, 24), innerMat);
+      const inner = new THREE.Mesh(new THREE.CircleGeometry(2.8, 24), innerMat);
       inner.position.set(p.x, p.y, 1.2);
       inner.renderOrder = 24;
       this.poiGroup.add(outer, inner);
