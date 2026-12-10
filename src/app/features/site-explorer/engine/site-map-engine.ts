@@ -252,10 +252,16 @@ export class SiteMapEngine {
     }
     const off = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
 
-    // "Our Project" Gold Pill Pin at the layout center (matching reference)
+    // "Our Project" Gold Pill Pin placed cleanly above the north edge of the layout (no plot/road overlap)
+    const b = this.activeProject.bounds;
+    const cx = (b.x0 + b.x1) / 2;
+    const topY = b.y1 + 10;
+    const rad = (this.activeProject.rotationDeg * Math.PI) / 180;
+    const rx = cx * Math.cos(rad) - topY * Math.sin(rad);
+    const ry = cx * Math.sin(rad) + topY * Math.cos(rad);
     this.setLabel(
       'site-origin-pin',
-      new THREE.Vector3(off.x, off.y + 18, 2.2),
+      new THREE.Vector3(off.x + rx, off.y + ry, 2.2),
       `<div class="sx-our-project-pin">` +
         `<span class="sx-op-dot"><span class="material-symbols-outlined">home</span></span>` +
         `<span>Our Project</span>` +
@@ -290,6 +296,8 @@ export class SiteMapEngine {
   private syncPoiVisibility(showEdges: boolean, showPois: boolean = showEdges): void {
     for (const [key, entry] of this.labels) {
       if (key.startsWith('edge-')) {
+        entry.el.classList.toggle('sx-hidden-lod', !showEdges);
+      } else if (key === 'site-origin-pin') {
         entry.el.classList.toggle('sx-hidden-lod', !showEdges);
       } else if (key.startsWith('poi-mark-')) {
         const isSelected = entry.el.classList.contains('is-selected');

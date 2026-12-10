@@ -548,19 +548,19 @@ export class SiteScene {
 
     const pathPts = points.map(p => new THREE.Vector3(p.x, p.y, 1.15));
 
-    // Thick espresso outer stroke casing + thick gold inner route stroke (no glow)
+    // Sleek, road-proportioned espresso casing + gold route stroke (no glow)
     const casingMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, side: THREE.DoubleSide, depthTest: false });
     const innerMat = new THREE.MeshBasicMaterial({ color: 0xeedb72, side: THREE.DoubleSide, depthTest: false });
 
-    const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 6.2, 1.14), casingMat);
+    const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 2.3, 1.14), casingMat);
     casingMesh.renderOrder = 21;
-    const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 3.6, 1.16), innerMat);
+    const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 1.25, 1.16), innerMat);
     innerMesh.renderOrder = 22;
     this.poiGroup.add(casingMesh, innerMesh);
 
-    // Smooth circular joint caps at vertices so thick turns have zero gaps
-    const jointOuterGeo = new THREE.CircleGeometry(6.2, 16);
-    const jointInnerGeo = new THREE.CircleGeometry(3.6, 16);
+    // Smooth circular joint caps at vertices
+    const jointOuterGeo = new THREE.CircleGeometry(2.3, 14);
+    const jointInnerGeo = new THREE.CircleGeometry(1.25, 14);
     for (let i = 0; i < pathPts.length; i++) {
       const p = pathPts[i];
       const jo = new THREE.Mesh(jointOuterGeo, casingMat);
@@ -572,14 +572,14 @@ export class SiteScene {
       this.poiGroup.add(jo, ji);
     }
 
-    // Bold start & destination pin discs
+    // Crisp start & destination pin discs
     const pinOuterMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, depthTest: false });
     const pinInnerMat = new THREE.MeshBasicMaterial({ color: 0xc9a23f, depthTest: false });
     for (const p of [pathPts[0], pathPts[pathPts.length - 1]]) {
-      const outer = new THREE.Mesh(new THREE.CircleGeometry(10, 24), pinOuterMat);
+      const outer = new THREE.Mesh(new THREE.CircleGeometry(3.4, 24), pinOuterMat);
       outer.position.set(p.x, p.y, 1.19);
       outer.renderOrder = 23;
-      const inner = new THREE.Mesh(new THREE.CircleGeometry(6, 24), pinInnerMat);
+      const inner = new THREE.Mesh(new THREE.CircleGeometry(2.0, 24), pinInnerMat);
       inner.position.set(p.x, p.y, 1.21);
       inner.renderOrder = 24;
       this.poiGroup.add(outer, inner);
