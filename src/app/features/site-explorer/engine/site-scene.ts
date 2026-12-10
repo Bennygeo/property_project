@@ -461,7 +461,7 @@ export class SiteScene {
     this.currentZoom = zoom;
     this.zoomDimFactor = THREE.MathUtils.clamp((zoom - 13) / 2.5, 0, 1);
     this.syncDim();
-    if (this.lastPoiPoints && Math.abs(zoom - this.lastRenderedRouteZoom) >= 0.25) {
+    if (this.lastPoiPoints && Math.abs(zoom - this.lastRenderedRouteZoom) >= 0.5) {
       this.renderPoiRibbon(this.lastPoiPoints, zoom);
     }
   }
@@ -660,13 +660,13 @@ export class SiteScene {
     const pinOuterR = THREE.MathUtils.clamp(10.0 * mpp, 3.2, 72);
     const pinInnerR = THREE.MathUtils.clamp(6.0 * mpp, 1.9, 44);
 
-    const casingMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, side: THREE.DoubleSide, depthTest: true });
-    const innerMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, depthTest: true });
+    const casingMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, side: THREE.DoubleSide, depthTest: false, depthWrite: false });
+    const innerMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, depthTest: false, depthWrite: false });
 
     const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, casingHalf, 0.18), casingMat);
-    casingMesh.renderOrder = 10;
-    const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, innerHalf, 0.195), innerMat);
-    innerMesh.renderOrder = 11;
+    casingMesh.renderOrder = 2;
+    const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, innerHalf, 0.18), innerMat);
+    innerMesh.renderOrder = 3;
     this.poiGroup.add(casingMesh, innerMesh);
 
     // Smooth circular joint caps at vertices
@@ -675,24 +675,24 @@ export class SiteScene {
     for (let i = 0; i < pathPts.length; i++) {
       const p = pathPts[i];
       const jo = new THREE.Mesh(jointOuterGeo, casingMat);
-      jo.position.set(p.x, p.y, 0.182);
-      jo.renderOrder = 10;
+      jo.position.set(p.x, p.y, 0.18);
+      jo.renderOrder = 2;
       const ji = new THREE.Mesh(jointInnerGeo, innerMat);
-      ji.position.set(p.x, p.y, 0.197);
-      ji.renderOrder = 11;
+      ji.position.set(p.x, p.y, 0.18);
+      ji.renderOrder = 3;
       this.poiGroup.add(jo, ji);
     }
 
     // Crisp start & destination pin discs
-    const pinOuterMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, depthTest: true });
-    const pinInnerMat = new THREE.MeshBasicMaterial({ color: 0xc9a23f, depthTest: true });
+    const pinOuterMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, depthTest: false, depthWrite: false });
+    const pinInnerMat = new THREE.MeshBasicMaterial({ color: 0xc9a23f, depthTest: false, depthWrite: false });
     for (const p of [pathPts[0], pathPts[pathPts.length - 1]]) {
       const outer = new THREE.Mesh(new THREE.CircleGeometry(pinOuterR, 24), pinOuterMat);
-      outer.position.set(p.x, p.y, 0.205);
-      outer.renderOrder = 12;
+      outer.position.set(p.x, p.y, 0.18);
+      outer.renderOrder = 4;
       const inner = new THREE.Mesh(new THREE.CircleGeometry(pinInnerR, 24), pinInnerMat);
-      inner.position.set(p.x, p.y, 0.21);
-      inner.renderOrder = 13;
+      inner.position.set(p.x, p.y, 0.18);
+      inner.renderOrder = 5;
       this.poiGroup.add(outer, inner);
     }
   }
