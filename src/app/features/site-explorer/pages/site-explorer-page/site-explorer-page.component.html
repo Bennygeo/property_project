@@ -996,22 +996,77 @@
     @if (panel() === 'nearby') {
       <section class="sx-modal sx-modal-sm" aria-label="Nearby Landmarks">
         <div class="sx-modal-head">
-          <h3>Nearby Landmarks</h3>
+          <div>
+            <h3>Nearby Landmarks</h3>
+            <p class="sx-modal-sub">Click any 3D icon to calculate driving distance (km)</p>
+          </div>
           <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
             <span class="material-symbols-outlined">close</span>
           </button>
         </div>
+        <div class="sx-poi-filter-row">
+          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'all'"
+            (click)="poiCategoryFilter.set('all')">All</button>
+          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'school'"
+            (click)="poiCategoryFilter.set('school')">Schools</button>
+          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'college'"
+            (click)="poiCategoryFilter.set('college')">Colleges</button>
+          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'hospital'"
+            (click)="poiCategoryFilter.set('hospital')">Hospitals</button>
+          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'transit'"
+            (click)="poiCategoryFilter.set('transit')">Transit</button>
+          <button type="button" class="sx-poi-filter-pill" [class.is-active]="poiCategoryFilter() === 'other'"
+            (click)="poiCategoryFilter.set('other')">Others</button>
+        </div>
         <div class="sx-modal-body sx-poi-list">
-          @for (poi of nearby(); track poi.id) {
-            <div class="sx-poi-item sx-poi-static">
-              <span class="material-symbols-outlined sx-poi-ico">{{ poi.icon }}</span>
+          @for (poi of filteredNearby(); track poi.id) {
+            <button type="button" class="sx-poi-item" [class.sx-active]="activePoi() === poi.id"
+              (click)="focusPoi(poi)">
+              <span class="sx-3d-icon-btn sx-cat-{{ poi.category }}">
+                <span class="material-symbols-outlined">{{ poi.icon }}</span>
+              </span>
               <div class="sx-poi-meta">
                 <strong>{{ poi.name }}</strong>
+                <span>{{ poiCategoryLabel(poi.category) }}</span>
               </div>
-            </div>
+              <span class="sx-poi-dist-pill" [class.is-calculated]="activePoi() === poi.id || poi.source">
+                @if (poi.loading) {
+                  Calculating…
+                } @else {
+                  {{ poi.distanceText }} · {{ poi.driveMins }}m
+                }
+              </span>
+            </button>
           }
         </div>
       </section>
+    }
+
+    <!-- ACTIVE 3D LANDMARK DISTANCE HUD (Shown when any 3D map pin is clicked) -->
+    @if (activePoiDetail(); as ap) {
+      <div class="sx-poi-active-hud" role="status" aria-live="polite">
+        <span class="sx-3d-icon-btn sx-cat-{{ ap.category }}">
+          <span class="material-symbols-outlined">{{ ap.icon }}</span>
+        </span>
+        <div class="sx-poi-active-info">
+          <div class="sx-poi-active-title">
+            <strong>{{ ap.name }}</strong>
+            <span class="sx-poi-cat-tag">{{ poiCategoryLabel(ap.category) }}</span>
+          </div>
+          <div class="sx-poi-active-metrics">
+            @if (ap.loading) {
+              <span>Calculating Google driving distance…</span>
+            } @else {
+              <strong>{{ ap.distanceText }}</strong>
+              <span>· {{ ap.durationText }} drive</span>
+              <span class="sx-poi-src-tag">{{ ap.source === 'google' ? 'Google Distance' : 'Road Est.' }}</span>
+            }
+          </div>
+        </div>
+        <button type="button" class="sx-mini-icon" (click)="clearActivePoi()" title="Clear route">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
     }
 
     <!-- LAYERS PANEL -->

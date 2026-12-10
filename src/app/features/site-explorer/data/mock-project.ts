@@ -321,15 +321,16 @@ const OUTER_DIMENSIONS: OuterDimension[] = [
 ];
 
 const POIS: Poi[] = [
-  { id: 'g2g', name: 'G2G Ground', category: 'shopping', icon: 'sports_cricket', offset: { x: -20, y: 240 }, driveMins: 1 },
-  { id: 'rubesh', name: 'Rubesh Residency Kandigai', category: 'work', icon: 'home', offset: { x: 445, y: 182 }, driveMins: 2 },
-  { id: 'akash', name: 'Akash Garden Rd', category: 'highway', icon: 'signpost', offset: { x: 330, y: 20 }, driveMins: 2 },
-  { id: 'kanniyamman', name: 'Sri Kanniyamman Nagar', category: 'work', icon: 'temple_hindu', offset: { x: 88, y: -170 }, driveMins: 1 },
-  { id: 'abhiz', name: "Abhi'z Fashion's Beauty Salon", category: 'shopping', icon: 'content_cut', offset: { x: 380, y: -143 }, driveMins: 2 },
-  { id: 'jeevan', name: 'Jeevan Illam', category: 'work', icon: 'home', offset: { x: 478, y: -188 }, driveMins: 3 },
-  { id: 'valampuri', name: 'Shri Valampuri Vinayagar Temple', category: 'work', icon: 'temple_hindu', offset: { x: 400, y: -312 }, driveMins: 3 },
-  { id: 'venkatesha', name: 'Shri Venkatesha Perumal Temple', category: 'work', icon: 'temple_hindu', offset: { x: -248, y: -110 }, driveMins: 2 },
-  { id: 'amman', name: 'Amman Temple', category: 'work', icon: 'temple_hindu', offset: { x: -268, y: -237 }, driveMins: 2 }
+  { id: 'dav-school', name: 'DAV Public School', category: 'school', icon: 'school', offset: { x: -420, y: 520 }, driveMins: 4 },
+  { id: 'psbb-school', name: 'PSBB Millennium School', category: 'school', icon: 'school', offset: { x: 640, y: 310 }, driveMins: 5 },
+  { id: 'vit-college', name: 'VIT Chennai Campus', category: 'college', icon: 'account_balance', offset: { x: 1150, y: -480 }, driveMins: 7 },
+  { id: 'tagore-college', name: 'Tagore Engineering College', category: 'college', icon: 'account_balance', offset: { x: -820, y: -540 }, driveMins: 6 },
+  { id: 'chettinad-hosp', name: 'Chettinad Health City Hospital', category: 'hospital', icon: 'local_hospital', offset: { x: 920, y: 840 }, driveMins: 8 },
+  { id: 'apollo-clinic', name: 'Apollo Diagnostics & Clinic', category: 'hospital', icon: 'local_hospital', offset: { x: -560, y: -260 }, driveMins: 4 },
+  { id: 'kandigai-bus', name: 'Kandigai Bus Terminus', category: 'transit', icon: 'directions_bus', offset: { x: 380, y: -220 }, driveMins: 3 },
+  { id: 'vandalur-rly', name: 'Vandalur Railway Station', category: 'transit', icon: 'train', offset: { x: -1350, y: 420 }, driveMins: 9 },
+  { id: 'kelambakkam-junc', name: 'Vandalur–Kelambakkam Rd', category: 'highway', icon: 'signpost', offset: { x: 330, y: 20 }, driveMins: 2 },
+  { id: 'marina-mall', name: 'The Marina Mall', category: 'shopping', icon: 'storefront', offset: { x: 1480, y: 610 }, driveMins: 10 }
 ];
 
 const GALLERY: GalleryItem[] = [
@@ -569,8 +570,11 @@ function createNearbyProject(cfg: NearbyProjectConfig): SiteProject {
     roads,
     amenities,
     pois: [
-      { id: `${cfg.id}-poi-1`, name: `${cfg.locality} Junction`, category: 'highway', icon: 'signpost', offset: { x: 180, y: 120 }, driveMins: 2 },
-      { id: `${cfg.id}-poi-2`, name: 'Proposed Bus Stop', category: 'transit', icon: 'directions_bus', offset: { x: -160, y: -90 }, driveMins: 2 }
+      { id: `${cfg.id}-school`, name: `${cfg.locality} Public School`, category: 'school', icon: 'school', offset: { x: -340, y: 290 }, driveMins: 3 },
+      { id: `${cfg.id}-college`, name: `${cfg.locality} Arts & Engg College`, category: 'college', icon: 'account_balance', offset: { x: 780, y: -420 }, driveMins: 6 },
+      { id: `${cfg.id}-hospital`, name: `${cfg.locality} Multi-Speciality Hospital`, category: 'hospital', icon: 'local_hospital', offset: { x: 520, y: 460 }, driveMins: 5 },
+      { id: `${cfg.id}-bus`, name: `${cfg.locality} Bus Stand`, category: 'transit', icon: 'directions_bus', offset: { x: -210, y: -190 }, driveMins: 2 },
+      { id: `${cfg.id}-junc`, name: `${cfg.locality} Main Highway`, category: 'highway', icon: 'signpost', offset: { x: 240, y: 120 }, driveMins: 2 }
     ],
     gallery: GALLERY,
     zones: ZONES.map(z => ({ ...z, ratePerFt2: cfg.baseRate + (z.id === 'A' ? 300 : z.id === 'B' ? 150 : 0) })),

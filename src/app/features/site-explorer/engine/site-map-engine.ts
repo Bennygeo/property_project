@@ -43,6 +43,7 @@ export interface EngineOptions {
   onView: (v: ViewState) => void;
   onMeasure: (m: MeasureState) => void;
   onProjectActivate?: (projectId: string) => void;
+  onPoiClick?: (poiId: string) => void;
   onGoogleError?: (message: string) => void;
 }
 
@@ -228,7 +229,7 @@ export class SiteMapEngine {
       }
 
       this.content.setZoom(c.zoom);
-      this.syncPoiVisibility(showLayout);
+      this.syncPoiVisibility(showLayout, c.zoom >= 13.5);
       this.syncProjectPins(showLayout);
       this.opts.onView({ heading: c.heading, tilt: c.tilt, zoom: c.zoom });
     });
@@ -238,18 +239,32 @@ export class SiteMapEngine {
     for (const key of [...this.labels.keys()]) if (key.startsWith('poi-mark-')) this.removeLabel(key);
     const off = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
     for (const poi of this.activeProject.pois) {
+      const key = `poi-mark-${poi.id}`;
       this.setLabel(
-        `poi-mark-${poi.id}`,
-        new THREE.Vector3(off.x + poi.offset.x, off.y + poi.offset.y, 1),
-        `<div class="sx-poi-marker"><span class="material-symbols-outlined">${poi.icon}</span><span>${poi.name}</span></div>`
+        key,
+        new THREE.Vector3(off.x + poi.offset.x, off.y + poi.offset.y, 1.4),
+        `<button type="button" class="sx-poi-marker sx-poi-cat-${poi.category}" data-poi-id="${poi.id}" title="Click to calculate distance to ${poi.name}">` +
+          `<span class="sx-3d-pin-badge sx-cat-${poi.category}"><span class="material-symbols-outlined">${poi.icon}</span></span>` +
+          `<span class="sx-poi-pin-name">${poi.name}</span>` +
+        `</button>`
       );
+      const entry = this.labels.get(key);
+      if (entry) {
+        entry.el.addEventListener('click', (e: MouseEvent) => {
+          e.stopPropagation();
+          this.opts.onPoiClick?.(poi.id);
+        });
+      }
     }
   }
 
-  private syncPoiVisibility(show: boolean): void {
+  private syncPoiVisibility(showEdges: boolean, showPois: boolean = showEdges): void {
     for (const [key, entry] of this.labels) {
-      if (key.startsWith('poi-mark-') || key.startsWith('edge-')) {
-        entry.el.classList.toggle('sx-hidden-lod', !show);
+      if (key.startsWith('edge-')) {
+        entry.el.classList.toggle('sx-hidden-lod', !showEdges);
+      } else if (key.startsWith('poi-mark-')) {
+        const isSelected = entry.el.classList.contains('is-selected');
+        entry.el.classList.toggle('sx-hidden-lod', !showPois && !isSelected);
       }
     }
   }
@@ -406,8 +421,49 @@ export class SiteMapEngine {
     this.syncMeasure();
   }
 
-  showPoi(_poi: { id: string; name: string; icon: string; offset: { x: number; y: number }; distanceKm: number } | null): void {
-    /* Nearby locations are marked passively without navigation or info popups. */
+  showPoi(poi: { id: string; name: string; category?: string; icon: string; offset: { x: number; y: number }; distanceKm: number; driveMins?: number; distanceText?: string } | null): void {
+    for (const [key, entry] of this.labels) {
+      if (key.startsWith('poi-mark-')) {
+        entry.el.classList.toggle('is-selected', !!poi && key === `poi-mark-${poi.id}`);
+      }
+    }
+
+    if (!poi) {
+      this.content.setPoiLine(null);
+      this.removeLabel('poi-active');
+      this.driver.requestRender();
+      return;
+    }
+
+    const off = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
+    this.content.setPoiLine(new THREE.Vector3(poi.offset.x, poi.offset.y, 0));
+
+    const distLabel = poi.distanceText || `${poi.distanceKm.toFixed(1)} km`;
+    const minsLabel = poi.driveMins ? `${poi.driveMins} min drive` : '';
+    const midX = off.x + poi.offset.x * 0.5;
+    const midY = off.y + poi.offset.y * 0.5;
+    this.setLabel(
+      'poi-active',
+      new THREE.Vector3(midX, midY, 1.8),
+      `<div class="sx-poi-pin">
+        <span class="sx-3d-pin-badge sx-cat-${poi.category || 'school'}"><span class="material-symbols-outlined">${poi.icon}</span></span>
+        <div class="sx-poi-pin-txt">
+          <b>${poi.name}</b>
+          <small>${distLabel}${minsLabel ? ' · ' + minsLabel : ''}</small>
+        </div>
+      </div>`
+    );
+
+    const distMeters = Math.hypot(poi.offset.x, poi.offset.y);
+    const cur = this.driver.getCamera();
+    this.flyTo({
+      x: midX,
+      y: midY,
+      zoom: this.zoomForSpan(Math.max(distMeters * 1.45, 550)),
+      tilt: 38,
+      heading: cur.heading
+    }, 1100);
+    this.driver.requestRender();
   }
 
   showUser(lat: number, lng: number): number {

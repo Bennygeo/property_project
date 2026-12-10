@@ -512,8 +512,38 @@ export class SiteScene {
     this.poiGroup.clear();
   }
 
-  setPoiLine(_target: THREE.Vector3 | null): void {
-    /* Nearby locations are marked passively without navigation arcs or info. */
+  setPoiLine(target: THREE.Vector3 | null): void {
+    this.poiGroup.clear();
+    if (!target) return;
+
+    const start = new THREE.Vector3(0, 0, 1.15);
+    const end = new THREE.Vector3(target.x, target.y, 1.15);
+
+    // Crisp gold dashed route line (no glow)
+    const lineGeo = new THREE.BufferGeometry().setFromPoints([start, end]);
+    const lineMat = new THREE.LineDashedMaterial({
+      color: 0xc9a23f,
+      dashSize: 12,
+      gapSize: 6,
+      depthTest: false
+    });
+    const line = new THREE.Line(lineGeo, lineMat);
+    line.computeLineDistances();
+    line.renderOrder = 22;
+    this.poiGroup.add(line);
+
+    // Clean espresso & gold endpoint discs
+    const outerMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, depthTest: false });
+    const innerMat = new THREE.MeshBasicMaterial({ color: 0xeedb72, depthTest: false });
+    for (const p of [start, end]) {
+      const outer = new THREE.Mesh(new THREE.CircleGeometry(4.2, 24), outerMat);
+      outer.position.set(p.x, p.y, 1.18);
+      outer.renderOrder = 23;
+      const inner = new THREE.Mesh(new THREE.CircleGeometry(2.6, 24), innerMat);
+      inner.position.set(p.x, p.y, 1.2);
+      inner.renderOrder = 24;
+      this.poiGroup.add(outer, inner);
+    }
   }
 
   dispose(): void {

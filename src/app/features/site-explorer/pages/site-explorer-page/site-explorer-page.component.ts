@@ -99,6 +99,15 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   searchFocused = signal(false);
   toast = signal<string | null>(null);
   activePoi = signal<string | null>(null);
+  poiCategoryFilter = signal<'all' | 'school' | 'college' | 'hospital' | 'transit' | 'other'>('all');
+  poiDistanceCache = signal<Record<string, {
+    distanceKm: number;
+    distanceText: string;
+    driveMins: number;
+    durationText: string;
+    source: 'google' | 'estimated';
+    loading?: boolean;
+  }>>({});
   shortlist = signal<Set<string>>(new Set(JSON.parse(localStorage.getItem(SHORTLIST_KEY) || '[]')));
 
   // ── layers ──
@@ -316,9 +325,40 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     return [Math.min(...prices), Math.max(...prices)];
   });
 
-  nearby = computed(() =>
-    this.project.pois.map(p => ({ ...p, distanceKm: Math.hypot(p.offset.x, p.offset.y) / 1000 })).sort((a, b) => a.distanceKm - b.distanceKm)
-  );
+  nearby = computed(() => {
+    const proj = this.activeProject();
+    const cache = this.poiDistanceCache();
+    return proj.pois.map(p => {
+      const straightKm = Math.hypot(p.offset.x, p.offset.y) / 1000;
+      const roadEstKm = +(straightKm * 1.25).toFixed(1);
+      const cached = cache[`${proj.id}:${p.id}`];
+      return {
+        ...p,
+        distanceKm: cached?.distanceKm ?? roadEstKm,
+        distanceText: cached?.distanceText ?? `${roadEstKm.toFixed(1)} km`,
+        driveMins: cached?.driveMins ?? p.driveMins,
+        durationText: cached?.durationText ?? `${p.driveMins} min`,
+        source: cached?.source ?? null,
+        loading: !!cached?.loading
+      };
+    }).sort((a, b) => a.distanceKm - b.distanceKm);
+  });
+
+  filteredNearby = computed(() => {
+    const filter = this.poiCategoryFilter();
+    const list = this.nearby();
+    if (filter === 'all') return list;
+    if (filter === 'other') {
+      return list.filter(p => !['school', 'college', 'hospital', 'transit'].includes(p.category));
+    }
+    return list.filter(p => p.category === filter);
+  });
+
+  activePoiDetail = computed(() => {
+    const id = this.activePoi();
+    if (!id) return null;
+    return this.nearby().find(p => p.id === id) ?? null;
+  });
 
   emi = computed(() => {
     const p = this.selected();
@@ -426,6 +466,12 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       },
       onMeasure: m => this.measure.set(m),
       onProjectActivate: projectId => this.onEngineProjectActivated(projectId),
+      onPoiClick: poiId => {
+        const poi = this.nearby().find(p => p.id === poiId);
+        if (poi) {
+          this.focusPoi(poi);
+        }
+      },
       onGoogleError: msg => {
         this.modeNote.set(msg);
         this.showToast(msg, 7000);
@@ -673,7 +719,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
   shortlistTotal = computed(() => this.shortlistPlots().reduce((s, p) => s + p.price, 0));
 
-  focusPoi(poi: Poi & { distanceKm: number }): void {
+  focusPoi(poi: Poi & { distanceKm: number; distanceText?: string; driveMins: number }): void {
     if (this.activePoi() === poi.id) {
       this.activePoi.set(null);
       this.engine?.showPoi(null);
@@ -682,6 +728,116 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     }
     this.activePoi.set(poi.id);
     this.engine?.showPoi(poi);
+    void this.calculateGoogleDistance(poi);
+  }
+
+  clearActivePoi(): void {
+    this.activePoi.set(null);
+    this.engine?.showPoi(null);
+    this.engine?.home();
+  }
+
+  poiCategoryLabel(cat: Poi['category']): string {
+    switch (cat) {
+      case 'school': return 'School';
+      case 'college': return 'College';
+      case 'hospital': return 'Hospital';
+      case 'transit': return 'Transit';
+      case 'highway': return 'Highway';
+      case 'shopping': return 'Shopping';
+      default: return 'Landmark';
+    }
+  }
+
+  private async calculateGoogleDistance(poi: Poi & { distanceKm: number }): Promise<void> {
+    const proj = this.activeProject();
+    const cacheKey = `${proj.id}:${poi.id}`;
+    const existing = this.poiDistanceCache()[cacheKey];
+    if (existing && !existing.loading && existing.source === 'google') {
+      this.engine?.showPoi({ ...poi, ...existing });
+      return;
+    }
+
+    const origin = proj.origin;
+    const destLat = origin.lat + poi.offset.y / 111320;
+    const destLng = origin.lng + poi.offset.x / (111320 * Math.cos((origin.lat * Math.PI) / 180));
+
+    const fallbackKm = +(Math.hypot(poi.offset.x, poi.offset.y) / 1000 * 1.25).toFixed(1);
+    const fallbackMins = Math.max(1, Math.round(fallbackKm / 0.45));
+
+    this.poiDistanceCache.update(c => ({
+      ...c,
+      [cacheKey]: {
+        distanceKm: existing?.distanceKm ?? fallbackKm,
+        distanceText: existing?.distanceText ?? `${fallbackKm.toFixed(1)} km`,
+        driveMins: existing?.driveMins ?? fallbackMins,
+        durationText: existing?.durationText ?? `${fallbackMins} mins`,
+        source: existing?.source ?? 'estimated',
+        loading: true
+      }
+    }));
+
+    try {
+      const g = (window as any).google;
+      if (g?.maps) {
+        let ServiceCtor = g.maps.DistanceMatrixService;
+        if (!ServiceCtor && typeof g.maps.importLibrary === 'function') {
+          const routesLib = await g.maps.importLibrary('routes');
+          ServiceCtor = routesLib?.DistanceMatrixService || g.maps.DistanceMatrixService;
+        }
+        if (ServiceCtor) {
+          const service = new ServiceCtor();
+          const res: any = await new Promise((resolve, reject) => {
+            service.getDistanceMatrix(
+              {
+                origins: [{ lat: origin.lat, lng: origin.lng }],
+                destinations: [{ lat: destLat, lng: destLng }],
+                travelMode: g.maps.TravelMode.DRIVING,
+                unitSystem: g.maps.UnitSystem.METRIC
+              },
+              (response: any, status: string) => {
+                if (status === 'OK' && response) resolve(response);
+                else reject(new Error(status));
+              }
+            );
+          });
+
+          const el = res?.rows?.[0]?.elements?.[0];
+          if (el?.status === 'OK' && el.distance && el.duration) {
+            const km = +(el.distance.value / 1000).toFixed(2);
+            const mins = Math.max(1, Math.round(el.duration.value / 60));
+            const entry = {
+              distanceKm: km,
+              distanceText: el.distance.text || `${km} km`,
+              driveMins: mins,
+              durationText: el.duration.text || `${mins} mins`,
+              source: 'google' as const,
+              loading: false
+            };
+            this.poiDistanceCache.update(c => ({ ...c, [cacheKey]: entry }));
+            if (this.activePoi() === poi.id) {
+              this.engine?.showPoi({ ...poi, ...entry });
+            }
+            return;
+          }
+        }
+      }
+    } catch {
+      // Fallback cleanly to road-factor estimate when Google Maps key is not configured
+    }
+
+    const fallbackEntry = {
+      distanceKm: fallbackKm,
+      distanceText: `${fallbackKm.toFixed(1)} km`,
+      driveMins: fallbackMins,
+      durationText: `${fallbackMins} mins`,
+      source: 'estimated' as const,
+      loading: false
+    };
+    this.poiDistanceCache.update(c => ({ ...c, [cacheKey]: fallbackEntry }));
+    if (this.activePoi() === poi.id) {
+      this.engine?.showPoi({ ...poi, ...fallbackEntry });
+    }
   }
 
   locateMe(): void {
