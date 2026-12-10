@@ -105,6 +105,9 @@ export class SiteScene {
   private measureGroup = new THREE.Group();
   private poiGroup = new THREE.Group();
   private poiModelsGroup = new THREE.Group();
+  private lastPoiPoints: THREE.Vector3[] | null = null;
+  private currentZoom = 17.5;
+  private lastRenderedRouteZoom = 17.5;
   private selectedOutline: THREE.LineLoop | null = null;
   private priceMin = 0;
   private priceMax = 1;
@@ -455,8 +458,12 @@ export class SiteScene {
   }
 
   setZoom(zoom: number): void {
+    this.currentZoom = zoom;
     this.zoomDimFactor = THREE.MathUtils.clamp((zoom - 13) / 2.5, 0, 1);
     this.syncDim();
+    if (this.lastPoiPoints && Math.abs(zoom - this.lastRenderedRouteZoom) >= 0.25) {
+      this.renderPoiRibbon(this.lastPoiPoints, zoom);
+    }
   }
 
   private syncDim(): void {
@@ -601,8 +608,17 @@ export class SiteScene {
   }
 
   setPoiLine(points: THREE.Vector3[] | null): void {
+    this.lastPoiPoints = points && points.length >= 2 ? points : null;
+    if (!this.lastPoiPoints) {
+      this.poiGroup.clear();
+      return;
+    }
+    this.renderPoiRibbon(this.lastPoiPoints, this.currentZoom);
+  }
+
+  private renderPoiRibbon(points: THREE.Vector3[], zoom: number): void {
     this.poiGroup.clear();
-    if (!points || points.length < 2) return;
+    this.lastRenderedRouteZoom = zoom;
 
     // Strip any starting waypoints inside the layout drawing so the route never touches plots
     let firstOutsideIdx = 0;
@@ -636,19 +652,25 @@ export class SiteScene {
       ...clipped.map(p => new THREE.Vector3(p.x, p.y, 0.14))
     ];
 
-    // Render route above the yellow frontage road (z=0.14) and strictly outside plots
+    // Zoom-adaptive width: keeps ~8-10px visual stroke at any zoom (300m to 5km+)
+    const scale = THREE.MathUtils.clamp(Math.pow(2, 16.4 - zoom), 0.9, 9.0);
+    const casingHalf = 2.0 * scale;
+    const innerHalf = 1.15 * scale;
+    const pinOuterR = 3.0 * scale;
+    const pinInnerR = 1.75 * scale;
+
     const casingMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, side: THREE.DoubleSide, depthTest: true });
     const innerMat = new THREE.MeshBasicMaterial({ color: 0xeedb72, side: THREE.DoubleSide, depthTest: true });
 
-    const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 2.0, 0.14), casingMat);
+    const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, casingHalf, 0.14), casingMat);
     casingMesh.renderOrder = 10;
-    const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, 1.05, 0.15), innerMat);
+    const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, innerHalf, 0.15), innerMat);
     innerMesh.renderOrder = 11;
     this.poiGroup.add(casingMesh, innerMesh);
 
     // Smooth circular joint caps at vertices
-    const jointOuterGeo = new THREE.CircleGeometry(2.0, 14);
-    const jointInnerGeo = new THREE.CircleGeometry(1.05, 14);
+    const jointOuterGeo = new THREE.CircleGeometry(casingHalf, 14);
+    const jointInnerGeo = new THREE.CircleGeometry(innerHalf, 14);
     for (let i = 0; i < pathPts.length; i++) {
       const p = pathPts[i];
       const jo = new THREE.Mesh(jointOuterGeo, casingMat);
@@ -664,10 +686,10 @@ export class SiteScene {
     const pinOuterMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, depthTest: true });
     const pinInnerMat = new THREE.MeshBasicMaterial({ color: 0xc9a23f, depthTest: true });
     for (const p of [pathPts[0], pathPts[pathPts.length - 1]]) {
-      const outer = new THREE.Mesh(new THREE.CircleGeometry(3.0, 24), pinOuterMat);
+      const outer = new THREE.Mesh(new THREE.CircleGeometry(pinOuterR, 24), pinOuterMat);
       outer.position.set(p.x, p.y, 0.158);
       outer.renderOrder = 12;
-      const inner = new THREE.Mesh(new THREE.CircleGeometry(1.7, 24), pinInnerMat);
+      const inner = new THREE.Mesh(new THREE.CircleGeometry(pinInnerR, 24), pinInnerMat);
       inner.position.set(p.x, p.y, 0.162);
       inner.renderOrder = 13;
       this.poiGroup.add(outer, inner);
