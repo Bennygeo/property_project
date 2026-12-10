@@ -1,5 +1,5 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { map, catchError, tap } from 'rxjs/operators';
 import { User, UserRole, UserProfileResponse } from '../models/user.model';
@@ -9,6 +9,7 @@ import { environment } from '../../../environments/environment';
 
 const STORAGE_KEY = 'findaplot_auth_user';
 const GUEST_VIEWS_STORAGE_KEY = 'findaplot_guest_viewed_properties';
+const DEVELOPER_TOKEN_KEY = 'fap_developer_token';
 
 export const ADMIN_PORTAL_ROLES: readonly string[] = [
   'admin',
@@ -617,14 +618,13 @@ export class AuthService {
   /**
    * Developer Portal Data: Access only authorized company & projects
    */
-  public getDeveloperPortal(userId?: number, developerId?: number): Observable<any> {
-    const uId = userId ?? (this.currentUser()?.id || 105);
-    const dId = developerId ?? (this.currentUser()?.developerId || 1);
-    const url = `${environment.apiUrl}/developers/portal.php?userId=${uId}&developerId=${dId}`;
-    return this.http.get<any>(url).pipe(
+  public getDeveloperPortal(_userId?: number, developerId?: number): Observable<any> {
+    const qs = developerId && developerId > 0 ? `?developerId=${developerId}` : '';
+    const url = `${environment.apiUrl}/developers/portal.php${qs}`;
+    return this.http.get<any>(url, { headers: this.getDeveloperAuthHeaders() }).pipe(
       catchError(err => {
         console.error('Failed to load developer portal:', err);
-        return of({ success: false, message: err?.error?.message || 'Failed to load developer portal' });
+        return of({ success: false, status: err?.status, message: err?.error?.message || 'Failed to load developer portal' });
       })
     );
   }
@@ -654,7 +654,7 @@ export class AuthService {
       isAdmin: isAdmin,
       developerId: payload.developerId ?? payload.id ?? user?.developerId
     };
-    return this.http.post<any>(url, data).pipe(
+    return this.http.post<any>(url, data, { headers: this.getDeveloperAuthHeaders() }).pipe(
       catchError(err => {
         const msg = err?.error?.message || err?.message || 'Failed to update company profile';
         this.notificationService.show({
@@ -673,7 +673,7 @@ export class AuthService {
    */
   public getDeveloperLinkedProjects(developerId: number, search: string = ''): Observable<any> {
     const url = `${environment.apiUrl}/developers/link-projects.php?developer_id=${developerId}&search=${encodeURIComponent(search)}`;
-    return this.http.get<any>(url).pipe(
+    return this.http.get<any>(url, { headers: this.getDeveloperAuthHeaders() }).pipe(
       catchError(err => {
         return of({ success: false, data: { linkedProjects: [], availableProjects: [] } });
       })
@@ -689,7 +689,7 @@ export class AuthService {
       developerId,
       projectIds,
       action
-    }).pipe(
+    }, { headers: this.getDeveloperAuthHeaders() }).pipe(
       tap(res => {
         if (res && res.success) {
           this.notificationService.show({
@@ -724,7 +724,7 @@ export class AuthService {
       developerId: user?.developerId || 1,
       ...payload
     };
-    return this.http.post<any>(url, data).pipe(
+    return this.http.post<any>(url, data, { headers: this.getDeveloperAuthHeaders() }).pipe(
       tap(res => {
         if (res && res.success) {
           this.notificationService.show({
@@ -748,11 +748,132 @@ export class AuthService {
     );
   }
 
+  public getDeveloperToken(): string | null {
+    try {
+      const devToken = localStorage.getItem(DEVELOPER_TOKEN_KEY);
+      if (devToken && devToken.includes('.')) {
+        return devToken;
+      }
+      const adminPersonaRaw = localStorage.getItem('findaplot_admin_persona');
+      if (adminPersonaRaw) {
+        const parsed = JSON.parse(adminPersonaRaw);
+        if (parsed?.token && String(parsed.token).includes('.')) {
+          return String(parsed.token);
+        }
+      }
+    } catch {
+      // Ignore
+    }
+    return null;
+  }
+
+  public getDeveloperAuthHeaders(): HttpHeaders {
+    const token = this.getDeveloperToken();
+    return token
+      ? new HttpHeaders({ Authorization: `Bearer ${token}` })
+      : new HttpHeaders();
+  }
+
+  public setDeveloperSession(token: string, rawUser: any): void {
+    try {
+      if (token) {
+        localStorage.setItem(DEVELOPER_TOKEN_KEY, token);
+      }
+    } catch {
+      // Ignore
+    }
+    if (rawUser) {
+      const normalized: User = {
+        id: Number(rawUser.id || 0),
+        name: rawUser.name || 'Authorized Developer',
+        email: rawUser.email || '',
+        phone: rawUser.phone || '',
+        role: (rawUser.role || 'developer') as UserRole,
+        developerId: rawUser.developerId ? Number(rawUser.developerId) : undefined,
+        companyName: rawUser.companyName || undefined,
+        permissions: Array.isArray(rawUser.permissions) ? rawUser.permissions : [],
+        pointsBalance: Number(rawUser.pointsBalance || 0),
+        createdAt: rawUser.createdAt || new Date().toISOString()
+      };
+      this.currentUser.set(normalized);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      } catch {
+        // Ignore
+      }
+    }
+  }
+
+  public clearDeveloperSession(): void {
+    try {
+      localStorage.removeItem(DEVELOPER_TOKEN_KEY);
+    } catch {
+      // Ignore
+    }
+    if (this.currentUser()?.role === 'developer') {
+      this.currentUser.set(null);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // Ignore
+      }
+    }
+  }
+
+  private postDeveloperAuth<T = any>(payload: Record<string, any>): Observable<T> {
+    const tryPost = (url: string) => this.http.post<T>(url, payload);
+    return tryPost(`${environment.apiUrl}/developers/auth.php`).pipe(
+      catchError(err => (err?.status >= 400 && err?.status < 500) ? of(err?.error as T) : tryPost('/P_demo_5/backend/api/developers/auth.php')),
+      catchError(err => (err?.status >= 400 && err?.status < 500) ? of(err?.error as T) : tryPost('/p_demo_5/backend/api/developers/auth.php')),
+      catchError(err => (err?.status >= 400 && err?.status < 500) ? of(err?.error as T) : tryPost('/api/developers/auth.php')),
+      catchError(err => of((err?.error || { success: false, error: 'Developer auth service unreachable.' }) as T))
+    );
+  }
+
+  public sendDeveloperOtp(phone: string): Observable<any> {
+    return this.postDeveloperAuth({ action: 'send_otp', phone });
+  }
+
+  public verifyDeveloperOtp(phone: string, otp: string): Observable<any> {
+    return this.postDeveloperAuth({ action: 'verify_otp', phone, otp }).pipe(
+      tap((res: any) => {
+        if (res?.success && res?.data?.token && res?.data?.user) {
+          this.setDeveloperSession(res.data.token, res.data.user);
+        }
+      })
+    );
+  }
+
+  public developerPasswordLoginStep1(email: string, password: string): Observable<any> {
+    return this.postDeveloperAuth({ action: 'password_login_step1', email, password });
+  }
+
+  public verifyDeveloper2faOtp(userId: number, otp: string): Observable<any> {
+    return this.postDeveloperAuth({ action: 'verify_2fa_otp', userId, otp }).pipe(
+      tap((res: any) => {
+        if (res?.success && res?.data?.token && res?.data?.user) {
+          this.setDeveloperSession(res.data.token, res.data.user);
+        }
+      })
+    );
+  }
+
+  public verifyDeveloperSession(): Observable<any> {
+    const headers = this.getDeveloperAuthHeaders();
+    const tryGet = (url: string) => this.http.get<any>(url, { headers });
+    return tryGet(`${environment.apiUrl}/developers/auth.php?action=me`).pipe(
+      catchError(err => (err?.status === 401 || err?.status === 403) ? of(err?.error || { success: false }) : tryGet('/P_demo_5/backend/api/developers/auth.php?action=me')),
+      catchError(err => (err?.status === 401 || err?.status === 403) ? of(err?.error || { success: false }) : tryGet('/p_demo_5/backend/api/developers/auth.php?action=me')),
+      catchError(() => of({ success: false }))
+    );
+  }
+
   public logout(): void {
     this.currentUser.set(null);
     try {
       localStorage.removeItem('fap_active_session_phone');
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(DEVELOPER_TOKEN_KEY);
       localStorage.removeItem('mannidam_auth_user');
       localStorage.removeItem('findaplot_admin_session');
       localStorage.removeItem('mannidam_admin_session');

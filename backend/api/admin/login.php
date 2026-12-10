@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
@@ -315,7 +317,12 @@ $roleRoutes = [
 ];
 
 $dashboardRoute = $roleRoutes[$admin['role']] ?? '/admin';
-$token = 'adm_' . bin2hex(random_bytes(16));
+$token = AuthToken::issue([
+    'userId'       => (int)($admin['id'] ?? 103),
+    'role'         => strtolower((string)$admin['role']),
+    'developerId'  => !empty($admin['developer_id']) ? (int)$admin['developer_id'] : 0,
+    'tokenVersion' => (int)($admin['token_version'] ?? 1),
+]);
 
 // Decode permissions if stored as JSON
 $permissions = [];

@@ -20,49 +20,33 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'POST') === 'OPTIONS') {
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/property_master_helper.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\PropertyMasterHelper;
+use Mannidam\Helpers\AuthToken;
 
 try {
     $db = (new Database())->getConnection();
+    $ctx = AuthToken::requireDeveloperContext($db, true);
     $input = json_decode(file_get_contents('php://input'), true) ?? [];
 
-    $userId = (int)($input['userId'] ?? 0);
-    $developerId = (int)($input['developerId'] ?? 0);
+    $user = $ctx['user'];
+    $userId = $ctx['userId'];
+    $requestedDevId = (int)($input['developerId'] ?? 0);
 
-    // 1. Authorisation & Developer Validation
-    $user = null;
-    if ($userId > 0) {
-        $uStmt = $db->prepare("SELECT id, name, email, phone, role, developer_id FROM users WHERE id = ?");
-        $uStmt->execute([$userId]);
-        $user = $uStmt->fetch(PDO::FETCH_ASSOC);
-    }
-
-    if ($user) {
-        $role = $user['role'] ?? 'buyer';
-        $userDevId = (int)($user['developer_id'] ?? 0);
-
-        if ($role === 'developer') {
-            if ($userDevId <= 0) {
-                $userDevId = 1; // Default
-            }
-            // Strict authorization check: Developer can ONLY post for their assigned company
-            if ($developerId > 0 && $developerId !== $userDevId) {
-                http_response_code(403);
-                echo json_encode([
-                    'success' => false,
-                    'message' => 'Security Error: You are only permitted to post projects for your authorized company.'
-                ]);
-                exit;
-            }
-            $developerId = $userDevId;
-        } else {
-            // For admin or demo, use passed developerId or 1
-            if ($developerId <= 0) $developerId = 1;
+    if ($ctx['role'] === 'developer') {
+        $developerId = $ctx['developerId'];
+        if ($requestedDevId > 0 && $requestedDevId !== $developerId) {
+            http_response_code(403);
+            echo json_encode([
+                'success' => false,
+                'message' => 'Security Error: You are only permitted to post projects for your authorized company.'
+            ]);
+            exit;
         }
     } else {
-        if ($developerId <= 0) $developerId = 1;
+        $developerId = $requestedDevId > 0 ? $requestedDevId : ($ctx['developerId'] > 0 ? $ctx['developerId'] : 1);
     }
 
     // Fetch Developer Company

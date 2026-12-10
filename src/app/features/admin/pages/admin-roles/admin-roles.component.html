@@ -176,6 +176,11 @@
       </div>
 
       <div class="topnav-right">
+        <button type="button" class="btn-provision-dev" (click)="openProvisionDevModal()">
+          <span class="material-symbols-outlined">domain_add</span>
+          <span>Provision Developer</span>
+        </button>
+
         <button type="button" class="btn-quick-create" (click)="openCreateModal()">
           <span class="material-symbols-outlined">person_add</span>
           <span>Create New Role</span>
@@ -221,6 +226,10 @@
             </p>
           </div>
           <div class="banner-action-col">
+            <button type="button" class="btn-banner-action secondary" (click)="openProvisionDevModal()">
+              <span class="material-symbols-outlined">domain_add</span>
+              <span>Provision Developer</span>
+            </button>
             <button type="button" class="btn-banner-action" (click)="openCreateModal()">
               <span class="material-symbols-outlined">add_moderator</span>
               <span>Provision User</span>
@@ -408,7 +417,13 @@
                 <td>
                   <div class="dept-cell">
                     <span class="desig-text">{{ user.designation }}</span>
-                    <span class="dept-text">{{ user.department }}</span>
+                    <span class="dept-text">{{ user.developerName || user.department }}</span>
+                    @if (user.role === 'developer' && user.developerName) {
+                    <span class="company-link-pill">
+                      <span class="material-symbols-outlined">apartment</span>
+                      <span>ID #{{ user.developerId }} &bull; {{ user.developerName }}</span>
+                    </span>
+                    }
                   </div>
                 </td>
 
@@ -447,8 +462,24 @@
                 <!-- 7. Actions -->
                 <td style="text-align: right;">
                   <div class="row-actions">
+                    @if (user.role === 'developer') {
+                    <button type="button" class="btn-row-action invite" (click)="sendWelcomeInvite(user, 'whatsapp')"
+                      title="Send 1-Click Welcome Invite via WhatsApp">
+                      <span class="material-symbols-outlined">send</span>
+                      <span>WhatsApp</span>
+                    </button>
+                    <button type="button" class="btn-row-action invite" (click)="sendWelcomeInvite(user, 'email')"
+                      title="Send 1-Click Welcome Invite via Email">
+                      <span class="material-symbols-outlined">mail</span>
+                      <span>Email</span>
+                    </button>
+                    <button type="button" class="btn-row-action logout" (click)="forceLogoutUser(user)"
+                      title="Force logout all active JWT sessions">
+                      <span class="material-symbols-outlined">logout</span>
+                    </button>
+                    }
                     <button type="button" class="btn-row-action edit" (click)="openEditModal(user)"
-                      title="Edit role, designation, and permissions">
+                      title="Edit role, company, and permissions">
                       <span class="material-symbols-outlined">edit</span>
                       <span>Edit</span>
                     </button>
@@ -643,6 +674,166 @@
 }
 
 <!-- ============================================================ -->
+<!-- 5. MODAL: PROVISION DEVELOPER CREDENTIALS & COMPANY          -->
+<!-- ============================================================ -->
+@if (isProvisionDevModalOpen()) {
+<div class="modal-backdrop" (click)="closeProvisionDevModal()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div class="modal-header-icon" style="background:#eef2ff;color:#4338ca;">
+        <span class="material-symbols-outlined">domain_add</span>
+      </div>
+      <div class="modal-title-wrap">
+        <h3>Provision Developer Credentials</h3>
+        <p>Bind an authorized promoter to an existing or new builder company for /developer/login access.</p>
+      </div>
+      <button type="button" class="btn-close-modal" (click)="closeProvisionDevModal()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <form (ngSubmit)="submitProvisionDeveloper()" class="role-form">
+
+        <!-- Company Mode Switcher -->
+        <div class="company-mode-toggle">
+          <button type="button" class="mode-pill" [class.active]="devForm.companyMode === 'existing'"
+            (click)="devForm.companyMode = 'existing'">
+            <span class="material-symbols-outlined">apartment</span>
+            <span>Link Existing Company</span>
+          </button>
+          <button type="button" class="mode-pill" [class.active]="devForm.companyMode === 'new'"
+            (click)="devForm.companyMode = 'new'">
+            <span class="material-symbols-outlined">add_business</span>
+            <span>Create New Company Inline</span>
+          </button>
+        </div>
+
+        @if (devForm.companyMode === 'existing') {
+        <div class="form-group">
+          <label for="devExistingComp">Select Builder Company *</label>
+          <select id="devExistingComp" class="form-input select" [(ngModel)]="devForm.developerId" name="devExistingComp">
+            <option [ngValue]="0">-- Choose Builder Company --</option>
+            @for (dev of roleData()?.developers; track dev.id) {
+            <option [ngValue]="dev.id">{{ dev.name }} @if (dev.reraNumber) { ({{ dev.reraNumber }}) }</option>
+            }
+          </select>
+        </div>
+        } @else {
+        <div class="inline-company-box">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ncName">Company Name *</label>
+              <input id="ncName" type="text" class="form-input" [(ngModel)]="devForm.newCompanyName" name="ncName"
+                placeholder="e.g. Casagrand Premier Builder" required />
+            </div>
+            <div class="form-group">
+              <label for="ncRera">RERA Registration No.</label>
+              <input id="ncRera" type="text" class="form-input" [(ngModel)]="devForm.newCompanyRera" name="ncRera"
+                placeholder="e.g. TN/29/Layout/0123/2026" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ncOffice">Corporate Office</label>
+              <input id="ncOffice" type="text" class="form-input" [(ngModel)]="devForm.newCompanyOffice" name="ncOffice"
+                placeholder="e.g. Nungambakkam, Chennai" />
+            </div>
+            <div class="form-group">
+              <label for="ncWeb">Website URL</label>
+              <input id="ncWeb" type="url" class="form-input" [(ngModel)]="devForm.newCompanyWebsite" name="ncWeb"
+                placeholder="https://builder.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ncLogo">Company Logo URL (Optional)</label>
+            <input id="ncLogo" type="text" class="form-input" [(ngModel)]="devForm.newCompanyLogo" name="ncLogo"
+              placeholder="https://.../logo.png" />
+          </div>
+        </div>
+        }
+
+        <!-- Authorized Credentials -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dFullName">Authorized Full Name *</label>
+            <input id="dFullName" type="text" class="form-input" [(ngModel)]="devForm.name" name="dFullName"
+              placeholder="e.g. Karthikeyan R" required />
+          </div>
+          <div class="form-group">
+            <label for="dPhone">Unique Mobile Number (OTP Login) *</label>
+            <input id="dPhone" type="tel" class="form-input" [(ngModel)]="devForm.phone" name="dPhone"
+              placeholder="e.g. 9840011004" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dEmail">Official Email *</label>
+            <input id="dEmail" type="email" class="form-input" [(ngModel)]="devForm.email" name="dEmail"
+              placeholder="director@builder.com" required />
+          </div>
+          <div class="form-group">
+            <label for="dDesig">Designation</label>
+            <input id="dDesig" type="text" class="form-input" [(ngModel)]="devForm.designation" name="dDesig"
+              placeholder="Authorized Project Director" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dPass">
+            Optional Initial Password (Corporate 2FA Fallback)
+            <span class="label-sub">Leave blank for Mobile OTP-only login</span>
+          </label>
+          <input id="dPass" type="text" class="form-input font-mono" [(ngModel)]="devForm.password" name="dPass"
+            placeholder="Optional password for Email + Password + OTP login" />
+        </div>
+
+        <!-- Developer Permissions -->
+        <div class="permissions-matrix-box">
+          <div class="matrix-header">
+            <div class="matrix-title">
+              <span class="material-symbols-outlined">checklist</span>
+              <span>Developer Capability Grants</span>
+            </div>
+            <span class="matrix-count">{{ devForm.permissions.length }} selected</span>
+          </div>
+          <div class="permissions-grid">
+            @for (perm of developerPermissionCatalog; track perm.key) {
+            <label class="perm-checkbox-item" [class.selected]="devForm.permissions.includes(perm.key)">
+              <input type="checkbox" [checked]="devForm.permissions.includes(perm.key)"
+                (change)="toggleDevPermission(perm.key)" />
+              <div class="perm-info">
+                <span class="perm-title">{{ perm.label }}</span>
+                <span class="perm-desc">{{ perm.desc }}</span>
+              </div>
+            </label>
+            }
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-modal-cancel" (click)="closeProvisionDevModal()">Cancel</button>
+          <button type="submit" class="btn-modal-submit" [disabled]="isSubmitting()">
+            @if (isSubmitting()) {
+            <span class="material-symbols-outlined spinning">sync</span>
+            <span>Provisioning Developer...</span>
+            } @else {
+            <span class="material-symbols-outlined">verified_user</span>
+            <span>Provision Developer Account</span>
+            }
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+}
+
+<!-- ============================================================ -->
 <!-- 4. MODAL: EDIT ROLE & PERMISSIONS                            -->
 <!-- ============================================================ -->
 @if (isEditModalOpen()) {
@@ -714,6 +905,18 @@
           </div>
         </div>
 
+        @if (editForm.role === 'developer') {
+        <div class="form-group">
+          <label for="eDevCompany">Reassign Builder Company</label>
+          <select id="eDevCompany" class="form-input select" [(ngModel)]="editForm.developerId" name="developerId">
+            <option [ngValue]="0">-- Select Builder Company --</option>
+            @for (dev of roleData()?.developers; track dev.id) {
+            <option [ngValue]="dev.id">{{ dev.name }} @if (dev.reraNumber) { ({{ dev.reraNumber }}) }</option>
+            }
+          </select>
+        </div>
+        }
+
         <!-- Row 4: Reset Password (Optional) -->
         <div class="form-group">
           <label for="eNewPassword">
@@ -766,6 +969,166 @@
             } @else {
             <span class="material-symbols-outlined">save</span>
             <span>Save Updates</span>
+            }
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+}
+
+<!-- ============================================================ -->
+<!-- 5. MODAL: PROVISION DEVELOPER CREDENTIALS & COMPANY          -->
+<!-- ============================================================ -->
+@if (isProvisionDevModalOpen()) {
+<div class="modal-backdrop" (click)="closeProvisionDevModal()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div class="modal-header-icon" style="background:#eef2ff;color:#4338ca;">
+        <span class="material-symbols-outlined">domain_add</span>
+      </div>
+      <div class="modal-title-wrap">
+        <h3>Provision Developer Credentials</h3>
+        <p>Bind an authorized promoter to an existing or new builder company for /developer/login access.</p>
+      </div>
+      <button type="button" class="btn-close-modal" (click)="closeProvisionDevModal()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <form (ngSubmit)="submitProvisionDeveloper()" class="role-form">
+
+        <!-- Company Mode Switcher -->
+        <div class="company-mode-toggle">
+          <button type="button" class="mode-pill" [class.active]="devForm.companyMode === 'existing'"
+            (click)="devForm.companyMode = 'existing'">
+            <span class="material-symbols-outlined">apartment</span>
+            <span>Link Existing Company</span>
+          </button>
+          <button type="button" class="mode-pill" [class.active]="devForm.companyMode === 'new'"
+            (click)="devForm.companyMode = 'new'">
+            <span class="material-symbols-outlined">add_business</span>
+            <span>Create New Company Inline</span>
+          </button>
+        </div>
+
+        @if (devForm.companyMode === 'existing') {
+        <div class="form-group">
+          <label for="devExistingComp">Select Builder Company *</label>
+          <select id="devExistingComp" class="form-input select" [(ngModel)]="devForm.developerId" name="devExistingComp">
+            <option [ngValue]="0">-- Choose Builder Company --</option>
+            @for (dev of roleData()?.developers; track dev.id) {
+            <option [ngValue]="dev.id">{{ dev.name }} @if (dev.reraNumber) { ({{ dev.reraNumber }}) }</option>
+            }
+          </select>
+        </div>
+        } @else {
+        <div class="inline-company-box">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ncName">Company Name *</label>
+              <input id="ncName" type="text" class="form-input" [(ngModel)]="devForm.newCompanyName" name="ncName"
+                placeholder="e.g. Casagrand Premier Builder" required />
+            </div>
+            <div class="form-group">
+              <label for="ncRera">RERA Registration No.</label>
+              <input id="ncRera" type="text" class="form-input" [(ngModel)]="devForm.newCompanyRera" name="ncRera"
+                placeholder="e.g. TN/29/Layout/0123/2026" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ncOffice">Corporate Office</label>
+              <input id="ncOffice" type="text" class="form-input" [(ngModel)]="devForm.newCompanyOffice" name="ncOffice"
+                placeholder="e.g. Nungambakkam, Chennai" />
+            </div>
+            <div class="form-group">
+              <label for="ncWeb">Website URL</label>
+              <input id="ncWeb" type="url" class="form-input" [(ngModel)]="devForm.newCompanyWebsite" name="ncWeb"
+                placeholder="https://builder.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ncLogo">Company Logo URL (Optional)</label>
+            <input id="ncLogo" type="text" class="form-input" [(ngModel)]="devForm.newCompanyLogo" name="ncLogo"
+              placeholder="https://.../logo.png" />
+          </div>
+        </div>
+        }
+
+        <!-- Authorized Credentials -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dFullName">Authorized Full Name *</label>
+            <input id="dFullName" type="text" class="form-input" [(ngModel)]="devForm.name" name="dFullName"
+              placeholder="e.g. Karthikeyan R" required />
+          </div>
+          <div class="form-group">
+            <label for="dPhone">Unique Mobile Number (OTP Login) *</label>
+            <input id="dPhone" type="tel" class="form-input" [(ngModel)]="devForm.phone" name="dPhone"
+              placeholder="e.g. 9840011004" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dEmail">Official Email *</label>
+            <input id="dEmail" type="email" class="form-input" [(ngModel)]="devForm.email" name="dEmail"
+              placeholder="director@builder.com" required />
+          </div>
+          <div class="form-group">
+            <label for="dDesig">Designation</label>
+            <input id="dDesig" type="text" class="form-input" [(ngModel)]="devForm.designation" name="dDesig"
+              placeholder="Authorized Project Director" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dPass">
+            Optional Initial Password (Corporate 2FA Fallback)
+            <span class="label-sub">Leave blank for Mobile OTP-only login</span>
+          </label>
+          <input id="dPass" type="text" class="form-input font-mono" [(ngModel)]="devForm.password" name="dPass"
+            placeholder="Optional password for Email + Password + OTP login" />
+        </div>
+
+        <!-- Developer Permissions -->
+        <div class="permissions-matrix-box">
+          <div class="matrix-header">
+            <div class="matrix-title">
+              <span class="material-symbols-outlined">checklist</span>
+              <span>Developer Capability Grants</span>
+            </div>
+            <span class="matrix-count">{{ devForm.permissions.length }} selected</span>
+          </div>
+          <div class="permissions-grid">
+            @for (perm of developerPermissionCatalog; track perm.key) {
+            <label class="perm-checkbox-item" [class.selected]="devForm.permissions.includes(perm.key)">
+              <input type="checkbox" [checked]="devForm.permissions.includes(perm.key)"
+                (change)="toggleDevPermission(perm.key)" />
+              <div class="perm-info">
+                <span class="perm-title">{{ perm.label }}</span>
+                <span class="perm-desc">{{ perm.desc }}</span>
+              </div>
+            </label>
+            }
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-modal-cancel" (click)="closeProvisionDevModal()">Cancel</button>
+          <button type="submit" class="btn-modal-submit" [disabled]="isSubmitting()">
+            @if (isSubmitting()) {
+            <span class="material-symbols-outlined spinning">sync</span>
+            <span>Provisioning Developer...</span>
+            } @else {
+            <span class="material-symbols-outlined">verified_user</span>
+            <span>Provision Developer Account</span>
             }
           </button>
         </div>

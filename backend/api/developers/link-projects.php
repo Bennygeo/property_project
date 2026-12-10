@@ -22,19 +22,35 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
 
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
+use Mannidam\Helpers\AuthToken;
 
 try {
     $db = (new Database())->getConnection();
+    $ctx = AuthToken::requireDeveloperContext($db, true);
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
     // -------------------------------------------------------------------------
     // GET: Query Linked and Available Projects for Developer
     // -------------------------------------------------------------------------
     if ($method === 'GET') {
-        $devId = (int)($_GET['developer_id'] ?? $_GET['id'] ?? 0);
+        $requestedDevId = (int)($_GET['developer_id'] ?? $_GET['id'] ?? 0);
+        if ($ctx['role'] === 'developer') {
+            if ($requestedDevId > 0 && $requestedDevId !== $ctx['developerId']) {
+                http_response_code(403);
+                echo json_encode([
+                    'success' => false,
+                    'message' => 'Security Error: You can only view projects for your authorized company.'
+                ]);
+                exit;
+            }
+            $devId = $ctx['developerId'];
+        } else {
+            $devId = $requestedDevId;
+        }
         $search = trim((string)($_GET['search'] ?? ''));
 
         if ($devId <= 0) {
@@ -184,7 +200,20 @@ try {
     if ($method === 'POST') {
         $input = json_decode(file_get_contents('php://input'), true) ?? [];
         $action = trim((string)($input['action'] ?? 'link')); // 'link' or 'unlink'
-        $devId = (int)($input['developerId'] ?? $input['developer_id'] ?? 0);
+        $requestedDevId = (int)($input['developerId'] ?? $input['developer_id'] ?? 0);
+        if ($ctx['role'] === 'developer') {
+            if ($requestedDevId > 0 && $requestedDevId !== $ctx['developerId']) {
+                http_response_code(403);
+                echo json_encode([
+                    'success' => false,
+                    'message' => 'Security Error: You can only link or unlink projects for your authorized company.'
+                ]);
+                exit;
+            }
+            $devId = $ctx['developerId'];
+        } else {
+            $devId = $requestedDevId;
+        }
         $projectIds = $input['projectIds'] ?? $input['project_ids'] ?? [];
 
         if (!is_array($projectIds)) {

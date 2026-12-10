@@ -32,8 +32,31 @@ export class AdminRolesComponent implements OnInit {
 
   // Modals
   readonly isCreateModalOpen = signal<boolean>(false);
+  readonly isProvisionDevModalOpen = signal<boolean>(false);
   readonly isEditModalOpen = signal<boolean>(false);
   readonly selectedUserForEdit = signal<AdminStaffUser | null>(null);
+
+  readonly developerPermissionCatalog = [
+    { key: 'developer_access', label: 'Developer Portal Access', desc: 'Sign in to /developer workspace for assigned builder company' },
+    { key: 'company_projects', label: 'Company Projects', desc: 'Create, link, and manage layout projects for assigned company' },
+    { key: 'developer_inventory', label: 'Plot Inventory & Pricing', desc: 'Update plot availability, pricing ranges, and booking counts' }
+  ];
+
+  devForm = {
+    companyMode: 'existing' as 'existing' | 'new',
+    developerId: 0,
+    newCompanyName: '',
+    newCompanyRera: '',
+    newCompanyOffice: '',
+    newCompanyLogo: '',
+    newCompanyWebsite: '',
+    name: '',
+    phone: '',
+    email: '',
+    password: '',
+    designation: 'Authorized Project Director',
+    permissions: ['developer_access', 'company_projects', 'developer_inventory'] as string[]
+  };
 
   // Create Form State
   createForm = {
@@ -54,6 +77,7 @@ export class AdminRolesComponent implements OnInit {
     email: '',
     phone: '',
     role: '',
+    developerId: 0,
     department: '',
     designation: '',
     status: 'active',
@@ -244,6 +268,7 @@ export class AdminRolesComponent implements OnInit {
       email: user.email,
       phone: user.phone === '—' ? '' : user.phone,
       role: user.role,
+      developerId: user.developerId || 0,
       department: user.department,
       designation: user.designation,
       status: user.status,
@@ -272,6 +297,7 @@ export class AdminRolesComponent implements OnInit {
       department: this.editForm.department.trim(),
       designation: this.editForm.designation.trim(),
       status: this.editForm.status,
+      developer_id: this.editForm.role === 'developer' && this.editForm.developerId > 0 ? this.editForm.developerId : undefined,
       new_password: this.editForm.newPassword.trim() || undefined,
       permissions: this.editForm.permissions
     }).subscribe({
@@ -323,6 +349,136 @@ export class AdminRolesComponent implements OnInit {
         this.loadData();
       }
     });
+  }
+
+  // -----------------------------------------------------------------
+  // Provision Developer Modal & Lifecycle Controls
+  // -----------------------------------------------------------------
+  openProvisionDevModal(): void {
+    const firstDevId = this.roleData()?.developers?.[0]?.id || 0;
+    this.devForm = {
+      companyMode: firstDevId > 0 ? 'existing' : 'new',
+      developerId: firstDevId,
+      newCompanyName: '',
+      newCompanyRera: '',
+      newCompanyOffice: '',
+      newCompanyLogo: '',
+      newCompanyWebsite: '',
+      name: '',
+      phone: '',
+      email: '',
+      password: '',
+      designation: 'Authorized Project Director',
+      permissions: ['developer_access', 'company_projects', 'developer_inventory']
+    };
+    this.isProvisionDevModalOpen.set(true);
+  }
+
+  closeProvisionDevModal(): void {
+    this.isProvisionDevModalOpen.set(false);
+  }
+
+  toggleDevPermission(permKey: string): void {
+    const idx = this.devForm.permissions.indexOf(permKey);
+    if (idx > -1) {
+      this.devForm.permissions.splice(idx, 1);
+    } else {
+      this.devForm.permissions.push(permKey);
+    }
+  }
+
+  submitProvisionDeveloper(): void {
+    if (this.devForm.companyMode === 'existing' && !this.devForm.developerId) {
+      this.notificationService.show({ type: 'error', title: 'Company Required', message: 'Please select an existing builder company or create a new one.', icon: 'error' });
+      return;
+    }
+    if (this.devForm.companyMode === 'new' && !this.devForm.newCompanyName.trim()) {
+      this.notificationService.show({ type: 'error', title: 'Company Name Required', message: 'Please enter the new builder company name.', icon: 'error' });
+      return;
+    }
+    if (!this.devForm.name.trim()) {
+      this.notificationService.show({ type: 'error', title: 'Name Required', message: 'Please enter the authorized developer full name.', icon: 'error' });
+      return;
+    }
+    if (this.devForm.phone.replace(/[^\d]/g, '').length < 10) {
+      this.notificationService.show({ type: 'error', title: 'Mobile Required', message: 'A valid 10-digit unique mobile number is mandatory for OTP login.', icon: 'error' });
+      return;
+    }
+    if (!this.devForm.email.trim() || !this.devForm.email.includes('@')) {
+      this.notificationService.show({ type: 'error', title: 'Email Required', message: 'Please enter a valid official email address.', icon: 'error' });
+      return;
+    }
+
+    this.isSubmitting.set(true);
+    this.adminService.createStaffRole({
+      name: this.devForm.name.trim(),
+      email: this.devForm.email.trim(),
+      phone: this.devForm.phone.trim(),
+      role: 'developer',
+      password: this.devForm.password.trim() || undefined,
+      designation: this.devForm.designation.trim() || 'Authorized Developer',
+      permissions: [...this.devForm.permissions],
+      developer_id: this.devForm.companyMode === 'existing' ? Number(this.devForm.developerId) : undefined,
+      new_company: this.devForm.companyMode === 'new' ? {
+        name: this.devForm.newCompanyName.trim(),
+        rera_number: this.devForm.newCompanyRera.trim(),
+        corporate_office: this.devForm.newCompanyOffice.trim(),
+        logo_url: this.devForm.newCompanyLogo.trim(),
+        website_url: this.devForm.newCompanyWebsite.trim()
+      } : undefined
+    }).subscribe({
+      next: () => {
+        this.isSubmitting.set(false);
+        this.closeProvisionDevModal();
+        this.loadData();
+      },
+      error: () => {
+        this.isSubmitting.set(false);
+      }
+    });
+  }
+
+  forceLogoutUser(user: AdminStaffUser): void {
+    const confirmed = window.confirm(`Force logout all active sessions for "${user.name}"?\nThey will be required to re-authenticate at /developer/login.`);
+    if (!confirmed) return;
+    this.adminService.updateStaffRole({
+      id: user.id,
+      force_logout: true
+    }).subscribe({
+      next: () => {
+        this.loadData();
+      }
+    });
+  }
+
+  sendWelcomeInvite(user: AdminStaffUser, channel: 'whatsapp' | 'email'): void {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://onenewstory.in';
+    const baseHref = typeof document !== 'undefined'
+      ? (document.querySelector('base')?.getAttribute('href') || '/')
+      : '/';
+    const cleanBase = baseHref.endsWith('/') ? baseHref : `${baseHref}/`;
+    const loginUrl = `${origin}${cleanBase}developer/login`;
+    const company = user.developerName || user.department || 'your builder company';
+    const regPhone = user.phone && user.phone !== '—' ? user.phone : 'your registered mobile';
+
+    const message =
+      `Welcome to Find a Plot Developer Portal!\n` +
+      `Partner: ${user.name} (${company})\n` +
+      `Login URL: ${loginUrl}\n` +
+      `Registered Mobile (for OTP login): ${regPhone}\n` +
+      `Official Email: ${user.email}`;
+
+    if (channel === 'whatsapp') {
+      const digits = (user.phone || '').replace(/[^\d]/g, '');
+      const waPhone = digits.length === 10 ? `91${digits}` : digits;
+      const waUrl = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`
+        : `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      const subject = `Your Find a Plot Developer Portal Access — ${company}`;
+      window.location.href = `mailto:${encodeURIComponent(user.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    }
   }
 
   // -----------------------------------------------------------------

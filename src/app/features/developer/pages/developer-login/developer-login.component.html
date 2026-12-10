@@ -1,0 +1,163 @@
+<div class="dev-login-shell">
+  <div class="dev-login-grid">
+    <!-- Left Branded Panel -->
+    <aside class="dev-brand-panel">
+      <div class="brand-top">
+        <a routerLink="/" class="brand-logo-link">
+          <img src="logo.svg" alt="Find a Plot" class="brand-logo" />
+        </a>
+        <span class="portal-pill">AUTHORIZED BUILDER PORTAL</span>
+      </div>
+
+      <div class="brand-hero">
+        <h1>Manage Your Layouts, Plots &amp; Official RERA Dossiers</h1>
+        <p>
+          Dedicated workspace for verified Tamil Nadu &amp; South India land developers. Publish sanctioned layouts,
+          update live plot inventory, and customize your company showcase.
+        </p>
+
+        <ul class="brand-features">
+          <li>
+            <span class="material-symbols-outlined">verified_user</span>
+            <span>Company-scoped Bearer JWT access with Super Admin audit controls</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined">smartphone</span>
+            <span>Instant Mobile OTP sign-in or Corporate Email + Password + 2FA</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined">apartment</span>
+            <span>Direct project publishing, Site Explorer linking &amp; profile branding</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="brand-footer">
+        <a routerLink="/developers" class="back-link">
+          <span class="material-symbols-outlined">arrow_back</span>
+          <span>Browse Public Developer Directory</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Sign-In Card -->
+    <main class="dev-form-panel">
+      <div class="dev-login-card">
+        <div class="card-header">
+          <span class="card-eyebrow">DEVELOPER PARTNER ACCESS</span>
+          <h2>Sign in to Developer Workspace</h2>
+          <p>Use your Super Admin–provisioned mobile number or corporate credentials.</p>
+        </div>
+
+        <!-- Method Switcher -->
+        <div class="method-tabs" role="tablist">
+          <button type="button" class="method-tab" [class.active]="authMethod() === 'otp'"
+            (click)="switchMethod('otp')">
+            <span class="material-symbols-outlined">sms</span>
+            <span>Mobile OTP</span>
+          </button>
+          <button type="button" class="method-tab" [class.active]="authMethod() === 'corporate'"
+            (click)="switchMethod('corporate')">
+            <span class="material-symbols-outlined">shield_lock</span>
+            <span>Corporate 2FA</span>
+          </button>
+        </div>
+
+        @if (errorMessage()) {
+        <div class="alert-banner error">
+          <span class="material-symbols-outlined">error</span>
+          <span>{{ errorMessage() }}</span>
+        </div>
+        }
+
+        @if (infoMessage()) {
+        <div class="alert-banner info">
+          <span class="material-symbols-outlined">verified</span>
+          <span>{{ infoMessage() }}</span>
+        </div>
+        }
+
+        <!-- STEP 1: Credentials -->
+        @if (step() === 'credentials') {
+          @if (authMethod() === 'otp') {
+          <form (ngSubmit)="requestMobileOtp()" class="login-form">
+            <div class="field-group">
+              <label for="devPhone">Registered Mobile Number *</label>
+              <div class="input-wrap">
+                <span class="prefix">+91</span>
+                <input id="devPhone" type="tel" [(ngModel)]="phone" name="phone"
+                  placeholder="98400 11004" autocomplete="tel" required />
+              </div>
+              <small class="field-hint">Only mobile numbers provisioned by Super Admin can access this portal.</small>
+            </div>
+
+            <button type="submit" class="btn-primary-dev" [disabled]="isSubmitting()">
+              <span>{{ isSubmitting() ? 'Sending OTP...' : 'Send Login OTP' }}</span>
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </form>
+          } @else {
+          <form (ngSubmit)="submitCorporateStep1()" class="login-form">
+            <div class="field-group">
+              <label for="devEmail">Official Corporate Email *</label>
+              <input id="devEmail" type="email" [(ngModel)]="email" name="email"
+                placeholder="director@buildercompany.com" autocomplete="email" required />
+            </div>
+
+            <div class="field-group">
+              <label for="devPassword">Password *</label>
+              <div class="password-wrap">
+                <input id="devPassword" [type]="showPassword() ? 'text' : 'password'"
+                  [(ngModel)]="password" name="password" placeholder="Enter corporate password"
+                  autocomplete="current-password" required />
+                <button type="button" class="toggle-vis" (click)="showPassword.set(!showPassword())">
+                  <span class="material-symbols-outlined">{{ showPassword() ? 'visibility_off' : 'visibility' }}</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary-dev" [disabled]="isSubmitting()">
+              <span>{{ isSubmitting() ? 'Verifying...' : 'Verify & Send 2FA OTP' }}</span>
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </form>
+          }
+        }
+
+        <!-- STEP 2: OTP Verification -->
+        @if (step() === 'verify_otp') {
+        <form (ngSubmit)="verifyOtpAndSignIn()" class="login-form">
+          <div class="company-badge-box">
+            <span class="material-symbols-outlined">domain_verification</span>
+            <div>
+              <strong>{{ pendingCompanyName() }}</strong>
+              <span>OTP sent to {{ pendingMaskedPhone() }}</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="devOtp">Enter 4-Digit Verification OTP *</label>
+            <input id="devOtp" type="text" maxlength="6" [(ngModel)]="otp" name="otp"
+              class="otp-input" placeholder="••••" autocomplete="one-time-code" required />
+          </div>
+
+          <div class="otp-actions">
+            <button type="button" class="btn-secondary-dev" (click)="resetToCredentials()" [disabled]="isSubmitting()">
+              Change Account
+            </button>
+            <button type="submit" class="btn-primary-dev" [disabled]="isSubmitting()">
+              <span>{{ isSubmitting() ? 'Verifying...' : 'Verify & Sign In' }}</span>
+              <span class="material-symbols-outlined">login</span>
+            </button>
+          </div>
+        </form>
+        }
+
+        <div class="card-footer-note">
+          <span class="material-symbols-outlined">support_agent</span>
+          <span>Need developer credentials or company reassignment? Contact your Find a Plot Super Admin.</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

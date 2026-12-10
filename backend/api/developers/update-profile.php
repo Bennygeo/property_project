@@ -20,8 +20,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'POST') === 'OPTIONS') {
 
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
+use Mannidam\Helpers\AuthToken;
 
 function generateUniqueDeveloperSlug(PDO $db, string $name): string {
     $baseSlug = strtolower(trim(preg_replace('/[^a-zA-Z0-9]+/', '-', $name), '-'));
@@ -43,53 +45,30 @@ function generateUniqueDeveloperSlug(PDO $db, string $name): string {
 
 try {
     $db = (new Database())->getConnection();
+    $ctx = AuthToken::requireDeveloperContext($db, true);
     $input = json_decode(file_get_contents('php://input'), true) ?? [];
 
-    $userId = (int)($input['userId'] ?? 0);
-    $developerId = (int)($input['developerId'] ?? $input['id'] ?? 0);
-    $createNew = !empty($input['createNew']) || $developerId === 0;
+    $userId = $ctx['userId'];
+    $requestedDevId = (int)($input['developerId'] ?? $input['id'] ?? 0);
+    $createNew = !empty($input['createNew']) || ($ctx['isAdmin'] && $requestedDevId === 0);
     $inputName = trim((string)($input['name'] ?? ''));
-    $userRole = strtolower(trim((string)($input['userRole'] ?? '')));
-    $isSuperAdmin = in_array($userRole, ['admin', 'super_admin'], true)
-        || (!empty($input['isAdmin']) && empty($userRole));
-    $isAdmin = $isSuperAdmin || in_array($userRole, ['co_admin', 'content_gis_admin'], true);
-    $isDeveloperRole = $userRole === 'developer';
 
-    // 1. Authorization Check (verify database users.role when $userId > 0 so developer users cannot spoof Super Admin)
-    if ($userId > 0) {
-        $uStmt = $db->prepare("SELECT id, role, developer_id FROM users WHERE id = ?");
-        $uStmt->execute([$userId]);
-        $user = $uStmt->fetch(PDO::FETCH_ASSOC);
+    $isSuperAdmin = $ctx['role'] === 'super_admin' || $ctx['role'] === 'admin';
+    $isAdmin = $ctx['isAdmin'];
+    $isDeveloperRole = $ctx['role'] === 'developer';
 
-        if ($user) {
-            $dbRole = strtolower(trim((string)($user['role'] ?? 'buyer')));
-            if (in_array($dbRole, ['admin', 'super_admin'], true)) {
-                $isSuperAdmin = true;
-                $isAdmin = true;
-                $isDeveloperRole = false;
-            } elseif (in_array($dbRole, ['co_admin', 'content_gis_admin'], true)) {
-                $isSuperAdmin = false;
-                $isAdmin = true;
-                $isDeveloperRole = false;
-            } elseif ($dbRole === 'developer') {
-                $isSuperAdmin = false;
-                $isAdmin = false;
-                $isDeveloperRole = true;
-                $userDevId = (int)($user['developer_id'] ?? 0);
-                // Ensure developer can only update their assigned company
-                if (!$createNew && $userDevId > 0 && $developerId > 0 && $userDevId !== $developerId) {
-                    http_response_code(403);
-                    echo json_encode([
-                        'success' => false,
-                        'message' => 'Security Violation: You are not authorized to modify another developer company.'
-                    ]);
-                    exit;
-                }
-            } else {
-                $isSuperAdmin = false;
-                $isAdmin = false;
-            }
+    if ($isDeveloperRole) {
+        $developerId = $ctx['developerId'];
+        if ($requestedDevId > 0 && $requestedDevId !== $developerId) {
+            http_response_code(403);
+            echo json_encode([
+                'success' => false,
+                'message' => 'Security Violation: You are not authorized to modify another developer company.'
+            ]);
+            exit;
         }
+    } else {
+        $developerId = $requestedDevId;
     }
 
     if (!empty($input['createNew']) && !$isSuperAdmin) {

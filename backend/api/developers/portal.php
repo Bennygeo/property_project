@@ -17,8 +17,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
 }
 
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
+use Mannidam\Helpers\AuthToken;
 
 function formatPortalPrice(?float $priceFrom, ?float $sqftRate, ?int $minPlotSize): string {
     $val = (float)($priceFrom ?? 0);
@@ -39,52 +41,31 @@ function formatPortalPrice(?float $priceFrom, ?float $sqftRate, ?int $minPlotSiz
 
 try {
     $db = (new Database())->getConnection();
+    $ctx = AuthToken::requireDeveloperContext($db, true);
 
-    $userId = isset($_GET['userId']) ? (int)$_GET['userId'] : 0;
+    $user = $ctx['user'];
+    $userId = $ctx['userId'];
+    $role = $ctx['role'];
+    $userDevId = $ctx['developerId'];
     $developerIdParam = isset($_GET['developerId']) ? (int)$_GET['developerId'] : 0;
-
-    if ($userId <= 0 && $developerIdParam <= 0) {
-        $userId = 105;
-    }
-
-    // 1. Fetch user session details if available
-    $user = null;
-    if ($userId > 0) {
-        $uStmt = $db->prepare("SELECT id, name, email, phone, role, developer_id, points_balance, created_at FROM users WHERE id = ?");
-        $uStmt->execute([$userId]);
-        $user = $uStmt->fetch(PDO::FETCH_ASSOC);
-    }
 
     $authorizedDeveloperId = 0;
 
-    if ($user) {
-        $role = $user['role'] ?? 'buyer';
-        $userDevId = (int)($user['developer_id'] ?? 0);
-
-        if ($developerIdParam > 0) {
-            $authorizedDeveloperId = $developerIdParam;
-            // Persist switched developer company for developer role user
-            if ($role === 'developer' && $userDevId !== $developerIdParam) {
-                try {
-                    $db->prepare("UPDATE users SET developer_id = ? WHERE id = ?")->execute([$developerIdParam, $user['id']]);
-                    $user['developer_id'] = $developerIdParam;
-                } catch (\Throwable $ignore) {}
-            }
-        } elseif ($userDevId > 0) {
-            $authorizedDeveloperId = $userDevId;
-        }
-    } elseif ($developerIdParam > 0) {
-        $authorizedDeveloperId = $developerIdParam;
+    if ($role === 'developer') {
+        // Strictly enforce developerId from verified JWT/DB session; ignore query params
+        $authorizedDeveloperId = $userDevId;
+    } else {
+        // Admin / Super Admin may optionally switch company via ?developerId=
+        $authorizedDeveloperId = $developerIdParam > 0 ? $developerIdParam : $userDevId;
     }
 
-    // Resolve developer record or fall back to first developer in table
     $developer = null;
     if ($authorizedDeveloperId > 0) {
         $dStmt = $db->prepare("SELECT * FROM developers WHERE id = ?");
         $dStmt->execute([$authorizedDeveloperId]);
         $developer = $dStmt->fetch(PDO::FETCH_ASSOC);
     }
-    if (!$developer) {
+    if (!$developer && $ctx['isAdmin']) {
         $firstStmt = $db->query("SELECT * FROM developers ORDER BY id ASC LIMIT 1");
         $developer = $firstStmt->fetch(PDO::FETCH_ASSOC);
         if ($developer) {

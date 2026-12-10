@@ -88,6 +88,16 @@ export interface AdminPermissionItem {
   desc: string;
 }
 
+export interface AdminDeveloperCompany {
+  id: number;
+  name: string;
+  slug: string;
+  reraNumber: string;
+  corporateOffice: string;
+  logoUrl: string;
+  websiteUrl: string;
+}
+
 export interface AdminStaffUser {
   id: number;
   name: string;
@@ -99,6 +109,9 @@ export interface AdminStaffUser {
   department: string;
   designation: string;
   status: 'active' | 'inactive' | 'suspended';
+  developerId?: number | null;
+  developerName?: string;
+  developerRera?: string;
   permissions: string[];
   avatarInitials: string;
   lastLogin: string;
@@ -125,6 +138,7 @@ export interface AdminRoleData {
     activeAccounts: number;
   };
   users: AdminStaffUser[];
+  developers?: AdminDeveloperCompany[];
   availableRoles: AdminRoleItem[];
   availablePermissions: AdminPermissionItem[];
 }
@@ -813,10 +827,18 @@ export class AdminService {
     email: string;
     phone?: string;
     role: string;
-    password: string;
+    password?: string;
     department?: string;
     designation?: string;
     permissions?: string[];
+    developer_id?: number;
+    new_company?: {
+      name: string;
+      rera_number?: string;
+      corporate_office?: string;
+      logo_url?: string;
+      website_url?: string;
+    };
   }): Observable<{ success: boolean; message: string; data?: any }> {
     this.isSubmitting.set(true);
     const active = this.activePersona();
@@ -868,6 +890,8 @@ export class AdminService {
     status?: string;
     new_password?: string;
     permissions?: string[];
+    developer_id?: number;
+    force_logout?: boolean;
   }): Observable<{ success: boolean; message: string; data?: any }> {
     this.isSubmitting.set(true);
     const active = this.activePersona();

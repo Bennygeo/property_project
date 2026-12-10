@@ -1,7 +1,15 @@
 import { Routes } from '@angular/router';
 import { postPropertyLeaveGuard } from './core/guards/post-property-leave.guard';
+import { developerAuthGuard } from './core/guards/developer-auth.guard';
 
 export const routes: Routes = [
+  {
+    path: '',
+    pathMatch: 'full',
+    canMatch: [() => typeof window !== 'undefined' && /^\/plotter(\/|$)/i.test(window.location.pathname)],
+    loadComponent: () => import('./features/site-explorer/pages/site-explorer-page/site-explorer-page.component').then(m => m.SiteExplorerPageComponent),
+    title: 'Aranya Meadows — Interactive 3D Site Explorer'
+  },
   {
     path: '',
     loadComponent: () => import('./features/home/pages/home-page/home-page.component').then(m => m.HomePageComponent),
@@ -30,17 +38,25 @@ export const routes: Routes = [
     title: 'Developers & Builders — Find a Plot'
   },
   {
+    path: 'developer/login',
+    loadComponent: () => import('./features/developer/pages/developer-login/developer-login.component').then(m => m.DeveloperLoginComponent),
+    title: 'Developer Sign-In — Find a Plot'
+  },
+  {
     path: 'developer',
+    canActivate: [developerAuthGuard],
     loadComponent: () => import('./features/developer/pages/developer-portal/developer-portal.component').then(m => m.DeveloperPortalComponent),
     title: 'Developer Workspace & Project Portal — Find a Plot'
   },
   {
     path: 'developer/portal',
+    canActivate: [developerAuthGuard],
     redirectTo: 'developer',
     pathMatch: 'full'
   },
   {
     path: 'developer/post-project',
+    canActivate: [developerAuthGuard],
     redirectTo: 'developer',
     pathMatch: 'full'
   },
@@ -189,6 +205,16 @@ export const routes: Routes = [
     path: 'sitemap',
     loadComponent: () => import('./features/legal/pages/sitemap-page/sitemap-page.component').then(m => m.SitemapPageComponent),
     title: 'Sitemap — Find a Plot Registry'
+  },
+  {
+    path: 'site-explorer',
+    loadComponent: () => import('./features/site-explorer/pages/site-explorer-page/site-explorer-page.component').then(m => m.SiteExplorerPageComponent),
+    title: 'Aranya Meadows — Interactive 3D Site Explorer'
+  },
+  {
+    path: 'sp-demo',
+    redirectTo: 'site-explorer',
+    pathMatch: 'full'
   },
   {
     path: '**',

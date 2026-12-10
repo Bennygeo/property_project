@@ -1480,3 +1480,128 @@
   cursor: not-allowed;
 }
 
+.btn-provision-dev {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.48rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #4338ca;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-provision-dev:hover {
+  background: #4338ca;
+  color: #ffffff;
+}
+
+.btn-provision-dev .material-symbols-outlined {
+  font-size: 17px;
+}
+
+.banner-action-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-banner-action.secondary {
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+
+.btn-banner-action.secondary:hover {
+  background: #4338ca;
+  color: #ffffff;
+}
+
+.company-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 11px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.company-link-pill .material-symbols-outlined {
+  font-size: 13px;
+}
+
+.btn-row-action.invite {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.btn-row-action.invite:hover {
+  background: #047857;
+  color: #ffffff;
+}
+
+.btn-row-action.logout {
+  background: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.btn-row-action.logout:hover {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.company-mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mode-pill.active {
+  background: #4338ca;
+  color: #ffffff;
+}
+
+.mode-pill .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.inline-company-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
