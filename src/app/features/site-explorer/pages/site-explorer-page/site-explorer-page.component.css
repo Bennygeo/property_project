@@ -3568,3 +3568,71 @@ button.sx-poi-card:active:not(:disabled) {
   color: #3d2b1f;
   font-size: 12.5px;
 }
+
+/* ───────────────────── Map Theme Switcher ───────────────────── */
+
+.sx-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sx-theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(61, 43, 31, 0.14);
+  background: #f4ede0;
+  color: #3d2b1f;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sx-theme-btn:hover {
+  border-color: rgba(61, 43, 31, 0.3);
+  background: #efe4d2;
+}
+
+.sx-theme-btn.sx-active {
+  background: #3d2b1f;
+  color: #faf6ee;
+  border-color: #c9a23f;
+}
+
+button.sx-theme-btn:active:not(:disabled) {
+  transform: none;
+  transition: none;
+}
+
+.sx-theme-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(61, 43, 31, 0.25);
+  flex-shrink: 0;
+}
+
+.sx-sw-sat {
+  background: linear-gradient(135deg, #2b4c32 0%, #4b6e48 55%, #8a7356 100%);
+}
+
+.sx-sw-hyb {
+  background: linear-gradient(135deg, #243b2c 0%, #4f6b47 65%, #eedb72 100%);
+}
+
+.sx-sw-warm {
+  background: linear-gradient(135deg, #faf6ee 0%, #eadcc4 60%, #c9a23f 100%);
+}
+
+.sx-sw-clean {
+  background: linear-gradient(135deg, #ffffff 0%, #e6eaef 65%, #b8c4d4 100%);
+}
+
+.sx-sw-dark {
+  background: linear-gradient(135deg, #1b1714 0%, #2d241e 65%, #c9a23f 100%);
+}

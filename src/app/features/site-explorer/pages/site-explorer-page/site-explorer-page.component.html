@@ -1090,15 +1090,31 @@
         <div class="sx-modal-body sx-layers-body">
           <div class="sx-filter-sec">
             <div class="sx-filter-lbl">
-              <span>Base Map Style</span>
-              @if (mode() === 'fallback') {
-                <span class="sx-muted">Google Maps only</span>
-              }
+              <span>Map Theme</span>
             </div>
-            <div class="sx-seg sx-seg-full">
-              <button type="button" [disabled]="mode() === 'fallback'" [class.sx-active]="mapType() === 'satellite'" (click)="setMapType('satellite')">Satellite</button>
-              <button type="button" [disabled]="mode() === 'fallback'" [class.sx-active]="mapType() === 'hybrid'" (click)="setMapType('hybrid')">Hybrid</button>
-              <button type="button" [disabled]="mode() === 'fallback'" [class.sx-active]="mapType() === 'roadmap'" (click)="setMapType('roadmap')">Map</button>
+            <div class="sx-theme-grid">
+              <button type="button" class="sx-theme-btn" [class.sx-active]="mapType() === 'satellite'" (click)="setMapType('satellite')">
+                <span class="sx-theme-swatch sx-sw-sat"></span>
+                <span>Satellite</span>
+              </button>
+              @if (mode() === 'google') {
+                <button type="button" class="sx-theme-btn" [class.sx-active]="mapType() === 'hybrid'" (click)="setMapType('hybrid')">
+                  <span class="sx-theme-swatch sx-sw-hyb"></span>
+                  <span>Hybrid</span>
+                </button>
+              }
+              <button type="button" class="sx-theme-btn" [class.sx-active]="mapType() === 'warm'" (click)="setMapType('warm')">
+                <span class="sx-theme-swatch sx-sw-warm"></span>
+                <span>Warm Cream</span>
+              </button>
+              <button type="button" class="sx-theme-btn" [class.sx-active]="mapType() === 'roadmap'" (click)="setMapType('roadmap')">
+                <span class="sx-theme-swatch sx-sw-clean"></span>
+                <span>Clean Map</span>
+              </button>
+              <button type="button" class="sx-theme-btn" [class.sx-active]="mapType() === 'dark'" (click)="setMapType('dark')">
+                <span class="sx-theme-swatch sx-sw-dark"></span>
+                <span>Dark Luxury</span>
+              </button>
             </div>
           </div>
 

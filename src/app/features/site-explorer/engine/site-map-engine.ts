@@ -12,7 +12,7 @@ import { SiteScene } from './site-scene';
  *      (used automatically when no Google Maps API key is configured / it fails).
  */
 
-export type MapType = 'satellite' | 'hybrid' | 'roadmap';
+export type MapType = 'satellite' | 'hybrid' | 'roadmap' | 'warm' | 'dark';
 export type EngineMode = 'google' | 'fallback';
 
 export interface ViewState {
@@ -880,7 +880,15 @@ class GoogleDriver implements Driver {
   }
 
   setMapType(t: MapType): void {
-    this.map.setMapTypeId(t);
+    const baseId = t === 'warm' || t === 'dark' ? 'roadmap' : t;
+    this.map.setMapTypeId(baseId);
+    if (t === 'warm') {
+      this.el.style.filter = 'sepia(0.28) saturate(0.88) brightness(1.02)';
+    } else if (t === 'dark') {
+      this.el.style.filter = 'invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.92)';
+    } else {
+      this.el.style.filter = '';
+    }
   }
 
   viewport(): { w: number; h: number } {
@@ -903,6 +911,7 @@ class FallbackDriver implements Driver {
   private ro?: ResizeObserver;
   private imagery = new THREE.Group();
   private tiles = new Map<string, { mesh: THREE.Mesh; lastUsed: number }>();
+  private mapType: MapType = 'satellite';
   private tileTimer: any = null;
   private tileTick = 0;
   private dirty = true;
@@ -1084,12 +1093,21 @@ class FallbackDriver implements Driver {
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = 4;
       tex.needsUpdate = true;
-      mat.color.setHex(0xffffff);
+      mat.color.setHex(this.mapType === 'warm' ? 0xf7eedd : 0xffffff);
       mat.map = tex;
       mat.needsUpdate = true;
       this.dirty = true;
     };
-    img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
+    const sub = ['a', 'b', 'c', 'd'][(tx + ty) & 3];
+    if (this.mapType === 'warm') {
+      img.src = `https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${tx}/${ty}.png`;
+    } else if (this.mapType === 'roadmap') {
+      img.src = `https://${sub}.basemaps.cartocdn.com/light_all/${z}/${tx}/${ty}.png`;
+    } else if (this.mapType === 'dark') {
+      img.src = `https://${sub}.basemaps.cartocdn.com/dark_all/${z}/${tx}/${ty}.png`;
+    } else {
+      img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
+    }
   }
 
   private evictTiles(): void {
@@ -1162,8 +1180,20 @@ class FallbackDriver implements Driver {
     this.dirty = true;
   }
 
-  setMapType(_t: MapType): void {
-    /* Esri imagery only in fallback mode. */
+  setMapType(t: MapType): void {
+    const normalized: MapType = t === 'hybrid' ? 'satellite' : t;
+    if (this.mapType === normalized) return;
+    this.mapType = normalized;
+    for (const entry of this.tiles.values()) {
+      this.imagery.remove(entry.mesh);
+      entry.mesh.geometry.dispose();
+      const mat = entry.mesh.material as THREE.MeshBasicMaterial;
+      mat.map?.dispose();
+      mat.dispose();
+    }
+    this.tiles.clear();
+    this.dirty = true;
+    this.scheduleTiles();
   }
 
   viewport(): { w: number; h: number } {

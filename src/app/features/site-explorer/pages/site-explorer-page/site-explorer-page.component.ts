@@ -112,7 +112,17 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   shortlist = signal<Set<string>>(new Set(JSON.parse(localStorage.getItem(SHORTLIST_KEY) || '[]')));
 
   // ── layers ──
-  mapType = signal<MapType>('hybrid');
+  mapType = signal<MapType>(
+    (() => {
+      try {
+        const saved = localStorage.getItem('sx.mapTheme');
+        if (saved === 'satellite' || saved === 'hybrid' || saved === 'roadmap' || saved === 'warm' || saved === 'dark') {
+          return saved;
+        }
+      } catch {}
+      return 'satellite';
+    })(),
+  );
   dim = signal(0);
   showLabels = signal(true);
 
@@ -515,7 +525,10 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     engine.setDim(this.dim());
     engine.setVisible(this.filtersActive() ? new Set(this.filtered().map(p => p.id)) : null);
     engine.setLayer('labels', this.showLabels());
-    if (res.mode === 'google') engine.setMapType(this.mapType());
+    if (res.mode === 'fallback' && this.mapType() === 'hybrid') {
+      this.mapType.set('satellite');
+    }
+    engine.setMapType(this.mapType());
 
     const params = new URLSearchParams(window.location.search);
     setTimeout(() => {
@@ -665,6 +678,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
   setMapType(t: MapType): void {
     this.mapType.set(t);
+    try { localStorage.setItem('sx.mapTheme', t); } catch {}
     this.engine?.setMapType(t);
   }
 
