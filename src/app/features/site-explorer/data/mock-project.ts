@@ -41,9 +41,9 @@ export const ZONES: ZoneDef[] = [
 ];
 
 export const STATUSES: StatusDef[] = [
-  { id: 'available', label: 'Available', color: '#10b981' },
+  { id: 'available', label: 'Available', color: '#7a9463' },
   { id: 'booked', label: 'Booked', color: '#64748b' },
-  { id: 'hold', label: 'On Hold', color: '#f59e0b' },
+  { id: 'hold', label: 'On Hold', color: '#d97706' },
   { id: 'reserved', label: 'Reserved', color: '#6366f1' },
   { id: 'sold', label: 'Sold', color: '#475569' }
 ];
