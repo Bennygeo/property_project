@@ -10,7 +10,7 @@ import { Amenity, ColorMode, Plot, PlotStatus, Rect, SiteProject, Vec2 } from '.
 const FILTERED_COLOR = new THREE.Color('#5c564e');
 const SELECTED_COLOR = new THREE.Color('#0ea5e9');
 const WHITE = new THREE.Color('#ffffff');
-const PRICE_STOPS = ['#687d6e', '#72825a', '#9e865f', '#997355', '#8f6250'].map(c => new THREE.Color(c));
+const PRICE_STOPS = ['#10b981', '#14b8a6', '#f59e0b', '#f97316', '#ef4444'].map(c => new THREE.Color(c));
 
 export interface StyleState {
   colorMode: ColorMode;
@@ -150,8 +150,9 @@ export class SiteScene {
   }
 
   private buildRoads(): void {
-    const defaultRoadMat = new THREE.MeshBasicMaterial({ color: 0x8c8172 });
-    const dash = new THREE.LineDashedMaterial({ color: 0xbfb5a6, dashSize: 2.2, gapSize: 2.2 });
+    const defaultRoadMat = new THREE.MeshBasicMaterial({ color: 0x26303c });
+    const curbMat = new THREE.LineBasicMaterial({ color: 0x64748b });
+    const dash = new THREE.LineDashedMaterial({ color: 0xe2e8f0, dashSize: 2.2, gapSize: 2.2 });
 
     for (const road of this.project.roads) {
       const r = road.rect;
@@ -163,6 +164,11 @@ export class SiteScene {
         const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape), mat);
         mesh.position.z = 0.08;
         this.site.add(mesh);
+        const curb = new THREE.LineLoop(
+          new THREE.BufferGeometry().setFromPoints(road.polygon.map(p => new THREE.Vector3(p.x, p.y, 0.1))),
+          curbMat
+        );
+        this.site.add(curb);
         continue;
       }
       this.site.add(flatRect(r, 0.08, mat));
@@ -246,8 +252,8 @@ export class SiteScene {
 
       const { texture, aspect } = textTexture(String(plot.no), {
         height: 72,
-        color: '#f5f0e6',
-        stroke: 'rgba(30,26,22,0.55)'
+        color: '#ffffff',
+        stroke: 'rgba(15, 23, 42, 0.78)'
       });
       const lh = Math.min(plot.width, plot.depth) * 0.34;
       const label = new THREE.Mesh(
@@ -367,11 +373,13 @@ export class SiteScene {
       } else if (id === selectedId) {
         v.top.opacity = 0.94;
       } else if (v.plot.status === 'available') {
-        v.top.opacity = 0.88;
-      } else if (v.plot.status === 'hold') {
         v.top.opacity = 0.86;
+      } else if (v.plot.status === 'hold') {
+        v.top.opacity = 0.84;
+      } else if (v.plot.status === 'booked' || v.plot.status === 'reserved') {
+        v.top.opacity = 0.65;
       } else {
-        v.top.opacity = 0.50;
+        v.top.opacity = 0.56;
       }
       v.label.visible = isVisible || id === selectedId;
       const outlineHex = !isVisible
@@ -524,13 +532,22 @@ export class SiteScene {
       ? [
           { x: -35.2 + 6, y: 0 + 36 },
           { x: 17.2 + 6, y: 0 + 36 },
+          { x: 18.3 + 6, y: -8.8 + 36 },
+          { x: 18.68 + 6, y: -17.0 + 36 },
+          { x: 19.05 + 6, y: -25.2 + 36 },
+          { x: 19.28 + 6, y: -33.4 + 36 },
+          { x: 19.5 + 6, y: -41.6 + 36 },
+          { x: 19.7 + 6, y: -49.8 + 36 },
           { x: 19.9 + 6, y: -58.0 + 36 },
           { x: 21.3 + 6, y: -58.0 + 36 },
           { x: 21.3 + 6, y: -72.55 + 36 },
           { x: -9.0 + 6, y: -72.0 + 36 },
           { x: -27.0 + 6, y: -53.8 + 36 },
           { x: -26.2 + 6, y: -50.2 + 36 },
-          { x: -26.2 + 6, y: -32.5 + 36 },
+          { x: -25.8 + 6, y: -47.05 + 36 },
+          { x: -25.2 + 6, y: -43.85 + 36 },
+          { x: -18.6 + 6, y: -43.85 + 36 },
+          { x: -18.6 + 6, y: -32.5 + 36 },
           { x: -35.2 + 6, y: -32.5 + 36 },
           { x: -35.2 + 6, y: 0 + 36 }
         ]
@@ -542,13 +559,27 @@ export class SiteScene {
           { x: b.x0 - 0.8, y: b.y0 - 0.8 }
         ];
 
+    const casingPts = rawPts.map(p => new THREE.Vector3(p.x, p.y, 0.26));
+    const casingMat = new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide, depthTest: false });
+    const casingRibbon = new THREE.Mesh(this.buildRibbonGeometry(casingPts, 0.72, 0.26), casingMat);
+    casingRibbon.renderOrder = 13;
+    this.site.add(casingRibbon);
+
+    const casingJointGeo = new THREE.CircleGeometry(0.72, 12);
+    for (let i = 0; i < casingPts.length - 1; i++) {
+      const cj = new THREE.Mesh(casingJointGeo, casingMat);
+      cj.position.set(casingPts[i].x, casingPts[i].y, 0.261);
+      cj.renderOrder = 13;
+      this.site.add(cj);
+    }
+
     const pts3 = rawPts.map(p => new THREE.Vector3(p.x, p.y, 0.28));
     const yellowMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, depthTest: false });
-    const ribbon = new THREE.Mesh(this.buildRibbonGeometry(pts3, 0.55, 0.28), yellowMat);
+    const ribbon = new THREE.Mesh(this.buildRibbonGeometry(pts3, 0.38, 0.28), yellowMat);
     ribbon.renderOrder = 14;
     this.site.add(ribbon);
 
-    const jointGeo = new THREE.CircleGeometry(0.55, 12);
+    const jointGeo = new THREE.CircleGeometry(0.38, 12);
     for (let i = 0; i < pts3.length - 1; i++) {
       const jo = new THREE.Mesh(jointGeo, yellowMat);
       jo.position.set(pts3[i].x, pts3[i].y, 0.281);

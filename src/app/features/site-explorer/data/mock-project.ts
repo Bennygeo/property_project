@@ -34,18 +34,18 @@ const shift = (pts: Vec2[]): Vec2[] => pts.map(p => ({ x: p.x + SHIFT_X, y: p.y 
 const shiftRect = (r: Rect): Rect => ({ x0: r.x0 + SHIFT_X, y0: r.y0 + SHIFT_Y, x1: r.x1 + SHIFT_X, y1: r.y1 + SHIFT_Y });
 
 export const ZONES: ZoneDef[] = [
-  { id: 'A', label: 'Commercial / Corner', color: '#687d6e', ratePerFt2: 4500, description: 'Corner & main-road facing plots (120 m²+)' },
-  { id: 'B', label: 'Standard Large', color: '#9e865f', ratePerFt2: 4200, description: 'Standard plots (100–120 m²)' },
-  { id: 'C', label: 'Standard Medium', color: '#847366', ratePerFt2: 4000, description: 'Mid-size plots (85–100 m²)' },
-  { id: 'D', label: 'Compact', color: '#72825a', ratePerFt2: 3850, description: 'Compact plots (< 85 m²)' }
+  { id: 'A', label: 'Commercial / Corner', color: '#14b8a6', ratePerFt2: 4500, description: 'Corner & main-road facing plots (120 m²+)' },
+  { id: 'B', label: 'Standard Large', color: '#f59e0b', ratePerFt2: 4200, description: 'Standard plots (100–120 m²)' },
+  { id: 'C', label: 'Standard Medium', color: '#3b82f6', ratePerFt2: 4000, description: 'Mid-size plots (85–100 m²)' },
+  { id: 'D', label: 'Compact', color: '#10b981', ratePerFt2: 3850, description: 'Compact plots (< 85 m²)' }
 ];
 
 export const STATUSES: StatusDef[] = [
-  { id: 'available', label: 'Available', color: '#7a9463' },
-  { id: 'booked', label: 'Booked', color: '#64748b' },
-  { id: 'hold', label: 'On Hold', color: '#d97706' },
-  { id: 'reserved', label: 'Reserved', color: '#6366f1' },
-  { id: 'sold', label: 'Sold', color: '#475569' }
+  { id: 'available', label: 'Available', color: '#10b981' },
+  { id: 'booked', label: 'Booked', color: '#3b82f6' },
+  { id: 'hold', label: 'On Hold', color: '#f59e0b' },
+  { id: 'reserved', label: 'Reserved', color: '#8b5cf6' },
+  { id: 'sold', label: 'Sold', color: '#334155' }
 ];
 
 function polygonArea(pts: Vec2[]): number {
@@ -255,7 +255,7 @@ const ROADS: Road[] = [
     name: '7.0m Existing Road',
     rect: shiftRect({ x0: -71.5, x1: 26.5, y0: -82.8, y1: -45.5 }),
     polygon: EXISTING_ROAD_POLY,
-    color: '#e5c13b',
+    color: '#3b4654',
     labelPos: { x: -22.5 + SHIFT_X, y: -67.5 + SHIFT_Y },
     labelAngleDeg: -45,
     width: 7.0,
@@ -285,7 +285,7 @@ const AMENITIES: Amenity[] = [
     kind: 'park',
     rect: shiftRect({ x0: -25.8, x1: -18.6, y0: -47.65, y1: -43.85 }),
     polygon: UTIL_BLUE_POLY,
-    color: '#7aa7f5',
+    color: '#0ea5e9',
     label: '6.6 × 3.8',
     description: 'Reserved Public Utility block (6.6 m × 3.8 m).'
   },
@@ -295,7 +295,7 @@ const AMENITIES: Amenity[] = [
     kind: 'park',
     rect: shiftRect({ x0: -26.2, x1: -18.6, y0: -51.25, y1: -47.05 }),
     polygon: OSR_PINK_POLY,
-    color: '#d946ef',
+    color: '#059669',
     label: 'S.No. 105/7C',
     description: 'Reserved Open Space & OSR block in Survey No. 105/7C.'
   }
