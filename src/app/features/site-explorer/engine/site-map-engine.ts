@@ -1038,7 +1038,7 @@ class FallbackDriver implements Driver {
 
   private updateTiles(): void {
     const camState = this.getCamera();
-    const maxZoom = this.mapType === 'dark' ? 16 : 18;
+    const maxZoom = this.mapType === 'satellite' ? 18 : this.mapType === 'dark' ? 16 : 17;
     const tz = Math.max(3, Math.min(maxZoom, Math.round(camState.zoom)));
     const center = this.engine.worldToLatLng(camState.x, camState.y);
     const clampedLat = Math.max(-82, Math.min(82, center.lat));
