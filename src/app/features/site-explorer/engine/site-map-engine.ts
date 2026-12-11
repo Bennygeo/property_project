@@ -1038,7 +1038,8 @@ class FallbackDriver implements Driver {
 
   private updateTiles(): void {
     const camState = this.getCamera();
-    const tz = Math.max(3, Math.min(18, Math.round(camState.zoom)));
+    const maxZoom = this.mapType === 'dark' ? 16 : 18;
+    const tz = Math.max(3, Math.min(maxZoom, Math.round(camState.zoom)));
     const center = this.engine.worldToLatLng(camState.x, camState.y);
     const clampedLat = Math.max(-82, Math.min(82, center.lat));
     const { w, h } = this.viewport();
@@ -1098,13 +1099,12 @@ class FallbackDriver implements Driver {
       mat.needsUpdate = true;
       this.dirty = true;
     };
-    const sub = ['a', 'b', 'c', 'd'][(tx + ty) & 3];
     if (this.mapType === 'warm') {
-      img.src = `https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${tx}/${ty}.png`;
+      img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/${z}/${ty}/${tx}`;
     } else if (this.mapType === 'roadmap') {
-      img.src = `https://${sub}.basemaps.cartocdn.com/light_all/${z}/${tx}/${ty}.png`;
+      img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${ty}/${tx}`;
     } else if (this.mapType === 'dark') {
-      img.src = `https://${sub}.basemaps.cartocdn.com/dark_all/${z}/${tx}/${ty}.png`;
+      img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/${z}/${ty}/${tx}`;
     } else {
       img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
     }
