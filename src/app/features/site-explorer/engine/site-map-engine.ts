@@ -526,6 +526,7 @@ export class SiteMapEngine {
       `<div class="sx-poi-pin">
         <span class="sx-3d-pin-badge sx-cat-${poi.category || 'school'}"><span class="material-symbols-outlined">${poi.icon}</span></span>
         <div class="sx-poi-pin-txt">
+          <span class="sx-route-eyebrow">ACTIVE ROUTE</span>
           <b>${poi.name}</b>
           <small>${distLabel}${minsLabel ? ' · ' + minsLabel : ''}</small>
         </div>

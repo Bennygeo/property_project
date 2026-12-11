@@ -111,6 +111,19 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   }>>({});
   shortlist = signal<Set<string>>(new Set(JSON.parse(localStorage.getItem(SHORTLIST_KEY) || '[]')));
 
+  // ── HUD theme & Pro Analytics state ──
+  hudTheme = signal<'dark' | 'light'>(
+    (() => {
+      try {
+        const saved = localStorage.getItem('sx.hudTheme');
+        if (saved === 'light' || saved === 'dark') return saved;
+      } catch {}
+      return 'dark';
+    })(),
+  );
+  infraOpen = signal(true);
+  isFullscreen = signal(false);
+
   // ── layers ──
   mapType = signal<MapType>(
     (() => {
@@ -308,6 +321,42 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   });
 
   availableCount = computed(() => this.statusCounts()['available'] ?? 0);
+  reservedCount = computed(() => this.statusCounts()['reserved'] ?? 0);
+  soldCount = computed(() => this.statusCounts()['sold'] ?? 0);
+  avgPricePerSqft = computed(() => {
+    const plots = this.livePlots();
+    if (!plots.length) return 0;
+    const sum = plots.reduce((acc, p) => acc + (p.ratePerFt2 || 0), 0);
+    return Math.round(sum / plots.length);
+  });
+  projectCoords = computed(() => {
+    const o = this.activeProject().origin;
+    return `${o.lat.toFixed(6)}, ${o.lng.toFixed(6)}`;
+  });
+  infraItems = computed(() => {
+    const activeId = this.activePoi();
+    return this.nearby().slice(0, 5).map(poi => {
+      const iconMap: Record<string, string> = {
+        school: 'school',
+        college: 'account_balance',
+        hospital: 'local_hospital',
+        transit: 'directions_bus',
+        highway: 'alt_route'
+      };
+      const icon = iconMap[poi.category] || 'place';
+      const metricLabel = !poi.loading && poi.distanceText
+        ? poi.distanceText
+        : `${poi.distanceKm.toFixed(1)} km`;
+      const scorePct = Math.max(25, Math.min(96, Math.round(100 - poi.distanceKm * 18)));
+      return {
+        poi,
+        icon,
+        metricLabel,
+        scorePct,
+        active: activeId === poi.id
+      };
+    });
+  });
   availableOnlyQuick = computed(() => this.statusFilter().size === 1 && this.statusFilter().has('available'));
   soldAndBookedCount = computed(
     () => (this.statusCounts()['booked'] ?? 0) + (this.statusCounts()['sold'] ?? 0) + (this.statusCounts()['reserved'] ?? 0)
@@ -636,6 +685,26 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
   toggle3D(): void {
     this.engine?.set3D(!this.is3D());
+  }
+
+  set3D(on: boolean): void {
+    this.engine?.set3D(on);
+  }
+
+  toggleHudTheme(mode?: 'dark' | 'light'): void {
+    const next = mode ?? (this.hudTheme() === 'dark' ? 'light' : 'dark');
+    this.hudTheme.set(next);
+    try { localStorage.setItem('sx.hudTheme', next); } catch {}
+  }
+
+  toggleFullscreen(): void {
+    try {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    } catch {}
   }
 
   toggleMeasure(): void {
@@ -1219,6 +1288,11 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   });
 
   // ───────────────────────────── keyboard ─────────────────────────────
+
+  @HostListener('document:fullscreenchange')
+  onFullscreenChange(): void {
+    this.isFullscreen.set(!!document.fullscreenElement);
+  }
 
   @HostListener('document:keydown', ['$event'])
   onKey(e: KeyboardEvent): void {

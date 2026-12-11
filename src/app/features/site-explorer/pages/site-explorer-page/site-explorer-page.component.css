@@ -3636,3 +3636,768 @@ button.sx-theme-btn:active:not(:disabled) {
 .sx-sw-dark {
   background: linear-gradient(135deg, #1b1714 0%, #2d241e 65%, #c9a23f 100%);
 }
+
+/* ───────────────────── Pro Analytics Header & Infrastructure Widget ───────────────────── */
+
+.sx-pro-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(250, 246, 238, 0.94);
+  border: 1px solid rgba(61, 43, 31, 0.16);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+  max-width: 560px;
+}
+
+.sx-pro-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.sx-pro-title-blk {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sx-pro-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.sx-pro-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #3d2b1f;
+}
+
+.sx-pro-sep {
+  opacity: 0.4;
+  font-size: 12px;
+}
+
+.sx-pro-dash {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6b5647;
+}
+
+.sx-pro-sub-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 10.5px;
+}
+
+.sx-rera-pill {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(20, 184, 166, 0.38);
+  color: #0f766e;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.sx-pro-coords {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  color: #6b5647;
+}
+
+.sx-pro-details-btn,
+.sx-pro-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(61, 43, 31, 0.18);
+  background: rgba(61, 43, 31, 0.06);
+  color: #3d2b1f;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sx-pro-mode-btn.sx-mode-google {
+  border-color: rgba(20, 184, 166, 0.45);
+  color: #0f766e;
+}
+
+.sx-kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sx-kpi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(61, 43, 31, 0.14);
+  background: rgba(61, 43, 31, 0.05);
+  color: #3d2b1f;
+}
+
+.sx-kpi-teal {
+  background: rgba(20, 184, 166, 0.12);
+  border-color: rgba(20, 184, 166, 0.35);
+  color: #0f766e;
+}
+
+.sx-kpi-amber {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #b45309;
+}
+
+.sx-kpi-live {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #047857;
+}
+
+.sx-infra-card {
+  width: 276px;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(250, 246, 238, 0.94);
+  border: 1px solid rgba(61, 43, 31, 0.16);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+}
+
+.sx-infra-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #6b5647;
+  margin-bottom: 8px;
+}
+
+.sx-infra-close {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.sx-infra-close .material-symbols-outlined {
+  font-size: 15px;
+}
+
+.sx-infra-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sx-infra-row {
+  display: grid;
+  grid-template-columns: 18px 1fr auto 52px;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #3d2b1f;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sx-infra-row:hover {
+  background: rgba(61, 43, 31, 0.06);
+}
+
+.sx-infra-row.is-active {
+  background: rgba(20, 184, 166, 0.12);
+  border-color: rgba(20, 184, 166, 0.35);
+}
+
+button.sx-infra-row:active:not(:disabled) {
+  transform: none;
+  transition: none;
+}
+
+.sx-infra-ico {
+  font-size: 15px;
+  color: #8f6819;
+}
+
+.sx-infra-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sx-infra-val {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #6b5647;
+  white-space: nowrap;
+}
+
+.sx-infra-bar-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(61, 43, 31, 0.12);
+  overflow: hidden;
+}
+
+.sx-infra-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #14b8a6;
+}
+
+.sx-infra-reopen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(61, 43, 31, 0.18);
+  background: rgba(250, 246, 238, 0.94);
+  color: #3d2b1f;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sx-infra-reopen .material-symbols-outlined {
+  font-size: 16px;
+  color: #14b8a6;
+}
+
+/* ───────────────────── Top-Right Unified Toolbar & Compass ───────────────────── */
+
+.sx-top-right-col {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.sx-top-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: 14px;
+  background: rgba(250, 246, 238, 0.94);
+  border: 1px solid rgba(61, 43, 31, 0.16);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+}
+
+.sx-tb-btn {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #3d2b1f;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sx-tb-btn:hover,
+.sx-tb-icon:hover {
+  background: rgba(61, 43, 31, 0.08);
+}
+
+.sx-tb-btn.sx-active,
+.sx-tb-icon.sx-active {
+  background: #3d2b1f;
+  color: #faf6ee;
+}
+
+.sx-tb-btn .material-symbols-outlined,
+.sx-tb-icon .material-symbols-outlined {
+  font-size: 17px;
+}
+
+.sx-tb-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #3d2b1f;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.sx-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: rgba(61, 43, 31, 0.08);
+  margin-left: 2px;
+}
+
+.sx-theme-toggle button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #6b5647;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.sx-theme-toggle button .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.sx-theme-toggle button.sx-active {
+  background: #3d2b1f;
+  color: #eedb72;
+}
+
+/* ───────────────────── Grouped Right Tool Rail ───────────────────── */
+
+.sx-tool-rail {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+  gap: 8px !important;
+}
+
+.sx-rail-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(250, 246, 238, 0.94);
+  border: 1px solid rgba(61, 43, 31, 0.16);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+}
+
+.sx-rail-group .sx-rail-btn {
+  width: 36px;
+  min-height: 34px;
+  border-radius: 8px;
+}
+
+.sx-rail-2d3d {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* ───────────────────── Unified Full-Width Bottom Command Bar ───────────────────── */
+
+.sx-bottom-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: rgba(250, 246, 238, 0.94);
+  border: 1px solid rgba(61, 43, 31, 0.16);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.18);
+  flex-wrap: wrap;
+}
+
+.sx-bb-legend,
+.sx-bb-mid,
+.sx-bb-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sx-bb-legend .sx-legend-chip {
+  padding: 3px 8px;
+  font-size: 11px;
+  border: none;
+  background: transparent;
+}
+
+.sx-bb-mid .sx-search-input {
+  width: 210px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.sx-bb-mid .sx-seg {
+  background: rgba(61, 43, 31, 0.08);
+  padding: 2px;
+}
+
+.sx-bb-mid .sx-seg button {
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+.sx-bb-actions .sx-dock-btn {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 11.5px;
+}
+
+.sx-bb-actions .sx-dock-wa {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 11.5px;
+}
+
+.sx-route-eyebrow {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #b45309;
+  margin-bottom: 1px;
+}
+
+/* ───────────────────── Pro Analytics Dark Slate HUD Theme ───────────────────── */
+
+.sx-theme-dark {
+  background: #0b1016;
+  color: #e2e8f0;
+}
+
+.sx-theme-dark .sx-pro-header,
+.sx-theme-dark .sx-infra-card,
+.sx-theme-dark .sx-infra-reopen,
+.sx-theme-dark .sx-top-toolbar,
+.sx-theme-dark .sx-rail-group,
+.sx-theme-dark .sx-bottom-bar,
+.sx-theme-dark .sx-plot-card,
+.sx-theme-dark .sx-tooltip,
+.sx-theme-dark .sx-measure-bar,
+.sx-theme-dark .sx-modal,
+.sx-theme-dark .sx-left-drawer,
+.sx-theme-dark .sx-suggestions {
+  background: rgba(20, 27, 34, 0.92);
+  border-color: rgba(255, 255, 255, 0.11);
+  color: #e2e8f0;
+  backdrop-filter: blur(12px);
+}
+
+.sx-theme-dark .sx-pro-name,
+.sx-theme-dark .sx-pc-title,
+.sx-theme-dark .sx-pc-price,
+.sx-theme-dark .sx-modal-head h3,
+.sx-theme-dark .sx-proj-item-name {
+  color: #f8fafc;
+}
+
+.sx-theme-dark .sx-pro-dash,
+.sx-theme-dark .sx-pro-coords,
+.sx-theme-dark .sx-infra-head,
+.sx-theme-dark .sx-infra-val,
+.sx-theme-dark .sx-muted,
+.sx-theme-dark .sx-tt-row,
+.sx-theme-dark .sx-stat-lbl,
+.sx-theme-dark .sx-pc-rate,
+.sx-theme-dark .sx-legend-cnt {
+  color: #94a3b8;
+}
+
+.sx-theme-dark .sx-rera-pill {
+  background: rgba(20, 184, 166, 0.18);
+  border-color: rgba(45, 212, 191, 0.42);
+  color: #2dd4bf;
+}
+
+.sx-theme-dark .sx-pro-details-btn,
+.sx-theme-dark .sx-pro-mode-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+.sx-theme-dark .sx-pro-mode-btn.sx-mode-google {
+  border-color: rgba(45, 212, 191, 0.45);
+  color: #2dd4bf;
+}
+
+.sx-theme-dark .sx-kpi-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+}
+
+.sx-theme-dark .sx-kpi-teal {
+  background: rgba(20, 184, 166, 0.16);
+  border-color: rgba(45, 212, 191, 0.36);
+  color: #2dd4bf;
+}
+
+.sx-theme-dark .sx-kpi-amber {
+  background: rgba(234, 179, 8, 0.15);
+  border-color: rgba(250, 204, 21, 0.35);
+  color: #facc15;
+}
+
+.sx-theme-dark .sx-kpi-live {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.38);
+  color: #34d399;
+}
+
+.sx-theme-dark .sx-infra-row {
+  color: #e2e8f0;
+}
+
+.sx-theme-dark .sx-infra-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sx-theme-dark .sx-infra-row.is-active {
+  background: rgba(20, 184, 166, 0.18);
+  border-color: rgba(45, 212, 191, 0.42);
+}
+
+.sx-theme-dark .sx-infra-ico {
+  color: #2dd4bf;
+}
+
+.sx-theme-dark .sx-infra-bar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sx-theme-dark .sx-tb-btn,
+.sx-theme-dark .sx-tb-icon,
+.sx-theme-dark .sx-rail-btn,
+.sx-theme-dark .sx-legend-chip,
+.sx-theme-dark .sx-dock-btn,
+.sx-theme-dark .sx-mini-icon,
+.sx-theme-dark .sx-mini-btn {
+  color: #cbd5e1;
+}
+
+.sx-theme-dark .sx-tb-btn:hover,
+.sx-theme-dark .sx-tb-icon:hover,
+.sx-theme-dark .sx-rail-btn:hover,
+.sx-theme-dark .sx-dock-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.sx-theme-dark .sx-tb-btn.sx-active,
+.sx-theme-dark .sx-tb-icon.sx-active,
+.sx-theme-dark .sx-rail-btn.sx-active,
+.sx-theme-dark .sx-dock-btn.sx-active,
+.sx-theme-dark .sx-mini-btn.sx-primary {
+  background: #14b8a6;
+  color: #042f2e;
+  border-color: #2dd4bf;
+}
+
+.sx-theme-dark .sx-theme-toggle {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sx-theme-dark .sx-theme-toggle button {
+  color: #94a3b8;
+}
+
+.sx-theme-dark .sx-theme-toggle button.sx-active {
+  background: #14b8a6;
+  color: #042f2e;
+}
+
+.sx-theme-dark .sx-compass-btn {
+  background: rgba(20, 27, 34, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.sx-theme-dark .sx-compass-readout {
+  background: rgba(20, 27, 34, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+}
+
+.sx-theme-dark .sx-cardinal {
+  color: #94a3b8;
+}
+
+.sx-theme-dark .sx-cardinal.sx-c-n {
+  color: #ef4444;
+}
+
+.sx-theme-dark .sx-search-input {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+}
+
+.sx-theme-dark .sx-search-input::placeholder {
+  color: #64748b;
+}
+
+.sx-theme-dark .sx-bb-mid .sx-seg {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sx-theme-dark .sx-seg button {
+  color: #94a3b8;
+}
+
+.sx-theme-dark .sx-seg button.sx-active {
+  background: #14b8a6;
+  color: #042f2e;
+}
+
+.sx-theme-dark .sx-dock-wa,
+.sx-theme-dark .sx-btn-book {
+  background: #14b8a6;
+  color: #042f2e;
+  border-color: #2dd4bf;
+  font-weight: 800;
+}
+
+.sx-theme-dark .sx-dock-wa:hover,
+.sx-theme-dark .sx-btn-book:hover {
+  background: #2dd4bf;
+}
+
+.sx-theme-dark .sx-poi-gold-pill {
+  background: rgba(20, 27, 34, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+.sx-theme-dark .sx-poi-pill-txt b {
+  color: #f8fafc;
+}
+
+.sx-theme-dark .sx-pin-km {
+  color: #94a3b8;
+}
+
+.sx-theme-dark .sx-html-label.is-selected .sx-poi-gold-pill {
+  background: rgba(15, 23, 42, 0.96);
+  border-color: #facc15;
+}
+
+.sx-theme-dark .sx-html-label.is-selected .sx-poi-pill-txt b {
+  color: #facc15;
+}
+
+.sx-theme-dark .sx-poi-pin {
+  background: rgba(20, 27, 34, 0.94);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: #f8fafc;
+}
+
+.sx-theme-dark .sx-poi-pin small {
+  color: #cbd5e1;
+}
+
+.sx-theme-dark .sx-route-eyebrow {
+  color: #facc15;
+}
+
+.sx-theme-dark .sx-pc-stat,
+.sx-theme-dark .sx-btn-sec,
+.sx-theme-dark .sx-proj-item,
+.sx-theme-dark .sx-drawer-tool-btn,
+.sx-theme-dark .sx-df-chip,
+.sx-theme-dark .sx-theme-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+.sx-theme-dark .sx-theme-btn.sx-active,
+.sx-theme-dark .sx-df-chip.is-active,
+.sx-theme-dark .sx-drawer-tool-btn.is-active {
+  background: #14b8a6;
+  border-color: #2dd4bf;
+  color: #042f2e;
+}
+
+.sx-theme-dark .sx-pc-stat strong {
+  color: #f8fafc;
+}
+
+@media (max-width: 1120px) {
+  .sx-bottom-bar {
+    gap: 8px;
+  }
+  .sx-bb-mid .sx-search-input {
+    width: 160px;
+  }
+}
+
+@media (max-width: 780px) {
+  .sx-pro-header {
+    max-width: calc(100vw - 32px);
+  }
+  .sx-infra-card {
+    display: none;
+  }
+  .sx-top-right-col {
+    top: auto;
+    bottom: 84px;
+    right: 12px;
+  }
+  .sx-top-toolbar {
+    flex-wrap: wrap;
+    max-width: calc(100vw - 24px);
+  }
+  .sx-compass-wrap {
+    display: none;
+  }
+}
