@@ -151,8 +151,10 @@ export class SiteScene {
 
   private buildRoads(): void {
     const defaultRoadMat = new THREE.MeshBasicMaterial({ color: 0x26303c });
-    const curbMat = new THREE.LineBasicMaterial({ color: 0x64748b });
+    const curbMat = new THREE.LineBasicMaterial({ color: 0x94a3b8 });
     const dash = new THREE.LineDashedMaterial({ color: 0xe2e8f0, dashSize: 2.2, gapSize: 2.2 });
+    const existingDash = new THREE.LineDashedMaterial({ color: 0xe2e8f0, dashSize: 2.6, gapSize: 2.2 });
+    const crosswalkMat = new THREE.MeshBasicMaterial({ color: 0xf1f5f9 });
 
     for (const road of this.project.roads) {
       const r = road.rect;
@@ -169,6 +171,25 @@ export class SiteScene {
           curbMat
         );
         this.site.add(curb);
+
+        if (road.id === 'r5') {
+          const spinePts = [
+            new THREE.Vector3(-66.5 + 6, -57.0 + 36, 0.12),
+            new THREE.Vector3(-29.2 + 6, -56.4 + 36, 0.12),
+            new THREE.Vector3(-10.8 + 6, -74.8 + 36, 0.12),
+            new THREE.Vector3(20.4 + 6, -78.8 + 36, 0.12),
+            new THREE.Vector3(25.4 + 6, -79.4 + 36, 0.12)
+          ];
+          const centerLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(spinePts), existingDash);
+          centerLine.computeLineDistances();
+          this.site.add(centerLine);
+
+          for (let i = 0; i < 5; i++) {
+            const x = 0.95 + i * 1.32 + 6;
+            const bar = flatRect({ x0: x - 0.35, x1: x + 0.35, y0: -74.5 + 36, y1: -72.7 + 36 }, 0.12, crosswalkMat);
+            this.site.add(bar);
+          }
+        }
         continue;
       }
       this.site.add(flatRect(r, 0.08, mat));

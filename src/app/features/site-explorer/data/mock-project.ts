@@ -198,7 +198,7 @@ const ROAD_WIDENING_POLY = shift([
 ]);
 
 const EXISTING_ROAD_POLY = shift([
-  { x: -66.0, y: -53.5 }, // NW tip of S.No. 104 arm
+  { x: -68.0, y: -53.5 }, // NW end of uniform 7m approach road
   { x: -27.0, y: -53.8 }, // meets SW widening corner
   { x: -9.0, y: -72.0 },  // bend at 7.0 m corner
   { x: 21.3, y: -75.55 }, // SE corner below 3.0 m widening
@@ -207,11 +207,7 @@ const EXISTING_ROAD_POLY = shift([
   { x: 19.5, y: -82.0 },  // south edge below Plot 8
   { x: -12.8, y: -77.6 }, // outer bend of 22.8 m / 30.8 m road
   { x: -31.8, y: -59.0 }, // outer bend below 4.0 m corner
-  { x: -57.0, y: -61.5 }, // south edge of S.No. 104 arm
-  { x: -58.5, y: -67.5 }, // lower-left rectangular step-down
-  { x: -67.5, y: -65.5 }, // SW tip of step-down
-  { x: -62.5, y: -59.0 }, // inner vertex of left V-notch
-  { x: -71.5, y: -56.5 }  // far-west pointed tip
+  { x: -68.0, y: -60.5 }  // SW end of uniform 7m approach road
 ]);
 
 const ROADS: Road[] = [
@@ -255,7 +251,7 @@ const ROADS: Road[] = [
     name: '7.0m Existing Road',
     rect: shiftRect({ x0: -71.5, x1: 26.5, y0: -82.8, y1: -45.5 }),
     polygon: EXISTING_ROAD_POLY,
-    color: '#3b4654',
+    color: '#1f2937',
     labelPos: { x: -22.5 + SHIFT_X, y: -67.5 + SHIFT_Y },
     labelAngleDeg: -45,
     width: 7.0,
