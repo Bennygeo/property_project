@@ -125,6 +125,7 @@ if ($method === 'GET') {
 
         // 2. Filter properties
         $statusFilter = $_GET['status'] ?? 'all';
+        $categoryFilter = trim($_GET['category'] ?? '');
         $searchQuery  = trim($_GET['q'] ?? '');
         $limit        = isset($_GET['limit']) ? max(1, min(1000, (int)$_GET['limit'])) : 200;
 
@@ -140,6 +141,11 @@ if ($method === 'GET') {
             }
         }
 
+        if (!empty($categoryFilter) && $categoryFilter !== 'all') {
+            $where[] = 'p.category = :categoryFilter';
+            $params[':categoryFilter'] = $categoryFilter;
+        }
+
         if (!empty($searchQuery)) {
             $where[] = '(p.project_name LIKE :q OR p.locality LIKE :q OR p.city LIKE :q OR p.district LIKE :q OR p.developer_name LIKE :q OR p.submitted_by LIKE :q)';
             $params[':q'] = "%{$searchQuery}%";
@@ -151,7 +157,10 @@ if ($method === 'GET') {
             SELECT 
                 p.project_id AS id,
                 p.project_name AS title,
-                COALESCE(p.land_type, p.type, p.category, 'Gated CMDA Plots') AS propertyType,
+                COALESCE(p.category, p.land_type, p.type, 'Gated CMDA Plots') AS propertyType,
+                COALESCE(p.listing_origin, 'new_project') AS listingOrigin,
+                COALESCE(p.seller_type, 'developer') AS sellerType,
+                p.bhk_config AS bhkConfig,
                 'plots' AS listingMode,
                 COALESCE(p.locality, 'Chennai') AS localityName,
                 COALESCE(p.city, p.district, 'Chennai') AS cityName,

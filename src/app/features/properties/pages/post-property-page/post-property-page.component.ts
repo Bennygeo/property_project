@@ -25,7 +25,14 @@ import {
   MASTER_TYPE_OPTIONS,
   MASTER_PROJECT_STAGE_OPTIONS,
   MASTER_PROJECT_STATUS_OPTIONS,
-  MASTER_APPROVAL_AUTHORITY_OPTIONS
+  MASTER_APPROVAL_AUTHORITY_OPTIONS,
+  MASTER_BHK_OPTIONS,
+  MASTER_FURNISHING_OPTIONS,
+  MASTER_POSSESSION_OPTIONS,
+  MASTER_PARKING_OPTIONS,
+  MASTER_OWNERSHIP_OPTIONS,
+  MASTER_PROPERTY_AGE_OPTIONS,
+  MASTER_POWER_BACKUP_OPTIONS
 } from '../../../../core/models/property-master.model';
 import { Component, OnInit, OnDestroy, HostListener, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -100,6 +107,48 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
 
   readonly isAdminPrivilege = computed<boolean>(() => this.authService.isAdmin() || this.adminService.verifyAdminAccess());
   readonly isProjectMode = computed<boolean>(() => this.isAdminPrivilege() || this.authService.isDeveloper());
+
+  readonly bhkOptions = MASTER_BHK_OPTIONS;
+  readonly furnishingOptions = MASTER_FURNISHING_OPTIONS;
+  readonly possessionOptions = MASTER_POSSESSION_OPTIONS;
+  readonly parkingOptions = MASTER_PARKING_OPTIONS;
+  readonly ownershipOptions = MASTER_OWNERSHIP_OPTIONS;
+  readonly propertyAgeOptions = MASTER_PROPERTY_AGE_OPTIONS;
+  readonly powerBackupOptions = MASTER_POWER_BACKUP_OPTIONS;
+
+  isApartmentCategory(): boolean {
+    return (this.master.category || '').toLowerCase().includes('apartment');
+  }
+
+  isResalePlotCategory(): boolean {
+    return this.master.category === 'Resale Plots';
+  }
+
+  selectListingCategory(cat: string): void {
+    this.master.category = cat;
+    if (cat === 'Resale Plots') {
+      this.master.listingOrigin = 'resale';
+      this.master.sellerType = 'owner';
+      this.master.type = 'plots';
+    } else if (cat === 'Apartments & Flats') {
+      this.master.type = 'apartments';
+      if (!this.master.listingOrigin) this.master.listingOrigin = 'new_project';
+    } else {
+      this.master.listingOrigin = 'new_project';
+      this.master.sellerType = 'developer';
+      this.master.type = 'plots';
+    }
+    this.formRevision.update(v => v + 1);
+  }
+
+  onApartmentPriceOrAreaChange(): void {
+    const area = this.master.superBuiltupSqft || this.master.carpetAreaSqft || 0;
+    const price = this.master.priceFrom || this.master.totalPrice || 0;
+    if (area > 0 && price > 0) {
+      this.master.pricePerSqft = Math.round(price / area);
+    }
+    this.master.totalPrice = price;
+  }
 
   // =========================================================================
   // 7-STAGE INTERACTIVE STEPPER, DB DRAFT PERSISTENCE & REFRESH GUARD

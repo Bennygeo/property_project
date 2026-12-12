@@ -59,7 +59,7 @@ function formatStartingPrice(?float $from, ?float $to = null, ?float $sqftRate =
 
 // 1. Fetch target project attributes
 $targetStmt = $db->prepare("
-    SELECT project_id, locality, city, district, price_from, price_to, sqft_rate, min_plot_size
+    SELECT project_id, category, locality, city, district, price_from, price_to, sqft_rate, min_plot_size
     FROM projects
     WHERE project_id = ?
     LIMIT 1
@@ -87,6 +87,7 @@ $priceMax = $targetPrice > 0 ? $targetPrice * 1.35 : 0.0;
 $locality = trim((string)($target['locality'] ?? ''));
 $district = trim((string)($target['district'] ?? ''));
 $city     = trim((string)($target['city'] ?? ''));
+$category = trim((string)($target['category'] ?? ''));
 
 $locLower = strtolower($locality);
 $locLike  = $locality !== '' ? '%' . $locality . '%' : '';
@@ -132,6 +133,7 @@ $sql = "
     FROM projects p
     LEFT JOIN project_details pd ON p.project_id = pd.project_id
     WHERE p.project_id <> :exclude_id
+      AND (:target_cat = '' OR p.category = :target_cat2)
     ORDER BY locality_tier ASC, price_band_tier ASC, price_diff ASC, p.featured DESC
     LIMIT :lim
 ";
@@ -153,6 +155,8 @@ $stmt->bindValue(':pmax', $priceMax);
 $stmt->bindValue(':tp2', $targetPrice);
 $stmt->bindValue(':tp3', $targetPrice);
 $stmt->bindValue(':exclude_id', $id, PDO::PARAM_STR);
+$stmt->bindValue(':target_cat', $category, PDO::PARAM_STR);
+$stmt->bindValue(':target_cat2', $category, PDO::PARAM_STR);
 $stmt->bindValue(':lim', $limit, PDO::PARAM_INT);
 $stmt->execute();
 

@@ -219,12 +219,18 @@ if ($method === 'GET') {
         $propsStmt = $db->query("
             SELECT 
                 COUNT(*) AS total_projects,
-                SUM(CASE WHEN status IN ('pending_review', 'pending_peer_review', 'revision_requested') THEN 1 ELSE 0 END) AS awaiting_approval
+                SUM(CASE WHEN status IN ('pending_review', 'pending_peer_review', 'revision_requested') THEN 1 ELSE 0 END) AS awaiting_approval,
+                SUM(CASE WHEN category = 'Apartments & Flats' OR category LIKE '%Apartment%' THEN 1 ELSE 0 END) AS apartments_count,
+                SUM(CASE WHEN category = 'Resale Plots' THEN 1 ELSE 0 END) AS resale_plots_count,
+                SUM(CASE WHEN category = 'Gated CMDA Plots' OR (category NOT LIKE '%Apartment%' AND category <> 'Resale Plots') THEN 1 ELSE 0 END) AS plot_projects_count
             FROM projects
         ");
         $propsRow = $propsStmt->fetch(PDO::FETCH_ASSOC);
         $totalProjects = (int)($propsRow['total_projects'] ?? 0);
         $awaitingApproval = (int)($propsRow['awaiting_approval'] ?? 0);
+        $apartmentsCount = (int)($propsRow['apartments_count'] ?? 0);
+        $resalePlotsCount = (int)($propsRow['resale_plots_count'] ?? 0);
+        $plotProjectsCount = (int)($propsRow['plot_projects_count'] ?? 0);
     } catch (\Throwable $e) {}
 
     $businessWhatsAppNumber = '919486140936';
@@ -248,6 +254,11 @@ if ($method === 'GET') {
         'totalDevelopers'           => $totalDevelopers,
         'totalProjects'             => $totalProjects,
         'projectsAwaitingApproval'  => $awaitingApproval,
+        'categoryBreakdown'         => [
+            'plotProjects' => $plotProjectsCount ?? 0,
+            'resalePlots'  => $resalePlotsCount ?? 0,
+            'apartments'   => $apartmentsCount ?? 0,
+        ],
         'businessWhatsAppNumber'    => $businessWhatsAppNumber,
         'whatsappSettings'          => $whatsappSettings
     ], 'Real metrics retrieved successfully');

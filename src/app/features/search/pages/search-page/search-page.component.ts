@@ -497,7 +497,9 @@ export class SearchPageComponent implements OnInit {
 
   readonly basePropertyTypes: FilterOption[] = [
     { value: 'all', label: 'All Classifications', icon: 'apps' },
-    { value: 'Gated CMDA Plots', label: 'Gated CMDA Plots', icon: 'terrain' },
+    { value: 'Gated CMDA Plots', label: 'New Plot Projects', icon: 'terrain' },
+    { value: 'Resale Plots', label: 'Resale Plots', icon: 'sell' },
+    { value: 'Apartments & Flats', label: 'Apartments & Flats', icon: 'apartment' },
     { value: 'Commercial Spaces', label: 'Commercial Spaces', icon: 'domain' },
     { value: 'Agricultural Lands', label: 'Agricultural Lands', icon: 'yard' }
   ];
@@ -757,8 +759,13 @@ export class SearchPageComponent implements OnInit {
             p.type?.toLowerCase() === 'commercial' ||
             p.category?.toLowerCase().includes('commercial');
           if (!isComm) return false;
+        } else if (t === 'Resale Plots') {
+          const isResale = p.propertyType === 'Resale Plots' || (p.listingOrigin === 'resale' && p.propertyType !== 'Apartments & Flats');
+          if (!isResale) return false;
+        } else if (t === 'Apartments & Flats') {
+          if (p.propertyType !== 'Apartments & Flats') return false;
         } else if (t === 'Gated CMDA Plots') {
-          if (p.propertyType !== 'Gated CMDA Plots' && p.type !== 'plots') return false;
+          if ((p.propertyType !== 'Gated CMDA Plots' && p.type !== 'plots') || p.propertyType === 'Resale Plots' || p.listingOrigin === 'resale') return false;
         }
       }
       // 1. Budget Bracket Filter (Presets or Custom Range Slider)

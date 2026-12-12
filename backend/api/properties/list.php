@@ -34,6 +34,13 @@ $developer       = $_GET['developer'] ?? null;
 $district        = $_GET['district'] ?? null;
 $searchQuery     = $_GET['q'] ?? null;
 $localitiesParam = $_GET['localities'] ?? null;
+$bhkParam        = $_GET['bhk'] ?? null;
+$furnishingParam = $_GET['furnishing'] ?? null;
+$possessionParam = $_GET['possession'] ?? null;
+$sellerTypeParam = $_GET['sellerType'] ?? null;
+$pattaOnlyParam  = $_GET['pattaOnly'] ?? null;
+$negotiableParam = $_GET['negotiable'] ?? null;
+$cornerOnlyParam = $_GET['cornerOnly'] ?? null;
 $sortBy          = $_GET['sort'] ?? 'featured';
 $limit           = max(1, min(1000, (int)($_GET['limit'] ?? 20)));
 $offset          = isset($_GET['offset']) ? max(0, (int)$_GET['offset']) : max(0, (max(1, (int)($_GET['page'] ?? 1)) - 1) * $limit);
@@ -192,8 +199,12 @@ if (!empty($propertyType) && $propertyType !== 'all') {
         $whereClauses[] = "(p.category = 'Commercial Spaces' OR p.type = 'commercial' OR p.land_type = 'Commercial' OR p.land_type = 'Industrial')";
     } else if (strcasecmp($propertyType, 'agricultural') === 0 || strcasecmp($propertyType, 'agriculture') === 0 || strcasecmp($propertyType, 'Agricultural Lands') === 0) {
         $whereClauses[] = "(p.category = 'Agricultural Lands' OR p.type = 'agricultural' OR p.land_type = 'Agricultural' OR p.land_type = 'Agriculture')";
+    } else if (strcasecmp($propertyType, 'resale_plots') === 0 || strcasecmp($propertyType, 'resale-plots') === 0 || strcasecmp($propertyType, 'Resale Plots') === 0) {
+        $whereClauses[] = "(p.category = 'Resale Plots' OR (p.listing_origin = 'resale' AND p.category NOT LIKE '%Apartment%'))";
+    } else if (strcasecmp($propertyType, 'apartments') === 0 || strcasecmp($propertyType, 'flats') === 0 || strcasecmp($propertyType, 'Apartments & Flats') === 0) {
+        $whereClauses[] = "(p.category = 'Apartments & Flats' OR p.category LIKE '%Apartment%' OR p.type = 'apartments')";
     } else if (strcasecmp($propertyType, 'plots') === 0 || strcasecmp($propertyType, 'Gated CMDA Plots') === 0) {
-        $whereClauses[] = "(p.category = 'Gated CMDA Plots' OR (p.type = 'plots' AND (p.land_type NOT IN ('Commercial', 'Agricultural', 'Agriculture') OR p.land_type IS NULL)))";
+        $whereClauses[] = "(p.category = 'Gated CMDA Plots' OR (p.type = 'plots' AND p.category <> 'Resale Plots' AND COALESCE(p.listing_origin, 'new_project') <> 'resale' AND (p.land_type NOT IN ('Commercial', 'Agricultural', 'Agriculture') OR p.land_type IS NULL)))";
     } else {
         $whereClauses[] = '(p.category = :propertyType OR p.type = :propertyType OR p.land_type = :propertyType)';
         $params[':propertyType'] = $propertyType;
@@ -205,12 +216,45 @@ if (!empty($listingMode) && $listingMode !== 'all') {
         $whereClauses[] = "(p.type = 'commercial' OR p.category = 'Commercial Spaces' OR p.land_type = 'Commercial')";
     } else if (strcasecmp($listingMode, 'agricultural') === 0 || strcasecmp($listingMode, 'agriculture') === 0) {
         $whereClauses[] = "(p.type = 'agricultural' OR p.category = 'Agricultural Lands' OR p.land_type = 'Agricultural' OR p.land_type = 'Agriculture')";
+    } else if (strcasecmp($listingMode, 'resale-plots') === 0 || strcasecmp($listingMode, 'resale_plots') === 0) {
+        $whereClauses[] = "(p.category = 'Resale Plots' OR (p.listing_origin = 'resale' AND p.category NOT LIKE '%Apartment%'))";
+    } else if (strcasecmp($listingMode, 'apartments') === 0) {
+        $whereClauses[] = "(p.category = 'Apartments & Flats' OR p.category LIKE '%Apartment%' OR p.type = 'apartments')";
     } else if (strcasecmp($listingMode, 'plots') === 0) {
-        $whereClauses[] = "(p.type = 'plots' AND (p.land_type NOT IN ('Commercial', 'Agricultural', 'Agriculture') OR p.land_type IS NULL))";
+        $whereClauses[] = "(p.type = 'plots' AND p.category <> 'Resale Plots' AND COALESCE(p.listing_origin, 'new_project') <> 'resale' AND (p.land_type NOT IN ('Commercial', 'Agricultural', 'Agriculture') OR p.land_type IS NULL))";
     } else {
         $whereClauses[] = 'p.type = :listingMode';
         $params[':listingMode'] = $listingMode;
     }
+}
+
+if (!empty($bhkParam) && $bhkParam !== 'all') {
+    $bhkNum = preg_replace('/[^0-9]/', '', (string)$bhkParam);
+    if ($bhkNum !== '') {
+        $whereClauses[] = "p.bhk_config LIKE :bhkLike";
+        $params[':bhkLike'] = '%' . $bhkNum . '%';
+    }
+}
+if (!empty($furnishingParam) && $furnishingParam !== 'all') {
+    $whereClauses[] = "LOWER(COALESCE(p.furnishing_status, '')) = LOWER(:furnishing)";
+    $params[':furnishing'] = trim($furnishingParam);
+}
+if (!empty($possessionParam) && $possessionParam !== 'all') {
+    $whereClauses[] = "LOWER(COALESCE(p.possession_status, p.possession_date, '')) LIKE :possession";
+    $params[':possession'] = '%' . strtolower(trim($possessionParam)) . '%';
+}
+if (!empty($sellerTypeParam) && $sellerTypeParam !== 'all') {
+    $whereClauses[] = "LOWER(COALESCE(p.seller_type, '')) = LOWER(:sellerType)";
+    $params[':sellerType'] = trim($sellerTypeParam);
+}
+if ($pattaOnlyParam === '1' || $pattaOnlyParam === 'true') {
+    $whereClauses[] = "COALESCE(pd.patta_available, 1) = 1";
+}
+if ($negotiableParam === '1' || $negotiableParam === 'true') {
+    $whereClauses[] = "COALESCE(p.is_negotiable, 0) = 1";
+}
+if ($cornerOnlyParam === '1' || $cornerOnlyParam === 'true') {
+    $whereClauses[] = "COALESCE(pd.corner_plot, 0) = 1";
 }
 
 // Multi-Token Intelligent Search Engine
@@ -284,6 +328,15 @@ $selectFields = "
     p.category,
     p.type,
     p.land_type,
+    p.listing_origin,
+    p.seller_type,
+    p.bhk_config,
+    p.carpet_area_sqft,
+    p.super_builtup_sqft,
+    p.uds_sqft,
+    p.furnishing_status,
+    p.possession_status,
+    p.is_negotiable,
     p.price_from,
     p.price_to,
     p.sqft_rate,
@@ -339,6 +392,22 @@ $selectFields = "
     pd.drone_videos,
     pd.layout_pdf,
     pd.brochure,
+    pd.tower_count,
+    pd.total_floors,
+    pd.floor_number,
+    pd.bathroom_count,
+    pd.balcony_count,
+    pd.car_parking,
+    pd.maintenance_monthly,
+    pd.lift_available,
+    pd.power_backup,
+    pd.floor_plans_json,
+    pd.original_layout_name,
+    pd.property_age_years,
+    pd.ownership_type,
+    pd.patta_available,
+    pd.ec_clear,
+    pd.resale_reason,
     d.name AS dev_name,
     d.established_year AS dev_est_year,
     d.projects_completed AS dev_projects_completed,
@@ -455,8 +524,16 @@ $formatProjectRow = function(array $r): array {
 
     $priceFormatted = formatStartingPrice($priceFrom, $priceTo, $sqftRate, $minSz);
     $rateFormatted  = $sqftRate && $sqftRate > 0 ? ('₹ ' . number_format($sqftRate, 0) . ' / sq.ft') : '';
+    $isApt = stripos((string)($r['category'] ?? ''), 'apartment') !== false;
+    $isResalePlot = strcasecmp((string)($r['category'] ?? ''), 'Resale Plots') === 0;
+    $sbaSqft = (int)($r['super_builtup_sqft'] ?? 0);
+    $carpetSqft = (int)($r['carpet_area_sqft'] ?? 0);
+    $udsSqft = (int)($r['uds_sqft'] ?? 0);
+
     $sqftFormatted = '';
-    if ($minSz > 0 && $maxSz > 0 && $minSz !== $maxSz) {
+    if ($isApt && $sbaSqft > 0) {
+        $sqftFormatted = number_format($sbaSqft) . ' sq.ft SBA' . ($udsSqft > 0 ? ' · ' . number_format($udsSqft) . ' UDS' : '');
+    } elseif ($minSz > 0 && $maxSz > 0 && $minSz !== $maxSz) {
         $sqftFormatted = number_format($minSz) . ' - ' . number_format($maxSz) . ' sq.ft';
     } elseif ($minSz > 0) {
         $sqftFormatted = number_format($minSz) . ' sq.ft';
@@ -661,8 +738,47 @@ $formatProjectRow = function(array $r): array {
         'projectStatus'          => $r['project_status'] ?? 'Ready to Register',
         'submittedBy'            => $r['submitted_by'],
         'status'                 => $r['status'],
-        'bhkBadge'               => 'Approved Plot',
-        'facingOrView'           => $r['dimensions'] ? ($r['dimensions'] . ' Layout') : 'Direct SRO Deed',
+        'bhkBadge'               => $isApt ? ($r['bhk_config'] ?: '2 & 3 BHK') : ($isResalePlot ? 'Resale Plot' : 'Approved Plot'),
+        'facingOrView'           => $isApt
+            ? trim(($r['floor_number'] ? $r['floor_number'] . ' · ' : '') . ($r['furnishing_status'] ?: 'Ready / New Launch'))
+            : ($r['dimensions'] ? ($r['dimensions'] . ' Layout') : 'Direct SRO Deed'),
+        'listingOrigin'          => $r['listing_origin'] ?? ($isResalePlot ? 'resale' : 'new_project'),
+        'sellerType'             => $r['seller_type'] ?? ($isResalePlot ? 'owner' : 'developer'),
+        'isNegotiable'           => !empty($r['is_negotiable']),
+        'bhkConfig'              => $r['bhk_config'] ?? null,
+        'carpetAreaSqft'         => $carpetSqft > 0 ? $carpetSqft : null,
+        'superBuiltupSqft'       => $sbaSqft > 0 ? $sbaSqft : null,
+        'udsSqft'                => $udsSqft > 0 ? $udsSqft : null,
+        'furnishingStatus'       => $r['furnishing_status'] ?? null,
+        'possessionStatus'       => $r['possession_status'] ?? null,
+        'apartmentDetails'       => $isApt ? [
+            'towerCount'      => (string)($r['tower_count'] ?? '1'),
+            'totalFloors'     => (string)($r['total_floors'] ?? ''),
+            'floorNumber'     => (string)($r['floor_number'] ?? ''),
+            'unitsPerCore'    => '4 Units / Floor',
+            'ceilingHeight'   => '10 ft Clear',
+            'balconyDeck'     => ($r['balcony_count'] ?? 1) . ' Balcony',
+            'hvacSystem'      => 'Split AC Provisions',
+            'flooringSpecs'   => 'Vitrified Tiles',
+            'kitchenFittings' => 'Granite Counter & Sink',
+            'parkingBays'     => $r['car_parking'] ?: '1 Covered',
+            'clubhouseSize'   => 'Clubhouse & Gym',
+            'maintenanceFee'  => !empty($r['maintenance_monthly']) ? ('₹ ' . number_format((int)$r['maintenance_monthly']) . '/mo') : 'Standard',
+            'liftAvailable'   => !empty($r['lift_available']),
+            'powerBackup'     => $r['power_backup'] ?: 'Full DG Backup',
+            'bathroomCount'   => (int)($r['bathroom_count'] ?? 2),
+            'balconyCount'    => (int)($r['balcony_count'] ?? 1),
+        ] : null,
+        'resalePlotDetails'      => $isResalePlot ? [
+            'originalLayoutName' => $r['original_layout_name'] ?? '',
+            'propertyAgeYears'   => $r['property_age_years'] ?? '2-5 Years',
+            'ownershipType'      => $r['ownership_type'] ?? 'Freehold',
+            'pattaAvailable'     => isset($r['patta_available']) ? (bool)$r['patta_available'] : true,
+            'ecClear'            => isset($r['ec_clear']) ? (bool)$r['ec_clear'] : true,
+            'resaleReason'       => $r['resale_reason'] ?? '',
+            'sellerType'         => $r['seller_type'] ?? 'owner',
+            'isNegotiable'       => !empty($r['is_negotiable']),
+        ] : null,
         'plotAddress'            => $plotAddress,
         'badges'                 => [
             'rera'       => $r['rera_no'] ?: 'TNRERA Approved Layout',

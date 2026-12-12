@@ -144,6 +144,21 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
 
   // Media-First Top Stage State
   readonly activeMediaTab = signal<MediaStageTab>('photos');
+  readonly activeFloorPlanIndex = signal<number>(0);
+
+  readonly isApartment = computed<boolean>(() => {
+    const p = this.property();
+    if (!p) return false;
+    return p.propertyType === 'Apartments & Flats' || (p.category || '').toLowerCase().includes('apartment');
+  });
+
+  readonly isResalePlot = computed<boolean>(() => {
+    const p = this.property();
+    if (!p) return false;
+    return p.propertyType === 'Resale Plots' || (p.listingOrigin === 'resale' && !this.isApartment());
+  });
+
+  readonly isPlotProject = computed<boolean>(() => !this.isApartment() && !this.isResalePlot());
   readonly currentPhotoIdx = signal<number>(0);
   readonly isFullscreenOpen = signal<boolean>(false);
   readonly isPhotoUpgradePromptOpen = signal<boolean>(false);

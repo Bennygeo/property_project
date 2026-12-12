@@ -146,12 +146,17 @@
           <button type="button" class="preset-chip" [class.active]="selectedType() === 'Gated CMDA Plots'"
             (click)="setType('Gated CMDA Plots')">
             <span class="material-symbols-outlined">terrain</span>
-            Plots &amp; Land
+            New Plot Projects
           </button>
-          <button type="button" class="preset-chip" [class.active]="selectedType() === 'Independent Villas'"
-            (click)="setType('Independent Villas')">
-            <span class="material-symbols-outlined">villa</span>
-            Independent Villas
+          <button type="button" class="preset-chip" [class.active]="selectedType() === 'Resale Plots'"
+            (click)="setType('Resale Plots')">
+            <span class="material-symbols-outlined">sell</span>
+            Resale Plots
+          </button>
+          <button type="button" class="preset-chip" [class.active]="selectedType() === 'Apartments & Flats'"
+            (click)="setType('Apartments & Flats')">
+            <span class="material-symbols-outlined">apartment</span>
+            Apartments &amp; Flats
           </button>
           <button type="button" class="preset-chip" [class.active]="selectedBudget() === 'under-50l'"
             (click)="setBudget(selectedBudget() === 'under-50l' ? 'all' : 'under-50l')">

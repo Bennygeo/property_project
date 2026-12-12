@@ -2345,7 +2345,14 @@ export class AdminDashboardComponent {
 
   // Directory filter & search
   readonly directoryFilter = signal<string>('all');
+  readonly categoryDirectoryFilter = signal<string>('all');
   readonly searchQuery = signal<string>('');
+  readonly filteredDirectoryProperties = computed(() => {
+    const cat = this.categoryDirectoryFilter();
+    const list = this.adminService.properties();
+    if (cat === 'all') return list;
+    return list.filter(p => (p.propertyType || '').toLowerCase() === cat.toLowerCase());
+  });
 
   // Selected Property for Review Modal
   readonly inspectingProperty = signal<AdminPropertyItem | null>(null);

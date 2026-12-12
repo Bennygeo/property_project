@@ -42,17 +42,25 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
         <button 
           type="button" 
           class="filter-chip"
-          [class.active]="propertyService.activeCategoryFilter() === 'apartments'"
-          (click)="setCategory('apartments')">
-          <span>Apartments &amp; Flats</span>
+          [class.active]="propertyService.activeCategoryFilter() === 'plots'"
+          (click)="setCategory('plots')">
+          <span>New Plot Projects</span>
         </button>
 
         <button 
           type="button" 
           class="filter-chip"
-          [class.active]="propertyService.activeCategoryFilter() === 'plots'"
-          (click)="setCategory('plots')">
-          <span>Plots &amp; Land</span>
+          [class.active]="propertyService.activeCategoryFilter() === 'resale_plots'"
+          (click)="setCategory('resale_plots')">
+          <span>Resale Plots</span>
+        </button>
+
+        <button 
+          type="button" 
+          class="filter-chip"
+          [class.active]="propertyService.activeCategoryFilter() === 'apartments'"
+          (click)="setCategory('apartments')">
+          <span>Apartments &amp; Flats</span>
         </button>
 
         <button 

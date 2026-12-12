@@ -159,6 +159,13 @@ export interface LoadPropertiesParams {
   propertyType?: string;
   developer?: string;
   mode?: string;
+  bhk?: string;
+  furnishing?: string;
+  possession?: string;
+  sellerType?: string;
+  pattaOnly?: boolean;
+  negotiable?: boolean;
+  cornerOnly?: boolean;
   sort?: string;
   lat?: number;
   lng?: number;
@@ -369,9 +376,13 @@ export class PropertyService {
       let filtered: Property[] = [];
       if (filter === 'apartments') {
         filtered = all.filter(p => p.propertyType === 'Apartments & Flats');
+      } else if (filter === 'resale_plots' || filter === 'resale-plots') {
+        filtered = all.filter(p => p.propertyType === 'Resale Plots' || p.listingOrigin === 'resale' && p.propertyType !== 'Apartments & Flats');
       } else if (filter === 'plots') {
         filtered = all.filter(p =>
           (p.propertyType === 'Gated CMDA Plots' || p.type === 'plots') &&
+          p.propertyType !== 'Resale Plots' &&
+          p.listingOrigin !== 'resale' &&
           p.land_type?.toLowerCase() !== 'commercial' &&
           p.landType?.toLowerCase() !== 'commercial' &&
           p.propertyType !== 'Commercial Spaces'
@@ -405,10 +416,18 @@ export class PropertyService {
     if (heroTab === 'plots') {
       return all.filter(p =>
         (p.propertyType === 'Gated CMDA Plots' || p.type === 'plots') &&
+        p.propertyType !== 'Resale Plots' &&
+        p.listingOrigin !== 'resale' &&
         p.land_type?.toLowerCase() !== 'commercial' &&
         p.landType?.toLowerCase() !== 'commercial' &&
         p.propertyType !== 'Commercial Spaces'
       );
+    }
+    if (heroTab === 'resale-plots') {
+      return all.filter(p => p.propertyType === 'Resale Plots' || (p.listingOrigin === 'resale' && p.propertyType !== 'Apartments & Flats'));
+    }
+    if (heroTab === 'apartments') {
+      return all.filter(p => p.propertyType === 'Apartments & Flats');
     }
     if (heroTab === 'commercial') {
       return all.filter(p =>
@@ -1089,6 +1108,13 @@ export class PropertyService {
     if (params?.propertyType && params.propertyType !== 'all') qParams.set('propertyType', params.propertyType.trim());
     if (params?.developer && params.developer !== 'all') qParams.set('developer', params.developer.trim());
     if (params?.mode && params.mode !== 'all') qParams.set('mode', params.mode.trim());
+    if (params?.bhk && params.bhk !== 'all') qParams.set('bhk', params.bhk.trim());
+    if (params?.furnishing && params.furnishing !== 'all') qParams.set('furnishing', params.furnishing.trim());
+    if (params?.possession && params.possession !== 'all') qParams.set('possession', params.possession.trim());
+    if (params?.sellerType && params.sellerType !== 'all') qParams.set('sellerType', params.sellerType.trim());
+    if (params?.pattaOnly) qParams.set('pattaOnly', '1');
+    if (params?.negotiable) qParams.set('negotiable', '1');
+    if (params?.cornerOnly) qParams.set('cornerOnly', '1');
     if (params?.sort) qParams.set('sort', params.sort.trim());
     if (params?.lat !== undefined && params?.lng !== undefined) {
       qParams.set('lat', String(params.lat));

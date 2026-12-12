@@ -11,10 +11,67 @@ namespace Mannidam\Helpers;
 use PDO;
 
 class PropertyMasterHelper {
+    private static bool $columnsEnsured = false;
+
+    /**
+     * Idempotently ensure new Apartment & Resale Plot columns exist in `projects` and `project_details`.
+     */
+    public static function ensureCategoryColumns(PDO $db): void {
+        if (self::$columnsEnsured) return;
+        self::$columnsEnsured = true;
+
+        $alterStatements = [
+            'projects' => [
+                'listing_origin'     => "ALTER TABLE `projects` ADD COLUMN `listing_origin` VARCHAR(30) DEFAULT 'new_project'",
+                'seller_type'        => "ALTER TABLE `projects` ADD COLUMN `seller_type` VARCHAR(30) DEFAULT 'developer'",
+                'bhk_config'         => "ALTER TABLE `projects` ADD COLUMN `bhk_config` VARCHAR(60) DEFAULT NULL",
+                'carpet_area_sqft'   => "ALTER TABLE `projects` ADD COLUMN `carpet_area_sqft` INT DEFAULT NULL",
+                'super_builtup_sqft' => "ALTER TABLE `projects` ADD COLUMN `super_builtup_sqft` INT DEFAULT NULL",
+                'uds_sqft'           => "ALTER TABLE `projects` ADD COLUMN `uds_sqft` INT DEFAULT NULL",
+                'furnishing_status'  => "ALTER TABLE `projects` ADD COLUMN `furnishing_status` VARCHAR(40) DEFAULT NULL",
+                'possession_status'  => "ALTER TABLE `projects` ADD COLUMN `possession_status` VARCHAR(40) DEFAULT NULL",
+                'is_negotiable'      => "ALTER TABLE `projects` ADD COLUMN `is_negotiable` TINYINT(1) DEFAULT 0",
+            ],
+            'project_details' => [
+                'tower_count'          => "ALTER TABLE `project_details` ADD COLUMN `tower_count` INT DEFAULT NULL",
+                'total_floors'         => "ALTER TABLE `project_details` ADD COLUMN `total_floors` INT DEFAULT NULL",
+                'floor_number'         => "ALTER TABLE `project_details` ADD COLUMN `floor_number` VARCHAR(30) DEFAULT NULL",
+                'bathroom_count'       => "ALTER TABLE `project_details` ADD COLUMN `bathroom_count` INT DEFAULT NULL",
+                'balcony_count'        => "ALTER TABLE `project_details` ADD COLUMN `balcony_count` INT DEFAULT NULL",
+                'car_parking'          => "ALTER TABLE `project_details` ADD COLUMN `car_parking` VARCHAR(60) DEFAULT NULL",
+                'maintenance_monthly'  => "ALTER TABLE `project_details` ADD COLUMN `maintenance_monthly` INT DEFAULT NULL",
+                'lift_available'       => "ALTER TABLE `project_details` ADD COLUMN `lift_available` TINYINT(1) DEFAULT 0",
+                'power_backup'         => "ALTER TABLE `project_details` ADD COLUMN `power_backup` VARCHAR(60) DEFAULT NULL",
+                'floor_plans_json'     => "ALTER TABLE `project_details` ADD COLUMN `floor_plans_json` LONGTEXT DEFAULT NULL",
+                'original_layout_name' => "ALTER TABLE `project_details` ADD COLUMN `original_layout_name` VARCHAR(160) DEFAULT NULL",
+                'property_age_years'   => "ALTER TABLE `project_details` ADD COLUMN `property_age_years` VARCHAR(40) DEFAULT NULL",
+                'ownership_type'       => "ALTER TABLE `project_details` ADD COLUMN `ownership_type` VARCHAR(50) DEFAULT 'Freehold'",
+                'patta_available'      => "ALTER TABLE `project_details` ADD COLUMN `patta_available` TINYINT(1) DEFAULT 1",
+                'ec_clear'             => "ALTER TABLE `project_details` ADD COLUMN `ec_clear` TINYINT(1) DEFAULT 1",
+                'resale_reason'        => "ALTER TABLE `project_details` ADD COLUMN `resale_reason` VARCHAR(200) DEFAULT NULL",
+            ],
+        ];
+
+        foreach ($alterStatements as $table => $cols) {
+            try {
+                $existing = $db->query("SHOW COLUMNS FROM `{$table}`")->fetchAll(PDO::FETCH_COLUMN);
+                $existingMap = array_flip($existing ?: []);
+                foreach ($cols as $colName => $sql) {
+                    if (!isset($existingMap[$colName])) {
+                        $db->exec($sql);
+                    }
+                }
+            } catch (\Throwable $e) {
+                error_log("ensureCategoryColumns({$table}) notice: " . $e->getMessage());
+            }
+        }
+    }
+
     /**
      * Save or update all combined project fields across `projects` and `project_details` tables.
      */
     public static function saveProjectAndDetails(PDO $db, string $projectId, array $input, array $masterData, array $options = []): bool {
+        self::ensureCategoryColumns($db);
         $d = is_array($masterData) ? $masterData : [];
 
         // Helper closure to pick first non-empty value across masterData, input, and fallback
@@ -124,17 +181,50 @@ class PropertyMasterHelper {
             $status = 'pending_review';
         }
 
+        // Apartment & Resale Plot fields on `projects`
+        $defaultOrigin = (stripos($category, 'resale') !== false) ? 'resale' : 'new_project';
+        $listingOrigin = trim((string)$pick(['listingOrigin', 'listing_origin'], $defaultOrigin));
+        if (!in_array($listingOrigin, ['new_project', 'resale'], true)) {
+            $listingOrigin = $defaultOrigin;
+        }
+        $defaultSeller = $listingOrigin === 'resale' ? 'owner' : 'developer';
+        $sellerType = trim((string)$pick(['sellerType', 'seller_type'], $defaultSeller));
+        $bhkConfig = trim((string)$pick(['bhkConfig', 'bhk_config', 'bhkBadge'], ''));
+        $carpetAreaSqft = (int)$parseNumber($pick(['carpetAreaSqft', 'carpet_area_sqft'], 0), 0);
+        $superBuiltupSqft = (int)$parseNumber($pick(['superBuiltupSqft', 'super_builtup_sqft'], 0), 0);
+        $udsSqft = (int)$parseNumber($pick(['udsSqft', 'uds_sqft'], 0), 0);
+        $furnishingStatus = trim((string)$pick(['furnishingStatus', 'furnishing_status'], ''));
+        $possessionStatus = trim((string)$pick(['possessionStatus', 'possession_status'], ''));
+        $isNegotiable = $toBoolInt($pick(['isNegotiable', 'is_negotiable'], 0), 0);
+
+        if ($sqftRate <= 0 && $priceFrom > 0) {
+            if (stripos($category, 'apartment') !== false) {
+                $areaBasis = $superBuiltupSqft > 0 ? $superBuiltupSqft : $carpetAreaSqft;
+                if ($areaBasis > 0) $sqftRate = round($priceFrom / $areaBasis);
+            } elseif ($minPlotSize > 0) {
+                $sqftRate = round($priceFrom / $minPlotSize);
+            }
+        }
+        if (stripos($category, 'apartment') !== false && $superBuiltupSqft > 0 && $minPlotSize <= 600) {
+            $minPlotSize = $superBuiltupSqft;
+            $maxPlotSize = max($superBuiltupSqft, $maxPlotSize);
+        }
+
         // Insert / Update `projects`
         $projSql = "
             INSERT INTO projects (
                 project_id, project_name, developer_id, developer_name, district, city, locality,
-                category, type, land_type, price_from, price_to, sqft_rate, min_plot_size, max_plot_size,
+                category, type, land_type, listing_origin, seller_type, bhk_config,
+                carpet_area_sqft, super_builtup_sqft, uds_sqft, furnishing_status, possession_status, is_negotiable,
+                price_from, price_to, sqft_rate, min_plot_size, max_plot_size,
                 project_stage, launch_date, possession_date, rera_no, brokerage, no_brokerage,
                 featured, free_access, whatsapp_number, cover_image, interactive_map,
                 total_units, units_sold, project_status, submitted_by, submitted_by_user_id, status
             ) VALUES (
                 :project_id, :project_name, :developer_id, :developer_name, :district, :city, :locality,
-                :category, :type, :land_type, :price_from, :price_to, :sqft_rate, :min_plot_size, :max_plot_size,
+                :category, :type, :land_type, :listing_origin, :seller_type, :bhk_config,
+                :carpet_area_sqft, :super_builtup_sqft, :uds_sqft, :furnishing_status, :possession_status, :is_negotiable,
+                :price_from, :price_to, :sqft_rate, :min_plot_size, :max_plot_size,
                 :project_stage, :launch_date, :possession_date, :rera_no, :brokerage, :no_brokerage,
                 :featured, :free_access, :whatsapp_number, :cover_image, :interactive_map,
                 :total_units, :units_sold, :project_status, :submitted_by, :submitted_by_user_id, :status
@@ -148,6 +238,15 @@ class PropertyMasterHelper {
                 category = VALUES(category),
                 type = VALUES(type),
                 land_type = VALUES(land_type),
+                listing_origin = VALUES(listing_origin),
+                seller_type = VALUES(seller_type),
+                bhk_config = VALUES(bhk_config),
+                carpet_area_sqft = VALUES(carpet_area_sqft),
+                super_builtup_sqft = VALUES(super_builtup_sqft),
+                uds_sqft = VALUES(uds_sqft),
+                furnishing_status = VALUES(furnishing_status),
+                possession_status = VALUES(possession_status),
+                is_negotiable = VALUES(is_negotiable),
                 price_from = VALUES(price_from),
                 price_to = VALUES(price_to),
                 sqft_rate = VALUES(sqft_rate),
@@ -184,6 +283,15 @@ class PropertyMasterHelper {
                 ':category'             => $category !== '' ? $category : 'Gated CMDA Plots',
                 ':type'                 => $type !== '' ? $type : 'Residential',
                 ':land_type'            => $landType !== '' ? $landType : 'Residential',
+                ':listing_origin'       => $listingOrigin,
+                ':seller_type'          => $sellerType !== '' ? $sellerType : $defaultSeller,
+                ':bhk_config'           => $bhkConfig !== '' ? $bhkConfig : null,
+                ':carpet_area_sqft'     => $carpetAreaSqft > 0 ? $carpetAreaSqft : null,
+                ':super_builtup_sqft'   => $superBuiltupSqft > 0 ? $superBuiltupSqft : null,
+                ':uds_sqft'             => $udsSqft > 0 ? $udsSqft : null,
+                ':furnishing_status'    => $furnishingStatus !== '' ? $furnishingStatus : null,
+                ':possession_status'    => $possessionStatus !== '' ? $possessionStatus : null,
+                ':is_negotiable'        => $isNegotiable,
                 ':price_from'           => $priceFrom,
                 ':price_to'             => $priceTo,
                 ':sqft_rate'            => $sqftRate,
@@ -274,6 +382,28 @@ class PropertyMasterHelper {
             $layoutPdf = trim((string)$pick(['layoutPdf', 'layout_pdf'], ''));
             $brochure = trim((string)$pick(['brochure'], ''));
 
+            // Apartment & Resale Plot fields on `project_details`
+            $towerCount = (int)$parseNumber($pick(['towerCount', 'tower_count'], 0), 0);
+            $totalFloors = (int)$parseNumber($pick(['totalFloors', 'total_floors'], 0), 0);
+            $floorNumber = trim((string)$pick(['floorNumber', 'floor_number'], ''));
+            $bathroomCount = (int)$parseNumber($pick(['bathroomCount', 'bathroom_count'], 0), 0);
+            $balconyCount = (int)$parseNumber($pick(['balconyCount', 'balcony_count'], 0), 0);
+            $carParking = trim((string)$pick(['carParking', 'car_parking'], ''));
+            $maintenanceMonthly = (int)$parseNumber($pick(['maintenanceMonthly', 'maintenance_monthly'], 0), 0);
+            $liftAvailable = $toBoolInt($pick(['liftAvailable', 'lift_available'], 0), 0);
+            $powerBackup = trim((string)$pick(['powerBackup', 'power_backup'], ''));
+            $floorPlansRaw = $pick(['floorPlansJson', 'floor_plans_json', 'floorPlans'], '');
+            $floorPlansJson = is_array($floorPlansRaw)
+                ? json_encode($floorPlansRaw)
+                : (trim((string)$floorPlansRaw) !== '' ? trim((string)$floorPlansRaw) : null);
+
+            $originalLayoutName = trim((string)$pick(['originalLayoutName', 'original_layout_name'], ''));
+            $propertyAgeYears = trim((string)$pick(['propertyAgeYears', 'property_age_years'], ''));
+            $ownershipType = trim((string)$pick(['ownershipType', 'ownership_type'], 'Freehold'));
+            $pattaAvailable = $toBoolInt($pick(['pattaAvailable', 'patta_available'], 1), 1);
+            $ecClear = $toBoolInt($pick(['ecClear', 'ec_clear'], 1), 1);
+            $resaleReason = trim((string)$pick(['resaleReason', 'resale_reason'], ''));
+
             $detSql = "
                 INSERT INTO project_details (
                     project_id, total_layout_area, total_plots, available_plot_sizes, dimensions,
@@ -282,7 +412,10 @@ class PropertyMasterHelper {
                     water, electricity, parks, security, other_facilities,
                     gps, nearby_roads, railway_station, schools, hospitals,
                     employment_hubs, residential_development, infrastructure_projects,
-                    gallery, videos, drone_videos, layout_pdf, brochure
+                    gallery, videos, drone_videos, layout_pdf, brochure,
+                    tower_count, total_floors, floor_number, bathroom_count, balcony_count,
+                    car_parking, maintenance_monthly, lift_available, power_backup, floor_plans_json,
+                    original_layout_name, property_age_years, ownership_type, patta_available, ec_clear, resale_reason
                 ) VALUES (
                     :project_id, :total_layout_area, :total_plots, :available_plot_sizes, :dimensions,
                     :road_width, :corner_plot, :land_type, :approval_authority, :approval_reference,
@@ -290,7 +423,10 @@ class PropertyMasterHelper {
                     :water, :electricity, :parks, :security, :other_facilities,
                     :gps, :nearby_roads, :railway_station, :schools, :hospitals,
                     :employment_hubs, :residential_development, :infrastructure_projects,
-                    :gallery, :videos, :drone_videos, :layout_pdf, :brochure
+                    :gallery, :videos, :drone_videos, :layout_pdf, :brochure,
+                    :tower_count, :total_floors, :floor_number, :bathroom_count, :balcony_count,
+                    :car_parking, :maintenance_monthly, :lift_available, :power_backup, :floor_plans_json,
+                    :original_layout_name, :property_age_years, :ownership_type, :patta_available, :ec_clear, :resale_reason
                 ) ON DUPLICATE KEY UPDATE
                     total_layout_area = VALUES(total_layout_area),
                     total_plots = VALUES(total_plots),
@@ -323,7 +459,23 @@ class PropertyMasterHelper {
                     videos = VALUES(videos),
                     drone_videos = VALUES(drone_videos),
                     layout_pdf = VALUES(layout_pdf),
-                    brochure = VALUES(brochure)
+                    brochure = VALUES(brochure),
+                    tower_count = VALUES(tower_count),
+                    total_floors = VALUES(total_floors),
+                    floor_number = VALUES(floor_number),
+                    bathroom_count = VALUES(bathroom_count),
+                    balcony_count = VALUES(balcony_count),
+                    car_parking = VALUES(car_parking),
+                    maintenance_monthly = VALUES(maintenance_monthly),
+                    lift_available = VALUES(lift_available),
+                    power_backup = VALUES(power_backup),
+                    floor_plans_json = VALUES(floor_plans_json),
+                    original_layout_name = VALUES(original_layout_name),
+                    property_age_years = VALUES(property_age_years),
+                    ownership_type = VALUES(ownership_type),
+                    patta_available = VALUES(patta_available),
+                    ec_clear = VALUES(ec_clear),
+                    resale_reason = VALUES(resale_reason)
             ";
 
             $dStmt = $db->prepare($detSql);
@@ -360,7 +512,23 @@ class PropertyMasterHelper {
                 ':videos'                  => $videos !== '' ? $videos : null,
                 ':drone_videos'            => $droneVideos !== '' ? $droneVideos : null,
                 ':layout_pdf'              => $layoutPdf !== '' ? $layoutPdf : null,
-                ':brochure'                => $brochure !== '' ? $brochure : null
+                ':brochure'                => $brochure !== '' ? $brochure : null,
+                ':tower_count'             => $towerCount > 0 ? $towerCount : null,
+                ':total_floors'            => $totalFloors > 0 ? $totalFloors : null,
+                ':floor_number'            => $floorNumber !== '' ? $floorNumber : null,
+                ':bathroom_count'          => $bathroomCount > 0 ? $bathroomCount : null,
+                ':balcony_count'           => $balconyCount > 0 ? $balconyCount : null,
+                ':car_parking'             => $carParking !== '' ? $carParking : null,
+                ':maintenance_monthly'     => $maintenanceMonthly > 0 ? $maintenanceMonthly : null,
+                ':lift_available'          => $liftAvailable,
+                ':power_backup'            => $powerBackup !== '' ? $powerBackup : null,
+                ':floor_plans_json'        => $floorPlansJson,
+                ':original_layout_name'    => $originalLayoutName !== '' ? $originalLayoutName : null,
+                ':property_age_years'      => $propertyAgeYears !== '' ? $propertyAgeYears : null,
+                ':ownership_type'          => $ownershipType !== '' ? $ownershipType : 'Freehold',
+                ':patta_available'         => $pattaAvailable,
+                ':ec_clear'                => $ecClear,
+                ':resale_reason'           => $resaleReason !== '' ? $resaleReason : null
             ]);
 
             // Sync into `properties` table so unified search, role dashboards, and legacy queries stay 100% in sync

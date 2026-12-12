@@ -109,15 +109,112 @@ export interface PropertyMasterData {
   layoutPdf: string;
   brochure: string;
   remarks: string;
+
+  // APARTMENTS & RESALE PLOTS EXTENSIONS
+  listingOrigin?: 'new_project' | 'resale' | '';
+  sellerType?: 'developer' | 'owner' | 'agent' | '';
+  isNegotiable?: boolean;
+  bhkConfig?: string;
+  superBuiltupSqft?: number | null;
+  carpetAreaSqft?: number | null;
+  udsSqft?: number | null;
+  furnishingStatus?: string;
+  possessionStatus?: string;
+  towerCount?: number | null;
+  totalFloors?: number | null;
+  floorNumber?: string;
+  bathroomCount?: number | null;
+  balconyCount?: number | null;
+  carParking?: string;
+  maintenanceMonthly?: number | null;
+  liftAvailable?: boolean;
+  powerBackup?: string;
+  originalLayoutName?: string;
+  propertyAgeYears?: string;
+  ownershipType?: string;
+  pattaAvailable?: boolean;
+  ecClear?: boolean;
+  resaleReason?: string;
 }
 
 export const MASTER_CATEGORY_OPTIONS = [
   'Gated CMDA Plots',
+  'Resale Plots',
+  'Apartments & Flats',
   'DTCP Sanctioned Plots',
   'Commercial Spaces',
   'Farm Land & Estates',
-  'Apartments & Flats',
   'Independent Villas'
+] as const;
+
+export const MASTER_BHK_OPTIONS = [
+  '1 BHK',
+  '2 BHK',
+  '3 BHK',
+  '2 & 3 BHK',
+  '4+ BHK',
+  'Studio'
+] as const;
+
+export const MASTER_FURNISHING_OPTIONS = [
+  'Unfurnished',
+  'Semi-Furnished',
+  'Fully Furnished'
+] as const;
+
+export const MASTER_POSSESSION_OPTIONS = [
+  'Ready to Move',
+  'Under Construction',
+  'Immediate'
+] as const;
+
+export const MASTER_PARKING_OPTIONS = [
+  '1 Covered',
+  '2 Covered',
+  'Open Parking',
+  'None'
+] as const;
+
+export const MASTER_SELLER_TYPE_OPTIONS = [
+  'owner',
+  'agent',
+  'developer'
+] as const;
+
+export const MASTER_OWNERSHIP_OPTIONS = [
+  'Freehold',
+  'Power of Attorney',
+  'Co-operative Society'
+] as const;
+
+export const MASTER_PROPERTY_AGE_OPTIONS = [
+  'New',
+  '0-2 Years',
+  '2-5 Years',
+  '5-10 Years',
+  '10+ Years'
+] as const;
+
+export const MASTER_POWER_BACKUP_OPTIONS = [
+  'Full DG Backup',
+  'Common Areas + Inverter',
+  'Common Areas Only',
+  'None'
+] as const;
+
+export const MASTER_APARTMENT_AMENITIES = [
+  'Lift',
+  '24×7 Power Backup',
+  'Covered Car Parking',
+  'Clubhouse',
+  'Gymnasium',
+  'Swimming Pool',
+  'EV Charging',
+  'CCTV Surveillance',
+  'Intercom / Video Door Phone',
+  'Children Play Area',
+  'Rainwater Harvesting',
+  'Fire Safety System'
 ] as const;
 
 export const MASTER_TYPE_OPTIONS = [
@@ -405,7 +502,32 @@ export function createBlankMasterData(): PropertyMasterData {
     droneVideos: '',
     layoutPdf: '',
     brochure: '',
-    remarks: ''
+    remarks: '',
+
+    listingOrigin: 'new_project',
+    sellerType: 'developer',
+    isNegotiable: false,
+    bhkConfig: '',
+    superBuiltupSqft: null,
+    carpetAreaSqft: null,
+    udsSqft: null,
+    furnishingStatus: '',
+    possessionStatus: '',
+    towerCount: null,
+    totalFloors: null,
+    floorNumber: '',
+    bathroomCount: null,
+    balconyCount: null,
+    carParking: '1 Covered',
+    maintenanceMonthly: null,
+    liftAvailable: true,
+    powerBackup: 'Full DG Backup',
+    originalLayoutName: '',
+    propertyAgeYears: '',
+    ownershipType: 'Freehold',
+    pattaAvailable: true,
+    ecClear: true,
+    resaleReason: ''
   };
 }
 

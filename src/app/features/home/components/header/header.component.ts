@@ -36,8 +36,10 @@ import { LocationService } from '../../../../core/services/location.service';
               </button>
               @if (isHeaderModeDropdownOpen()) {
                 <div class="hss-mode-menu" role="listbox">
-                  <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'buy'" (click)="selectHeaderSearchMode('buy', $event)">Buy</button>
-                  <button type="button" class="hss-mode-option" (click)="selectHeaderSearchMode('sell', $event)">Sell</button>
+                  <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'buy'" (click)="selectHeaderSearchMode('buy', $event)">New Plots</button>
+                  <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'resale-plots'" (click)="selectHeaderSearchMode('resale-plots', $event)">Resale Plots</button>
+                  <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'apartments'" (click)="selectHeaderSearchMode('apartments', $event)">Apartments</button>
+                  <button type="button" class="hss-mode-option" (click)="selectHeaderSearchMode('sell', $event)">Sell / Post</button>
                   <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'commercial'" (click)="selectHeaderSearchMode('commercial', $event)">Commercial</button>
                 </div>
               }
@@ -91,8 +93,9 @@ import { LocationService } from '../../../../core/services/location.service';
           </div>
         } @else {
           <nav class="nav-links">
-            <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Gated CMDA Plots' }">Plots &amp; Land</a>
-            <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Commercial Spaces' }">Commercial</a>
+            <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Gated CMDA Plots' }">New Plots</a>
+            <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Resale Plots' }">Resale Plots</a>
+            <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Apartments & Flats' }">Apartments</a>
             <a class="nav-link" routerLink="/developers">Developers</a>
             <a class="nav-link" routerLink="/subscriptions">Membership Plans</a>
           </nav>
@@ -1724,7 +1727,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
   readonly isScrolled = signal<boolean>(false);
   readonly showStickySearch = signal<boolean>(false);
   readonly headerSearchText = signal<string>('');
-  readonly headerSearchMode = signal<'buy' | 'commercial'>('buy');
+  readonly headerSearchMode = signal<'buy' | 'resale-plots' | 'apartments' | 'commercial'>('buy');
   readonly isHeaderModeDropdownOpen = signal<boolean>(false);
   readonly isHeaderSuggestOpen = signal<boolean>(false);
   readonly headerSuggestions = signal<any[]>([]);
@@ -1803,7 +1806,19 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   getHeaderModeLabel(): string {
-    return this.headerSearchMode() === 'commercial' ? 'Commercial' : 'Buy';
+    const m = this.headerSearchMode();
+    if (m === 'resale-plots') return 'Resale Plots';
+    if (m === 'apartments') return 'Apartments';
+    if (m === 'commercial') return 'Commercial';
+    return 'New Plots';
+  }
+
+  private getHeaderSearchType(): string | null {
+    const m = this.headerSearchMode();
+    if (m === 'resale-plots') return 'Resale Plots';
+    if (m === 'apartments') return 'Apartments & Flats';
+    if (m === 'commercial') return 'Commercial Spaces';
+    return null;
   }
 
   toggleHeaderModeDropdown(event: Event): void {
@@ -1812,7 +1827,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
     this.isHeaderSuggestOpen.set(false);
   }
 
-  selectHeaderSearchMode(mode: 'buy' | 'sell' | 'commercial', event: Event): void {
+  selectHeaderSearchMode(mode: 'buy' | 'resale-plots' | 'apartments' | 'sell' | 'commercial', event: Event): void {
     event.stopPropagation();
     this.isHeaderModeDropdownOpen.set(false);
     if (mode === 'sell') {
@@ -1820,7 +1835,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
       return;
     }
     this.headerSearchMode.set(mode);
-    this.stickyModeChange.emit(mode);
+    this.stickyModeChange.emit(mode === 'commercial' ? 'commercial' : 'buy');
   }
 
   getHeaderSearchPlaceholder(): string {
@@ -1871,7 +1886,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
         this.router.navigate(['/search'], {
           queryParams: {
             openMobileSearch: '1',
-            type: this.headerSearchMode() === 'commercial' ? 'Commercial Spaces' : null
+            type: this.getHeaderSearchType()
           }
         });
       }
@@ -1897,7 +1912,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
       this.router.navigate(['/search'], {
         queryParams: {
           q: q || null,
-          type: this.headerSearchMode() === 'commercial' ? 'Commercial Spaces' : null
+          type: this.getHeaderSearchType()
         }
       });
     }
@@ -1919,7 +1934,7 @@ export class HeaderComponent implements OnInit, OnDestroy, OnChanges {
       this.router.navigate(['/search'], {
         queryParams: {
           q: q || null,
-          type: this.headerSearchMode() === 'commercial' ? 'Commercial Spaces' : null
+          type: this.getHeaderSearchType()
         }
       });
     }

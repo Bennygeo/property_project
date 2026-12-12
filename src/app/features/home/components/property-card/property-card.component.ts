@@ -115,6 +115,29 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
       <!-- Card Content -->
       <div class="card-content">
+        <!-- Category / Asset Classification Strip -->
+        <div class="card-cat-strip">
+          @if (property.propertyType === 'Apartments & Flats') {
+            <span class="cat-pill cat-apt">{{ property.bhkBadge || 'Apartment' }}</span>
+            @if (property.possessionStatus) {
+              <span class="cat-meta-tag">{{ property.possessionStatus }}</span>
+            }
+          } @else if (property.propertyType === 'Resale Plots' || property.listingOrigin === 'resale') {
+            <span class="cat-pill cat-resale">Resale Plot</span>
+            @if (property.sellerType === 'owner') {
+              <span class="cat-meta-tag">Direct Owner</span>
+            }
+            @if (property.isNegotiable) {
+              <span class="cat-meta-tag">Negotiable</span>
+            }
+          } @else {
+            <span class="cat-pill cat-plot">{{ property.propertyType || 'Plot Layout' }}</span>
+          }
+          @if (property.sqft) {
+            <span class="cat-sqft">{{ property.sqft }}</span>
+          }
+        </div>
+
         <!-- Title (Property Name First) -->
         <h3 class="property-title" [title]="property.title">
           <a [routerLink]="['/property', property.id]" class="title-link">{{ property.title }}</a>
@@ -172,6 +195,58 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
 
     .property-card:hover {
       border-color: rgba(61, 43, 31, 0.3);
+    }
+
+    .card-cat-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+
+    .cat-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
+    }
+
+    .cat-plot {
+      background: #f4ede0;
+      color: #5c4333;
+      border: 1px solid rgba(61, 43, 31, 0.14);
+    }
+
+    .cat-resale {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .cat-apt {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+
+    .cat-meta-tag {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #f8fafc;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      font-weight: 600;
+      font-size: 10px;
+    }
+
+    .cat-sqft {
+      margin-left: auto;
+      font-weight: 700;
+      color: #3d2b1f;
+      font-size: 11px;
     }
 
     /* Media Frame - 3px Top Radius */

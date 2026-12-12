@@ -1869,6 +1869,132 @@
         <!-- DETAILS BELOW BANNER: MASKED AND NOT DOWNLOADED WHEN QUOTA LIMIT IS REACHED -->
         @if (!isViewRestricted()) {
 
+        <!-- APARTMENTS & RESALE PLOTS ADAPTIVE SPECS CARDS -->
+        @if (isApartment()) {
+        <section class="hanu-card fap-adaptive-card" aria-label="Apartment Specifications">
+          <div class="hanu-card-header">
+            <div>
+              <h2>Apartment &amp; Building Specifications</h2>
+              <p class="hanu-card-subtitle">
+                {{ prop.listingOrigin === 'resale' ? 'Verified Resale Flat · Ready Inspection' : 'Developer Residence · RERA & CMDA Specs' }}
+              </p>
+            </div>
+            <span class="fap-type-pill fap-pill-apt">{{ prop.bhkConfig || prop.bhkBadge || 'Apartment' }}</span>
+          </div>
+
+          <div class="hanu-specs-grid">
+            <div class="hanu-spec-item">
+              <span class="spec-label">Configuration</span>
+              <span class="spec-value">{{ prop.bhkConfig || prop.bhkBadge || '2 / 3 BHK' }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">Super Built-up Area</span>
+              <span class="spec-value">{{ prop.superBuiltupSqft ? (prop.superBuiltupSqft | number) + ' sq.ft' : (prop.sqft || '—') }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">Carpet Area</span>
+              <span class="spec-value">{{ prop.carpetAreaSqft ? (prop.carpetAreaSqft | number) + ' sq.ft' : 'Standard' }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">UDS (Land Share)</span>
+              <span class="spec-value">{{ prop.udsSqft ? (prop.udsSqft | number) + ' sq.ft' : 'Proportionate' }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">Floor / Total Floors</span>
+              <span class="spec-value">{{ prop.apartmentDetails?.floorNumber || 'Multiple' }} / {{ prop.apartmentDetails?.totalFloors || '—' }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">Furnishing</span>
+              <span class="spec-value">{{ prop.furnishingStatus || 'Unfurnished' }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">Car Parking</span>
+              <span class="spec-value">{{ prop.apartmentDetails?.parkingBays || '1 Covered' }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">Monthly Maintenance</span>
+              <span class="spec-value">{{ prop.apartmentDetails?.maintenanceFee || 'Standard' }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">Lift &amp; Power Backup</span>
+              <span class="spec-value">{{ prop.apartmentDetails?.liftAvailable !== false ? 'Lift Available' : 'No Lift' }} · {{ prop.apartmentDetails?.powerBackup || 'DG Backup' }}</span>
+            </div>
+          </div>
+
+          @if (prop.floorPlans && prop.floorPlans.length > 0) {
+          <div class="fap-floorplans-wrap">
+            <div class="fap-fp-tabs">
+              @for (fp of prop.floorPlans; track fp.id; let idx = $index) {
+              <button type="button" class="fap-fp-tab" [class.active]="activeFloorPlanIndex() === idx" (click)="activeFloorPlanIndex.set(idx)">
+                {{ fp.type || fp.name }}
+              </button>
+              }
+            </div>
+            @if (prop.floorPlans[activeFloorPlanIndex()]; as activeFp) {
+            <div class="fap-fp-card">
+              <div class="fap-fp-meta">
+                <h4>{{ activeFp.name }} ({{ activeFp.type }})</h4>
+                <div class="fap-fp-stats">
+                  <span>SBA: <strong>{{ activeFp.superArea }}</strong></span>
+                  <span>Carpet: <strong>{{ activeFp.carpetArea }}</strong></span>
+                  @if (activeFp.uds) {
+                  <span>UDS: <strong>{{ activeFp.uds }}</strong></span>
+                  }
+                  <span>Est. Price: <strong>{{ activeFp.priceEstimate }}</strong></span>
+                </div>
+              </div>
+              @if (activeFp.imageUrl) {
+              <img [src]="activeFp.imageUrl" [alt]="activeFp.name" class="fap-fp-img" loading="lazy" />
+              }
+            </div>
+            }
+          </div>
+          }
+        </section>
+        }
+
+        @if (isResalePlot()) {
+        <section class="hanu-card fap-adaptive-card fap-resale-card" aria-label="Resale Plot Verification">
+          <div class="hanu-card-header">
+            <div>
+              <h2>Resale Plot &amp; Direct Seller Audit</h2>
+              <p class="hanu-card-subtitle">Verified individual resale plot with title chain, Patta &amp; Encumbrance status</p>
+            </div>
+            <span class="fap-type-pill fap-pill-resale">
+              {{ prop.sellerType === 'owner' ? 'Direct Owner' : 'Verified Seller' }}
+              @if (prop.isNegotiable) { · Negotiable }
+            </span>
+          </div>
+
+          <div class="hanu-specs-grid">
+            <div class="hanu-spec-item">
+              <span class="spec-label">Original Layout</span>
+              <span class="spec-value">{{ prop.resalePlotDetails?.originalLayoutName || prop.projectName }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">Ownership Type</span>
+              <span class="spec-value">{{ prop.resalePlotDetails?.ownershipType || 'Freehold' }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">Patta / Chitta</span>
+              <span class="spec-value">{{ prop.resalePlotDetails?.pattaAvailable !== false ? 'Individual Patta Ready' : 'Applied' }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">EC (Encumbrance)</span>
+              <span class="spec-value">{{ prop.resalePlotDetails?.ecClear !== false ? '100% Clear Title' : 'Under Review' }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">Property Age</span>
+              <span class="spec-value">{{ prop.resalePlotDetails?.propertyAgeYears || '2-5 Years' }}</span>
+            </div>
+            <div class="hanu-spec-item">
+              <span class="spec-label">Price Flexibility</span>
+              <span class="spec-value">{{ prop.isNegotiable ? 'Negotiable' : 'Fixed Price' }}</span>
+            </div>
+          </div>
+        </section>
+        }
+
         <!-- ====================================================================== -->
         <!-- IMPROVISED EXECUTIVE CONTEXT BAR: 6 CRITICAL PURCHASE VALUE METRICS   -->
         <!-- ====================================================================== -->

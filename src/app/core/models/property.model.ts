@@ -1,8 +1,8 @@
 import { PropertyMasterData } from './property-master.model';
 import { SubdividedPlot } from './subdivided-plot.model';
 
-export type PropertyType = 'Apartments & Flats' | 'Independent Villas' | 'Luxury Penthouses' | 'Gated CMDA Plots' | 'Commercial Spaces' | 'Agricultural Lands';
-export type ListingMode = 'buy' | 'rent' | 'plots' | 'commercial' | 'agricultural';
+export type PropertyType = 'Apartments & Flats' | 'Independent Villas' | 'Luxury Penthouses' | 'Gated CMDA Plots' | 'Resale Plots' | 'Commercial Spaces' | 'Agricultural Lands';
+export type ListingMode = 'buy' | 'rent' | 'plots' | 'resale-plots' | 'apartments' | 'commercial' | 'agricultural';
 
 export interface PremiumMediaItem {
   id: string;
@@ -21,6 +21,7 @@ export interface FloorPlanItem {
   type: string;
   superArea: string;
   carpetArea: string;
+  uds?: string;
   priceEstimate: string;
   imageUrl: string;
   dimensions?: { [key: string]: string };
@@ -29,6 +30,7 @@ export interface FloorPlanItem {
 export interface ApartmentDetails {
   towerCount: string;
   totalFloors: string;
+  floorNumber?: string;
   unitsPerCore: string;
   ceilingHeight: string;
   balconyDeck: string;
@@ -38,6 +40,21 @@ export interface ApartmentDetails {
   parkingBays: string;
   clubhouseSize: string;
   maintenanceFee: string;
+  liftAvailable?: boolean;
+  powerBackup?: string;
+  bathroomCount?: number;
+  balconyCount?: number;
+}
+
+export interface ResalePlotDetails {
+  originalLayoutName?: string;
+  propertyAgeYears?: string;
+  ownershipType?: string;
+  pattaAvailable?: boolean;
+  ecClear?: boolean;
+  resaleReason?: string;
+  sellerType?: string;
+  isNegotiable?: boolean;
 }
 
 export interface PlotDetails {
@@ -162,8 +179,18 @@ export interface Property {
   totalLandParcel?: string;
   totalUnits?: string;
   floorPlans?: FloorPlanItem[];
-  apartmentDetails?: ApartmentDetails;
+  apartmentDetails?: ApartmentDetails | null;
+  resalePlotDetails?: ResalePlotDetails | null;
   plotDetails?: PlotDetails;
+  listingOrigin?: 'new_project' | 'resale' | string;
+  sellerType?: 'developer' | 'owner' | 'agent' | string;
+  isNegotiable?: boolean;
+  bhkConfig?: string | null;
+  carpetAreaSqft?: number | null;
+  superBuiltupSqft?: number | null;
+  udsSqft?: number | null;
+  furnishingStatus?: string | null;
+  possessionStatus?: string | null;
   villaDetails?: VillaDetails;
   commercialDetails?: CommercialDetails;
   amenitiesList?: AmenityItem[];

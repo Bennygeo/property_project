@@ -484,6 +484,24 @@
               </select>
             </div>
 
+            @if (devMaster.category === 'Apartments & Flats') {
+            <div class="form-group">
+              <label for="p-bhk">BHK Configuration</label>
+              <input id="p-bhk" type="text" [(ngModel)]="devMaster.bhkConfig" name="devBhkConfig"
+                placeholder="e.g. 2 & 3 BHK" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="p-sba">Super Built-up Area (sq.ft)</label>
+              <input id="p-sba" type="number" [(ngModel)]="devMaster.superBuiltupSqft" name="devSba"
+                placeholder="e.g. 1340" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="p-uds">UDS (sq.ft)</label>
+              <input id="p-uds" type="number" [(ngModel)]="devMaster.udsSqft" name="devUds"
+                placeholder="e.g. 540" class="form-input">
+            </div>
+            }
+
             <div class="form-group">
               <label for="p-pstatus">Project Status</label>
               <select id="p-pstatus" [(ngModel)]="devMaster.projectStatus" name="devProjectStatus" class="form-select">

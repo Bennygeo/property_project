@@ -2781,6 +2781,15 @@
                 (click)="applyFilter('rejected')">
                 Rejected ({{ adminService.stats().rejected }})
               </button>
+              <span style="width:1px;height:20px;background:#e2e8f0;margin:0 4px;"></span>
+              <button type="button" class="dir-chip" [class.active]="categoryDirectoryFilter() === 'all'"
+                (click)="categoryDirectoryFilter.set('all')">All Categories</button>
+              <button type="button" class="dir-chip" [class.active]="categoryDirectoryFilter() === 'Gated CMDA Plots'"
+                (click)="categoryDirectoryFilter.set('Gated CMDA Plots')">Plot Projects</button>
+              <button type="button" class="dir-chip" [class.active]="categoryDirectoryFilter() === 'Resale Plots'"
+                (click)="categoryDirectoryFilter.set('Resale Plots')">Resale Plots</button>
+              <button type="button" class="dir-chip" [class.active]="categoryDirectoryFilter() === 'Apartments & Flats'"
+                (click)="categoryDirectoryFilter.set('Apartments & Flats')">Apartments</button>
             </div>
           </div>
 
@@ -2799,7 +2808,7 @@
                 </tr>
               </thead>
               <tbody>
-                @for (prop of adminService.properties(); track prop.id) {
+                @for (prop of filteredDirectoryProperties(); track prop.id) {
                 <tr>
                   <td>
                     <div class="table-prop-cell">

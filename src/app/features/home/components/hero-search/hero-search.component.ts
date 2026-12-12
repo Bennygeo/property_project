@@ -64,20 +64,36 @@ export interface PropertyTypeOption {
             Explore multiple developers, compare projects, discover emerging locations and shortlist your ideal plot with professional guidance.
           </p>
 
-          <!-- Buy / Post / Commercial Mode Tabs -->
+          <!-- Buy / Resale Plots / Apartments / Post / Commercial Mode Tabs -->
           <div class="hero-buy-sell-tabs" role="tablist" aria-label="Search and listing modes">
             <button 
               type="button" 
               class="buy-sell-tab-btn" 
               [class.active]="activeHeroTab() === 'buy'" 
               (click)="setHeroTab('buy')" 
-              title="Search and explore verified properties to buy">
-              <span>Buy</span>
+              title="Explore new gated plot projects">
+              <span>New Plots</span>
+            </button>
+            <button 
+              type="button" 
+              class="buy-sell-tab-btn" 
+              [class.active]="activeHeroTab() === 'resale-plots'" 
+              (click)="setHeroTab('resale-plots')" 
+              title="Explore verified resale plots from direct owners">
+              <span>Resale Plots</span>
+            </button>
+            <button 
+              type="button" 
+              class="buy-sell-tab-btn" 
+              [class.active]="activeHeroTab() === 'apartments'" 
+              (click)="setHeroTab('apartments')" 
+              title="Explore new apartment projects and ready-to-move flats">
+              <span>Apartments</span>
             </button>
             <a 
               routerLink="/post-property" 
               class="buy-sell-tab-btn btn-post-link" 
-              title="Post your property">
+              title="Post your plot or apartment">
               <span>Sell</span>
             </a>
             <button 
@@ -2761,8 +2777,8 @@ export class HeroSearchComponent implements OnInit {
     });
   }
 
-  // Hero Top Mode Tabs (Buy | Post | Commercial | Agriculture)
-  readonly activeHeroTab = signal<'buy' | 'commercial' | 'agricultural'>('buy');
+  // Hero Top Mode Tabs (New Plots | Resale Plots | Apartments | Commercial | Agriculture)
+  readonly activeHeroTab = signal<'buy' | 'resale-plots' | 'apartments' | 'commercial' | 'agricultural'>('buy');
 
   // Dedicated Mobile Search Page State (NoBroker-Style Full-Screen View)
   readonly isMobileQuestionnaireOpen = signal<boolean>(false);
@@ -2790,9 +2806,21 @@ export class HeroSearchComponent implements OnInit {
     { value: 'Direct Owner Land', label: 'Direct Owner Land' }
   ];
 
-  setHeroTab(mode: 'buy' | 'commercial' | 'agricultural'): void {
+  setHeroTab(mode: 'buy' | 'resale-plots' | 'apartments' | 'commercial' | 'agricultural'): void {
     this.activeHeroTab.set(mode);
-    if (mode === 'commercial') {
+    if (mode === 'resale-plots') {
+      this.selectedMobileCategory.set('plots');
+      this.selectedTypes.set(['Resale Plots']);
+      this.propertyService.selectedPropertyType.set('Resale Plots');
+      this.propertyService.setCategoryFilter('resale_plots');
+      this.activeRibbonTab.set('plots');
+    } else if (mode === 'apartments') {
+      this.selectedMobileCategory.set('plots');
+      this.selectedTypes.set(['Apartments & Flats']);
+      this.propertyService.selectedPropertyType.set('Apartments & Flats');
+      this.propertyService.setCategoryFilter('apartments');
+      this.activeRibbonTab.set('apartments');
+    } else if (mode === 'commercial') {
       this.selectedMobileCategory.set('commercial');
       this.selectedTypes.set(['Commercial Spaces']);
       this.propertyService.selectedPropertyType.set('Commercial Spaces');
@@ -2830,7 +2858,9 @@ export class HeroSearchComponent implements OnInit {
 
   // 3. Multi-Select Property Classes (100acress style)
   readonly basePropertyTypes: PropertyTypeOption[] = [
-    { value: 'Gated CMDA Plots', label: 'Gated CMDA / DTCP Plots', icon: 'terrain', desc: 'Sanctioned residential land' },
+    { value: 'Gated CMDA Plots', label: 'New Plot Projects', icon: 'terrain', desc: 'Sanctioned residential layouts' },
+    { value: 'Resale Plots', label: 'Resale Plots', icon: 'sell', desc: 'Verified owner & investor plots' },
+    { value: 'Apartments & Flats', label: 'Apartments & Flats', icon: 'apartment', desc: 'New launches & ready-to-move flats' },
     { value: 'Commercial', label: 'Commercial Plots', icon: 'domain', desc: 'Grade-A retail & office parks' },
     { value: 'Agricultural Lands', label: 'Agricultural & Farm Land', icon: 'yard', desc: 'Agri land & managed farm plots' }
   ];
