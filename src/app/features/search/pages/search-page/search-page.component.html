@@ -156,7 +156,12 @@
           <button type="button" class="preset-chip" [class.active]="selectedType() === 'Apartments & Flats'"
             (click)="setType('Apartments & Flats')">
             <span class="material-symbols-outlined">apartment</span>
-            Apartments &amp; Flats
+            Apartments
+          </button>
+          <button type="button" class="preset-chip" [class.active]="selectedType() === 'Resale Flats'"
+            (click)="setType('Resale Flats')">
+            <span class="material-symbols-outlined">home_work</span>
+            Resale Flats
           </button>
           <button type="button" class="preset-chip" [class.active]="selectedBudget() === 'under-50l'"
             (click)="setBudget(selectedBudget() === 'under-50l' ? 'all' : 'under-50l')">

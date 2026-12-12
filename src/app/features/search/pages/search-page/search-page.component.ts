@@ -500,6 +500,7 @@ export class SearchPageComponent implements OnInit {
     { value: 'Gated CMDA Plots', label: 'New Plot Projects', icon: 'terrain' },
     { value: 'Resale Plots', label: 'Resale Plots', icon: 'sell' },
     { value: 'Apartments & Flats', label: 'Apartments & Flats', icon: 'apartment' },
+    { value: 'Resale Flats', label: 'Resale Flats', icon: 'home_work' },
     { value: 'Commercial Spaces', label: 'Commercial Spaces', icon: 'domain' },
     { value: 'Agricultural Lands', label: 'Agricultural Lands', icon: 'yard' }
   ];
@@ -762,6 +763,8 @@ export class SearchPageComponent implements OnInit {
         } else if (t === 'Resale Plots') {
           const isResale = p.propertyType === 'Resale Plots' || (p.listingOrigin === 'resale' && p.propertyType !== 'Apartments & Flats');
           if (!isResale) return false;
+        } else if (t === 'Resale Flats') {
+          if (p.propertyType !== 'Apartments & Flats' || p.listingOrigin !== 'resale') return false;
         } else if (t === 'Apartments & Flats') {
           if (p.propertyType !== 'Apartments & Flats') return false;
         } else if (t === 'Gated CMDA Plots') {
@@ -1049,7 +1052,18 @@ export class SearchPageComponent implements OnInit {
         });
       }
       if (params['type']) {
-        this.selectedType.set(params['type']);
+        const rawT = String(params['type']).trim();
+        const typeNormMap: Record<string, string> = {
+          plots: 'Gated CMDA Plots',
+          resale_plots: 'Resale Plots',
+          'resale-plots': 'Resale Plots',
+          apartments: 'Apartments & Flats',
+          resale_flats: 'Resale Flats',
+          'resale-flats': 'Resale Flats',
+          commercial: 'Commercial Spaces',
+          agricultural: 'Agricultural Lands'
+        };
+        this.selectedType.set(typeNormMap[rawT.toLowerCase()] || rawT);
       }
       if (params['developer']) {
         this.selectedDeveloper.set(params['developer']);

@@ -201,6 +201,8 @@ if (!empty($propertyType) && $propertyType !== 'all') {
         $whereClauses[] = "(p.category = 'Agricultural Lands' OR p.type = 'agricultural' OR p.land_type = 'Agricultural' OR p.land_type = 'Agriculture')";
     } else if (strcasecmp($propertyType, 'resale_plots') === 0 || strcasecmp($propertyType, 'resale-plots') === 0 || strcasecmp($propertyType, 'Resale Plots') === 0) {
         $whereClauses[] = "(p.category = 'Resale Plots' OR (p.listing_origin = 'resale' AND p.category NOT LIKE '%Apartment%'))";
+    } else if (strcasecmp($propertyType, 'resale_flats') === 0 || strcasecmp($propertyType, 'resale-flats') === 0 || strcasecmp($propertyType, 'Resale Flats') === 0) {
+        $whereClauses[] = "((p.category = 'Apartments & Flats' OR p.category LIKE '%Apartment%') AND p.listing_origin = 'resale')";
     } else if (strcasecmp($propertyType, 'apartments') === 0 || strcasecmp($propertyType, 'flats') === 0 || strcasecmp($propertyType, 'Apartments & Flats') === 0) {
         $whereClauses[] = "(p.category = 'Apartments & Flats' OR p.category LIKE '%Apartment%' OR p.type = 'apartments')";
     } else if (strcasecmp($propertyType, 'plots') === 0 || strcasecmp($propertyType, 'Gated CMDA Plots') === 0) {
@@ -218,6 +220,8 @@ if (!empty($listingMode) && $listingMode !== 'all') {
         $whereClauses[] = "(p.type = 'agricultural' OR p.category = 'Agricultural Lands' OR p.land_type = 'Agricultural' OR p.land_type = 'Agriculture')";
     } else if (strcasecmp($listingMode, 'resale-plots') === 0 || strcasecmp($listingMode, 'resale_plots') === 0) {
         $whereClauses[] = "(p.category = 'Resale Plots' OR (p.listing_origin = 'resale' AND p.category NOT LIKE '%Apartment%'))";
+    } else if (strcasecmp($listingMode, 'resale-flats') === 0 || strcasecmp($listingMode, 'resale_flats') === 0) {
+        $whereClauses[] = "((p.category = 'Apartments & Flats' OR p.category LIKE '%Apartment%') AND p.listing_origin = 'resale')";
     } else if (strcasecmp($listingMode, 'apartments') === 0) {
         $whereClauses[] = "(p.category = 'Apartments & Flats' OR p.category LIKE '%Apartment%' OR p.type = 'apartments')";
     } else if (strcasecmp($listingMode, 'plots') === 0) {

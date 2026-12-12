@@ -374,7 +374,9 @@ export class PropertyService {
     // 2. Category filter pill selection
     if (filter !== 'all') {
       let filtered: Property[] = [];
-      if (filter === 'apartments') {
+      if (filter === 'resale_flats' || filter === 'resale-flats') {
+        filtered = all.filter(p => p.propertyType === 'Apartments & Flats' && p.listingOrigin === 'resale');
+      } else if (filter === 'apartments') {
         filtered = all.filter(p => p.propertyType === 'Apartments & Flats');
       } else if (filter === 'resale_plots' || filter === 'resale-plots') {
         filtered = all.filter(p => p.propertyType === 'Resale Plots' || p.listingOrigin === 'resale' && p.propertyType !== 'Apartments & Flats');

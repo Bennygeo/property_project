@@ -60,7 +60,15 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
           class="filter-chip"
           [class.active]="propertyService.activeCategoryFilter() === 'apartments'"
           (click)="setCategory('apartments')">
-          <span>Apartments &amp; Flats</span>
+          <span>Apartments</span>
+        </button>
+
+        <button 
+          type="button" 
+          class="filter-chip"
+          [class.active]="propertyService.activeCategoryFilter() === 'resale_flats'"
+          (click)="setCategory('resale_flats')">
+          <span>Resale Flats</span>
         </button>
 
         <button 
@@ -676,9 +684,9 @@ export class FeaturedPropertiesComponent {
   readonly isAllTamilNaduView = signal<boolean>(false);
   private lastDistrictRev = -1;
 
-  // Strictly capped to at most 8 properties on the Home page
+  // Strictly capped to at most 12 properties on the Home page
   readonly displayedProperties = computed(() => {
-    return this.propertyService.properties().slice(0, 8);
+    return this.propertyService.properties().slice(0, 12);
   });
 
   constructor() {
@@ -698,7 +706,7 @@ export class FeaturedPropertiesComponent {
 
       this.propertyService.loadPropertiesFromApi({
         offset: 0,
-        limit: 8,
+        limit: 12,
         append: false,
         district: isAll ? undefined : (district && district !== 'all' ? district : undefined),
         propertyType: cat !== 'all' ? cat : undefined
@@ -714,7 +722,15 @@ export class FeaturedPropertiesComponent {
     }
     const cat = this.propertyService.activeCategoryFilter();
     if (cat && cat !== 'all') {
-      params['type'] = cat;
+      const typeMap: Record<string, string> = {
+        plots: 'Gated CMDA Plots',
+        resale_plots: 'Resale Plots',
+        apartments: 'Apartments & Flats',
+        resale_flats: 'Resale Flats',
+        commercial: 'Commercial Spaces',
+        agricultural: 'Agricultural Lands'
+      };
+      params['type'] = typeMap[cat] || cat;
     }
     return params;
   }

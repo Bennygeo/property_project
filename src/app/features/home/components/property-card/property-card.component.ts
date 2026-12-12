@@ -118,7 +118,12 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
         <!-- Category / Asset Classification Strip -->
         <div class="card-cat-strip">
           @if (property.propertyType === 'Apartments & Flats') {
-            <span class="cat-pill cat-apt">{{ property.bhkBadge || 'Apartment' }}</span>
+            <span class="cat-pill cat-apt">
+              {{ property.listingOrigin === 'resale' ? 'Resale Flat · ' : '' }}{{ property.bhkBadge || 'Apartment' }}
+            </span>
+            @if (property.listingOrigin === 'resale' && property.sellerType === 'owner') {
+              <span class="cat-meta-tag">Direct Owner</span>
+            }
             @if (property.possessionStatus) {
               <span class="cat-meta-tag">{{ property.possessionStatus }}</span>
             }
