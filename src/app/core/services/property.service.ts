@@ -231,14 +231,14 @@ function ensureMinFourPhotos(
   const result: string[] = [];
   const list = Array.isArray(photos) ? photos : [];
   for (const item of list) {
-    if (typeof item === 'string' && (item.startsWith('http') || item.startsWith('/'))) {
+    if (typeof item === 'string' && (item.startsWith('http') || item.startsWith('/') || item.startsWith('assets/'))) {
       const clean = sanitizeMediaUrl(item, mainImg);
       if (!result.includes(clean)) {
         result.push(clean);
       }
     }
   }
-  if (result.length === 0 && typeof mainImg === 'string' && (mainImg.startsWith('http') || mainImg.startsWith('/'))) {
+  if (result.length === 0 && typeof mainImg === 'string' && (mainImg.startsWith('http') || mainImg.startsWith('/') || mainImg.startsWith('assets/'))) {
     result.push(sanitizeMediaUrl(mainImg, DEFAULT_PROPERTY_GALLERY[0]));
   }
   for (let i = 0; i < pool.length && result.length < 4; i++) {
@@ -1219,7 +1219,7 @@ export class PropertyService {
               p.city
             );
             const fallbackMain = mockImages[globalIdx % mockImages.length];
-            const resolvedImg = (p.imageUrl && typeof p.imageUrl === 'string' && (p.imageUrl.startsWith('http') || p.imageUrl.startsWith('/')))
+            const resolvedImg = (p.imageUrl && typeof p.imageUrl === 'string' && (p.imageUrl.startsWith('http') || p.imageUrl.startsWith('/') || p.imageUrl.startsWith('assets/')))
               ? sanitizeMediaUrl(p.imageUrl, fallbackMain)
               : fallbackMain;
             const resolvedPhotos = p.isViewRestricted
@@ -1323,8 +1323,8 @@ export class PropertyService {
               p.city
             );
             const fallbackMain = mockImages[idx % mockImages.length];
-            const resolvedImg = (p.imageUrl && typeof p.imageUrl === 'string' && p.imageUrl.startsWith('http'))
-              ? p.imageUrl
+            const resolvedImg = (p.imageUrl && typeof p.imageUrl === 'string' && (p.imageUrl.startsWith('http') || p.imageUrl.startsWith('/') || p.imageUrl.startsWith('assets/')))
+              ? sanitizeMediaUrl(p.imageUrl, fallbackMain)
               : fallbackMain;
             const resolvedPhotos = p.isViewRestricted
               ? [resolvedImg]
