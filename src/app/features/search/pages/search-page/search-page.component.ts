@@ -500,7 +500,6 @@ export class SearchPageComponent implements OnInit {
     { value: 'Gated CMDA Plots', label: 'New Plot Projects', icon: 'terrain' },
     { value: 'Resale Plots', label: 'Resale Plots', icon: 'sell' },
     { value: 'Apartments & Flats', label: 'Apartments & Flats', icon: 'apartment' },
-    { value: 'Resale Flats', label: 'Resale Flats', icon: 'home_work' },
     { value: 'Commercial Spaces', label: 'Commercial Spaces', icon: 'domain' },
     { value: 'Agricultural Lands', label: 'Agricultural Lands', icon: 'yard' }
   ];

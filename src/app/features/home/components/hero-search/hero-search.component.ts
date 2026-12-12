@@ -90,12 +90,6 @@ export interface PropertyTypeOption {
               title="Explore new apartment projects and ready-to-move flats">
               <span>Apartments</span>
             </button>
-            <a 
-              routerLink="/post-property" 
-              class="buy-sell-tab-btn btn-post-link" 
-              title="Post your plot or apartment">
-              <span>Sell</span>
-            </a>
             <button 
               type="button" 
               class="buy-sell-tab-btn" 

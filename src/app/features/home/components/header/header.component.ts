@@ -39,7 +39,6 @@ import { LocationService } from '../../../../core/services/location.service';
                   <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'buy'" (click)="selectHeaderSearchMode('buy', $event)">New Plots</button>
                   <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'resale-plots'" (click)="selectHeaderSearchMode('resale-plots', $event)">Resale Plots</button>
                   <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'apartments'" (click)="selectHeaderSearchMode('apartments', $event)">Apartments</button>
-                  <button type="button" class="hss-mode-option" (click)="selectHeaderSearchMode('sell', $event)">Sell / Post</button>
                   <button type="button" class="hss-mode-option" [class.active]="headerSearchMode() === 'commercial'" (click)="selectHeaderSearchMode('commercial', $event)">Commercial</button>
                 </div>
               }
@@ -103,6 +102,12 @@ import { LocationService } from '../../../../core/services/location.service';
 
         <!-- Right Actions -->
         <div class="header-actions">
+
+          <!-- Post Property FREE Button -->
+          <a class="post-prop-free-btn" routerLink="/post-property" title="Post your plot or apartment for free">
+            <span>Post Property</span>
+            <span class="free-tag">FREE</span>
+          </a>
 
           <!-- Shortlist Counter -->
           <a class="shortlist-btn" [routerLink]="['/profile']" [queryParams]="{ tab: 'favourites' }" (click)="onShortlistNavClick($event)" title="Saved Shortlisted Properties">
@@ -1030,6 +1035,34 @@ import { LocationService } from '../../../../core/services/location.service';
     /* Minimalistic Points Pill */
 
     /* Shortlist Button */
+    .post-prop-free-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      background: #3d2b1f;
+      color: #faf6ee;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid #3d2b1f;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .post-prop-free-btn:hover {
+      background: #2b1e16;
+    }
+    .post-prop-free-btn .free-tag {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #eedb72;
+      color: #2b1e16;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
     .shortlist-btn {
       display: none;
       align-items: center;
