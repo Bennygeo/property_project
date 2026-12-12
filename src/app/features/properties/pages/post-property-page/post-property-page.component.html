@@ -698,13 +698,19 @@
                 <div class="form-block">
                   <div class="block-heading-row">
                     <h3 class="block-heading">
-                      <span class="material-symbols-outlined block-icon">square_foot</span>
-                      <span>3. Plot Details &amp; Valuation (Auto-Calculated)</span>
+                      <span class="material-symbols-outlined block-icon">{{ isApartmentCategory() ? 'apartment' : 'square_foot' }}</span>
+                      <span>{{ isApartmentCategory() ? '3. Apartment / Resale Flat Details & Valuation' : '3. Plot Details & Valuation (Auto-Calculated)' }}</span>
                     </h3>
-                    <span class="group-badge">PLOT DETAILS</span>
+                    <span class="group-badge">{{ isApartmentCategory() ? 'FLAT DETAILS' : 'PLOT DETAILS' }}</span>
                   </div>
                   <div class="block-draft-hatch" aria-hidden="true"></div>
-                  @if (isProjectMode()) {
+                  @if (isApartmentCategory()) {
+                  <p class="section-subtext">
+                    {{ master.listingOrigin === 'resale'
+                      ? 'Resale Flat Mode: Enter BHK configuration, built-up & carpet areas, UDS, floor, furnishing, and asking price.'
+                      : 'Apartment Project Mode: Enter BHK configurations, Super Built-up & Carpet areas, UDS, tower specs, and price range.' }}
+                  </p>
+                  } @else if (isProjectMode()) {
                   <p class="section-subtext">
                     Project Range Mode: Specify plot size range (sq.ft), price range, and plot inventory (total, sold, and available plots).
                   </p>
@@ -715,6 +721,197 @@
                   }
 
                   <div class="form-grid-3">
+                    @if (isApartmentCategory()) {
+                    <div class="input-group">
+                      <label class="input-label">BHK Configuration *</label>
+                      <select class="form-select" [(ngModel)]="master.bhkConfig" name="aptBhkConfig" required>
+                        <option value="">-- Select BHK --</option>
+                        @for (opt of bhkOptions; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Super Built-up Area (sq.ft) *</label>
+                      <input type="number" class="form-input font-semibold" [(ngModel)]="master.superBuiltupSqft" name="aptSuperBuiltupSqft"
+                        (ngModelChange)="onApartmentPriceOrAreaChange()" placeholder="e.g. 1340" required />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Carpet Area (sq.ft)</label>
+                      <input type="number" class="form-input" [(ngModel)]="master.carpetAreaSqft" name="aptCarpetAreaSqft"
+                        (ngModelChange)="onApartmentPriceOrAreaChange()" placeholder="e.g. 965" />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">UDS / Land Share (sq.ft)</label>
+                      <input type="number" class="form-input" [(ngModel)]="master.udsSqft" name="aptUdsSqft" placeholder="e.g. 540" />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">{{ master.listingOrigin === 'resale' ? 'Expected Price (₹) *' : 'Starting Price (₹) *' }}</label>
+                      <input type="number" class="form-input font-semibold" [(ngModel)]="master.priceFrom" name="aptPriceFrom"
+                        (ngModelChange)="onApartmentPriceOrAreaChange()" placeholder="e.g. 7800000" required />
+                    </div>
+
+                    @if (master.listingOrigin !== 'resale') {
+                    <div class="input-group">
+                      <label class="input-label">Max Price (₹)</label>
+                      <input type="number" class="form-input" [(ngModel)]="master.priceTo" name="aptPriceTo" placeholder="e.g. 11200000" />
+                    </div>
+                    }
+
+                    <div class="input-group">
+                      <label class="input-label">
+                        Price per sq.ft (₹)
+                        <span class="auto-calc-tag">Auto: Price ÷ SBA</span>
+                      </label>
+                      <div class="calc-box-wrapper">
+                        <input type="number" class="form-input auto-calc-field font-bold" [ngModel]="master.pricePerSqft" name="aptPricePerSqft" readonly />
+                        <span class="calc-unit-pill">₹ / sq.ft</span>
+                      </div>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Floor / Floor Number</label>
+                      <input type="text" class="form-input" [(ngModel)]="master.floorNumber" name="aptFloorNumber" placeholder="e.g. 3rd of 5 Floors" />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Total Floors in Building</label>
+                      <input type="number" min="1" class="form-input" [(ngModel)]="master.totalFloors" name="aptTotalFloors" placeholder="e.g. 12" />
+                    </div>
+
+                    @if (master.listingOrigin !== 'resale') {
+                    <div class="input-group">
+                      <label class="input-label">Total Towers / Blocks</label>
+                      <input type="number" min="1" class="form-input" [(ngModel)]="master.towerCount" name="aptTowerCount" placeholder="e.g. 3" />
+                    </div>
+                    }
+
+                    <div class="input-group">
+                      <label class="input-label">Bathrooms</label>
+                      <input type="number" min="1" class="form-input" [(ngModel)]="master.bathroomCount" name="aptBathroomCount" placeholder="e.g. 2" />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Balconies</label>
+                      <input type="number" min="0" class="form-input" [(ngModel)]="master.balconyCount" name="aptBalconyCount" placeholder="e.g. 2" />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Furnishing Status</label>
+                      <select class="form-select" [(ngModel)]="master.furnishingStatus" name="aptFurnishingStatus">
+                        <option value="">-- Select Furnishing --</option>
+                        @for (opt of furnishingOptions; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Possession Status *</label>
+                      <select class="form-select" [(ngModel)]="master.possessionStatus" name="aptPossessionStatus" required>
+                        <option value="">-- Select Possession --</option>
+                        @for (opt of possessionOptions; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Car Parking</label>
+                      <select class="form-select" [(ngModel)]="master.carParking" name="aptCarParking">
+                        @for (opt of parkingOptions; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Monthly Maintenance (₹)</label>
+                      <input type="number" min="0" class="form-input" [(ngModel)]="master.maintenanceMonthly" name="aptMaintenanceMonthly" placeholder="e.g. 3200" />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Lift Available</label>
+                      <select class="form-select" [(ngModel)]="master.liftAvailable" name="aptLiftAvailable">
+                        <option [ngValue]="true">Yes - Lift Available</option>
+                        <option [ngValue]="false">No</option>
+                      </select>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Power Backup</label>
+                      <select class="form-select" [(ngModel)]="master.powerBackup" name="aptPowerBackup">
+                        @for (opt of powerBackupOptions; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Main Door Facing</label>
+                      <select class="form-select" [(ngModel)]="master.facing" name="aptFacing">
+                        <option value="">-- Select Facing --</option>
+                        @for (opt of facingOptions; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    @if (master.listingOrigin === 'resale') {
+                    <div class="input-group">
+                      <label class="input-label">Seller Type</label>
+                      <select class="form-select" [(ngModel)]="master.sellerType" name="aptSellerType">
+                        <option value="owner">Direct Owner</option>
+                        <option value="agent">Verified Agent</option>
+                      </select>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Ownership Type</label>
+                      <select class="form-select" [(ngModel)]="master.ownershipType" name="aptOwnershipType">
+                        @for (opt of ownershipOptions; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Property Age</label>
+                      <select class="form-select" [(ngModel)]="master.propertyAgeYears" name="aptPropertyAgeYears">
+                        <option value="">-- Select Age --</option>
+                        @for (opt of propertyAgeOptions; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Price Negotiable</label>
+                      <select class="form-select" [(ngModel)]="master.isNegotiable" name="aptIsNegotiable">
+                        <option [ngValue]="true">Yes - Negotiable</option>
+                        <option [ngValue]="false">No - Fixed Price</option>
+                      </select>
+                    </div>
+                    } @else {
+                    <div class="input-group">
+                      <label class="input-label">Total Units (Display)</label>
+                      <input type="text" class="form-input" [(ngModel)]="master.totalUnits" name="aptTotalUnits" placeholder="e.g. 240 Apartments" />
+                    </div>
+
+                    <div class="input-group">
+                      <label class="input-label">Availability</label>
+                      <select class="form-select" [(ngModel)]="master.availability" name="aptAvailability">
+                        @for (opt of availabilityOptions; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                        }
+                      </select>
+                    </div>
+                    }
+                    } @else {
                     @if (isProjectMode()) {
                     <!-- Project Mode: Min Plot Size (sq.ft) -->
                     <div class="input-group">
@@ -831,66 +1028,6 @@
                         }
                       </select>
                     </div>
-
-                    @if (isApartmentCategory()) {
-                    <div class="input-group">
-                      <label class="input-label">BHK Configuration *</label>
-                      <select class="form-select" [(ngModel)]="master.bhkConfig" name="bhkConfig">
-                        <option value="">-- Select BHK --</option>
-                        @for (opt of bhkOptions; track opt) {
-                        <option [value]="opt">{{ opt }}</option>
-                        }
-                      </select>
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Super Built-up Area (sq.ft) *</label>
-                      <input type="number" class="form-input" [(ngModel)]="master.superBuiltupSqft" name="superBuiltupSqft"
-                        (ngModelChange)="onApartmentPriceOrAreaChange()" placeholder="e.g. 1340" />
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Carpet Area (sq.ft)</label>
-                      <input type="number" class="form-input" [(ngModel)]="master.carpetAreaSqft" name="carpetAreaSqft"
-                        (ngModelChange)="onApartmentPriceOrAreaChange()" placeholder="e.g. 965" />
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">UDS / Land Share (sq.ft)</label>
-                      <input type="number" class="form-input" [(ngModel)]="master.udsSqft" name="udsSqft" placeholder="e.g. 540" />
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Floor / Total Floors</label>
-                      <input type="text" class="form-input" [(ngModel)]="master.floorNumber" name="floorNumber" placeholder="e.g. 3rd of 5" />
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Furnishing Status</label>
-                      <select class="form-select" [(ngModel)]="master.furnishingStatus" name="furnishingStatus">
-                        <option value="">-- Select Furnishing --</option>
-                        @for (opt of furnishingOptions; track opt) {
-                        <option [value]="opt">{{ opt }}</option>
-                        }
-                      </select>
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Possession Status</label>
-                      <select class="form-select" [(ngModel)]="master.possessionStatus" name="possessionStatus">
-                        <option value="">-- Select Possession --</option>
-                        @for (opt of possessionOptions; track opt) {
-                        <option [value]="opt">{{ opt }}</option>
-                        }
-                      </select>
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Car Parking</label>
-                      <select class="form-select" [(ngModel)]="master.carParking" name="carParking">
-                        @for (opt of parkingOptions; track opt) {
-                        <option [value]="opt">{{ opt }}</option>
-                        }
-                      </select>
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Monthly Maintenance (₹)</label>
-                      <input type="number" class="form-input" [(ngModel)]="master.maintenanceMonthly" name="maintenanceMonthly" placeholder="e.g. 3200" />
-                    </div>
-                    }
 
                     @if (isResalePlotCategory()) {
                     <div class="input-group">
@@ -1028,66 +1165,6 @@
                       </select>
                     </div>
 
-                    @if (isApartmentCategory()) {
-                    <div class="input-group">
-                      <label class="input-label">BHK Configuration *</label>
-                      <select class="form-select" [(ngModel)]="master.bhkConfig" name="bhkConfig">
-                        <option value="">-- Select BHK --</option>
-                        @for (opt of bhkOptions; track opt) {
-                        <option [value]="opt">{{ opt }}</option>
-                        }
-                      </select>
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Super Built-up Area (sq.ft) *</label>
-                      <input type="number" class="form-input" [(ngModel)]="master.superBuiltupSqft" name="superBuiltupSqft"
-                        (ngModelChange)="onApartmentPriceOrAreaChange()" placeholder="e.g. 1340" />
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Carpet Area (sq.ft)</label>
-                      <input type="number" class="form-input" [(ngModel)]="master.carpetAreaSqft" name="carpetAreaSqft"
-                        (ngModelChange)="onApartmentPriceOrAreaChange()" placeholder="e.g. 965" />
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">UDS / Land Share (sq.ft)</label>
-                      <input type="number" class="form-input" [(ngModel)]="master.udsSqft" name="udsSqft" placeholder="e.g. 540" />
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Floor / Total Floors</label>
-                      <input type="text" class="form-input" [(ngModel)]="master.floorNumber" name="floorNumber" placeholder="e.g. 3rd of 5" />
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Furnishing Status</label>
-                      <select class="form-select" [(ngModel)]="master.furnishingStatus" name="furnishingStatus">
-                        <option value="">-- Select Furnishing --</option>
-                        @for (opt of furnishingOptions; track opt) {
-                        <option [value]="opt">{{ opt }}</option>
-                        }
-                      </select>
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Possession Status</label>
-                      <select class="form-select" [(ngModel)]="master.possessionStatus" name="possessionStatus">
-                        <option value="">-- Select Possession --</option>
-                        @for (opt of possessionOptions; track opt) {
-                        <option [value]="opt">{{ opt }}</option>
-                        }
-                      </select>
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Car Parking</label>
-                      <select class="form-select" [(ngModel)]="master.carParking" name="carParking">
-                        @for (opt of parkingOptions; track opt) {
-                        <option [value]="opt">{{ opt }}</option>
-                        }
-                      </select>
-                    </div>
-                    <div class="input-group">
-                      <label class="input-label">Monthly Maintenance (₹)</label>
-                      <input type="number" class="form-input" [(ngModel)]="master.maintenanceMonthly" name="maintenanceMonthly" placeholder="e.g. 3200" />
-                    </div>
-                    }
-
                     @if (isResalePlotCategory()) {
                     <div class="input-group">
                       <label class="input-label">Original Layout Name</label>
@@ -1124,6 +1201,7 @@
                         <option [ngValue]="false">No - Fixed Price</option>
                       </select>
                     </div>
+                    }
                     }
                     }
                   </div>

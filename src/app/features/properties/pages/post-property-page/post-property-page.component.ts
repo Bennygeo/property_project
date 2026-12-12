@@ -210,8 +210,10 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
         status = 'incomplete';
       }
 
+      const shortLabel = s.step === 3 && this.isApartmentCategory() ? 'Flat & Pricing' : s.shortLabel;
       return {
         ...s,
+        shortLabel,
         status,
         missingCount: missing.length,
         missingFields: missing
@@ -436,20 +438,27 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
         reqStr(m.villageLocality, 'Village / Locality');
         break;
       case 3:
-        if (this.isProjectMode()) {
-          reqNum(m.minPlotSize, 'Min Plot Size');
-          reqNum(m.maxPlotSize, 'Max Plot Size');
-          reqNum(m.priceFrom, 'Starting Price');
-          reqNum(m.priceTo, 'Max Price');
-          reqNum(m.totalPlots, 'Total Number of Plots');
+        if (this.isApartmentCategory()) {
+          reqStr(m.bhkConfig, 'BHK Configuration');
+          reqNum(m.superBuiltupSqft, 'Super Built-up Area');
+          reqNum(m.priceFrom, 'Total / Starting Price');
+          reqStr(m.possessionStatus, 'Possession Status');
         } else {
-          reqStr(m.plotNo, 'Plot No.');
-          reqNum(m.plotSizeSqft, 'Plot Size (sq.ft)');
-          reqNum(m.pricePerSqft, 'Price per sq.ft');
-          reqStr(m.facing, 'Facing');
-          reqStr(m.cornerPlot, 'Corner Plot');
+          if (this.isProjectMode()) {
+            reqNum(m.minPlotSize, 'Min Plot Size');
+            reqNum(m.maxPlotSize, 'Max Plot Size');
+            reqNum(m.priceFrom, 'Starting Price');
+            reqNum(m.priceTo, 'Max Price');
+            reqNum(m.totalPlots, 'Total Number of Plots');
+          } else {
+            reqStr(m.plotNo, 'Plot No.');
+            reqNum(m.plotSizeSqft, 'Plot Size (sq.ft)');
+            reqNum(m.pricePerSqft, 'Price per sq.ft');
+            reqStr(m.facing, 'Facing');
+            reqStr(m.cornerPlot, 'Corner Plot');
+          }
+          reqStr(m.landUse, 'Land Use');
         }
-        reqStr(m.landUse, 'Land Use');
         break;
       case 4:
         reqStr(m.corridor, 'Strategic Corridor');
