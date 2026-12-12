@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Everaan — Homepage Design Options Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Montserrat', sans-serif;
+      background: #1B070E;
+      color: #FCF9F5;
+      overflow: hidden;
+    }
+
+    .studio-bar {
+      height: 56px;
+      background: #2C0815;
+      border-bottom: 1px solid rgba(223, 190, 116, 0.35);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .bar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .bar-logo-box {
+      background: #FCF9F5;
+      border-radius: 6px;
+      padding: 3px 8px;
+      border: 1px solid #C88D1E;
+      display: inline-flex;
+      align-items: center;
+    }
+    .bar-logo-box img { height: 26px; display: block; }
+    .bar-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #DFBE74;
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: rgba(252, 249, 245, 0.08);
+      color: rgba(252, 249, 245, 0.82);
+      border: 1px solid rgba(223, 190, 116, 0.25);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover {
+      background: rgba(223, 190, 116, 0.16);
+      color: #FFF;
+    }
+    .tab-btn.active {
+      background: #DFBE74;
+      color: #2C0815;
+      border-color: #DFBE74;
+    }
+
+    .bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .vp-btn {
+      background: transparent;
+      color: #FCF9F5;
+      border: 1px solid rgba(223, 190, 116, 0.35);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .vp-btn.active {
+      background: #6C0024;
+      border-color: #DFBE74;
+      color: #DFBE74;
+    }
+    .open-link {
+      background: #6C0024;
+      color: #FFF;
+      border: 1px solid #C88D1E;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .stage {
+      height: calc(100vh - 56px);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      background: #14040A;
+      padding: 0;
+      transition: padding 0.25s;
+    }
+    .stage.mobile-mode {
+      padding: 18px 0;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #FFF;
+      transition: width 0.25s, border-radius 0.25s;
+    }
+    .stage.mobile-mode iframe {
+      width: 390px;
+      border-radius: 26px;
+      border: 6px solid #3D1020;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (max-width: 900px) {
+      .bar-title, .vp-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="studio-bar">
+    <div class="bar-brand">
+      <div class="bar-logo-box">
+        <img src="assets/everaan-logo-transparent.png" alt="Everaan" />
+      </div>
+      <span class="bar-title">Homepage Options</span>
+    </div>
+
+    <div class="tab-group">
+      <button class="tab-btn active" data-opt="option-1" data-file="option-1-royal-atelier.html">Option 1: Royal Heritage Atelier</button>
+      <button class="tab-btn" data-opt="option-2" data-file="option-2-couture-editorial.html">Option 2: Velvet &amp; Gold Couture</button>
+      <button class="tab-btn" data-opt="option-3" data-file="option-3-modern-atelier.html">Option 3: Modern Vector Studio</button>
+    </div>
+
+    <div class="bar-controls">
+      <button class="vp-btn active" id="btn-desktop">Desktop</button>
+      <button class="vp-btn" id="btn-mobile">Mobile (390px)</button>
+      <a class="open-link" id="open-full" href="option-1-royal-atelier.html" target="_blank">Open Fullscreen</a>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <iframe id="preview-frame" src="option-1-royal-atelier.html" title="Everaan Homepage Preview"></iframe>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const frame = document.getElementById('preview-frame');
+    const openFull = document.getElementById('open-full');
+    const stage = document.getElementById('stage');
+    const btnDesktop = document.getElementById('btn-desktop');
+    const btnMobile = document.getElementById('btn-mobile');
+
+    function selectOption(optKey) {
+      const target = Array.from(tabs).find(t => t.dataset.opt === optKey) || tabs[0];
+      tabs.forEach(t => t.classList.remove('active'));
+      target.classList.add('active');
+      const file = target.dataset.file;
+      frame.src = file;
+      openFull.href = file;
+      if (window.location.hash !== '#' + target.dataset.opt) {
+        history.replaceState(null, '', '#' + target.dataset.opt);
+      }
+    }
+
+    tabs.forEach(t => {
+      t.addEventListener('click', () => selectOption(t.dataset.opt));
+    });
+
+    btnDesktop.addEventListener('click', () => {
+      stage.classList.remove('mobile-mode');
+      btnDesktop.classList.add('active');
+      btnMobile.classList.remove('active');
+    });
+
+    btnMobile.addEventListener('click', () => {
+      stage.classList.add('mobile-mode');
+      btnMobile.classList.add('active');
+      btnDesktop.classList.remove('active');
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (initialHash) selectOption(initialHash);
+  </script>
+</body>
+</html>

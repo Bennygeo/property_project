@@ -26,9 +26,17 @@ export class App implements OnInit {
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
 
+  private isStandalonePlotter(): boolean {
+    if (typeof window === 'undefined') return false;
+    const p = window.location.pathname.toLowerCase();
+    return /^\/plotter(\/|$)/.test(p) || p.includes('/site-explorer') || p.includes('/sp-demo');
+  }
+
   ngOnInit(): void {
+    const standalone = this.isStandalonePlotter();
+
     // Load global modals immediately on first user interaction or after 5s idle (zero TBT during initial load)
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && !standalone) {
       const triggerModals = () => {
         if (!this.shouldLoadModals()) {
           this.shouldLoadModals.set(true);
@@ -46,7 +54,9 @@ export class App implements OnInit {
     ).subscribe(() => {
       this.dismissPreloader();
       // Defer background API sync strictly after initial paint & TBT window settles
-      this.schedulePostRenderSync();
+      if (!standalone) {
+        this.schedulePostRenderSync();
+      }
     });
   }
 

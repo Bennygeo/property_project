@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Everaan — Embroidery &amp; Stitches | Royal Heritage Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --maroon: #6C0024;
+      --maroon-deep: #41051A;
+      --gold: #C88D1E;
+      --gold-soft: #DFBE74;
+      --ivory: #FCF9F5;
+      --ivory-warm: #F5EDE3;
+      --ink: #2C1820;
+      --muted: #6E5860;
+      --emerald: #144A39;
+      --border-gold: rgba(200, 141, 30, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--ivory);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Announcement Strip */
+    .top-strip {
+      background: var(--maroon-deep);
+      color: var(--gold-soft);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 9px 16px;
+      border-bottom: 1px solid rgba(223, 190, 116, 0.28);
+    }
+    .top-strip span { color: #FFF; font-weight: 500; margin: 0 8px; }
+
+    /* Classic Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252, 249, 245, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand-logo img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .nav-links a:hover { color: var(--maroon); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--maroon);
+      color: #FFF;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--maroon);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-primary:hover {
+      background: var(--maroon-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(108, 0, 36, 0.22);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--maroon);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--gold);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-outline:hover {
+      background: var(--ivory-warm);
+      border-color: var(--maroon);
+    }
+
+    /* Section Container */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 76px 24px;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+    .section-head p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Stitched Card Frame (Magnific Vintage Atelier Inspired) */
+    .stitched-card {
+      background: #FFF;
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      position: relative;
+      padding: 10px;
+    }
+    .stitched-inner {
+      border: 1.5px dashed rgba(200, 141, 30, 0.45);
+      border-radius: 10px;
+      height: 100%;
+    }
+
+    /* Hero */
+    .hero-wrap {
+      background: radial-gradient(circle at 85% 20%, rgba(223, 190, 116, 0.16), transparent 55%),
+                  linear-gradient(180deg, var(--ivory) 0%, var(--ivory-warm) 100%);
+      border-bottom: 1px solid var(--border-gold);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 52px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFF;
+      border: 1px dashed var(--gold);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 5vw, 62px);
+      font-weight: 700;
+      color: var(--maroon-deep);
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+    .hero h1 em {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 600;
+    }
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--border-gold);
+    }
+    .metric strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      color: var(--maroon);
+      line-height: 1;
+    }
+    .metric span {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Arched Hero Frame + Floating Line-Art Vectors */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .arch-frame {
+      width: 100%;
+      max-width: 430px;
+      aspect-ratio: 4 / 5;
+      border-radius: 220px 220px 18px 18px;
+      padding: 12px;
+      background: #FFF;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 24px 55px rgba(65, 5, 26, 0.14);
+      position: relative;
+    }
+    .arch-frame-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 210px 210px 12px 12px;
+      overflow: hidden;
+      border: 1.5px dashed rgba(200, 141, 30, 0.55);
+      position: relative;
+    }
+    .arch-frame-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .arch-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(65, 5, 26, 0.9);
+      color: var(--ivory);
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(223, 190, 116, 0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .arch-caption strong { color: var(--gold-soft); font-family: 'Cormorant Garamond', serif; font-size: 16px; }
+    .float-vector-left {
+      position: absolute;
+      left: -26px;
+      bottom: 36px;
+      width: 112px;
+      background: #FFF;
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 12px 28px rgba(44, 24, 32, 0.12);
+    }
+    .float-vector-right {
+      position: absolute;
+      right: -18px;
+      top: 42px;
+      width: 96px;
+      background: #FFF;
+      border: 1px dashed var(--gold);
+      border-radius: 50%;
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(44, 24, 32, 0.12);
+    }
+
+    /* Filterable Lookbook */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      background: #FFF;
+      border: 1px solid var(--border-gold);
+      color: var(--ink);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--maroon);
+      color: #FFF;
+      border-color: var(--maroon);
+    }
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .blouse-card {
+      background: #FFF;
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .blouse-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(65, 5, 26, 0.12);
+    }
+    .blouse-card.hidden { display: none; }
+    .blouse-media {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+      background: var(--ivory-warm);
+    }
+    .blouse-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .blouse-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(65, 5, 26, 0.88);
+      color: var(--gold-soft);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .blouse-sketch-chip {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 54px;
+      height: 54px;
+      background: rgba(252, 249, 245, 0.94);
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 6px;
+    }
+    .blouse-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .blouse-body h3 {
+      font-size: 22px;
+      color: var(--maroon);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .blouse-body p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .blouse-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-gold);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+    .blouse-meta a {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+    }
+    .blouse-meta a:hover { color: var(--maroon); }
+
+    /* Interactive Back-Neckline Studio Previewer */
+    .studio-band {
+      background: var(--ivory-warm);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .neckline-studio {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .neckline-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .neck-tab {
+      text-align: left;
+      background: #FFF;
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: inherit;
+    }
+    .neck-tab.active {
+      background: var(--maroon);
+      color: #FFF;
+      border-color: var(--maroon);
+      box-shadow: 0 10px 24px rgba(108, 0, 36, 0.18);
+    }
+    .neck-tab .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .neck-tab strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .neck-tab span { font-size: 12px; opacity: 0.8; }
+
+    .neckline-stage {
+      background: #FFF;
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .sketch-canvas {
+      background: var(--ivory);
+      border: 1.5px dashed var(--gold);
+      border-radius: 14px;
+      padding: 18px;
+      aspect-ratio: 1 / 1.15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sketch-details h3 {
+      font-size: 30px;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+    .sketch-details p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .spec-list {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+    .spec-list li {
+      font-size: 12.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(200, 141, 30, 0.25);
+      display: flex;
+      justify-content: space-between;
+    }
+    .spec-list li span:first-child { color: var(--muted); }
+    .spec-list li span:last-child { font-weight: 600; color: var(--ink); }
+
+    /* Services 6-Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .service-card .stitched-inner {
+      padding: 26px 22px;
+    }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--ivory-warm);
+      border: 1px dashed var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .service-card h3 {
+      font-size: 22px;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+    .service-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 4-Step Stitched Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+    .step-card {
+      background: #FFF;
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: var(--gold-soft);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-card h4 { font-size: 20px; color: var(--maroon); margin-bottom: 6px; }
+    .step-card p { font-size: 12.5px; color: var(--muted); }
+    .step-illus {
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .step-illus img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 0.25s ease;
+    }
+    .step-card:hover .step-illus img { transform: translateY(-4px) scale(1.03); }
+
+    /* Atelier Art Showcase & Heritage Plaque */
+    .atelier-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .atelier-art-frame {
+      background: #FFF;
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 22px 48px rgba(65, 5, 26, 0.10);
+    }
+    .atelier-art-inner {
+      border: 1.5px dashed rgba(200, 141, 30, 0.55);
+      border-radius: 14px;
+      background: var(--ivory);
+      padding: 20px;
+    }
+    .atelier-art-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+    .craft-bullets {
+      list-style: none;
+      margin: 20px 0 26px;
+      display: grid;
+      gap: 10px;
+    }
+    .craft-bullets li {
+      font-size: 13.5px;
+      padding-left: 22px;
+      position: relative;
+      color: var(--ink);
+    }
+    .craft-bullets li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 12px;
+    }
+    .services-header-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+    .heritage-plaque {
+      background: #FFF;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px;
+      max-width: 240px;
+      margin-left: auto;
+      box-shadow: 0 14px 30px rgba(65, 5, 26, 0.12);
+    }
+    .heritage-plaque img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Instagram & Testimonials */
+    .insta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+    .insta-tile {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      aspect-ratio: 1 / 1;
+      position: relative;
+    }
+    .insta-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .quote-card {
+      background: #FFF;
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .stars { color: var(--gold); font-size: 14px; margin-bottom: 10px; }
+    .quote-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .quote-author {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--maroon);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--maroon-deep);
+      color: var(--ivory);
+      border-top: 3px solid var(--gold);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 24px 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-plaque {
+      display: inline-block;
+      background: var(--ivory);
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      margin-bottom: 16px;
+    }
+    .footer-plaque img { height: 44px; display: block; }
+    footer h4 {
+      font-size: 20px;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+    footer p, footer li {
+      font-size: 13px;
+      color: rgba(252, 249, 245, 0.82);
+      list-style: none;
+      margin-bottom: 8px;
+    }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 24px 28px;
+      border-top: 1px dashed rgba(223, 190, 116, 0.3);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: rgba(252, 249, 245, 0.65);
+    }
+
+    @media (max-width: 960px) {
+      .hero, .neckline-studio, .footer-inner, .atelier-showcase, .services-header-grid { grid-template-columns: 1fr; }
+      .heritage-plaque { margin: 0 auto; }
+      .lookbook-grid, .services-grid, .testimonials { grid-template-columns: repeat(2, 1fr); }
+      .process-grid, .insta-strip { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .float-vector-left, .float-vector-right { display: none; }
+    }
+    @media (max-width: 600px) {
+      .lookbook-grid, .services-grid, .testimonials, .process-grid, .neckline-stage { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    Pacode, Marthandam <span>•</span> Bridal Blouses &amp; Custom Aari Work <span>•</span> +91 9498400967
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand-logo">
+        <img src="assets/everaan-logo-transparent.png" alt="Everaan Embroidery &amp; Stitches" />
+      </a>
+      <nav class="nav-links">
+        <a href="#lookbook">Blouse Designs</a>
+        <a href="#neckline-studio">Back-Neck Studio</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn-primary" href="https://wa.me/919498400967?text=Hello%20Everaan%2C%20I%20would%20like%20to%20book%20a%20blouse%20fitting." target="_blank">Book Fitting</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-wrap">
+    <div class="hero">
+      <div>
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C88D1E" stroke-width="2">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+          </svg>
+          Bespoke Bridal &amp; Boutique Tailoring
+        </div>
+        <h1>Crafted in Every Thread.<br /><em>Tailored for Grace.</em></h1>
+        <p class="hero-desc">
+          From intricate bridal Aari &amp; Zardosi blouses to scalloped back-neck cuts, mother–daughter couture, and precision corporate embroidery—every stitch at Everaan is finished with heirloom care in Marthandam.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#lookbook">Explore Blouse Designs</a>
+          <a class="btn-outline" href="#neckline-studio">Try Back-Neck Previewer</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>100%</strong>
+            <span>Custom Fit &amp; Lining</span>
+          </div>
+          <div class="metric">
+            <strong>Aari + Zari</strong>
+            <span>Hand &amp; CAD Mastery</span>
+          </div>
+          <div class="metric">
+            <strong>@everaan.stiches</strong>
+            <span>Marthandam Studio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="arch-frame">
+          <div class="arch-frame-inner">
+            <img src="assets/aari-bg-1-bridal.jpg" alt="Royal Burgundy Bridal Aari Blouse" />
+            <div class="arch-caption">
+              <div>
+                <strong>Bridal Aari Signature</strong>
+                <div>Burgundy Silk &amp; Antique Gold Zari</div>
+              </div>
+              <span>&#10022;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Magnific-inspired Line-Art Dress Form Vector -->
+        <div class="float-vector-left" title="Bespoke Dress Form">
+          <svg viewBox="0 0 90 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M38 14 C38 9, 52 9, 52 14 L50 22 L66 28 C68 35, 62 48, 56 54 C60 66, 67 74, 67 80 L23 80 C23 74, 30 66, 34 54 C28 48, 22 35, 24 28 L40 22 Z" stroke="#6C0024" stroke-width="1.8" fill="#FCF9F5"/>
+            <path d="M34 54 H56" stroke="#C88D1E" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <path d="M45 22 V80" stroke="#C88D1E" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line x1="45" y1="80" x2="45" y2="104" stroke="#6C0024" stroke-width="2"/>
+            <path d="M31 108 H59" stroke="#C88D1E" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Magnific-inspired Line-Art Tailor Shears Vector -->
+        <div class="float-vector-right" title="Precision Shears">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="44" r="7" stroke="#6C0024" stroke-width="2"/>
+            <circle cx="34" cy="48" r="6" stroke="#C88D1E" stroke-width="2"/>
+            <path d="M22 38 L48 12" stroke="#6C0024" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M31 42 L20 12" stroke="#C88D1E" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="29" cy="31" r="2" fill="#6C0024"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Blouse Design Lookbook -->
+  <section id="lookbook" class="section">
+    <div class="section-head">
+      <span class="eyebrow">From @everaan.stiches</span>
+      <h2>Signature Blouse &amp; Couture Lookbook</h2>
+      <p>Inspired directly by our studio creations—featuring bridal Aari work, brocade back-neck cuts, scalloped puff sleeves, and coordinated mother–daughter ensembles.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Designs</button>
+      <button class="filter-btn" data-filter="bridal">Bridal Aari</button>
+      <button class="filter-btn" data-filter="back-cut">Back-Neck Cuts</button>
+      <button class="filter-btn" data-filter="puff">Puff &amp; Scallop</button>
+      <button class="filter-btn" data-filter="matching">Mother–Daughter</button>
+    </div>
+
+    <div class="lookbook-grid">
+      <!-- Card 1 -->
+      <article class="blouse-card" data-category="bridal">
+        <div class="blouse-media">
+          <img src="assets/c1-hero.jpg" alt="Royal Burgundy Bridal Aari Blouse" />
+          <span class="blouse-tag">Bridal Aari</span>
+          <div class="blouse-sketch-chip" title="Bridal Aari Arch">
+            <svg viewBox="0 0 50 50" fill="none">
+              <path d="M10 10 L18 8 L25 22 L32 8 L40 10 L42 42 H8 Z" stroke="#6C0024" stroke-width="1.6"/>
+              <path d="M18 10 C20 26, 30 26, 32 10" stroke="#C88D1E" stroke-width="1.6" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="blouse-body">
+          <h3>Royal Burgundy Bridal Aari</h3>
+          <p>Deep wine silk adorned with dense antique-gold aari &amp; zardosi floral vines, paisley arch neckline, beadwork, and fine gold dori.</p>
+          <div class="blouse-meta">
+            <span>Hand Aari &amp; Zardosi</span>
+            <a href="https://wa.me/919498400967?text=Hi%20Everaan%2C%20I%27m%20interested%20in%20the%20Royal%20Burgundy%20Bridal%20Aari%20blouse." target="_blank">Enquire &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="blouse-card" data-category="back-cut">
+        <div class="blouse-media">
+          <img src="assets/aari-bg-2-artisan.jpg" alt="Obsidian Brocade Criss-Cross Back Blouse" />
+          <span class="blouse-tag">Back-Neck Cut</span>
+          <div class="blouse-sketch-chip" title="Criss-Cross Dori Back">
+            <svg viewBox="0 0 50 50" fill="none">
+              <path d="M10 10 L17 8 L25 30 L33 8 L40 10 L42 42 H8 Z" stroke="#6C0024" stroke-width="1.6"/>
+              <path d="M19 14 L31 22 M31 14 L19 22" stroke="#C88D1E" stroke-width="1.6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="blouse-body">
+          <h3>Obsidian Brocade Criss-Cross Back</h3>
+          <p>Jet-black woven gold floral-butti brocade with a deep keyhole back, criss-cross gold dori lacing, and 3-tier pleated silk tassels.</p>
+          <div class="blouse-meta">
+            <span>Dori &amp; Bead Tassels</span>
+            <a href="https://wa.me/919498400967?text=Hi%20Everaan%2C%20I%27m%20interested%20in%20the%20Obsidian%20Brocade%20Criss-Cross%20Back%20blouse." target="_blank">Enquire &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="blouse-card" data-category="back-cut puff">
+        <div class="blouse-media">
+          <img src="assets/cover-embroidery.png" alt="Deep Plum Scalloped-Back Blouse" />
+          <span class="blouse-tag">Scalloped U-Back</span>
+          <div class="blouse-sketch-chip" title="Scalloped U-Back">
+            <svg viewBox="0 0 50 50" fill="none">
+              <path d="M10 10 L17 8 C19 28, 31 28, 33 8 L40 10 L42 42 H8 Z" stroke="#6C0024" stroke-width="1.6"/>
+              <path d="M18 14 Q21 18 25 18 Q29 18 32 14" stroke="#C88D1E" stroke-width="1.6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="blouse-body">
+          <h3>Deep Plum Scalloped-Back Silk</h3>
+          <p>Rich plum-maroon gold-butti brocade framed by a delicate scalloped U-back neckline, braided gold dori, and tulip silk tassels.</p>
+          <div class="blouse-meta">
+            <span>Scallop Edge Finish</span>
+            <a href="https://wa.me/919498400967?text=Hi%20Everaan%2C%20I%27m%20interested%20in%20the%20Deep%20Plum%20Scalloped-Back%20blouse." target="_blank">Enquire &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="blouse-card" data-category="puff back-cut">
+        <div class="blouse-media">
+          <img src="assets/c2-hero.jpg" alt="Slate-Blue Puff-Sleeve Scalloped Blouse" />
+          <span class="blouse-tag">Puff &amp; Scallop</span>
+          <div class="blouse-sketch-chip" title="Diamond Keyhole Back">
+            <svg viewBox="0 0 50 50" fill="none">
+              <path d="M10 10 L18 8 L32 8 L40 10 L42 42 H8 Z" stroke="#6C0024" stroke-width="1.6"/>
+              <polygon points="25,14 31,23 25,32 19,23" stroke="#C88D1E" stroke-width="1.6" fill="none"/>
+            </svg>
+          </div>
+        </div>
+        <div class="blouse-body">
+          <h3>Slate-Blue Puff-Sleeve Blouse</h3>
+          <p>Periwinkle-slate silk with copper-gold buttis, scalloped sweetheart front, structured short puff sleeves, and diamond cutout back.</p>
+          <div class="blouse-meta">
+            <span>Sweetheart + Keyhole</span>
+            <a href="https://wa.me/919498400967?text=Hi%20Everaan%2C%20I%27m%20interested%20in%20the%20Slate-Blue%20Puff-Sleeve%20blouse." target="_blank">Enquire &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="blouse-card" data-category="matching">
+        <div class="blouse-media">
+          <img src="assets/aari-bg-3-emerald.jpg" alt="Mother-Daughter Coordinated Couture" />
+          <span class="blouse-tag">Mother–Daughter</span>
+          <div class="blouse-sketch-chip" title="Coordinated Couture">
+            <svg viewBox="0 0 50 50" fill="none">
+              <path d="M16 14 L22 22 L14 38 H28 L20 22 Z" stroke="#6C0024" stroke-width="1.5"/>
+              <path d="M32 20 L36 26 L30 38 H40 L34 26 Z" stroke="#C88D1E" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="blouse-body">
+          <h3>Mother–Daughter Matching Couture</h3>
+          <p>Coordinated festive gowns and silk ethnic sets with pleated bodices, sheer yoke detailing, and custom matching embroidery.</p>
+          <div class="blouse-meta">
+            <span>Bespoke Duo Sets</span>
+            <a href="https://wa.me/919498400967?text=Hi%20Everaan%2C%20I%27d%20like%20to%20enquire%20about%20Mother-Daughter%20matching%20outfits." target="_blank">Enquire &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="blouse-card" data-category="bridal">
+        <div class="blouse-media">
+          <img src="assets/c3-hero.jpg" alt="Saree Border & Bridal Sleeve Work" />
+          <span class="blouse-tag">Bridal &amp; Saree</span>
+          <div class="blouse-sketch-chip" title="Zari Sleeve Motif">
+            <svg viewBox="0 0 50 50" fill="none">
+              <path d="M12 36 C16 20, 34 20, 38 36" stroke="#6C0024" stroke-width="1.6"/>
+              <circle cx="25" cy="24" r="4" stroke="#C88D1E" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="blouse-body">
+          <h3>Heirloom Bridal Sleeve &amp; Saree</h3>
+          <p>Elbow-length bridal sleeves featuring temple arches, lotus motifs, and rich gold-thread borders matched to your Kanchipuram saree.</p>
+          <div class="blouse-meta">
+            <span>Custom Color Match</span>
+            <a href="https://wa.me/919498400967?text=Hi%20Everaan%2C%20I%27d%20like%20to%20customize%20a%20Bridal%20Sleeve%20design." target="_blank">Enquire &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- The Art of the Everaan Atelier -->
+  <section class="section">
+    <div class="atelier-showcase">
+      <div class="atelier-art-frame">
+        <div class="atelier-art-inner">
+          <img src="assets/vectors/designer-burgundy.png" alt="Everaan Bespoke Tailoring &amp; Pattern Atelier" />
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Heritage Craftsmanship</span>
+        <h2 style="font-size: clamp(32px, 4vw, 44px); color: var(--maroon); line-height: 1.12; margin-bottom: 14px;">The Art of the Everaan Atelier</h2>
+        <p style="font-size: 14px; color: var(--muted);">
+          Every bridal blouse and designer kurti begins on our drafting table—combining hand-drawn paper patterns, rich silk-cotton linings, and color-fast metallic zari threads.
+        </p>
+        <ul class="craft-bullets">
+          <li><strong>Custom Dress-Form Draping:</strong> Zero shoulder slip and sculpted princess-cut proportions.</li>
+          <li><strong>Curated Thread &amp; Swatch Library:</strong> Matched to Kanchipuram, Banarasi, and soft silk borders.</li>
+          <li><strong>Hand &amp; Machine Synergy:</strong> Heirloom Aari needles alongside precision stitching.</li>
+        </ul>
+        <a class="btn-primary" href="#neckline-studio">Explore Back-Neckline Cuts</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Back-Neckline Studio Previewer -->
+  <section id="neckline-studio" class="studio-band">
+    <div class="section">
+      <div class="section-head">
+        <span class="eyebrow">Interactive Cut Explorer</span>
+        <h2>Blouse Back-Neckline Studio</h2>
+        <p>Select a signature Everaan back-neck silhouette to inspect stitch details, dori &amp; tassel pairing, and request that exact cut on WhatsApp.</p>
+      </div>
+
+      <div class="neckline-studio">
+        <div class="neckline-tabs">
+          <button class="neck-tab active" data-neck="bridal">
+            <span class="num">01</span>
+            <div>
+              <strong>Bridal Aari Arch Back</strong>
+              <span>Deep wine &amp; antique gold zardosi</span>
+            </div>
+          </button>
+          <button class="neck-tab" data-neck="crisscross">
+            <span class="num">02</span>
+            <div>
+              <strong>Criss-Cross Dori Keyhole</strong>
+              <span>Gold lacing &amp; 3-tier pleated tassels</span>
+            </div>
+          </button>
+          <button class="neck-tab" data-neck="scallop">
+            <span class="num">03</span>
+            <div>
+              <strong>Scalloped U-Back</strong>
+              <span>Scalloped edge &amp; tulip silk bells</span>
+            </div>
+          </button>
+          <button class="neck-tab" data-neck="diamond">
+            <span class="num">04</span>
+            <div>
+              <strong>Diamond Keyhole &amp; Puff Sleeve</strong>
+              <span>Geometric back cutout &amp; layered cords</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="neckline-stage">
+          <div class="sketch-canvas" id="neck-svg-box">
+            <!-- Populated by JS -->
+          </div>
+          <div class="sketch-details">
+            <span class="eyebrow" id="neck-tag">Bridal Signature</span>
+            <h3 id="neck-title">Bridal Aari Arch Back</h3>
+            <p id="neck-desc">A classic deep U-arch framed by dense antique-gold aari floral vines, beadwork, and fine gold dori ties—engineered for wedding silk sarees.</p>
+            <ul class="spec-list">
+              <li><span>Ideal Fabric</span><span id="neck-fabric">Pure Kanchipuram / Raw Silk</span></li>
+              <li><span>Finish &amp; Trim</span><span id="neck-trim">Zardosi &amp; Gold Bead Dori</span></li>
+              <li><span>Turnaround</span><span id="neck-time">7–10 Days (Express Available)</span></li>
+            </ul>
+            <a id="neck-cta" class="btn-primary" href="https://wa.me/919498400967?text=Hi%20Everaan%2C%20I%20want%20to%20book%20the%20Bridal%20Aari%20Arch%20Back%20blouse%20cut." target="_blank">
+              Request This Neckline
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Services with Line-Art Tailoring Vectors -->
+  <section id="services" class="section">
+    <div class="services-header-grid">
+      <div>
+        <span class="eyebrow">Atelier Capabilities</span>
+        <h2 style="font-size: clamp(32px, 4vw, 46px); font-weight: 700; color: var(--maroon); line-height: 1.12; margin-bottom: 12px;">Tailoring &amp; Embroidery Services</h2>
+        <p style="font-size: 14px; color: var(--muted); max-width: 560px;">Couture bridal craftsmanship paired with precision CAD digitizing for boutiques, institutions, and corporate brands.</p>
+      </div>
+      <div class="heritage-plaque" title="Handcrafted Custom Clothing">
+        <img src="assets/vectors/vintage-tailor-poster.png" alt="Everaan Handcrafted Tailor Plaque" />
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="stitched-card service-card">
+        <div class="stitched-inner">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C0024" stroke-width="1.7">
+              <path d="M8 4 L12 7 L16 4 L19 8 L17 20 H7 L5 8 Z"/>
+              <path d="M9 11 H15" stroke="#C88D1E" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+          <h3>Bridal &amp; Designer Blouses</h3>
+          <p>Precision padded, princess-cut, and custom back-neck blouses tailored for effortless drape and all-day comfort.</p>
+        </div>
+      </div>
+
+      <div class="stitched-card service-card">
+        <div class="stitched-inner">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C0024" stroke-width="1.7">
+              <path d="M18 4 L6 16"/>
+              <circle cx="18.5" cy="3.5" r="1.5" stroke="#C88D1E"/>
+              <path d="M5 17 C8 21, 14 21, 18 16" stroke="#C88D1E" stroke-dasharray="2.5 2"/>
+            </svg>
+          </div>
+          <h3>Aari &amp; Maggam Work</h3>
+          <p>Handcrafted zardosi, cutdana, beadwork, and antique-gold thread artistry customized to your saree pallu.</p>
+        </div>
+      </div>
+
+      <div class="stitched-card service-card">
+        <div class="stitched-inner">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C0024" stroke-width="1.7">
+              <circle cx="7" cy="18" r="3"/>
+              <circle cx="15" cy="18" r="3" stroke="#C88D1E"/>
+              <path d="M9 15 L17 5 M13 15 L5 5"/>
+            </svg>
+          </div>
+          <h3>Sarees, Kurtis &amp; Gowns</h3>
+          <p>Saree pico, fall &amp; tassel finishing, custom-fitted ethnic kurtis, and coordinated Mother–Daughter festive wear.</p>
+        </div>
+      </div>
+
+      <div class="stitched-card service-card">
+        <div class="stitched-inner">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C0024" stroke-width="1.7">
+              <rect x="6" y="4" width="12" height="16" rx="2"/>
+              <path d="M4 7 H20 M4 17 H20" stroke="#C88D1E"/>
+            </svg>
+          </div>
+          <h3>Uniforms &amp; Workwear</h3>
+          <p>Crisp high-density logo embroidery for corporate polos, hospitality uniforms, schools, and healthcare teams.</p>
+        </div>
+      </div>
+
+      <div class="stitched-card service-card">
+        <div class="stitched-inner">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C0024" stroke-width="1.7">
+              <path d="M4 15 C4 9, 8 6, 12 6 C16 6, 20 9, 20 15 Z"/>
+              <path d="M2 15 H22 C22 17, 19 18, 12 18 C5 18, 2 17, 2 15 Z" stroke="#C88D1E"/>
+            </svg>
+          </div>
+          <h3>Custom Branded Caps</h3>
+          <p>Structured 3D puff &amp; flat-stitch cap embroidery for sports clubs, events, and retail merchandise.</p>
+        </div>
+      </div>
+
+      <div class="stitched-card service-card">
+        <div class="stitched-inner">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C0024" stroke-width="1.7">
+              <rect x="4" y="8" width="16" height="12" rx="2"/>
+              <path d="M12 8 V20 M4 12 H20" stroke="#C88D1E"/>
+              <path d="M12 8 C9 4, 6 6, 8 8 M12 8 C15 4, 18 6, 16 8"/>
+            </svg>
+          </div>
+          <h3>Personalized Gifting</h3>
+          <p>Monogrammed totes, linen napkins, wedding gift hampers, and boutique packaging with signature gold detailing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Stitched Process -->
+  <section id="process" class="studio-band">
+    <div class="section">
+      <div class="section-head">
+        <span class="eyebrow">How We Work</span>
+        <h2>From Measurement to Heirloom Finish</h2>
+      </div>
+      <div class="process-grid">
+        <div class="step-card">
+          <div class="step-illus"><img src="assets/vectors/step-1-measure.png" alt="Consultation &amp; Measurement" /></div>
+          <div class="step-num">1</div>
+          <h4>Consultation</h4>
+          <p>Bring your saree or fabric to our Pacode studio—or share photos on WhatsApp for neckline &amp; motif guidance.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-illus"><img src="assets/vectors/step-2-pattern.png" alt="Precision Pattern Drafting" /></div>
+          <div class="step-num">2</div>
+          <h4>Precision Measure</h4>
+          <p>Custom pattern drafting with exact shoulder, bust, sleeve, and back-cut proportions for zero-gap fit.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-illus"><img src="assets/vectors/step-3-cad.png" alt="CAD &amp; Aari Execution" /></div>
+          <div class="step-num">3</div>
+          <h4>Aari &amp; Stitch</h4>
+          <p>Artisan hand-embroidery or CAD stitch execution with color-fast metallic threads and soft cotton lining.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-illus"><img src="assets/vectors/step-4-tailor.png" alt="Final Trial &amp; Delivery" /></div>
+          <div class="step-num">4</div>
+          <h4>Trial &amp; Delivery</h4>
+          <p>Final fit check, hand-finished dori &amp; tassels, steam press, and neat boutique packaging.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram & Testimonials -->
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow">@everaan.stiches</span>
+      <h2>Fresh From Our Marthandam Studio</h2>
+    </div>
+    <div class="insta-strip">
+      <a class="insta-tile" href="https://www.instagram.com/everaan.stiches/" target="_blank">
+        <img src="assets/aari-hero.jpg" alt="Everaan Bridal Aari" />
+      </a>
+      <a class="insta-tile" href="assets/aari-bg-2-artisan.jpg" target="_blank">
+        <img src="assets/aari-bg-2-artisan.jpg" alt="Artisan Embroidery" />
+      </a>
+      <a class="insta-tile" href="https://www.instagram.com/everaan.stiches/" target="_blank">
+        <img src="assets/aari-bg-3-emerald.jpg" alt="Mother Daughter Couture" />
+      </a>
+      <a class="insta-tile" href="https://www.instagram.com/everaan.stiches/" target="_blank">
+        <img src="assets/polo-maroon.png" alt="Corporate Embroidery" />
+      </a>
+    </div>
+
+    <div class="testimonials">
+      <div class="quote-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>“My bridal burgundy blouse fit like a dream on the very first trial. The gold aari vine work matched my saree border effortlessly.”</p>
+        <div class="quote-author">Ananya S. &mdash; Bridal Client, Marthandam</div>
+      </div>
+      <div class="quote-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>“Loved the criss-cross back-neck cut and custom tassels on my black brocade blouse. Neat finishing and delivered right on time.”</p>
+        <div class="quote-author">Divya R. &mdash; Boutique Patron</div>
+      </div>
+      <div class="quote-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>“Everaan stitched matching Mother–Daughter gowns and embroidered our staff polos with crisp, wash-proof precision.”</p>
+        <div class="quote-author">Meera K. &mdash; Studio &amp; Corporate Client</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-plaque">
+          <img src="assets/everaan-logo-transparent.png" alt="Everaan" />
+        </div>
+        <p>Crafted in Every Thread. Built for Permanence. Bridal blouses, custom Aari work, ethnic wear, and precision corporate embroidery.</p>
+      </div>
+      <div>
+        <h4>Visit Our Studio</h4>
+        <ul>
+          <li>Pacode, Marthandam</li>
+          <li>Kanyakumari District, Tamil Nadu</li>
+          <li>Mon – Sat: 9:30 AM – 7:30 PM</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect With Us</h4>
+        <ul>
+          <li>Phone / WhatsApp: +91 9498400967</li>
+          <li>Email: everaan@gmail.com</li>
+          <li>Website: www.everaan.in</li>
+          <li>Instagram: @everaan.stiches</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Everaan — Embroidery &amp; Stitches. All rights reserved.</span>
+      <span>Option 1 &middot; Royal Heritage Atelier</span>
+    </div>
+  </footer>
+
+  <script>
+    // Lookbook Category Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.blouse-card').forEach(card => {
+          const cats = card.dataset.category || '';
+          card.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+        });
+      });
+    });
+
+    // Interactive Blouse Back-Neckline Studio
+    const neckData = {
+      bridal: {
+        tag: 'Bridal Signature',
+        title: 'Bridal Aari Arch Back',
+        desc: 'A classic deep U-arch framed by dense antique-gold aari floral vines, beadwork, and fine gold dori ties—engineered for wedding silk sarees.',
+        fabric: 'Pure Kanchipuram / Raw Silk',
+        trim: 'Zardosi & Gold Bead Dori',
+        time: '7–10 Days (Express Available)',
+        svg: `<svg viewBox="0 0 160 185" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <path d="M26 24 L52 16 C58 76, 102 76, 108 16 L134 24 L144 156 H16 Z" fill="#FCF9F5" stroke="#6C0024" stroke-width="2.5"/>
+          <path d="M50 20 C56 84, 104 84, 110 20" stroke="#C88D1E" stroke-width="2.2" stroke-dasharray="4 3"/>
+          <path d="M56 32 C66 64, 94 64, 104 32" stroke="#C88D1E" stroke-width="1.5"/>
+          <line x1="56" y1="36" x2="104" y2="36" stroke="#6C0024" stroke-width="1.4"/>
+          <circle cx="80" cy="40" r="3" fill="#C88D1E"/>
+          <path d="M26 24 L10 68 L22 72 L30 40" stroke="#6C0024" stroke-width="2" fill="#F5EDE3"/>
+          <path d="M134 24 L150 68 L138 72 L130 40" stroke="#6C0024" stroke-width="2" fill="#F5EDE3"/>
+        </svg>`
+      },
+      crisscross: {
+        tag: 'Best-Selling Back Cut',
+        title: 'Criss-Cross Dori Keyhole',
+        desc: 'Square keyhole back with woven gold floral buttis, criss-cross gold dori lacing across the upper shoulders, and 3-tier pleated silk tassels.',
+        fabric: 'Silk Brocade / Banarasi',
+        trim: 'Criss-Cross Gold Dori + 3-Tier Tassels',
+        time: '4–6 Days',
+        svg: `<svg viewBox="0 0 160 185" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <path d="M26 24 L52 16 L54 96 H106 L108 16 L134 24 L144 156 H16 Z" fill="#FCF9F5" stroke="#6C0024" stroke-width="2.5"/>
+          <path d="M54 30 L106 54 M106 30 L54 54 M54 54 L106 78 M106 54 L54 78" stroke="#C88D1E" stroke-width="2"/>
+          <circle cx="80" cy="42" r="2.5" fill="#6C0024"/>
+          <circle cx="80" cy="66" r="2.5" fill="#6C0024"/>
+          <path d="M80 96 L72 118 H88 Z" fill="#6C0024"/>
+          <path d="M26 24 L12 66 L24 70 L30 40" stroke="#6C0024" stroke-width="2" fill="#F5EDE3"/>
+          <path d="M134 24 L148 66 L136 70 L130 40" stroke="#6C0024" stroke-width="2" fill="#F5EDE3"/>
+        </svg>`
+      },
+      scallop: {
+        tag: 'Boutique Favorite',
+        title: 'Scalloped U-Back',
+        desc: 'Wide U-back neckline hand-finished with crisp scalloped edging, paired with braided gold dori cords and tulip-shaped silk tassels.',
+        fabric: 'Plum / Maroon Silk Brocade',
+        trim: 'Scallop Trim & Tulip Bell Tassels',
+        time: '4–6 Days',
+        svg: `<svg viewBox="0 0 160 185" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <path d="M26 24 L52 16 C56 88, 104 88, 108 16 L134 24 L144 156 H16 Z" fill="#FCF9F5" stroke="#6C0024" stroke-width="2.5"/>
+          <path d="M52 24 Q58 32 54 40 Q62 48 60 56 Q70 64 80 64 Q90 64 100 56 Q98 48 106 40 Q102 32 108 24" stroke="#C88D1E" stroke-width="2.2" fill="none"/>
+          <line x1="54" y1="28" x2="106" y2="28" stroke="#6C0024" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <path d="M26 24 L12 66 L24 70 L30 40" stroke="#6C0024" stroke-width="2" fill="#F5EDE3"/>
+          <path d="M134 24 L148 66 L136 70 L130 40" stroke="#6C0024" stroke-width="2" fill="#F5EDE3"/>
+        </svg>`
+      },
+      diamond: {
+        tag: 'Modern Classic',
+        title: 'Diamond Keyhole & Puff Sleeve',
+        desc: 'High-neck back featuring a crisp geometric diamond cutout, matching fabric tie-cords with layered tassels, and structured short puff sleeves.',
+        fabric: 'Slate / Pastel Silk',
+        trim: 'Diamond Cutout + Puff Sleeves',
+        time: '5–7 Days',
+        svg: `<svg viewBox="0 0 160 185" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <path d="M28 24 L54 16 H106 L132 24 L142 156 H18 Z" fill="#FCF9F5" stroke="#6C0024" stroke-width="2.5"/>
+          <polygon points="80,32 104,64 80,96 56,64" fill="#F5EDE3" stroke="#C88D1E" stroke-width="2.4"/>
+          <line x1="80" y1="16" x2="80" y2="32" stroke="#6C0024" stroke-width="1.8" stroke-dasharray="2 2"/>
+          <path d="M28 24 C10 26, 6 58, 22 66 L30 42" stroke="#6C0024" stroke-width="2" fill="#F5EDE3"/>
+          <path d="M132 24 C150 26, 154 58, 138 66 L130 42" stroke="#6C0024" stroke-width="2" fill="#F5EDE3"/>
+        </svg>`
+      }
+    };
+
+    function renderNeck(key) {
+      const d = neckData[key];
+      document.getElementById('neck-svg-box').innerHTML = d.svg;
+      document.getElementById('neck-tag').textContent = d.tag;
+      document.getElementById('neck-title').textContent = d.title;
+      document.getElementById('neck-desc').textContent = d.desc;
+      document.getElementById('neck-fabric').textContent = d.fabric;
+      document.getElementById('neck-trim').textContent = d.trim;
+      document.getElementById('neck-time').textContent = d.time;
+      document.getElementById('neck-cta').href = `https://wa.me/919498400967?text=${encodeURIComponent('Hi Everaan, I want to book the ' + d.title + ' blouse cut.')}`;
+    }
+
+    document.querySelectorAll('.neck-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.neck-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderNeck(tab.dataset.neck);
+      });
+    });
+
+    renderNeck('bridal');
+  </script>
+</body>
+</html>

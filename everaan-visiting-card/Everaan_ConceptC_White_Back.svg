@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1050" height="600" viewBox="0 0 1050 600">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DDA63B"/>
+      <stop offset="50%" stop-color="#C88D1E"/>
+      <stop offset="100%" stop-color="#A46F10"/>
+    </linearGradient>
+  </defs>
+
+  <g id="Background">
+    <rect x="0" y="0" width="1050" height="600" fill="#FFFFFF"/>
+  </g>
+
+  <g id="Corner_Filigree_And_Stitches">
+    <g transform="translate(48,48) scale(1,1)"><path d="M 0 68 L 0 36 A 36 36 0 0 1 36 0 L 68 0" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/><path d="M 8 54 L 8 36 A 28 28 0 0 1 36 8 L 54 8" fill="none" stroke="url(#goldGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/><path d="M 16 42 C 16 26, 26 16, 42 16 C 34 22, 30 30, 32 36 C 26 30, 22 34, 16 42 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="48" cy="14" r="2.2" fill="url(#goldGrad)"/><circle cx="14" cy="48" r="2.2" fill="url(#goldGrad)"/></g>
+    <g transform="translate(1002,48) scale(-1,1)"><path d="M 0 68 L 0 36 A 36 36 0 0 1 36 0 L 68 0" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/><path d="M 8 54 L 8 36 A 28 28 0 0 1 36 8 L 54 8" fill="none" stroke="url(#goldGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/><path d="M 16 42 C 16 26, 26 16, 42 16 C 34 22, 30 30, 32 36 C 26 30, 22 34, 16 42 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="48" cy="14" r="2.2" fill="url(#goldGrad)"/><circle cx="14" cy="48" r="2.2" fill="url(#goldGrad)"/></g>
+    <g transform="translate(48,552) scale(1,-1)"><path d="M 0 68 L 0 36 A 36 36 0 0 1 36 0 L 68 0" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/><path d="M 8 54 L 8 36 A 28 28 0 0 1 36 8 L 54 8" fill="none" stroke="url(#goldGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/><path d="M 16 42 C 16 26, 26 16, 42 16 C 34 22, 30 30, 32 36 C 26 30, 22 34, 16 42 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="48" cy="14" r="2.2" fill="url(#goldGrad)"/><circle cx="14" cy="48" r="2.2" fill="url(#goldGrad)"/></g>
+    <g transform="translate(1002,552) scale(-1,-1)"><path d="M 0 68 L 0 36 A 36 36 0 0 1 36 0 L 68 0" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/><path d="M 8 54 L 8 36 A 28 28 0 0 1 36 8 L 54 8" fill="none" stroke="url(#goldGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/><path d="M 16 42 C 16 26, 26 16, 42 16 C 34 22, 30 30, 32 36 C 26 30, 22 34, 16 42 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="48" cy="14" r="2.2" fill="url(#goldGrad)"/><circle cx="14" cy="48" r="2.2" fill="url(#goldGrad)"/></g>
+    <!-- Subtle vertical gold dashed stitch borders inside safe zone -->
+    <line x1="48" y1="130" x2="48" y2="470" stroke="#C88D1E" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.8"/>
+    <line x1="1002" y1="130" x2="1002" y2="470" stroke="#C88D1E" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.8"/>
+  </g>
+
+  <g id="Everaan_Lotus_Logo">
+    <image x="437.5" y="66.0" width="175.0" height="112.0" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/png;base64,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"/>
+  </g>
+
+  <g id="Services_Section">
+    <text x="525" y="255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="2" fill="#6C0024">OUR SERVICES</text>
+    <line x1="400" y1="270" x2="650" y2="270" stroke="url(#goldGrad)" stroke-width="1.8" opacity="0.75"/>
+
+    <!-- Vertical dashed gold stitch divider -->
+    <line x1="525" y1="302" x2="525" y2="446" stroke="#C88D1E" stroke-width="1.8" stroke-dasharray="6 6"/>
+
+    <!-- Column 1 -->
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="22.5" font-weight="500" fill="#6C0024">
+      <circle cx="145" cy="322" r="4.5" fill="url(#goldGrad)"/>
+      <text x="165" y="330">Bridal &amp; Designer Blouses</text>
+
+      <circle cx="145" cy="374" r="4.5" fill="url(#goldGrad)"/>
+      <text x="165" y="382">Sarees &amp; Kurtis</text>
+
+      <circle cx="145" cy="426" r="4.5" fill="url(#goldGrad)"/>
+      <text x="165" y="434">Uniforms &amp; Workwear</text>
+    </g>
+
+    <!-- Column 2 -->
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="22.5" font-weight="500" fill="#6C0024">
+      <circle cx="565" cy="322" r="4.5" fill="url(#goldGrad)"/>
+      <text x="585" y="330">Custom Branded Caps</text>
+
+      <circle cx="565" cy="374" r="4.5" fill="url(#goldGrad)"/>
+      <text x="585" y="382">Sportswear</text>
+
+      <circle cx="565" cy="426" r="4.5" fill="url(#goldGrad)"/>
+      <text x="585" y="434">Personalized Gifting &amp; Retail</text>
+    </g>
+  </g>
+
+  <g id="Website_Footer">
+    <text x="525" y="532" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="0.8" fill="#6C0024">www.everaan.in</text>
+  </g>
+
+  <g id="Print_Guides_Hide_Before_Print">
+    <rect x="2" y="2" width="1046" height="596" rx="56" fill="none" stroke="#E03131" stroke-width="2"/>
+    <rect x="18" y="18" width="1014" height="564" rx="46" fill="none" stroke="#1C7ED6" stroke-width="2"/>
+    <rect x="40" y="40" width="970" height="520" rx="34" fill="none" stroke="#2F9E44" stroke-width="1.6" stroke-dasharray="6 4"/>
+  </g>
+</svg>

@@ -1644,12 +1644,12 @@ import { LocationService } from '../../../../core/services/location.service';
       background: #302218;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      flex-direction: row;
+      align-items: inherit;
+      justify-content: space-between;
       gap: 0.5rem;
       flex-shrink: 0;
-      text-align: center;
+      text-align: right;
     }
     .drawer-footer-brand {
       display: inline-flex;
@@ -1662,7 +1662,7 @@ import { LocationService } from '../../../../core/services/location.service';
       opacity: 0.85;
     }
     .drawer-footer-logo {
-      height: 52px;
+      height: 28px;
       width: auto;
       max-width: 180px;
       object-fit: contain;
