@@ -232,9 +232,12 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .cat-apt {
-      background: rgba(185, 111, 89, 0.15);
-      color: #8c4835;
-      border: 1px solid rgba(185, 111, 89, 0.46);
+      background: #71866B;
+      color: #ffffff;
+      border: 1px solid #71866B75;
+      font-weight: 600;
+      line-height:16px;
+      padding-top: 3px;
     }
 
     .cat-meta-tag {
