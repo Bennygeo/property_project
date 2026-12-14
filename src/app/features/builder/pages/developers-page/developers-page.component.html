@@ -4,68 +4,77 @@
 <main class="developers-container">
   <div class="max-w-content page-inner">
 
-    <!-- Premier Developers Header Row -->
-    <header class="premier-header-section">
-      <div class="premier-header-left">
-        <h1 class="premier-title">Developers</h1>
-        <div class="header-spectrum-rule" aria-hidden="true"></div>
-        <p class="premier-subtitle">Award-winning developers crafting exceptional living spaces</p>
+    <!-- Editorial Centered Hero (Property Point Style on Pure White) -->
+    <section class="editorial-hero">
+      <div class="hero-eyebrow">THE DEVELOPERS</div>
+      <h1 class="hero-display-title">
+        The names behind<br><em>the addresses.</em>
+      </h1>
+      <p class="hero-lead">
+        Established developers across Chennai &amp; Tamil Nadu — each with a record you can check.
+        Explore their story and every live project we list.
+      </p>
+
+      <!-- 3-Column Hairline Stat Ledger -->
+      <div class="hero-stat-ledger" *ngIf="!isLoading()">
+        <div class="ledger-cell">
+          <span class="ledger-num">{{ allDevelopers().length }}</span>
+          <span class="ledger-lbl">DEVELOPERS</span>
+        </div>
+        <div class="ledger-cell">
+          <span class="ledger-num">{{ totalProjectsCount() }}</span>
+          <span class="ledger-lbl">LIVE PROJECTS</span>
+        </div>
+        <div class="ledger-cell">
+          <span class="ledger-num">{{ availableDistricts().length }}</span>
+          <span class="ledger-lbl">DISTRICTS</span>
+        </div>
       </div>
 
-      <div class="premier-header-actions">
-        <div class="search-box-wrapper">
-          <span class="material-symbols-outlined search-icon">search</span>
-          <input type="text" class="developer-search-input" placeholder="Search developers..." [ngModel]="searchQuery()"
-            (ngModelChange)="searchQuery.set($event)" aria-label="Search developers">
-          <button *ngIf="searchQuery()" type="button" class="search-clear-btn" (click)="searchQuery.set('')"
-            title="Clear search">
-            <span class="material-symbols-outlined">close</span>
-          </button>
-        </div>
+      <button type="button" class="hero-scroll-cta" (click)="scrollToCatalog()">
+        <span>THE RECORD, PROJECT BY PROJECT</span>
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </button>
+    </section>
 
-        <div class="select-wrapper" *ngIf="availableDistricts().length > 0">
-          <select class="district-select" [ngModel]="selectedDistrict()" (ngModelChange)="selectedDistrict.set($event)"
-            aria-label="Filter by District">
-            <option value="all">All Districts ({{ availableDistricts().length }})</option>
-            <option *ngFor="let dist of availableDistricts()" [value]="dist">{{ dist }}</option>
-          </select>
-          <span class="material-symbols-outlined select-chevron">expand_more</span>
-        </div>
-
-        <div class="select-wrapper">
-          <select class="district-select" [ngModel]="selectedSort()" (ngModelChange)="selectedSort.set($event)"
-            aria-label="Sort Developers">
-            <option value="projects">Sort: Most Projects</option>
-            <option value="experience">Sort: Most Experienced</option>
-            <option value="name">Sort: Name (A–Z)</option>
-          </select>
-          <span class="material-symbols-outlined select-chevron">expand_more</span>
-        </div>
-
-        <button type="button" class="view-all-btn" (click)="viewAllDevelopers()"
-          [title]="'View all ' + allDevelopers().length + ' verified developers'">
-          <span>View All</span>
-          <span class="material-symbols-outlined view-all-chevron">chevron_right</span>
+    <!-- Minimal Centered Search & Filter Toolbar -->
+    <div id="developers-catalog" class="editorial-filter-bar">
+      <div class="search-box-wrapper">
+        <span class="material-symbols-outlined search-icon">search</span>
+        <input type="text" class="developer-search-input" placeholder="Search developer, district or RERA..."
+          [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" aria-label="Search developers">
+        <button *ngIf="searchQuery()" type="button" class="search-clear-btn" (click)="searchQuery.set('')"
+          title="Clear search">
+          <span class="material-symbols-outlined">close</span>
         </button>
       </div>
-    </header>
 
-    <!-- Registry Summary Strip -->
-    <div *ngIf="!isLoading() && allDevelopers().length > 0" class="dev-summary-strip">
-      <div class="dev-sum-pill">
-        <span class="material-symbols-outlined sum-ico sage">verified_user</span>
-        <span><strong>{{ allDevelopers().length }}</strong> Verified Developers</span>
+      <div class="select-wrapper" *ngIf="availableDistricts().length > 0">
+        <select class="district-select" [ngModel]="selectedDistrict()" (ngModelChange)="selectedDistrict.set($event)"
+          aria-label="Filter by District">
+          <option value="all">All Districts ({{ availableDistricts().length }})</option>
+          <option *ngFor="let dist of availableDistricts()" [value]="dist">{{ dist }}</option>
+        </select>
+        <span class="material-symbols-outlined select-chevron">expand_more</span>
       </div>
-      <div class="dev-sum-pill">
-        <span class="material-symbols-outlined sum-ico gold">apartment</span>
-        <span><strong>{{ totalProjectsCount() }}</strong> Active Projects</span>
+
+      <div class="select-wrapper">
+        <select class="district-select" [ngModel]="selectedSort()" (ngModelChange)="selectedSort.set($event)"
+          aria-label="Sort Developers">
+          <option value="projects">Sort: Most Projects</option>
+          <option value="experience">Sort: Most Experienced</option>
+          <option value="name">Sort: Name (A–Z)</option>
+        </select>
+        <span class="material-symbols-outlined select-chevron">expand_more</span>
       </div>
-      <div class="dev-sum-pill">
-        <span class="material-symbols-outlined sum-ico terracotta">location_on</span>
-        <span><strong>{{ availableDistricts().length }}</strong> Districts Covered</span>
-      </div>
+
+      <button *ngIf="searchQuery() || selectedDistrict() !== 'all'" type="button" class="view-all-btn"
+        (click)="clearFilters()">
+        <span>Reset</span>
+      </button>
     </div>
-    <!-- Content Section: Developers Grid -->
+
+    <!-- Content Section: Categorized Section-by-Section Grids -->
     <section class="catalog-section">
 
       <!-- Loading State -->
@@ -85,88 +94,47 @@
         <button type="button" class="empty-reset-btn" (click)="clearFilters()">Reset Filters</button>
       </div>
 
-      <!-- 3-Column RERA Track-Record Developer Cards Grid -->
-      <div *ngIf="!isLoading() && filteredDevelopers().length > 0" class="developers-grid">
-        <article *ngFor="let dev of visibleDevelopers()" class="developer-card">
-          <!-- Card Top: Logo + Name + RERA & Experience Badges -->
-          <div class="dev-card-head">
-            <a [routerLink]="['/builder', dev.name]" class="developer-logo-frame"
-              [title]="'View projects by ' + dev.name">
-              <img [src]="getDeveloperLogo(dev)" [alt]="dev.name + ' Logo'" class="logo-image" loading="lazy"
-                (error)="onLogoError($event, dev)">
-            </a>
+      <!-- Section-by-Section Developer Grids -->
+      <div *ngIf="!isLoading() && categorizedSections().length > 0" class="sections-stack">
+        <section *ngFor="let sec of categorizedSections()" class="dev-category-section">
+          <header class="dev-section-head">
+            <div class="dev-section-left">
+              <span class="dev-section-eyebrow">{{ sec.eyebrow }}</span>
+              <h2 class="dev-section-title">{{ sec.title }}</h2>
+              <p class="dev-section-sub">{{ sec.subtitle }}</p>
+            </div>
+            <span class="dev-section-count">{{ sec.developers.length }} {{ sec.developers.length === 1 ? 'Developer' : 'Developers' }}</span>
+          </header>
 
-            <div class="dev-head-meta">
-              <a [routerLink]="['/builder', dev.name]" class="dev-name-link">
-                <h2 class="developer-name" [title]="dev.name">{{ dev.name }}</h2>
-              </a>
-              <div class="dev-badge-row">
-                <span class="dev-pill pill-sage">
-                  <span class="material-symbols-outlined">verified</span>
-                  <span>{{ dev.reraNumber || 'TNRERA Registered' }}</span>
-                </span>
-                <span *ngIf="getYearsExperience(dev) as yrs" class="dev-pill pill-gold">
-                  Est. {{ dev.establishedYear }} · {{ yrs }}+ yrs
-                </span>
+          <div class="developers-grid">
+            <a *ngFor="let dev of sec.developers" [routerLink]="['/builder', dev.name]" class="developer-card"
+              [title]="'Explore projects by ' + dev.name">
+
+              <!-- Pure White Logo Showcase -->
+              <div class="developer-logo-frame">
+                <img [src]="getDeveloperLogo(dev)" [alt]="dev.name + ' Logo'" class="logo-image" loading="lazy"
+                  (error)="onLogoError($event, dev)">
               </div>
-            </div>
-          </div>
 
-          <!-- 4-Cell Portfolio & Delivery Metrics -->
-          <div class="dev-metrics-grid">
-            <div class="dev-metric-cell">
-              <span class="metric-val">{{ dev.projectCount }}</span>
-              <span class="metric-lbl">Active</span>
-            </div>
-            <div class="dev-metric-cell">
-              <span class="metric-val">{{ getCompletedDisplay(dev) }}</span>
-              <span class="metric-lbl">Completed</span>
-            </div>
-            <div class="dev-metric-cell">
-              <span class="metric-val">{{ dev.upcomingProjectsCount || 0 }}</span>
-              <span class="metric-lbl">Upcoming</span>
-            </div>
-            <div class="dev-metric-cell">
-              <span class="metric-val metric-val-sm">{{ getDeliveredDisplay(dev) }}</span>
-              <span class="metric-lbl">Delivered</span>
-            </div>
-          </div>
+              <!-- Editorial Card Footer -->
+              <div class="dev-card-body">
+                <h3 class="developer-name" [title]="dev.name">{{ dev.name }}</h3>
+                <p class="developer-tagline" [title]="getTagline(dev)">{{ getTagline(dev) }}</p>
 
-          <!-- Track Record Delivery Bar -->
-          <div class="dev-track-wrap">
-            <div class="dev-track-head">
-              <span>Delivery Track Record</span>
-              <span>{{ getCompletedPercent(dev) }}% Completed Ratio</span>
-            </div>
-            <div class="dev-track-bar">
-              <div class="dev-track-fill" [style.width.%]="getCompletedPercent(dev)"></div>
-            </div>
-          </div>
-
-          <!-- Brief Overview -->
-          <p class="dev-about-text">{{ getAboutSnippet(dev) }}</p>
-
-          <!-- Operating Locations -->
-          <div class="dev-loc-row">
-            <span class="material-symbols-outlined dev-loc-ico">location_on</span>
-            <div class="dev-dist-chips">
-              <span *ngFor="let dist of (dev.districts || []).slice(0, 3)" class="dev-dist-chip">{{ dist }}</span>
-              <span *ngIf="dev.corporateOffice" class="dev-office-txt">{{ dev.corporateOffice }}</span>
-            </div>
-          </div>
-
-          <!-- Card Footer Actions -->
-          <div class="dev-card-footer">
-            <a [routerLink]="['/builder', dev.name]" class="dev-btn-primary">
-              <span>View Profile &amp; Projects</span>
-              <span class="material-symbols-outlined">arrow_forward</span>
-            </a>
-            <a routerLink="/ask-ai" class="dev-btn-ai" title="Ask AI about this developer">
-              <span class="material-symbols-outlined">auto_awesome</span>
-              <span>Ask AI</span>
+                <div class="dev-card-meta-row">
+                  <span class="meta-stats">
+                    <span>{{ getYearsExperience(dev) || 10 }}+ YEARS</span>
+                    <span class="meta-dot">·</span>
+                    <span>{{ getDeliveredShort(dev) }} DELIVERED</span>
+                    <span class="meta-dot">·</span>
+                    <strong class="meta-live">{{ dev.projectCount }} LIVE</strong>
+                  </span>
+                  <span class="material-symbols-outlined meta-arrow">north_east</span>
+                </div>
+              </div>
             </a>
           </div>
-        </article>
+        </section>
       </div>
 
       <!-- Load More Action -->
