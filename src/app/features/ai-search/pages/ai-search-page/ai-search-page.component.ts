@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { PropertyService } from '../../../../core/services/property.service';
+import { AuthService } from '../../../../core/services/auth.service';
 import { AiSearchService, AiHighlight, AiChatTurn } from '../../../../core/services/ai-search.service';
 import { Property } from '../../../../core/models/property.model';
 import { PropertyCardComponent } from '../../../home/components/property-card/property-card.component';
@@ -37,6 +38,7 @@ const STORAGE_KEY = 'fap_ai_chat_sessions_v1';
 })
 export class AiSearchPageComponent implements OnInit {
   readonly propertyService = inject(PropertyService);
+  readonly authService = inject(AuthService);
   private readonly aiSearchService = inject(AiSearchService);
 
   @ViewChild('chatScrollAnchor') private chatScrollAnchor?: ElementRef<HTMLDivElement>;
@@ -76,6 +78,7 @@ export class AiSearchPageComponent implements OnInit {
   ];
 
   readonly activeSession = computed(() => {
+    if (!this.authService.isLoggedIn()) return null;
     const id = this.activeSessionId();
     return this.sessions().find(s => s.id === id) ?? null;
   });
@@ -140,7 +143,16 @@ export class AiSearchPageComponent implements OnInit {
     }
   }
 
+  openSignIn(): void {
+    this.authService.openOtpModal();
+  }
+
   submitQuery(overrideText?: string): void {
+    if (!this.authService.isLoggedIn()) {
+      this.authService.openOtpModal();
+      return;
+    }
+
     const text = (overrideText ?? this.draftQuery).trim();
     if (!text || this.isLoading()) return;
 
@@ -215,6 +227,10 @@ export class AiSearchPageComponent implements OnInit {
   }
 
   toggleVoiceInput(): void {
+    if (!this.authService.isLoggedIn()) {
+      this.authService.openOtpModal();
+      return;
+    }
     if (!this.speechSupported || this.isListening()) return;
     const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRec) return;
