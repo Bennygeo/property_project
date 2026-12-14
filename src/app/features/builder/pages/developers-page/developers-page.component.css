@@ -236,69 +236,122 @@
 }
 
 /* ==========================================================================
-   SECTION-BY-SECTION CATEGORIZATION
+   SECTION 2: TRACK RECORDS · FROM RERA (3-Column Hairline Ledger)
    ========================================================================== */
-.sections-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 3.25rem;
+.track-records-section {
+  margin-top: 4.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid #e8e4de;
 }
 
-.dev-category-section {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+.track-eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 10px;
 }
 
-.dev-section-head {
+.track-head-row {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #ece8e2;
   flex-wrap: wrap;
+  margin-bottom: 1.75rem;
 }
 
-.dev-section-left {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.dev-section-eyebrow {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: #7a5e18;
-}
-
-.dev-section-title {
+.track-title {
   font-family: Georgia, "Playfair Display", "Times New Roman", serif;
-  font-size: 1.45rem;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
   font-weight: 500;
   color: #111827;
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
-.dev-section-sub {
-  font-size: 13px;
-  color: #6b7280;
-  margin: 2px 0 0;
+.track-title em {
+  font-style: italic;
+  font-weight: 500;
 }
 
-.dev-section-count {
-  font-size: 11px;
+.track-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 4px 2px;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #374151;
+  cursor: pointer;
+}
+
+.track-all-btn:hover {
+  color: #111827;
+}
+
+.track-all-btn .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.track-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 32px;
+}
+
+.track-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 2px;
+  border-bottom: 1px solid #ece8e2;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.track-row:hover {
+  border-bottom-color: #3d2b1f;
+}
+
+.track-dev-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1f2937;
+  line-height: 1.35;
+}
+
+.track-row:hover .track-dev-name {
+  color: #111827;
+}
+
+.track-dev-stats {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #6b7280;
-  padding: 4px 10px;
-  border: 1px solid #e8e4de;
-  border-radius: 999px;
-  background: #ffffff;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.track-footnote {
+  margin: 1.75rem 0 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.track-footnote-link {
+  color: #111827;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -517,7 +570,8 @@
 
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
-  .developers-grid {
+  .developers-grid,
+  .track-ledger-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -535,7 +589,8 @@
     width: 100%;
   }
 
-  .developers-grid {
+  .developers-grid,
+  .track-ledger-grid {
     grid-template-columns: 1fr;
     gap: 14px;
   }

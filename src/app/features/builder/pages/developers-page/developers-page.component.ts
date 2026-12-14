@@ -7,14 +7,6 @@ import { HeaderComponent } from '../../../home/components/header/header.componen
 import { FooterComponent } from '../../../home/components/footer/footer.component';
 import { TopConciergeBarComponent } from '../../../home/components/top-concierge-bar/top-concierge-bar.component';
 
-export interface DeveloperSection {
-  id: string;
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  developers: DeveloperSummary[];
-}
-
 @Component({
   selector: 'app-developers-page',
   standalone: true,
@@ -110,83 +102,19 @@ export class DevelopersPageComponent implements OnInit {
   });
 
   // Paginated/windowed list for fast initial render
+  readonly showAllTrackRecords = signal<boolean>(false);
+
   readonly visibleDevelopers = computed<DeveloperSummary[]>(() => {
     return this.filteredDevelopers().slice(0, this.displayLimit());
   });
 
-  readonly categorizedSections = computed<DeveloperSection[]>(() => {
-    const list = this.visibleDevelopers();
-    if (list.length === 0) return [];
-
-    const flagship: DeveloperSummary[] = [];
-    const established: DeveloperSummary[] = [];
-    const regional: DeveloperSummary[] = [];
-
-    for (const dev of list) {
-      const yrs = this.getYearsExperience(dev) ?? 0;
-      const projects = dev.projectCount || 0;
-      if (projects >= 3 || yrs >= 15) {
-        flagship.push(dev);
-      } else if (projects >= 2 || yrs >= 8) {
-        established.push(dev);
-      } else {
-        regional.push(dev);
-      }
-    }
-
-    // Ensure Flagship has top entries if none met the strict threshold
-    if (flagship.length === 0 && list.length > 0) {
-      const promoted = list.slice(0, Math.min(6, list.length));
-      const promotedSet = new Set(promoted.map(d => d.name));
-      return [
-        {
-          id: 'flagship',
-          eyebrow: '01 · FLAGSHIP DEVELOPERS',
-          title: 'Leading Promoters',
-          subtitle: 'Top RERA-registered developers with active plotted layouts and residential projects.',
-          developers: promoted
-        },
-        ...(list.length > promoted.length
-          ? [{
-              id: 'regional',
-              eyebrow: '02 · REGIONAL DEVELOPERS',
-              title: 'Local & Boutique Builders',
-              subtitle: 'Focused regional promoters serving emerging Tamil Nadu corridors.',
-              developers: list.filter(d => !promotedSet.has(d.name))
-            }]
-          : [])
-      ];
-    }
-
-    const sections: DeveloperSection[] = [];
-    if (flagship.length > 0) {
-      sections.push({
-        id: 'flagship',
-        eyebrow: '01 · FLAGSHIP DEVELOPERS',
-        title: 'Flagship & Legacy Promoters',
-        subtitle: 'Established RERA-registered developers with multi-project portfolios and proven delivery records.',
-        developers: flagship
-      });
-    }
-    if (established.length > 0) {
-      sections.push({
-        id: 'established',
-        eyebrow: '02 · ESTABLISHED PROMOTERS',
-        title: 'Growing Residential & Plot Builders',
-        subtitle: 'Verified developers actively delivering gated layouts and apartments across Tamil Nadu.',
-        developers: established
-      });
-    }
-    if (regional.length > 0) {
-      sections.push({
-        id: 'regional',
-        eyebrow: '03 · REGIONAL & BOUTIQUE',
-        title: 'Corridor Specialists',
-        subtitle: 'Focused local promoters crafting plotted developments and boutique homes.',
-        developers: regional
-      });
-    }
-    return sections;
+  readonly trackRecordDevelopers = computed<DeveloperSummary[]>(() => {
+    const sorted = [...this.allDevelopers()].sort((a, b) => {
+      const regDiff = this.getRegisteredCount(b) - this.getRegisteredCount(a);
+      if (regDiff !== 0) return regDiff;
+      return a.name.localeCompare(b.name);
+    });
+    return this.showAllTrackRecords() ? sorted : sorted.slice(0, 27);
   });
 
   readonly hasMore = computed<boolean>(() => {
@@ -283,9 +211,24 @@ export class DevelopersPageComponent implements OnInit {
     return `${Math.max(1, dev.projectCount || 1)}+`;
   }
 
+  getRegisteredCount(dev: DeveloperSummary): number {
+    const completed = this.getCompletedCountNum(dev);
+    const active = Math.max(0, dev.projectCount || 0);
+    return Math.max(active, completed + active);
+  }
+
+  getCompletedCountNum(dev: DeveloperSummary): number {
+    const parsed = parseInt((dev.projectsCompleted || '').replace(/[^\d]/g, ''), 10);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+  }
+
+  toggleAllTrackRecords(): void {
+    this.showAllTrackRecords.update(v => !v);
+  }
+
   scrollToCatalog(): void {
     if (typeof document === 'undefined') return;
-    document.getElementById('developers-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('track-records-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   private parseEstablishedYear(raw?: string): number | null {

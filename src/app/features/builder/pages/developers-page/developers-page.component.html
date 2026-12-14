@@ -4,7 +4,7 @@
 <main class="developers-container">
   <div class="max-w-content page-inner">
 
-    <!-- Editorial Centered Hero (Property Point Style on Pure White) -->
+    <!-- Section 1: Editorial Centered Hero + Unified 3-Column Developer Cards -->
     <section class="editorial-hero">
       <div class="hero-eyebrow">THE DEVELOPERS</div>
       <h1 class="hero-display-title">
@@ -74,7 +74,7 @@
       </button>
     </div>
 
-    <!-- Content Section: Categorized Section-by-Section Grids -->
+    <!-- Content Section: Unified 3-Column Developer Cards Grid -->
     <section class="catalog-section">
 
       <!-- Loading State -->
@@ -94,47 +94,32 @@
         <button type="button" class="empty-reset-btn" (click)="clearFilters()">Reset Filters</button>
       </div>
 
-      <!-- Section-by-Section Developer Grids -->
-      <div *ngIf="!isLoading() && categorizedSections().length > 0" class="sections-stack">
-        <section *ngFor="let sec of categorizedSections()" class="dev-category-section">
-          <header class="dev-section-head">
-            <div class="dev-section-left">
-              <span class="dev-section-eyebrow">{{ sec.eyebrow }}</span>
-              <h2 class="dev-section-title">{{ sec.title }}</h2>
-              <p class="dev-section-sub">{{ sec.subtitle }}</p>
-            </div>
-            <span class="dev-section-count">{{ sec.developers.length }} {{ sec.developers.length === 1 ? 'Developer' : 'Developers' }}</span>
-          </header>
+      <!-- Unified 3-Column Editorial Developer Cards -->
+      <div *ngIf="!isLoading() && visibleDevelopers().length > 0" class="developers-grid">
+        <a *ngFor="let dev of visibleDevelopers()" [routerLink]="['/builder', dev.name]" class="developer-card"
+          [title]="'Explore projects by ' + dev.name">
 
-          <div class="developers-grid">
-            <a *ngFor="let dev of sec.developers" [routerLink]="['/builder', dev.name]" class="developer-card"
-              [title]="'Explore projects by ' + dev.name">
-
-              <!-- Pure White Logo Showcase -->
-              <div class="developer-logo-frame">
-                <img [src]="getDeveloperLogo(dev)" [alt]="dev.name + ' Logo'" class="logo-image" loading="lazy"
-                  (error)="onLogoError($event, dev)">
-              </div>
-
-              <!-- Editorial Card Footer -->
-              <div class="dev-card-body">
-                <h3 class="developer-name" [title]="dev.name">{{ dev.name }}</h3>
-                <p class="developer-tagline" [title]="getTagline(dev)">{{ getTagline(dev) }}</p>
-
-                <div class="dev-card-meta-row">
-                  <span class="meta-stats">
-                    <span>{{ getYearsExperience(dev) || 10 }}+ YEARS</span>
-                    <span class="meta-dot">·</span>
-                    <span>{{ getDeliveredShort(dev) }} DELIVERED</span>
-                    <span class="meta-dot">·</span>
-                    <strong class="meta-live">{{ dev.projectCount }} LIVE</strong>
-                  </span>
-                  <span class="material-symbols-outlined meta-arrow">north_east</span>
-                </div>
-              </div>
-            </a>
+          <div class="developer-logo-frame">
+            <img [src]="getDeveloperLogo(dev)" [alt]="dev.name + ' Logo'" class="logo-image" loading="lazy"
+              (error)="onLogoError($event, dev)">
           </div>
-        </section>
+
+          <div class="dev-card-body">
+            <h3 class="developer-name" [title]="dev.name">{{ dev.name }}</h3>
+            <p class="developer-tagline" [title]="getTagline(dev)">{{ getTagline(dev) }}</p>
+
+            <div class="dev-card-meta-row">
+              <span class="meta-stats">
+                <span>{{ getYearsExperience(dev) || 10 }}+ YEARS</span>
+                <span class="meta-dot">·</span>
+                <span>{{ getDeliveredShort(dev) }} DELIVERED</span>
+                <span class="meta-dot">·</span>
+                <strong class="meta-live">{{ dev.projectCount }} LIVE</strong>
+              </span>
+              <span class="material-symbols-outlined meta-arrow">north_east</span>
+            </div>
+          </div>
+        </a>
       </div>
 
       <!-- Load More Action -->
@@ -145,6 +130,34 @@
         </button>
       </div>
 
+    </section>
+
+    <!-- Section 2: TRACK RECORDS · FROM RERA (3-Column Hairline Ledger) -->
+    <section id="track-records-section" class="track-records-section" *ngIf="!isLoading() && allDevelopers().length > 0">
+      <div class="track-eyebrow">TRACK RECORDS · FROM RERA</div>
+      <div class="track-head-row">
+        <h2 class="track-title">Every project, <em>on the record.</em></h2>
+        <button *ngIf="allDevelopers().length > 27" type="button" class="track-all-btn" (click)="toggleAllTrackRecords()">
+          <span>{{ showAllTrackRecords() ? 'SHOW TOP 27' : 'ALL TRACK RECORDS' }}</span>
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </div>
+
+      <div class="track-ledger-grid">
+        <a *ngFor="let dev of trackRecordDevelopers()" [routerLink]="['/builder', dev.name]" class="track-row"
+          [title]="'View RERA track record for ' + dev.name">
+          <span class="track-dev-name">{{ dev.name }}</span>
+          <span class="track-dev-stats">
+            {{ getRegisteredCount(dev) }} REGISTERED · {{ getCompletedCountNum(dev) }} COMPLETED
+          </span>
+        </a>
+      </div>
+
+      <p class="track-footnote">
+        A developer listed here?
+        <a routerLink="/developer/login" class="track-footnote-link">Manage your RERA-verified portfolio</a>
+        on Find a Plot.
+      </p>
     </section>
 
   </div>
