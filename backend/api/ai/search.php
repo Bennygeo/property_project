@@ -18,7 +18,7 @@ use Mannidam\Helpers\Settings;
 
 Response::initCors();
 
-const GEMINI_MODEL_ID = 'gemini-2.5-flash-lite';
+const GEMINI_MODEL_ID = 'gemini-3.5-flash-lite';
 
 function getGeminiApiKey(): string {
     $envKey = trim((string)(getenv('GEMINI_API_KEY') ?: ''));
@@ -209,7 +209,6 @@ SYS;
             'temperature'      => 0.25,
             'maxOutputTokens'  => 650,
             'responseMimeType' => 'application/json',
-            'thinkingConfig'   => ['thinkingBudget' => 0],
         ],
     ];
 

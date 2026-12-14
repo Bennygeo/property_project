@@ -67,7 +67,7 @@ export class AiSearchService {
     return this.http.get<{ success: boolean; data: AiStatusResponse }>(`${this.endpoint}?action=status`).pipe(
       map(res => res.data),
       catchError(() => of({
-        model: 'gemini-2.5-flash-lite',
+        model: 'gemini-3.5-flash-lite',
         geminiConfigured: false,
         mode: 'local_smart_fallback'
       }))
