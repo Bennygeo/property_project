@@ -2796,3 +2796,35 @@
   color: #dc2626;
   font-weight: 500;
 }
+
+/* Listing Category & Origin Choice Chips */
+.choice-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ddd6d0;
+  background: #faf6ee;
+  color: #3d2b1f;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.choice-chip:hover {
+  background: #f2ece6;
+  border-color: #3d2b1f;
+}
+
+.choice-chip.selected {
+  background: #3d2b1f;
+  border-color: #c9a23f;
+  color: #faf6ee;
+}
+
+button.choice-chip:active:not(:disabled) {
+  transform: none;
+  transition: none;
+}
