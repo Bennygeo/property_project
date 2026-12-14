@@ -32,6 +32,16 @@
           <span class="material-symbols-outlined select-chevron">expand_more</span>
         </div>
 
+        <div class="select-wrapper">
+          <select class="district-select" [ngModel]="selectedSort()" (ngModelChange)="selectedSort.set($event)"
+            aria-label="Sort Developers">
+            <option value="projects">Sort: Most Projects</option>
+            <option value="experience">Sort: Most Experienced</option>
+            <option value="name">Sort: Name (A–Z)</option>
+          </select>
+          <span class="material-symbols-outlined select-chevron">expand_more</span>
+        </div>
+
         <button type="button" class="view-all-btn" (click)="viewAllDevelopers()"
           [title]="'View all ' + allDevelopers().length + ' verified developers'">
           <span>View All</span>
@@ -39,6 +49,22 @@
         </button>
       </div>
     </header>
+
+    <!-- Registry Summary Strip -->
+    <div *ngIf="!isLoading() && allDevelopers().length > 0" class="dev-summary-strip">
+      <div class="dev-sum-pill">
+        <span class="material-symbols-outlined sum-ico sage">verified_user</span>
+        <span><strong>{{ allDevelopers().length }}</strong> Verified Developers</span>
+      </div>
+      <div class="dev-sum-pill">
+        <span class="material-symbols-outlined sum-ico gold">apartment</span>
+        <span><strong>{{ totalProjectsCount() }}</strong> Active Projects</span>
+      </div>
+      <div class="dev-sum-pill">
+        <span class="material-symbols-outlined sum-ico terracotta">location_on</span>
+        <span><strong>{{ availableDistricts().length }}</strong> Districts Covered</span>
+      </div>
+    </div>
     <!-- Content Section: Developers Grid -->
     <section class="catalog-section">
 
@@ -59,27 +85,87 @@
         <button type="button" class="empty-reset-btn" (click)="clearFilters()">Reset Filters</button>
       </div>
 
-      <!-- Compact 8-Column Developer Cards Grid -->
+      <!-- 3-Column RERA Track-Record Developer Cards Grid -->
       <div *ngIf="!isLoading() && filteredDevelopers().length > 0" class="developers-grid">
         <article *ngFor="let dev of visibleDevelopers()" class="developer-card">
-          <a [routerLink]="['/builder', dev.name]" class="card-main-link"
-            [title]="'View projects developed by ' + dev.name">
-
-            <!-- Centered Developer Logo Image -->
-            <div class="developer-logo-frame">
+          <!-- Card Top: Logo + Name + RERA & Experience Badges -->
+          <div class="dev-card-head">
+            <a [routerLink]="['/builder', dev.name]" class="developer-logo-frame"
+              [title]="'View projects by ' + dev.name">
               <img [src]="getDeveloperLogo(dev)" [alt]="dev.name + ' Logo'" class="logo-image" loading="lazy"
                 (error)="onLogoError($event, dev)">
-            </div>
+            </a>
 
-            <!-- Developer Name -->
-            <h2 class="developer-name" [title]="dev.name">{{ dev.name }}</h2>
-
-            <!-- Project Count Row -->
-            <div class="project-metric-row">
-              <span class="material-symbols-outlined metric-icon">apartment</span>
-              <span class="project-count-num">{{ dev.projectCount }}</span>
+            <div class="dev-head-meta">
+              <a [routerLink]="['/builder', dev.name]" class="dev-name-link">
+                <h2 class="developer-name" [title]="dev.name">{{ dev.name }}</h2>
+              </a>
+              <div class="dev-badge-row">
+                <span class="dev-pill pill-sage">
+                  <span class="material-symbols-outlined">verified</span>
+                  <span>{{ dev.reraNumber || 'TNRERA Registered' }}</span>
+                </span>
+                <span *ngIf="getYearsExperience(dev) as yrs" class="dev-pill pill-gold">
+                  Est. {{ dev.establishedYear }} · {{ yrs }}+ yrs
+                </span>
+              </div>
             </div>
-          </a>
+          </div>
+
+          <!-- 4-Cell Portfolio & Delivery Metrics -->
+          <div class="dev-metrics-grid">
+            <div class="dev-metric-cell">
+              <span class="metric-val">{{ dev.projectCount }}</span>
+              <span class="metric-lbl">Active</span>
+            </div>
+            <div class="dev-metric-cell">
+              <span class="metric-val">{{ getCompletedDisplay(dev) }}</span>
+              <span class="metric-lbl">Completed</span>
+            </div>
+            <div class="dev-metric-cell">
+              <span class="metric-val">{{ dev.upcomingProjectsCount || 0 }}</span>
+              <span class="metric-lbl">Upcoming</span>
+            </div>
+            <div class="dev-metric-cell">
+              <span class="metric-val metric-val-sm">{{ getDeliveredDisplay(dev) }}</span>
+              <span class="metric-lbl">Delivered</span>
+            </div>
+          </div>
+
+          <!-- Track Record Delivery Bar -->
+          <div class="dev-track-wrap">
+            <div class="dev-track-head">
+              <span>Delivery Track Record</span>
+              <span>{{ getCompletedPercent(dev) }}% Completed Ratio</span>
+            </div>
+            <div class="dev-track-bar">
+              <div class="dev-track-fill" [style.width.%]="getCompletedPercent(dev)"></div>
+            </div>
+          </div>
+
+          <!-- Brief Overview -->
+          <p class="dev-about-text">{{ getAboutSnippet(dev) }}</p>
+
+          <!-- Operating Locations -->
+          <div class="dev-loc-row">
+            <span class="material-symbols-outlined dev-loc-ico">location_on</span>
+            <div class="dev-dist-chips">
+              <span *ngFor="let dist of (dev.districts || []).slice(0, 3)" class="dev-dist-chip">{{ dist }}</span>
+              <span *ngIf="dev.corporateOffice" class="dev-office-txt">{{ dev.corporateOffice }}</span>
+            </div>
+          </div>
+
+          <!-- Card Footer Actions -->
+          <div class="dev-card-footer">
+            <a [routerLink]="['/builder', dev.name]" class="dev-btn-primary">
+              <span>View Profile &amp; Projects</span>
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+            <a routerLink="/ask-ai" class="dev-btn-ai" title="Ask AI about this developer">
+              <span class="material-symbols-outlined">auto_awesome</span>
+              <span>Ask AI</span>
+            </a>
+          </div>
         </article>
       </div>
 

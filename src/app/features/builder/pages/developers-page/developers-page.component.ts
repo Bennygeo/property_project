@@ -28,6 +28,7 @@ export class DevelopersPageComponent implements OnInit {
   readonly isLoading = signal<boolean>(true);
   readonly searchQuery = signal<string>('');
   readonly selectedDistrict = signal<string>('all');
+  readonly selectedSort = signal<'projects' | 'experience' | 'name'>('projects');
   readonly displayLimit = signal<number>(48);
 
   private readonly failedLogos = new Set<string>();
@@ -78,11 +79,26 @@ export class DevelopersPageComponent implements OnInit {
     if (q) {
       list = list.filter(d =>
         d.name.toLowerCase().includes(q) ||
-        d.districts?.some(di => di.toLowerCase().includes(q))
+        d.districts?.some(di => di.toLowerCase().includes(q)) ||
+        (d.reraNumber || '').toLowerCase().includes(q)
       );
     }
 
-    return list;
+    const sortBy = this.selectedSort();
+    return [...list].sort((a, b) => {
+      if (sortBy === 'name') {
+        return a.name.localeCompare(b.name);
+      }
+      if (sortBy === 'experience') {
+        const yrA = this.parseEstablishedYear(a.establishedYear) ?? 9999;
+        const yrB = this.parseEstablishedYear(b.establishedYear) ?? 9999;
+        if (yrA !== yrB) return yrA - yrB;
+      }
+      if ((b.projectCount || 0) !== (a.projectCount || 0)) {
+        return (b.projectCount || 0) - (a.projectCount || 0);
+      }
+      return a.name.localeCompare(b.name);
+    });
   });
 
   // Paginated/windowed list for fast initial render
@@ -129,6 +145,49 @@ export class DevelopersPageComponent implements OnInit {
   clearFilters(): void {
     this.searchQuery.set('');
     this.selectedDistrict.set('all');
+    this.selectedSort.set('projects');
+  }
+
+  getYearsExperience(dev: DeveloperSummary): number | null {
+    const yr = this.parseEstablishedYear(dev.establishedYear);
+    if (!yr) return null;
+    return Math.max(1, new Date().getFullYear() - yr);
+  }
+
+  getCompletedDisplay(dev: DeveloperSummary): string {
+    const raw = (dev.projectsCompleted || '').trim();
+    return raw ? raw : String(Math.max(1, dev.projectCount || 0));
+  }
+
+  getDeliveredDisplay(dev: DeveloperSummary): string {
+    const raw = (dev.deliveredSqFt || '').trim();
+    return raw ? raw : 'RERA Verified';
+  }
+
+  getCompletedPercent(dev: DeveloperSummary): number {
+    const completedNum = parseInt((dev.projectsCompleted || '').replace(/[^\d]/g, ''), 10);
+    const completed = Number.isFinite(completedNum) && completedNum > 0 ? completedNum : Math.max(1, dev.projectCount || 1);
+    const active = Math.max(0, dev.projectCount || 0);
+    const upcoming = Math.max(0, dev.upcomingProjectsCount || 0);
+    const total = completed + active + upcoming;
+    if (total <= 0) return 65;
+    return Math.min(92, Math.max(20, Math.round((completed / total) * 100)));
+  }
+
+  getAboutSnippet(dev: DeveloperSummary): string {
+    const raw = (dev.about || '').trim();
+    if (raw) {
+      return raw.length > 135 ? raw.slice(0, 132).trimEnd() + '...' : raw;
+    }
+    const locs = (dev.districts && dev.districts.length > 0) ? dev.districts.slice(0, 2).join(' & ') : 'Tamil Nadu';
+    const rera = dev.reraNumber || 'TNRERA Registered';
+    return `${rera} promoter developing verified plots and residential projects across ${locs}.`;
+  }
+
+  private parseEstablishedYear(raw?: string): number | null {
+    if (!raw) return null;
+    const match = String(raw).match(/\b(19|20)\d{2}\b/);
+    return match ? parseInt(match[0], 10) : null;
   }
 
   getDeveloperLogo(dev: DeveloperSummary): string {

@@ -120,6 +120,10 @@ export interface DeveloperSummary {
   initials?: string;
   corporateOffice?: string;
   establishedYear?: string;
+  about?: string;
+  projectsCompleted?: string;
+  deliveredSqFt?: string;
+  websiteUrl?: string;
 }
 
 export interface RegionalGroupItem {
