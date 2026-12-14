@@ -220,21 +220,21 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .cat-plot {
-      background: #f4ede0;
-      color: #5c4333;
-      border: 1px solid rgba(61, 43, 31, 0.14);
+      background: rgba(113, 134, 107, 0.14);
+      color: #465941;
+      border: 1px solid rgba(113, 134, 107, 0.45);
     }
 
     .cat-resale {
-      background: #fbf3df;
-      color: #7c4a12;
-      border: 1px solid rgba(180, 128, 36, 0.34);
+      background: rgba(214, 180, 90, 0.18);
+      color: #7a5e18;
+      border: 1px solid rgba(214, 180, 90, 0.58);
     }
 
     .cat-apt {
-      background: #f5ebe4;
-      color: #4a2c1a;
-      border: 1px solid rgba(74, 44, 26, 0.22);
+      background: rgba(185, 111, 89, 0.15);
+      color: #8c4835;
+      border: 1px solid rgba(185, 111, 89, 0.46);
     }
 
     .cat-meta-tag {
