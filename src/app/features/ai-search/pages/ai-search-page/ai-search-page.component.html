@@ -1,0 +1,300 @@
+<div class="chatgpt-shell">
+  <!-- Mobile Sidebar Backdrop -->
+  @if (isSidebarOpen()) {
+    <div class="sidebar-backdrop" (click)="toggleSidebar()"></div>
+  }
+
+  <!-- Collapsible Left History Sidebar (Warm Cream) -->
+  <aside class="ai-sidebar" [class.is-open]="isSidebarOpen()">
+    <div class="sidebar-top">
+      <a routerLink="/" class="sidebar-brand" title="Back to Find A Plot Home">
+        <img src="logo.svg" alt="Find A Plot" class="sidebar-logo" />
+        <span>FIND A PLOT</span>
+      </a>
+      <button type="button" class="icon-btn" (click)="toggleSidebar()" title="Close sidebar" aria-label="Close sidebar">
+        <span class="material-symbols-outlined">dock_to_right</span>
+      </button>
+    </div>
+
+    <button type="button" class="new-chat-btn" (click)="startNewChat()">
+      <span class="material-symbols-outlined">edit_square</span>
+      <span>New property search</span>
+    </button>
+
+    <div class="sidebar-section-label">Recent Searches</div>
+    <div class="session-list">
+      @if (sessions().length === 0) {
+        <div class="session-empty">
+          Your property conversations will appear here.
+        </div>
+      }
+      @for (s of sessions(); track s.id) {
+        <div
+          class="session-item"
+          [class.active]="activeSessionId() === s.id"
+          (click)="selectSession(s.id)"
+          role="button"
+          tabindex="0">
+          <span class="material-symbols-outlined session-icon">chat_bubble_outline</span>
+          <span class="session-title">{{ s.title }}</span>
+          <button
+            type="button"
+            class="session-del-btn"
+            (click)="deleteSession(s.id, $event)"
+            title="Delete chat"
+            aria-label="Delete chat">
+            <span class="material-symbols-outlined">delete_outline</span>
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="sidebar-footer">
+      <a routerLink="/search" class="sidebar-nav-link">
+        <span class="material-symbols-outlined">grid_view</span>
+        <span>Browse All Listings</span>
+      </a>
+      <a routerLink="/site-explorer" class="sidebar-nav-link">
+        <span class="material-symbols-outlined">map</span>
+        <span>3D Site Explorer</span>
+      </a>
+      <a routerLink="/post-property" class="sidebar-nav-link post-link">
+        <span class="material-symbols-outlined">add_home</span>
+        <span>Post Property</span>
+        <span class="free-chip">FREE</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="ai-main">
+    <!-- Minimal Top Header -->
+    <header class="ai-topbar">
+      <div class="topbar-left">
+        @if (!isSidebarOpen()) {
+          <button type="button" class="icon-btn" (click)="toggleSidebar()" title="Open sidebar" aria-label="Open sidebar">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        }
+        <div class="model-pill-wrap">
+          <span class="topbar-title">Find A Plot AI</span>
+          <span class="model-badge" [title]="geminiConfigured() ? 'Connected to Gemini 2.5 Flash-Lite API' : 'Running Local Smart Matcher (Add GEMINI_API_KEY in settings for live LLM)'">
+            Gemini 2.5 Flash-Lite
+          </span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        @if (hasConversation()) {
+          <button type="button" class="topbar-btn" (click)="startNewChat()">
+            <span class="material-symbols-outlined">add</span>
+            <span>New Chat</span>
+          </button>
+        }
+        <a routerLink="/search" class="topbar-btn">
+          <span class="material-symbols-outlined">tune</span>
+          <span class="hide-mobile">Classic Filters</span>
+        </a>
+        <a routerLink="/" class="topbar-btn">
+          <span class="material-symbols-outlined">home</span>
+          <span class="hide-mobile">Home</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ChatGPT Home Empty State OR Active Thread -->
+    <div class="ai-stage" [class.is-empty]="!hasConversation()">
+      @if (!hasConversation()) {
+        <!-- Centered ChatGPT-style Welcome & Composer -->
+        <div class="welcome-center">
+          <div class="welcome-badge">
+            <span class="material-symbols-outlined">auto_awesome</span>
+            <span>Stop Filtering. Just Ask.</span>
+          </div>
+          <h1 class="welcome-heading">What property are you looking for?</h1>
+          <p class="welcome-subtext">
+            Ask in plain English for verified CMDA/DTCP plots, resale plots, or apartments — grounded in real pricing, UDS, and RERA records.
+          </p>
+
+          <!-- Centered Composer -->
+          <div class="composer-box">
+            <textarea
+              #composerInput
+              [(ngModel)]="draftQuery"
+              (keydown)="onComposerKeydown($event)"
+              rows="2"
+              class="composer-textarea"
+              placeholder="e.g. 2 BHK ready-to-move flat in Adyar or Chromepet under 1.3 Cr, direct owner..."
+              aria-label="Ask Find A Plot AI"></textarea>
+
+            <div class="composer-toolbar">
+              <div class="scope-chips">
+                <button type="button" class="scope-chip" [class.active]="activeCategory() === 'all'" (click)="setCategory('all')">All</button>
+                <button type="button" class="scope-chip scope-sage" [class.active]="activeCategory() === 'plots'" (click)="setCategory('plots')">New Plots</button>
+                <button type="button" class="scope-chip scope-gold" [class.active]="activeCategory() === 'resale-plots'" (click)="setCategory('resale-plots')">Resale Plots</button>
+                <button type="button" class="scope-chip scope-terracotta" [class.active]="activeCategory() === 'apartments'" (click)="setCategory('apartments')">Apartments</button>
+              </div>
+
+              <div class="composer-actions">
+                @if (speechSupported) {
+                  <button
+                    type="button"
+                    class="mic-btn"
+                    [class.listening]="isListening()"
+                    (click)="toggleVoiceInput()"
+                    title="Voice search"
+                    aria-label="Voice search">
+                    <span class="material-symbols-outlined">{{ isListening() ? 'graphic_eq' : 'mic' }}</span>
+                  </button>
+                }
+                <button
+                  type="button"
+                  class="send-btn"
+                  [disabled]="!draftQuery.trim() || isLoading()"
+                  (click)="submitQuery()"
+                  title="Send"
+                  aria-label="Send query">
+                  <span class="material-symbols-outlined">arrow_upward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Quick Starter Chips -->
+          <div class="starter-grid">
+            @for (item of starterPrompts; track item.label) {
+              <button type="button" class="starter-card" (click)="submitQuery(item.prompt)">
+                <span class="starter-tag" [ngClass]="'tone-' + item.tone">{{ item.label }}</span>
+                <span class="starter-text">{{ item.prompt }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      } @else {
+        <!-- Active Conversation Thread -->
+        <div class="thread-scroll">
+          <div class="thread-inner">
+            @for (msg of activeMessages(); track msg.id) {
+              @if (msg.role === 'user') {
+                <div class="turn-user">
+                  <div class="user-bubble">{{ msg.text }}</div>
+                </div>
+              } @else {
+                <div class="turn-assistant">
+                  <div class="ai-avatar">AI</div>
+                  <div class="ai-body">
+                    <!-- Text Answer -->
+                    <div class="ai-answer-card">
+                      @for (line of formatAnswerLines(msg.text); track $index) {
+                        <p class="ai-line">{{ line }}</p>
+                      }
+                    </div>
+
+                    <!-- AI Quick Highlights Strip (Sage / Gold / Terracotta) -->
+                    @if (msg.highlights && msg.highlights.length > 0) {
+                      <div class="highlights-grid">
+                        @for (hl of msg.highlights; track hl.propertyId) {
+                          <a [routerLink]="['/property', hl.propertyId]" class="highlight-card">
+                            <span class="hl-pill" [ngClass]="'tone-' + hl.tagTone">{{ hl.tag }}</span>
+                            <div class="hl-title">{{ getPropertyTitleById(hl.propertyId) }}</div>
+                            <div class="hl-reason">{{ hl.reason }}</div>
+                          </a>
+                        }
+                      </div>
+                    }
+
+                    <!-- Inline Matched Property Cards -->
+                    @if (msg.matchedProperties && msg.matchedProperties.length > 0) {
+                      <div class="matched-cards-grid">
+                        @for (prop of msg.matchedProperties; track prop.id) {
+                          <app-property-card [property]="prop" [showCompare]="false"></app-property-card>
+                        }
+                      </div>
+                    }
+
+                    <!-- Follow-Up Prompt Chips -->
+                    @if (msg.followUps && msg.followUps.length > 0) {
+                      <div class="followups-row">
+                        @for (fu of msg.followUps; track fu) {
+                          <button type="button" class="followup-chip" (click)="submitQuery(fu)">
+                            <span class="material-symbols-outlined">subdirectory_arrow_right</span>
+                            <span>{{ fu }}</span>
+                          </button>
+                        }
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            }
+
+            @if (isLoading()) {
+              <div class="turn-assistant">
+                <div class="ai-avatar">AI</div>
+                <div class="ai-body">
+                  <div class="thinking-pill">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="thinking-label">Analyzing verified inventory...</span>
+                  </div>
+                </div>
+              </div>
+            }
+
+            <div #chatScrollAnchor></div>
+          </div>
+        </div>
+
+        <!-- Sticky Bottom Composer -->
+        <div class="bottom-composer-wrap">
+          <div class="composer-box compact">
+            <textarea
+              #composerInput
+              [(ngModel)]="draftQuery"
+              (keydown)="onComposerKeydown($event)"
+              rows="1"
+              class="composer-textarea"
+              placeholder="Ask a follow-up (e.g. 'Compare UDS & price per sq.ft' or 'Estimate EMI')..."
+              aria-label="Ask follow-up question"></textarea>
+
+            <div class="composer-toolbar">
+              <div class="scope-chips">
+                <button type="button" class="scope-chip" [class.active]="activeCategory() === 'all'" (click)="setCategory('all')">All</button>
+                <button type="button" class="scope-chip scope-sage" [class.active]="activeCategory() === 'plots'" (click)="setCategory('plots')">New Plots</button>
+                <button type="button" class="scope-chip scope-gold" [class.active]="activeCategory() === 'resale-plots'" (click)="setCategory('resale-plots')">Resale Plots</button>
+                <button type="button" class="scope-chip scope-terracotta" [class.active]="activeCategory() === 'apartments'" (click)="setCategory('apartments')">Apartments</button>
+              </div>
+
+              <div class="composer-actions">
+                @if (speechSupported) {
+                  <button
+                    type="button"
+                    class="mic-btn"
+                    [class.listening]="isListening()"
+                    (click)="toggleVoiceInput()"
+                    title="Voice search"
+                    aria-label="Voice search">
+                    <span class="material-symbols-outlined">{{ isListening() ? 'graphic_eq' : 'mic' }}</span>
+                  </button>
+                }
+                <button
+                  type="button"
+                  class="send-btn"
+                  [disabled]="!draftQuery.trim() || isLoading()"
+                  (click)="submitQuery()"
+                  title="Send"
+                  aria-label="Send query">
+                  <span class="material-symbols-outlined">arrow_upward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="composer-footnote">
+            Answers are grounded strictly in Find A Plot's verified listings &amp; RERA data.
+          </p>
+        </div>
+      }
+    </div>
+  </main>
+</div>

@@ -22,6 +22,16 @@ export const routes: Routes = [
     title: 'Search Properties, Plots & Apartments — Find a Plot Registry'
   },
   {
+    path: 'ask-ai',
+    loadComponent: () => import('./features/ai-search/pages/ai-search-page/ai-search-page.component').then(m => m.AiSearchPageComponent),
+    title: 'Ask AI — Conversational Property Search | Find a Plot'
+  },
+  {
+    path: 'ai-search',
+    redirectTo: 'ask-ai',
+    pathMatch: 'full'
+  },
+  {
     path: 'property/:id',
     loadComponent: () => import('./features/property-details/pages/property-details-page/property-details-page.component').then(m => m.PropertyDetailsPageComponent),
     data: { preload: true },

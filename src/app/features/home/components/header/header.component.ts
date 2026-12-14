@@ -95,6 +95,10 @@ import { LocationService } from '../../../../core/services/location.service';
             <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Gated CMDA Plots' }">New Plots</a>
             <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Resale Plots' }">Resale Plots</a>
             <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Apartments & Flats' }">Apartments</a>
+            <a class="nav-link nav-ask-ai" routerLink="/ask-ai">
+              <span class="material-symbols-outlined" style="font-size:15px; margin-right:4px;">auto_awesome</span>
+              <span>Ask AI</span>
+            </a>
             <a class="nav-link" routerLink="/developers">Developers</a>
             <a class="nav-link" routerLink="/subscriptions">Membership Plans</a>
           </nav>
@@ -269,6 +273,13 @@ import { LocationService } from '../../../../core/services/location.service';
               <!-- Main Navigation Links in Drawer -->
               <div class="drawer-section">
                 <nav class="drawer-nav">
+                  <a class="drawer-nav-item" routerLink="/ask-ai" (click)="closeMobileMenu()">
+                    <span class="nav-icon-tile">
+                      <span class="material-symbols-outlined" style="font-size:20px; color:#7a5e18;">auto_awesome</span>
+                    </span>
+                    <span class="nav-item-label">Ask AI Search</span>
+                    <span class="material-symbols-outlined nav-item-chevron">chevron_right</span>
+                  </a>
                   <a class="drawer-nav-item" routerLink="/search" [queryParams]="{ type: 'Gated CMDA Plots' }" (click)="closeMobileMenu()">
                     <span class="nav-icon-tile">
                       <svg class="nav-flaticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -713,6 +724,14 @@ import { LocationService } from '../../../../core/services/location.service';
     }
     .nav-link:hover {
       color: var(--text-slate-950);
+    }
+    .nav-ask-ai {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(214, 180, 90, 0.16);
+      color: #7a5e18 !important;
+      border: 1px solid rgba(214, 180, 90, 0.5);
+      font-weight: 700;
     }
     .nav-link.active {
       color: var(--brand-red);
