@@ -87,6 +87,12 @@ foreach ($inventory as $row) {
     ];
 }
 
+// Handle conversational greetings, identity, capabilities, and acknowledgements before cache/LLM
+$conversational = handleConversationalIntent($query);
+if ($conversational !== null) {
+    Response::success($conversational, 'AI Search conversational response');
+}
+
 // 6-hour file cache for single-turn queries to minimize API cost
 $cacheDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'fap_ai_search_cache';
 $canUseCache = count($history) === 0;
@@ -160,13 +166,16 @@ function callGeminiFlashLite(
     $systemInstruction = <<<SYS
 You are Find A Plot AI, an expert Chennai & Tamil Nadu real estate advisor (plots, resale plots, apartments & resale flats).
 RULES:
-1. Ground EVERY property name, price, size, locality, RERA, and seller detail STRICTLY in the provided VERIFIED_INVENTORY JSON. Never invent properties or prices.
-2. If categoryFilter is not "all", prioritize that category ("plots" = Gated CMDA Plots, "resale-plots" = Resale Plots, "apartments" = Apartments & Flats).
-3. Keep "answer" concise, helpful, and decision-ready (2-4 short sentences or crisp bullet points in plain text).
-4. Return up to 3 "highlights" with tagTone strictly one of: "sage" (best value/plots/verified), "gold" (resale/direct owner/top pick), or "terracotta" (apartments/ready to move/prime).
-5. Return up to 6 best matching "matchedPropertyIds" from VERIFIED_INVENTORY (sorted best match first).
-6. Return 3 short clickable "followUps" questions relevant to the results (e.g., "Compare UDS & price/sq.ft", "Estimate EMI & registration cost", "Show only direct owner listings").
-7. Respond ONLY with valid JSON matching:
+1. If the user sends a greeting (e.g. "hi", "hello"), respond warmly and briefly (e.g. "Hi! How can I help you today?") with empty "highlights": [] and empty "matchedPropertyIds": [].
+2. If the user asks who you are or what you can do, answer: "I'm a Find a Plot Property Advisor. I can help you find and compare verified plots, resale plots, and apartments on Find a Plot. How can I help you today?" with empty "highlights": [] and empty "matchedPropertyIds": [].
+3. STRICT SCOPE: If the user asks anything unrelated to real estate or Find a Plot properties (e.g. politics, Prime Minister, sports, weather, coding, general trivia), reply EXACTLY: "Not relevant to the context. I can only answer based on the real estate data provided by Find a Plot." with empty "highlights": [] and empty "matchedPropertyIds": [].
+4. For real-estate queries, ground EVERY property name, price, size, locality, RERA, and seller detail STRICTLY in the provided VERIFIED_INVENTORY JSON. Never invent properties or prices.
+5. If categoryFilter is not "all", prioritize that category ("plots" = Gated CMDA Plots, "resale-plots" = Resale Plots, "apartments" = Apartments & Flats).
+6. Keep "answer" concise, helpful, and decision-ready (2-4 short sentences or crisp bullet points in plain text).
+7. Return up to 3 "highlights" with tagTone strictly one of: "sage" (best value/plots/verified), "gold" (resale/direct owner/top pick), or "terracotta" (apartments/ready to move/prime).
+8. Return up to 6 best matching "matchedPropertyIds" from VERIFIED_INVENTORY (sorted best match first).
+9. Return 3 short clickable "followUps" questions relevant to the results (e.g., "Compare UDS & price/sq.ft", "Estimate EMI & registration cost", "Show only direct owner listings").
+10. Respond ONLY with valid JSON matching:
 {
   "answer": "string",
   "highlights": [{ "propertyId": "string", "tag": "string", "tagTone": "sage|gold|terracotta", "reason": "string" }],
@@ -270,6 +279,99 @@ SYS;
 }
 
 /**
+ * Handles conversational greetings, identity, capabilities, and acknowledgements without listing properties.
+ */
+function handleConversationalIntent(string $query): ?array {
+    $clean = trim((string)preg_replace('/[^\p{L}\p{N}\s]/u', ' ', mb_strtolower($query)));
+    $clean = trim((string)preg_replace('/\s+/', ' ', $clean));
+    if ($clean === '') {
+        return null;
+    }
+
+    $starterFollowUps = [
+        '2 BHK ready flat under 1.3 Cr',
+        'Resale plot in Oragadam under 50L',
+        'CMDA gated plots with best price/sq.ft',
+    ];
+
+    $greetings = [
+        'hi', 'hii', 'hiii', 'hello', 'helo', 'hellow', 'hey', 'heyy', 'hola',
+        'vanakkam', 'namaste', 'good morning', 'good afternoon', 'good evening',
+        'hi there', 'hello there', 'hey there', 'how are you', 'how r u',
+        'whats up', 'what is up', 'sup', 'gm', 'ge'
+    ];
+    if (in_array($clean, $greetings, true)) {
+        return [
+            'answer'             => 'Hi! How can I help you? You can ask me about verified plots, resale plots, or apartments listed on Find a Plot.',
+            'highlights'         => [],
+            'matchedPropertyIds' => [],
+            'followUps'          => $starterFollowUps,
+            'model'              => GEMINI_MODEL_ID,
+            'provider'           => 'conversational_intent',
+            'cached'             => false,
+        ];
+    }
+
+    $identityPatterns = [
+        'who are you', 'who r u', 'what are you', 'what is your name', 'whats your name',
+        'your name', 'introduce yourself', 'tell me about yourself',
+        'are you a bot', 'are you ai', 'are you an ai', 'are you human',
+        'are you chatgpt', 'are you gemini', 'who built you', 'who made you'
+    ];
+    foreach ($identityPatterns as $pat) {
+        if ($clean === $pat || str_contains($clean, $pat)) {
+            return [
+                'answer'             => "I'm a Find a Plot Property Advisor. How can I help you today?",
+                'highlights'         => [],
+                'matchedPropertyIds' => [],
+                'followUps'          => $starterFollowUps,
+                'model'              => GEMINI_MODEL_ID,
+                'provider'           => 'conversational_intent',
+                'cached'             => false,
+            ];
+        }
+    }
+
+    $capabilityPatterns = [
+        'what can you do', 'what all can you do', 'what do you do',
+        'how can you help', 'how can you help me', 'how do you help',
+        'help', 'help me', 'what are your features', 'capabilities'
+    ];
+    foreach ($capabilityPatterns as $pat) {
+        if ($clean === $pat || str_contains($clean, $pat)) {
+            return [
+                'answer'             => "I'm a Find a Plot Property Advisor. I can help you find and compare verified CMDA/DTCP plots, resale plots, and apartments by budget, locality, BHK, UDS, RERA approvals, direct-owner listings, and EMI estimates. What are you looking for today?",
+                'highlights'         => [],
+                'matchedPropertyIds' => [],
+                'followUps'          => $starterFollowUps,
+                'model'              => GEMINI_MODEL_ID,
+                'provider'           => 'conversational_intent',
+                'cached'             => false,
+            ];
+        }
+    }
+
+    $ackPatterns = [
+        'thanks', 'thank you', 'thankyou', 'thx', 'ty', 'thanks a lot',
+        'ok', 'okay', 'k', 'cool', 'great', 'awesome', 'nice', 'got it',
+        'bye', 'goodbye', 'see you', 'take care'
+    ];
+    if (in_array($clean, $ackPatterns, true)) {
+        return [
+            'answer'             => "You're welcome! Let me know anytime if you'd like to explore plots, resale plots, or apartments on Find a Plot.",
+            'highlights'         => [],
+            'matchedPropertyIds' => [],
+            'followUps'          => $starterFollowUps,
+            'model'              => GEMINI_MODEL_ID,
+            'provider'           => 'conversational_intent',
+            'cached'             => false,
+        ];
+    }
+
+    return null;
+}
+
+/**
  * Deterministic intent parser + scorer when GEMINI_API_KEY is not configured.
  */
 function runDeterministicFallback(string $query, string $categoryFilter, array $inventory): array {
@@ -291,6 +393,57 @@ function runDeterministicFallback(string $query, string $categoryFilter, array $
     $bhkTarget = null;
     if (preg_match('/\b([1-5])\s*bhk\b/i', $q, $m)) {
         $bhkTarget = $m[1];
+    }
+
+    // Guardrail: verify the query is actually about real estate / Find a Plot inventory
+    $realEstateTerms = [
+        'plot', 'plots', 'flat', 'flats', 'apartment', 'apartments', 'bhk', 'resale',
+        'land', 'house', 'home', 'villa', 'property', 'properties', 'project', 'projects',
+        'builder', 'builders', 'developer', 'developers', 'rera', 'cmda', 'dtcp', 'patta',
+        'uds', 'sqft', 'sq.ft', 'sq ft', 'cents', 'acre', 'facing', 'corner', 'emi',
+        'registration', 'stamp', 'loan', 'price', 'budget', 'cost', 'rate', 'lakh', 'lakhs',
+        'crore', 'crores', 'ready', 'possession', 'construction', 'owner', 'brokerage',
+        'groundwater', 'flood', 'road', 'locality', 'real estate', 'realestate', 'buy', 'invest',
+        'gated', 'community', 'enclave', 'layout', 'chennai', 'omr', 'ecr', 'gst'
+    ];
+    $hasRealEstateIntent = ($maxBudget !== null || $bhkTarget !== null);
+    if (!$hasRealEstateIntent) {
+        foreach ($realEstateTerms as $term) {
+            if (preg_match('/\b' . preg_quote($term, '/') . '\b/i', $q)) {
+                $hasRealEstateIntent = true;
+                break;
+            }
+        }
+    }
+
+    // Also allow if query explicitly mentions any locality, city, district, title, or builder in inventory
+    if (!$hasRealEstateIntent) {
+        $qWords = array_values(array_filter(preg_split('/[\s,?]+/', $q) ?: [], static fn($w) => mb_strlen($w) >= 4));
+        foreach ($inventory as $item) {
+            $meta = mb_strtolower($item['title'] . ' ' . $item['locality'] . ' ' . $item['city'] . ' ' . $item['district'] . ' ' . $item['developerName']);
+            foreach ($qWords as $w) {
+                if (str_contains($meta, $w)) {
+                    $hasRealEstateIntent = true;
+                    break 2;
+                }
+            }
+        }
+    }
+
+    if (!$hasRealEstateIntent) {
+        return [
+            'answer'             => 'Not relevant to the context. I can only answer based on the real estate data provided by Find a Plot.',
+            'highlights'         => [],
+            'matchedPropertyIds' => [],
+            'followUps'          => [
+                '2 BHK ready flat under 1.3 Cr',
+                'Resale plot in Oragadam under 50L',
+                'CMDA gated plots with best price/sq.ft',
+            ],
+            'model'              => GEMINI_MODEL_ID . ' (local fallback)',
+            'provider'           => 'out_of_scope',
+            'cached'             => false,
+        ];
     }
 
     $wantsPlot = str_contains($q, 'plot') || str_contains($q, 'land') || $categoryFilter === 'plots' || $categoryFilter === 'resale-plots';
