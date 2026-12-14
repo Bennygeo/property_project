@@ -4360,16 +4360,169 @@ button.sx-infra-row:active:not(:disabled) {
   color: #e2e8f0;
 }
 
-.sx-theme-dark .sx-theme-btn.sx-active,
-.sx-theme-dark .sx-df-chip.is-active,
-.sx-theme-dark .sx-drawer-tool-btn.is-active {
+.sx-theme-dark .sx-theme-btn.sx-active {
   background: #14b8a6;
   border-color: #2dd4bf;
   color: #042f2e;
 }
 
+.sx-theme-dark .sx-df-chip.is-active,
+.sx-theme-dark .sx-drawer-tool-btn.is-active {
+  background: #d6b45a;
+  border-color: #d6b45a;
+  color: #1c1608;
+}
+
 .sx-theme-dark .sx-pc-stat strong {
   color: #f8fafc;
+}
+
+/* Dark Slate Left Drawer & Plot Seat Grid */
+.sx-theme-dark .sx-drawer-head {
+  background: rgba(15, 21, 28, 0.96);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+.sx-theme-dark .sx-drawer-logo {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+.sx-theme-dark .sx-live-badge {
+  color: #a7c49f;
+}
+
+.sx-theme-dark .sx-live-dot {
+  background: #71866b;
+}
+
+.sx-theme-dark .sx-drawer-sub {
+  color: #94a3b8;
+}
+
+.sx-theme-dark .sx-drawer-close {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+.sx-theme-dark .sx-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sx-theme-dark .sx-drawer-tools,
+.sx-theme-dark .sx-drawer-filters {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.sx-theme-dark .sx-df-lbl {
+  color: #94a3b8;
+}
+
+.sx-theme-dark .sx-df-clear {
+  color: #d6b45a;
+}
+
+.sx-theme-dark .sx-proj-group {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sx-theme-dark .sx-proj-group.is-expanded {
+  background: rgba(26, 35, 45, 0.98);
+  border-color: rgba(214, 180, 90, 0.45);
+}
+
+.sx-theme-dark .sx-proj-item,
+.sx-theme-dark .sx-proj-item.is-active {
+  background: transparent;
+  border-color: transparent;
+  color: #f8fafc;
+}
+
+.sx-theme-dark .sx-proj-item-meta {
+  color: #94a3b8;
+}
+
+.sx-theme-dark .sx-proj-price {
+  color: #d6b45a;
+}
+
+.sx-theme-dark .sx-open-pill {
+  background: rgba(113, 134, 107, 0.22);
+  border-color: rgba(113, 134, 107, 0.48);
+  color: #b7d1af;
+}
+
+.sx-theme-dark .sx-seat-panel {
+  background: rgba(14, 20, 27, 0.72);
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.sx-theme-dark .sx-seat-panel-head {
+  color: #cbd5e1;
+}
+
+.sx-theme-dark .sx-details-link-btn {
+  color: #d6b45a;
+}
+
+.sx-theme-dark .sx-seat-box {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+}
+
+.sx-theme-dark .sx-seat-box.st-available {
+  background: rgba(113, 134, 107, 0.20);
+  border-color: rgba(113, 134, 107, 0.55);
+  color: #e2f0dd;
+}
+
+.sx-theme-dark .sx-seat-box.st-booked,
+.sx-theme-dark .sx-seat-box.st-reserved,
+.sx-theme-dark .sx-seat-box.st-hold {
+  background: rgba(214, 180, 90, 0.16);
+  border-color: rgba(214, 180, 90, 0.42);
+  color: #e6cb7a;
+}
+
+.sx-theme-dark .sx-seat-box.st-sold {
+  background: rgba(185, 111, 89, 0.14);
+  border-color: rgba(185, 111, 89, 0.34);
+  color: #d49b8a;
+}
+
+.sx-theme-dark .sx-seat-box.is-selected {
+  background: #d6b45a;
+  border-color: #d6b45a;
+  color: #1c1608;
+}
+
+.sx-theme-dark .sx-seat-action-bar {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.sx-theme-dark .sx-seat-info strong {
+  color: #f8fafc;
+}
+
+.sx-theme-dark .sx-seat-info span {
+  color: #94a3b8;
+}
+
+.sx-theme-dark .sx-seat-btn-view {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #e2e8f0;
+}
+
+.sx-theme-dark .sx-seat-btn-book {
+  background: #d6b45a;
+  border-color: #d6b45a;
+  color: #1c1608;
 }
 
 @media (max-width: 1120px) {
