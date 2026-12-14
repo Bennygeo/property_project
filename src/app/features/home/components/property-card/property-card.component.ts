@@ -226,23 +226,23 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
     }
 
     .cat-resale {
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: #fbf3df;
+      color: #7c4a12;
+      border: 1px solid rgba(180, 128, 36, 0.34);
     }
 
     .cat-apt {
-      background: #eff6ff;
-      color: #1e40af;
-      border: 1px solid rgba(59, 130, 246, 0.28);
+      background: #f5ebe4;
+      color: #4a2c1a;
+      border: 1px solid rgba(74, 44, 26, 0.22);
     }
 
     .cat-meta-tag {
       padding: 2px 6px;
       border-radius: 5px;
-      background: #f8fafc;
-      color: #475569;
-      border: 1px solid #e2e8f0;
+      background: #faf7f2;
+      color: #6b5647;
+      border: 1px solid #e8dfd4;
       font-weight: 600;
       font-size: 10px;
     }

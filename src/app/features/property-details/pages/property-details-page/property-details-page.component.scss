@@ -7987,15 +7987,15 @@
 }
 
 .fap-pill-apt {
-  background: #eff6ff;
-  color: #1e40af;
-  border: 1px solid #bfdbfe;
+  background: #f5ebe4;
+  color: #4a2c1a;
+  border: 1px solid rgba(74, 44, 26, 0.22);
 }
 
 .fap-pill-resale {
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background: #fbf3df;
+  color: #7c4a12;
+  border: 1px solid rgba(180, 128, 36, 0.34);
 }
 
 .fap-floorplans-wrap {
@@ -8014,16 +8014,16 @@
 .fap-fp-tab {
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #334155;
+  border: 1px solid #e8dfd4;
+  background: #faf7f2;
+  color: #5c4333;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
 
   &.active {
-    background: #1e40af;
-    border-color: #1e40af;
+    background: #3d2b1f;
+    border-color: #3d2b1f;
     color: #ffffff;
   }
 }
