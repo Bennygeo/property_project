@@ -444,7 +444,7 @@ export class PostPropertyPageComponent implements OnInit, OnDestroy, CanComponen
           reqNum(m.priceFrom, 'Total / Starting Price');
           reqStr(m.possessionStatus, 'Possession Status');
         } else {
-          if (this.isProjectMode()) {
+          if (this.isProjectMode() && !this.isResalePlotCategory()) {
             reqNum(m.minPlotSize, 'Min Plot Size');
             reqNum(m.maxPlotSize, 'Max Plot Size');
             reqNum(m.priceFrom, 'Starting Price');

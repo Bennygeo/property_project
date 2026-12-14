@@ -166,19 +166,25 @@
           <p class="section-subtext">Select your listing category, promoter/owner details, and legal title certifications.</p>
 
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
-            <button type="button" class="choice-chip" [class.selected]="master.category === 'Gated CMDA Plots'"
-              (click)="selectListingCategory('Gated CMDA Plots')">
-              New Plot Project
+            <button type="button" class="choice-chip" [class.selected]="!isApartmentCategory()"
+              (click)="selectListingCategory(isResalePlotCategory() ? 'Resale Plots' : 'Gated CMDA Plots')">
+              Plot
             </button>
-            <button type="button" class="choice-chip" [class.selected]="master.category === 'Resale Plots'"
-              (click)="selectListingCategory('Resale Plots')">
-              Resale Plot
-            </button>
-            <button type="button" class="choice-chip" [class.selected]="master.category === 'Apartments & Flats'"
+            <button type="button" class="choice-chip" [class.selected]="isApartmentCategory()"
               (click)="selectListingCategory('Apartments & Flats')">
               Apartment / Flat
             </button>
           </div>
+
+          @if (!isApartmentCategory()) {
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; align-items:center;">
+            <span style="font-size:12px; font-weight:600; color:#475569;">Plot Origin:</span>
+            <button type="button" class="choice-chip" [class.selected]="!isResalePlotCategory()"
+              (click)="selectListingCategory('Gated CMDA Plots')">New Project</button>
+            <button type="button" class="choice-chip" [class.selected]="isResalePlotCategory()"
+              (click)="selectListingCategory('Resale Plots')">Resale Plot</button>
+          </div>
+          }
 
           @if (isApartmentCategory()) {
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; align-items:center;">
@@ -710,7 +716,7 @@
                       ? 'Resale Flat Mode: Enter BHK configuration, built-up & carpet areas, UDS, floor, furnishing, and asking price.'
                       : 'Apartment Project Mode: Enter BHK configurations, Super Built-up & Carpet areas, UDS, tower specs, and price range.' }}
                   </p>
-                  } @else if (isProjectMode()) {
+                  } @else if (isProjectMode() && !isResalePlotCategory()) {
                   <p class="section-subtext">
                     Project Range Mode: Specify plot size range (sq.ft), price range, and plot inventory (total, sold, and available plots).
                   </p>
@@ -912,7 +918,7 @@
                     </div>
                     }
                     } @else {
-                    @if (isProjectMode()) {
+                    @if (isProjectMode() && !isResalePlotCategory()) {
                     <!-- Project Mode: Min Plot Size (sq.ft) -->
                     <div class="input-group">
                       <label class="input-label">Min Plot Size / Starting Range (sq.ft) *</label>
