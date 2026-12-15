@@ -16,54 +16,54 @@
     </div>
 
     @if (authService.isLoggedIn()) {
-      <button type="button" class="new-chat-btn" (click)="startNewChat()">
-        <span class="material-symbols-outlined">edit_square</span>
-        <span>New chat</span>
-      </button>
+    <button type="button" class="new-chat-btn" (click)="startNewChat()">
+      <span class="material-symbols-outlined">edit_square</span>
+      <span>New chat</span>
+    </button>
 
-      <div class="sidebar-section-label">Recent Searches</div>
-      <div class="session-list">
-        @if (sessions().length === 0) {
-        <div class="session-empty">
-          Your property conversations will appear here.
-        </div>
-        }
-        @for (s of sessions(); track s.id) {
-        <div class="session-item" [class.active]="activeSessionId() === s.id" (click)="selectSession(s.id)" role="button"
-          tabindex="0">
-          <span class="material-symbols-outlined session-icon">chat_bubble_outline</span>
-          <span class="session-title">{{ s.title }}</span>
-          <button type="button" class="session-del-btn" (click)="deleteSession(s.id, $event)" title="Delete chat"
-            aria-label="Delete chat">
-            <span class="material-symbols-outlined">delete_outline</span>
-          </button>
-        </div>
-        }
+    <div class="sidebar-section-label">Recent Searches</div>
+    <div class="session-list">
+      @if (sessions().length === 0) {
+      <div class="session-empty">
+        Your property conversations will appear here.
       </div>
-
-      <div class="sidebar-footer">
-        <a routerLink="/search" class="sidebar-nav-link">
-          <span class="material-symbols-outlined">grid_view</span>
-          <span>Browse All Listings</span>
-        </a>
-        <a routerLink="/site-explorer" class="sidebar-nav-link">
-          <span class="material-symbols-outlined">map</span>
-          <span>3D Site Explorer</span>
-        </a>
-        <a routerLink="/post-property" class="sidebar-nav-link post-link">
-          <span class="material-symbols-outlined">add_home</span>
-          <span>Post Property</span>
-          <span class="free-chip">FREE</span>
-        </a>
-      </div>
-    } @else {
-      <div class="sidebar-guest-bottom">
-        <p class="sidebar-guest-note">Sign in to ask Find A Plot AI and save your searches.</p>
-        <button type="button" class="sidebar-signin-btn" (click)="openSignIn()">
-          <span class="material-symbols-outlined">login</span>
-          <span>Sign In</span>
+      }
+      @for (s of sessions(); track s.id) {
+      <div class="session-item" [class.active]="activeSessionId() === s.id" (click)="selectSession(s.id)" role="button"
+        tabindex="0">
+        <span class="material-symbols-outlined session-icon">chat_bubble_outline</span>
+        <span class="session-title">{{ s.title }}</span>
+        <button type="button" class="session-del-btn" (click)="deleteSession(s.id, $event)" title="Delete chat"
+          aria-label="Delete chat">
+          <span class="material-symbols-outlined">delete_outline</span>
         </button>
       </div>
+      }
+    </div>
+
+    <div class="sidebar-footer">
+      <a routerLink="/search" class="sidebar-nav-link">
+        <span class="material-symbols-outlined">grid_view</span>
+        <span>Browse All Listings</span>
+      </a>
+      <a routerLink="/site-explorer" class="sidebar-nav-link">
+        <span class="material-symbols-outlined">map</span>
+        <span>3D Site Explorer</span>
+      </a>
+      <a routerLink="/post-property" class="sidebar-nav-link post-link">
+        <span class="material-symbols-outlined">add_home</span>
+        <span>Post Property</span>
+        <span class="free-chip">FREE</span>
+      </a>
+    </div>
+    } @else {
+    <div class="sidebar-guest-bottom">
+      <p class="sidebar-guest-note">Sign in to ask Find A Plot AI and save your searches.</p>
+      <button type="button" class="sidebar-signin-btn" (click)="openSignIn()">
+        <span class="material-symbols-outlined">login</span>
+        <span>Sign In</span>
+      </button>
+    </div>
     }
   </aside>
 
@@ -108,16 +108,11 @@
       @if (!hasConversation()) {
       <!-- Centered ChatGPT-style Welcome & Composer -->
       <div class="welcome-center">
-        <div class="welcome-badge">
+        <!-- <div class="welcome-badge">
           <span class="material-symbols-outlined">auto_awesome</span>
           <span>Stop Filtering. Just Ask.</span>
-        </div>
+        </div> -->
         <h1 class="welcome-heading">What property are you looking for?</h1>
-        <p class="welcome-subtext">
-          Ask in plain English for verified CMDA/DTCP plots, resale plots, or apartments — grounded in real pricing,
-          UDS, and RERA records.
-        </p>
-
         <!-- Centered Composer -->
         <div class="composer-box">
           <textarea #composerInput [(ngModel)]="draftQuery" (keydown)="onComposerKeydown($event)" rows="2"
@@ -126,18 +121,6 @@
             aria-label="Ask Find A Plot AI"></textarea>
 
           <div class="composer-toolbar">
-            <div class="scope-chips">
-              <button type="button" class="scope-chip" [class.active]="activeCategory() === 'all'"
-                (click)="setCategory('all')">All</button>
-              <button type="button" class="scope-chip scope-sage" [class.active]="activeCategory() === 'plots'"
-                (click)="setCategory('plots')">New Plots</button>
-              <button type="button" class="scope-chip scope-gold" [class.active]="activeCategory() === 'resale-plots'"
-                (click)="setCategory('resale-plots')">Resale Plots</button>
-              <button type="button" class="scope-chip scope-terracotta"
-                [class.active]="activeCategory() === 'apartments'"
-                (click)="setCategory('apartments')">Apartments</button>
-            </div>
-
             <div class="composer-actions">
               @if (speechSupported) {
               <button type="button" class="mic-btn" [class.listening]="isListening()" (click)="toggleVoiceInput()"
@@ -163,10 +146,10 @@
           }
         </div> -->
         @if (!authService.isLoggedIn()) {
-          <p class="guest-inline-notice">
-            Sign in required to run AI queries.
-            <button type="button" class="guest-inline-link" (click)="openSignIn()">Sign in now</button>
-          </p>
+        <p class="guest-inline-notice">
+          Sign in required to run AI queries.
+          <button type="button" class="guest-inline-link" (click)="openSignIn()">Sign in now</button>
+        </p>
         }
       </div>
       } @else {
@@ -254,18 +237,6 @@
             aria-label="Ask follow-up question"></textarea>
 
           <div class="composer-toolbar">
-            <div class="scope-chips">
-              <button type="button" class="scope-chip" [class.active]="activeCategory() === 'all'"
-                (click)="setCategory('all')">All</button>
-              <button type="button" class="scope-chip scope-sage" [class.active]="activeCategory() === 'plots'"
-                (click)="setCategory('plots')">New Plots</button>
-              <button type="button" class="scope-chip scope-gold" [class.active]="activeCategory() === 'resale-plots'"
-                (click)="setCategory('resale-plots')">Resale Plots</button>
-              <button type="button" class="scope-chip scope-terracotta"
-                [class.active]="activeCategory() === 'apartments'"
-                (click)="setCategory('apartments')">Apartments</button>
-            </div>
-
             <div class="composer-actions">
               @if (speechSupported) {
               <button type="button" class="mic-btn" [class.listening]="isListening()" (click)="toggleVoiceInput()"
