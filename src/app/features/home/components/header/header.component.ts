@@ -18,6 +18,10 @@ import { LocationService } from '../../../../core/services/location.service';
       <div class="max-w-content header-inner">
         <!-- Brand -->
         <div class="header-brand-group">
+          <a class="nav-link nav-ask-ai" routerLink="/ask-ai" title="Ask Find A Plot AI">
+            <span class="material-symbols-outlined" style="font-size:15px; margin-right:4px;">auto_awesome</span>
+            <span>Ask AI</span>
+          </a>
           <a class="brand-link" routerLink="/">
             <img 
               alt="Find a Plot Real Estate Marketplace Logo" 
@@ -95,10 +99,6 @@ import { LocationService } from '../../../../core/services/location.service';
             <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Gated CMDA Plots' }">New Plots</a>
             <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Resale Plots' }">Resale Plots</a>
             <a class="nav-link" routerLink="/search" [queryParams]="{ type: 'Apartments & Flats' }">Apartments</a>
-            <a class="nav-link nav-ask-ai" routerLink="/ask-ai">
-              <span class="material-symbols-outlined" style="font-size:15px; margin-right:4px;">auto_awesome</span>
-              <span>Ask AI</span>
-            </a>
             <a class="nav-link" routerLink="/developers">Developers</a>
             <a class="nav-link" routerLink="/subscriptions">Membership Plans</a>
           </nav>
@@ -726,12 +726,16 @@ import { LocationService } from '../../../../core/services/location.service';
       color: var(--text-slate-950);
     }
     .nav-ask-ai {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(214, 180, 90, 0.16);
-      color: #7a5e18 !important;
-      border: 1px solid rgba(214, 180, 90, 0.5);
+      padding: 5px 12px;
+      font-size: 13px;
+      border-radius: 6px;
+      /* background: rgb(154 113 24); */
+      color: #3f2d21 !important;
+      border: 1px solid rgb(61 43 31);
       font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
     .nav-link.active {
       color: var(--brand-red);
