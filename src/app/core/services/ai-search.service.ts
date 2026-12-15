@@ -54,6 +54,8 @@ export interface AiInventoryItem {
   rera: string;
   isNegotiable: boolean;
   highlights: string[];
+  latitude?: number | null;
+  longitude?: number | null;
 }
 
 @Injectable({
@@ -94,7 +96,9 @@ export class AiSearchService {
       developerName: p.developerName || '',
       rera: p.badges?.rera || '',
       isNegotiable: !!p.isNegotiable,
-      highlights: (p.highlights || []).slice(0, 4)
+      highlights: (p.highlights || []).slice(0, 4),
+      latitude: p.latitude ?? null,
+      longitude: p.longitude ?? null
     }));
   }
 

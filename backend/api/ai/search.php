@@ -84,6 +84,9 @@ foreach ($inventory as $row) {
         'rera'             => (string)($row['rera'] ?? ''),
         'isNegotiable'     => (bool)($row['isNegotiable'] ?? false),
         'highlights'       => is_array($row['highlights'] ?? null) ? array_slice($row['highlights'], 0, 4) : [],
+        'latitude'         => isset($row['latitude']) && is_numeric($row['latitude']) ? (float)$row['latitude'] : null,
+        'longitude'        => isset($row['longitude']) && is_numeric($row['longitude']) ? (float)$row['longitude'] : null,
+        'distanceKm'       => null,
     ];
 }
 
@@ -91,6 +94,34 @@ foreach ($inventory as $row) {
 $conversational = handleConversationalIntent($query);
 if ($conversational !== null) {
     Response::success($conversational, 'AI Search conversational response');
+}
+
+// Google Places API location extraction & 30km proximity filtering
+$resolvedPlace = null;
+$locationTerm = extractLocationQuery($query);
+if ($locationTerm !== null) {
+    $resolvedPlace = resolvePlaceViaGooglePlaces($locationTerm);
+    if ($resolvedPlace !== null) {
+        $nearbyInventory = filterInventoryByProximity($normalizedInventory, $resolvedPlace, 30.0);
+        if (empty($nearbyInventory)) {
+            $locLabel = $resolvedPlace['formattedAddress'] ?: $resolvedPlace['name'];
+            Response::success([
+                'answer'             => "No verified listings were found in or within 30 km of {$resolvedPlace['name']} ({$locLabel}). Currently, our active verified listings are concentrated in Chennai, Chengalpattu, and Kanchipuram.",
+                'highlights'         => [],
+                'matchedPropertyIds' => [],
+                'followUps'          => [
+                    'Show plots in Oragadam or Tambaram',
+                    '2 BHK ready flat in Chennai under 80L',
+                    'Show all direct owner resale plots',
+                ],
+                'resolvedPlace'      => $resolvedPlace,
+                'model'              => GEMINI_MODEL_ID,
+                'provider'           => 'places_no_nearby_match',
+                'cached'             => false,
+            ], 'AI Search response (no nearby listings)');
+        }
+        $normalizedInventory = $nearbyInventory;
+    }
 }
 
 // 6-hour file cache for single-turn queries to minimize API cost
@@ -112,8 +143,11 @@ if ($canUseCache && is_file($cacheFile) && (time() - filemtime($cacheFile)) < 21
 
 $apiKey = getGeminiApiKey();
 if ($apiKey !== '') {
-    $geminiResult = callGeminiFlashLite($apiKey, $query, $categoryFilter, $history, $normalizedInventory);
+    $geminiResult = callGeminiFlashLite($apiKey, $query, $categoryFilter, $history, $normalizedInventory, $resolvedPlace);
     if ($geminiResult !== null) {
+        if ($resolvedPlace !== null) {
+            $geminiResult['resolvedPlace'] = $resolvedPlace;
+        }
         if ($canUseCache) {
             if (!is_dir($cacheDir)) {
                 @mkdir($cacheDir, 0775, true);
@@ -126,17 +160,21 @@ if ($apiKey !== '') {
 
 // Deterministic fallback when GEMINI_API_KEY is missing or API is temporarily unavailable
 $fallbackResult = runDeterministicFallback($query, $categoryFilter, $normalizedInventory);
+if ($resolvedPlace !== null) {
+    $fallbackResult['resolvedPlace'] = $resolvedPlace;
+}
 Response::success($fallbackResult, 'AI Search response (local smart fallback)');
 
 /**
- * Calls Google Gemini 2.5 Flash-Lite generateContent API with strict JSON schema output.
+ * Calls Google Gemini 3.5 Flash-Lite generateContent API with strict JSON schema output.
  */
 function callGeminiFlashLite(
     string $apiKey,
     string $query,
     string $categoryFilter,
     array $history,
-    array $inventory
+    array $inventory,
+    ?array $resolvedPlace = null
 ): ?array {
     if (!function_exists('curl_init')) {
         return null;
@@ -157,9 +195,10 @@ function callGeminiFlashLite(
             'bhk'       => $item['bhkBadge'],
             'facing'    => $item['facingOrView'],
             'seller'    => $item['sellerType'] ?: 'developer',
-            'status'    => $item['possessionStatus'],
-            'builder'   => $item['developerName'],
-            'rera'      => $item['rera'],
+            'status'     => $item['possessionStatus'],
+            'builder'    => $item['developerName'],
+            'rera'       => $item['rera'],
+            'distanceKm' => $item['distanceKm'],
         ];
     }, array_slice($inventory, 0, 50));
 
@@ -194,7 +233,12 @@ SYS;
         }
     }
 
+    $placeLine = $resolvedPlace !== null
+        ? "RESOLVED_LOCATION: {$resolvedPlace['name']} ({$resolvedPlace['formattedAddress']}) [lat={$resolvedPlace['lat']}, lng={$resolvedPlace['lng']}]\n"
+        : '';
+
     $userPrompt = "CATEGORY_FILTER: {$categoryFilter}\n"
+        . $placeLine
         . "USER_QUERY: {$query}\n\n"
         . "VERIFIED_INVENTORY:\n" . json_encode($compactList, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
@@ -581,4 +625,205 @@ function runDeterministicFallback(string $query, string $categoryFilter, array $
         'provider'           => 'local_smart_fallback',
         'cached'             => false,
     ];
+}
+
+/**
+ * Extracts explicit location target from natural-language real estate queries.
+ */
+function extractLocationQuery(string $query): ?string {
+    if (!preg_match('/\b(?:in|near|around|at)\s+([a-zA-Z][a-zA-Z\s\.\-]{2,40})/i', $query, $m)) {
+        return null;
+    }
+    $raw = trim($m[1]);
+    // Trim trailing budget/property modifiers
+    $raw = (string)preg_replace('/\b(?:under|below|above|within|with|for|having|budget|price|cost|lakh|lakhs|lac|cr|crore|crores|bhk|plot|plots|flat|flats|apartment|apartments|resale|ready|direct|owner|la|iruka|irukka)\b.*$/i', '', $raw);
+    $raw = trim($raw, " \t\n\r\0\x0B,.-?");
+    if (mb_strlen($raw) < 3) {
+        return null;
+    }
+    $ignore = ['budget', 'tamil nadu', 'tamilnadu', 'india', 'south india', 'find a plot', 'verified', 'my', 'your'];
+    if (in_array(mb_strtolower($raw), $ignore, true)) {
+        return null;
+    }
+    return $raw;
+}
+
+/**
+ * Resolves a place name to coordinates using Google Places API (New) with 24h file cache and Nominatim fallback.
+ */
+function resolvePlaceViaGooglePlaces(string $placeQuery): ?array {
+    $cacheDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'fap_places_geo_cache';
+    $cacheKey = sha1(mb_strtolower(trim($placeQuery)));
+    $cacheFile = $cacheDir . DIRECTORY_SEPARATOR . $cacheKey . '.json';
+
+    if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < 86400) {
+        $cached = json_decode((string)@file_get_contents($cacheFile), true);
+        if (is_array($cached) && isset($cached['lat'], $cached['lng'])) {
+            return $cached;
+        }
+    }
+
+    $placesKey = trim((string)(getenv('GOOGLE_PLACES_API_KEY') ?: Settings::get('google_places_api_key', 'AIzaSyDVb2t2T8hRHrH-sOnFohmtrcwCRsvkbcw')));
+    $resolved = null;
+
+    if ($placesKey !== '' && function_exists('curl_init')) {
+        $ch = curl_init('https://places.googleapis.com/v1/places:searchText');
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST           => true,
+            CURLOPT_HTTPHEADER     => [
+                'Content-Type: application/json',
+                'X-Goog-Api-Key: ' . $placesKey,
+                'X-Goog-FieldMask: places.displayName,places.formattedAddress,places.location,places.addressComponents',
+            ],
+            CURLOPT_POSTFIELDS     => json_encode([
+                'textQuery'      => $placeQuery . ', Tamil Nadu, India',
+                'maxResultCount' => 1,
+                'languageCode'   => 'en',
+            ]),
+            CURLOPT_TIMEOUT        => 10,
+        ]);
+        $resp = curl_exec($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if (is_string($resp) && $code >= 200 && $code < 300) {
+            $json = json_decode($resp, true);
+            $place = $json['places'][0] ?? null;
+            if (is_array($place) && isset($place['location']['latitude'], $place['location']['longitude'])) {
+                $district = '';
+                foreach (($place['addressComponents'] ?? []) as $ac) {
+                    $types = $ac['types'] ?? [];
+                    if (in_array('administrative_area_level_3', $types, true) || in_array('administrative_area_level_2', $types, true)) {
+                        $district = (string)($ac['longText'] ?? '');
+                        break;
+                    }
+                }
+                $resolved = [
+                    'name'             => (string)($place['displayName']['text'] ?? $placeQuery),
+                    'formattedAddress' => (string)($place['formattedAddress'] ?? $placeQuery),
+                    'district'         => $district,
+                    'lat'              => (float)$place['location']['latitude'],
+                    'lng'              => (float)$place['location']['longitude'],
+                    'source'           => 'google_places',
+                ];
+            }
+        }
+    }
+
+    // Fallback to Nominatim if Google Places returned nothing
+    if ($resolved === null && function_exists('curl_init')) {
+        $nomUrl = 'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=1&q=' . urlencode($placeQuery . ', Tamil Nadu, India');
+        $ch = curl_init($nomUrl);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_USERAGENT      => 'FindAPlot/1.0',
+            CURLOPT_TIMEOUT        => 8,
+        ]);
+        $resp = curl_exec($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if (is_string($resp) && $code >= 200 && $code < 300) {
+            $arr = json_decode($resp, true);
+            $first = $arr[0] ?? null;
+            if (is_array($first) && isset($first['lat'], $first['lon'])) {
+                $addr = $first['address'] ?? [];
+                $resolved = [
+                    'name'             => ucwords($placeQuery),
+                    'formattedAddress' => (string)($first['display_name'] ?? $placeQuery),
+                    'district'         => (string)($addr['state_district'] ?? $addr['county'] ?? ''),
+                    'lat'              => (float)$first['lat'],
+                    'lng'              => (float)$first['lon'],
+                    'source'           => 'nominatim_fallback',
+                ];
+            }
+        }
+    }
+
+    if ($resolved !== null) {
+        if (!is_dir($cacheDir)) {
+            @mkdir($cacheDir, 0775, true);
+        }
+        @file_put_contents($cacheFile, json_encode($resolved, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    }
+
+    return $resolved;
+}
+
+/**
+ * Filters inventory to properties within $radiusKm of $place or directly matching its name/district.
+ */
+function filterInventoryByProximity(array $inventory, array $place, float $radiusKm = 30.0): array {
+    $fallbackCoords = [
+        'chennai'        => [13.0827, 80.2707],
+        'chengalpattu'   => [12.6841, 79.9836],
+        'kanchipuram'    => [12.8342, 79.7036],
+        'kancheepuram'   => [12.8342, 79.7036],
+        'tiruvallur'     => [13.1433, 79.9079],
+        'oragadam'       => [12.8350, 79.9200],
+        'tambaram'       => [12.9249, 80.1000],
+        'east tambaram'  => [12.9200, 80.1250],
+        'chromepet'      => [12.9516, 80.1462],
+        'adyar'          => [13.0012, 80.2565],
+        'porur'          => [13.0382, 80.1565],
+        'medavakkam'     => [12.9190, 80.1910],
+        'sholinganallur' => [12.9010, 80.2279],
+        'kelambakkam'    => [12.7844, 80.2201],
+        'panaiyur'       => [12.8744, 80.2449],
+        'thaiyur'        => [12.7680, 80.2140],
+        'vandalur'       => [12.8900, 80.0810],
+        'guduvanchery'   => [12.8440, 80.0630],
+        'sriperumbudur'  => [12.9675, 79.9430],
+    ];
+
+    $targetName = mb_strtolower($place['name']);
+    $targetDist = mb_strtolower(str_replace([' district'], '', (string)($place['district'] ?? '')));
+
+    $matched = [];
+    foreach ($inventory as $item) {
+        $text = mb_strtolower($item['title'] . ' ' . $item['locality'] . ' ' . $item['city'] . ' ' . $item['district']);
+        $directMatch = ($targetName !== '' && str_contains($text, $targetName)) ||
+                       ($targetDist !== '' && mb_strlen($targetDist) >= 4 && str_contains($text, $targetDist));
+
+        $lat = $item['latitude'];
+        $lng = $item['longitude'];
+        if (($lat === null || $lng === null || ($lat == 0.0 && $lng == 0.0))) {
+            foreach ($fallbackCoords as $key => [$fLat, $fLng]) {
+                if (str_contains($text, $key)) {
+                    $lat = $fLat;
+                    $lng = $fLng;
+                    break;
+                }
+            }
+        }
+
+        $distKm = null;
+        if ($lat !== null && $lng !== null && ($lat != 0.0 || $lng != 0.0)) {
+            $distKm = haversineKm((float)$place['lat'], (float)$place['lng'], (float)$lat, (float)$lng);
+        }
+
+        if ($directMatch || ($distKm !== null && $distKm <= $radiusKm)) {
+            $item['distanceKm'] = $distKm;
+            $matched[] = $item;
+        }
+    }
+
+    usort($matched, static function ($a, $b) {
+        $da = $a['distanceKm'] ?? 9999.0;
+        $db = $b['distanceKm'] ?? 9999.0;
+        return $da <=> $db;
+    });
+
+    return $matched;
+}
+
+function haversineKm(float $lat1, float $lon1, float $lat2, float $lon2): float {
+    $R = 6371.0;
+    $dLat = deg2rad($lat2 - $lat1);
+    $dLon = deg2rad($lon2 - $lon1);
+    $a = sin($dLat / 2) * sin($dLat / 2) +
+         cos(deg2rad($lat1)) * cos(deg2rad($lat2)) *
+         sin($dLon / 2) * sin($dLon / 2);
+    return round($R * 2 * atan2(sqrt($a), sqrt(1 - $a)), 1);
 }
