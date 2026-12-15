@@ -58,8 +58,11 @@
 }
 
 .sidebar-logo {
-  height: 24px;
+  height: 22px;
   width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  display: block;
 }
 
 .icon-btn {
@@ -755,7 +758,7 @@
   border-radius: 999px;
   border: 1px solid #e8dfd4;
   background: #ffffff;
-  color: #3d2b1f;
+  color: #333;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
