@@ -107,13 +107,33 @@
               <span class="dsh-price-rate">{{ prop.pricePerSqFt }}</span>
             </div>
             <span class="dsh-status-chip">
-              <span class="material-symbols-outlined">layers</span>
+              <span class="material-symbols-outlined">{{ isApartment() ? 'apartment' : 'layers' }}</span>
+              @if (isApartment()) {
+              <span>{{ prop.possessionStatus || prop.bhkBadge || 'Ready to Move' }}</span>
+              } @else if (isResalePlot()) {
+              <span>{{ prop.sellerType === 'owner' ? 'Direct Owner Resale' : 'Resale Plot' }}</span>
+              } @else {
               <span>{{ prop.totalPlots && prop.totalPlots > 0 ? (prop.totalPlots + ' Plots') : (prop.projectStatus ||
                 'Ready to Register') }}</span>
+              }
             </span>
           </div>
 
           <div class="dsh-bento-specs">
+            @if (isApartment()) {
+            <div class="dsh-spec-cell">
+              <span class="dsh-spec-label">Configuration</span>
+              <strong class="dsh-spec-val">{{ prop.bhkConfig || prop.bhkBadge || 'Apartment' }}</strong>
+            </div>
+            <div class="dsh-spec-cell">
+              <span class="dsh-spec-label">Super Built-up / UDS</span>
+              <strong class="dsh-spec-val">{{ prop.superBuiltupSqft ? ((prop.superBuiltupSqft | number:'1.0-0') + ' sq.ft' + (prop.udsSqft ? ' · ' + prop.udsSqft + ' UDS' : '')) : prop.sqft }}</strong>
+            </div>
+            <div class="dsh-spec-cell">
+              <span class="dsh-spec-label">Possession</span>
+              <strong class="dsh-spec-val">{{ (prop.possessionStatus || 'Ready to Move') + (prop.furnishingStatus ? ' · ' + prop.furnishingStatus : '') }}</strong>
+            </div>
+            } @else {
             <div class="dsh-spec-cell">
               <span class="dsh-spec-label">Approval</span>
               <strong class="dsh-spec-val">{{ cleanInfraText(prop.approvalAuthority, 'RERA Registered') }}</strong>
@@ -127,6 +147,7 @@
               <strong class="dsh-spec-val">{{ cleanInfraText(prop.roadWidth || prop.masterDetails?.roadWidth, '40 Ft
                 Blacktop') }}</strong>
             </div>
+            }
           </div>
         </div>
 
@@ -533,7 +554,7 @@
       </div>
       <div class="med-metric-col">
         <span class="med-metric-val">{{ mobilePlotRangeShort() }}</span>
-        <span class="med-metric-lbl">SQ.FT RANGE</span>
+        <span class="med-metric-lbl">{{ isApartment() ? 'SUPER BUILT-UP' : 'SQ.FT RANGE' }}</span>
       </div>
     </section>
 
@@ -562,7 +583,7 @@
             </div>
             @if (getDeveloperDisplayName(prop); as devName) {
             <div class="med-ledger-row">
-              <span class="med-ledger-key">Developer</span>
+              <span class="med-ledger-key">{{ prop.sellerType === 'owner' ? 'Seller' : 'Developer' }}</span>
               @if ((prop.developerProjectsCount || 0) > 1) {
               <a [routerLink]="['/builder', devName]" class="med-ledger-link">{{ devName }}</a>
               } @else {
@@ -579,8 +600,48 @@
       </div>
     </section>
 
-    <!-- 4B. PLOT SIZES & DIMENSIONS MATRIX -->
+    <!-- 4B. PLOT SIZES & DIMENSIONS MATRIX / APARTMENT SPECIFICATIONS -->
     <section class="med-section">
+      @if (isApartment()) {
+      <div class="med-split-tour med-split-tour--reverse">
+        <div class="med-split-left">
+          <span class="med-eyebrow">{{ prop.listingOrigin === 'resale' ? 'RESALE FLAT SPECIFICATIONS' : 'APARTMENT SPECIFICATIONS' }}</span>
+          <h2 class="med-heading">Flat Configuration &amp; Areas</h2>
+        </div>
+
+        <div class="med-split-right">
+          <div class="med-plot-stats-row">
+            <div class="med-plot-stat">
+              <span class="med-plot-stat-lbl">Configuration</span>
+              <strong class="med-plot-stat-val">{{ prop.bhkConfig || prop.bhkBadge || 'Apartment' }}</strong>
+            </div>
+            <div class="med-plot-stat">
+              <span class="med-plot-stat-lbl">Super Built-up Area</span>
+              <strong class="med-plot-stat-val">{{ prop.superBuiltupSqft ? ((prop.superBuiltupSqft | number:'1.0-0') + ' sq.ft') : prop.sqft }}</strong>
+            </div>
+            <div class="med-plot-stat">
+              <span class="med-plot-stat-lbl">UDS / Carpet Area</span>
+              <strong class="med-plot-stat-val">{{ (prop.udsSqft ? prop.udsSqft + ' sq.ft UDS' : '') + (prop.carpetAreaSqft ? (prop.udsSqft ? ' · ' : '') + prop.carpetAreaSqft + ' sq.ft Carpet' : '') || 'Verified' }}</strong>
+            </div>
+            <div class="med-plot-stat">
+              <span class="med-plot-stat-lbl">Floor &amp; Furnishing</span>
+              <strong class="med-plot-stat-val">{{ (prop.apartmentDetails?.floorNumber ? (prop.apartmentDetails?.floorNumber + (prop.apartmentDetails?.totalFloors ? ' of ' + prop.apartmentDetails?.totalFloors + ' Floors' : '')) : (prop.facingOrView || 'Standard')) + (prop.furnishingStatus ? ' · ' + prop.furnishingStatus : '') }}</strong>
+            </div>
+          </div>
+
+          <div class="med-plot-matrix">
+            <div class="med-size-chip">
+              <strong class="med-size-val">{{ prop.possessionStatus || 'Ready to Move' }}</strong>
+              <span class="med-size-price">Possession Status</span>
+            </div>
+            <div class="med-size-chip">
+              <strong class="med-size-val">{{ cleanInfraText(prop.approvalAuthority, 'RERA Registered') }}</strong>
+              <span class="med-size-price">Approval</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      } @else {
       <div class="med-split-tour med-split-tour--reverse">
         <div class="med-split-left">
           <span class="med-eyebrow">PLOT CONFIGURATIONS</span>
@@ -624,6 +685,7 @@
           }
         </div>
       </div>
+      }
     </section>
 
     <!-- 5. TOUR — YOUTUBE VIDEO -->
@@ -632,7 +694,7 @@
       <div class="med-split-tour">
         <div class="med-split-left">
           <span class="med-eyebrow">TOUR</span>
-          <h2 class="med-heading">Experience the Plot Before the Viewing</h2>
+          <h2 class="med-heading">{{ isApartment() ? 'Experience the Flat Before the Viewing' : 'Experience the Plot Before the Viewing' }}</h2>
         </div>
 
         <div class="med-split-right">

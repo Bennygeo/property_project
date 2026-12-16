@@ -213,6 +213,32 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
     const p = this.property();
     if (!p) return { headline: 'Approved Layout', subline: 'Clear Freehold Patta' };
     const idx = this.isViewRestricted() ? 0 : (this.currentPhotoIdx() % 4);
+
+    if (this.isApartment()) {
+      if (idx === 0) {
+        return {
+          headline: p.bhkConfig || p.bhkBadge || 'Apartment',
+          subline: `${p.superBuiltupSqft ? p.superBuiltupSqft.toLocaleString('en-IN') + ' sq.ft SBA' : (p.sqft || 'Verified Area')}${p.udsSqft ? ' • ' + p.udsSqft + ' sq.ft UDS' : ''}`
+        };
+      }
+      if (idx === 1) {
+        return {
+          headline: p.possessionStatus || 'Ready to Move',
+          subline: `${p.furnishingStatus || 'Well-Appointed Interiors'} • ${p.facingOrView || 'Prime Ventilation'}`
+        };
+      }
+      if (idx === 2) {
+        return {
+          headline: this.cleanInfraText(p.approvalAuthority, 'RERA Registered'),
+          subline: p.sellerType === 'owner' ? 'Direct Owner Resale • 0% Brokerage' : 'Clear Title • Home Loan Approved'
+        };
+      }
+      return {
+        headline: `${p.locality || p.city}, ${p.city || 'Tamil Nadu'}`,
+        subline: this.cleanInfraText(p.nearbyRoads || p.masterDetails?.highwayName, 'Well-Connected Residential Enclave')
+      };
+    }
+
     if (idx === 0) {
       const plotsText = p.totalPlots && p.totalPlots > 0
         ? `${p.totalPlots} Plots Available`
@@ -685,6 +711,14 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
       return String(p.description).trim();
     }
     const loc = p.locality || p.city || 'Tamil Nadu';
+    if (this.isApartment()) {
+      const bhk = p.bhkConfig || p.bhkBadge || 'Residential';
+      const sba = p.superBuiltupSqft ? `${p.superBuiltupSqft.toLocaleString('en-IN')} sq.ft Super Built-up` : (p.sqft || 'well-planned layout');
+      const uds = p.udsSqft ? ` with ${p.udsSqft} sq.ft UDS` : '';
+      const status = p.possessionStatus || 'Ready to Move';
+      const furn = p.furnishingStatus ? `, ${p.furnishingStatus}` : '';
+      return `${bhk} ${p.listingOrigin === 'resale' ? 'resale flat' : 'apartment'} spanning ${sba}${uds} (${status}${furn}) in ${loc}.`;
+    }
     return `Expansive residential villa plots framed by wide blacktop avenues and clear freehold title in ${loc}.`;
   });
 
@@ -702,7 +736,14 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
 
   readonly mobilePlotRangeShort = computed<string>(() => {
     const p = this.property();
-    if (!p || !p.sqft) return '—';
+    if (!p) return '—';
+    if (this.isApartment()) {
+      if (p.superBuiltupSqft && p.superBuiltupSqft > 0) {
+        return `${p.superBuiltupSqft.toLocaleString('en-IN')} sq.ft`;
+      }
+      return p.sqft ? String(p.sqft).split('·')[0].trim() : '—';
+    }
+    if (!p.sqft) return '—';
     return String(p.sqft).replace(/\s*sq\.?\s*ft\.?/i, '').trim();
   });
 
