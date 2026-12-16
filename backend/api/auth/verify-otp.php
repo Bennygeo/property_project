@@ -8,9 +8,12 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/settings.php';
+require_once __DIR__ . '/../../helpers/twofactor_otp.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
+use Mannidam\Helpers\TwoFactorOtp;
 
 Response::initCors();
 
@@ -32,15 +35,15 @@ if (empty($otp)) {
     Response::error('OTP verification code is required', 422);
 }
 
-// Verification code kept as 1111 until production
-if ($otp !== '1111') {
-    Response::error('Invalid verification code. Please enter 1111', 400);
-}
-
 $cleanPhone = preg_replace('/[^\d+]/', '', $phone);
 $last10 = substr(preg_replace('/[^\d]/', '', $cleanPhone), -10);
 
 $db = (new Database())->getConnection();
+
+$verification = TwoFactorOtp::verify($db, $cleanPhone, $otp);
+if (empty($verification['valid'])) {
+    Response::error((string)($verification['error'] ?: 'Invalid or expired OTP.'), 400);
+}
 
 // Standard permissions for new registered users (buyers)
 $defaultBuyerPermissionsList = [

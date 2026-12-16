@@ -13,10 +13,13 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/auth_token.php';
+require_once __DIR__ . '/../../helpers/settings.php';
+require_once __DIR__ . '/../../helpers/twofactor_otp.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
 use Mannidam\Helpers\AuthToken;
+use Mannidam\Helpers\TwoFactorOtp;
 
 Response::initCors();
 
@@ -150,14 +153,25 @@ if ($action === 'send_otp') {
         Response::error('Developer account has no assigned builder company yet. Contact Super Admin.', 403);
     }
 
-    Response::success([
+    $otpRes = TwoFactorOtp::send($db, (string)$user['phone']);
+    if (empty($otpRes['success'])) {
+        Response::error((string)($otpRes['error'] ?? 'Failed to send OTP via SMS.'), 502);
+    }
+
+    $sendPayload = [
         'phone'       => $user['phone'],
         'maskedPhone' => maskPhone((string)$user['phone']),
-        'dummyOtp'    => '1111',
-        'expiresIn'   => 300,
+        'otpLength'   => (int)($otpRes['otpLength'] ?? 6),
+        'provider'    => (string)($otpRes['provider'] ?? '2factor'),
+        'expiresIn'   => 600,
         'companyName' => $user['company_name'] ?? 'Authorized Partner',
         'name'        => $user['name'],
-    ], 'Developer OTP sent to registered mobile.');
+    ];
+    if (isset($otpRes['dummyOtp'])) {
+        $sendPayload['dummyOtp'] = $otpRes['dummyOtp'];
+    }
+
+    Response::success($sendPayload, 'Developer OTP sent to registered mobile.');
 }
 
 if ($action === 'verify_otp') {
@@ -167,8 +181,10 @@ if ($action === 'verify_otp') {
     if (empty($phone) || empty($otp)) {
         Response::error('Mobile number and OTP are required.', 422);
     }
-    if ($otp !== '1111') {
-        Response::error('Invalid OTP verification code.', 400);
+
+    $v = TwoFactorOtp::verify($db, $phone, $otp);
+    if (empty($v['valid'])) {
+        Response::error((string)($v['error'] ?: 'Invalid OTP verification code.'), 400);
     }
 
     $user = fetchAuthorizedUserByPhone($db, $phone);
@@ -219,13 +235,28 @@ if ($action === 'password_login_step1') {
     }
 
     $regPhone = (string)($user['phone'] ?? '');
-    Response::success([
+    if (empty($regPhone)) {
+        Response::error('No registered mobile number is linked to this developer account for 2FA OTP.', 422);
+    }
+
+    $otpRes = TwoFactorOtp::send($db, $regPhone);
+    if (empty($otpRes['success'])) {
+        Response::error((string)($otpRes['error'] ?? 'Failed to send 2FA OTP via SMS.'), 502);
+    }
+
+    $step1Payload = [
         'requiresOtp' => true,
         'userId'      => (int)$user['id'],
-        'maskedPhone' => $regPhone ? maskPhone($regPhone) : 'registered mobile',
-        'dummyOtp'    => '1111',
+        'maskedPhone' => maskPhone($regPhone),
+        'otpLength'   => (int)($otpRes['otpLength'] ?? 6),
+        'provider'    => (string)($otpRes['provider'] ?? '2factor'),
         'companyName' => $user['company_name'] ?? 'Authorized Partner',
-    ], 'Credentials verified. Enter the 2FA OTP sent to your registered mobile.');
+    ];
+    if (isset($otpRes['dummyOtp'])) {
+        $step1Payload['dummyOtp'] = $otpRes['dummyOtp'];
+    }
+
+    Response::success($step1Payload, 'Credentials verified. Enter the 2FA OTP sent to your registered mobile.');
 }
 
 if ($action === 'verify_2fa_otp') {
@@ -234,9 +265,6 @@ if ($action === 'verify_2fa_otp') {
 
     if ($userId <= 0 || empty($otp)) {
         Response::error('User ID and 2FA OTP are required.', 422);
-    }
-    if ($otp !== '1111') {
-        Response::error('Invalid 2FA OTP code.', 400);
     }
 
     $stmt = $db->prepare("
@@ -253,6 +281,11 @@ if ($action === 'verify_2fa_otp') {
 
     if (!$user || strtolower(trim((string)($user['status'] ?? 'active'))) !== 'active') {
         Response::error('Account not found or suspended.', 403);
+    }
+
+    $v = TwoFactorOtp::verify($db, (string)($user['phone'] ?? ''), $otp);
+    if (empty($v['valid'])) {
+        Response::error((string)($v['error'] ?: 'Invalid 2FA OTP code.'), 400);
     }
 
     $payload = buildAuthSuccessPayload($db, $user);

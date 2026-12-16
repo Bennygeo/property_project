@@ -83,7 +83,8 @@ export class DeveloperLoginComponent implements OnInit {
           this.pendingCompanyName.set(res.data.companyName || 'Authorized Builder');
           this.pendingMaskedPhone.set(res.data.maskedPhone || this.phone);
           this.step.set('verify_otp');
-          this.infoMessage.set(`OTP sent to ${res.data.maskedPhone || 'registered mobile'} (Dev OTP: ${res.data.dummyOtp || '1111'}).`);
+          const devHint = res.data.dummyOtp ? ` (Dev OTP: ${res.data.dummyOtp})` : '';
+          this.infoMessage.set(`OTP sent via SMS to ${res.data.maskedPhone || 'registered mobile'}${devHint}.`);
         } else {
           this.errorMessage.set(res?.error || res?.message || 'Unable to send OTP for this mobile number.');
         }
@@ -113,7 +114,8 @@ export class DeveloperLoginComponent implements OnInit {
           this.pendingCompanyName.set(res.data.companyName || 'Authorized Builder');
           this.pendingMaskedPhone.set(res.data.maskedPhone || 'registered mobile');
           this.step.set('verify_otp');
-          this.infoMessage.set(`2FA OTP sent to ${res.data.maskedPhone || 'registered mobile'} (Dev OTP: ${res.data.dummyOtp || '1111'}).`);
+          const devHint = res.data.dummyOtp ? ` (Dev OTP: ${res.data.dummyOtp})` : '';
+          this.infoMessage.set(`2FA OTP sent via SMS to ${res.data.maskedPhone || 'registered mobile'}${devHint}.`);
         } else {
           this.errorMessage.set(res?.error || res?.message || 'Invalid corporate credentials.');
         }
@@ -128,7 +130,7 @@ export class DeveloperLoginComponent implements OnInit {
   verifyOtpAndSignIn(): void {
     const cleanOtp = this.otp.trim();
     if (cleanOtp.length < 4) {
-      this.errorMessage.set('Please enter the 4-digit OTP code.');
+      this.errorMessage.set('Please enter the 6-digit OTP code.');
       return;
     }
 

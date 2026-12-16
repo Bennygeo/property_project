@@ -292,33 +292,44 @@ export class AuthService {
   }
 
   /**
-   * Request Dummy OTP from MySQL Backend
+   * Request SMS OTP from MySQL Backend (2Factor.in)
    */
-  public sendOtp(phone: string): Observable<{ success: boolean; dummyOtp: string; message: string }> {
+  public sendOtp(phone: string): Observable<{ success: boolean; otpLength: number; dummyOtp?: string; message: string }> {
     this.isSubmitting.set(true);
     const url = `${environment.apiUrl}/auth/send-otp.php`;
 
-    return this.http.post<{ success: boolean; message: string; data?: { phone: string; dummyOtp: string } }>(url, { phone }).pipe(
+    return this.http.post<{
+      success: boolean;
+      message: string;
+      data?: { phone: string; otpLength?: number; dummyOtp?: string };
+    }>(url, { phone }).pipe(
       map(res => {
         this.isSubmitting.set(false);
-        const dummyOtp = res.data?.dummyOtp || '1111';
-        this.lastSentOtp.set(dummyOtp);
+        if (!res?.success) {
+          return {
+            success: false,
+            otpLength: 6,
+            message: res?.message || 'Unable to send OTP. Please try again.'
+          };
+        }
+        const otpLength = Number(res.data?.otpLength || (res.data?.dummyOtp ? res.data.dummyOtp.length : 6));
+        const dummyOtp = res.data?.dummyOtp;
+        this.lastSentOtp.set(dummyOtp || '');
         this.pendingPhone.set(phone);
         return {
           success: true,
-          dummyOtp,
+          otpLength,
+          ...(dummyOtp ? { dummyOtp } : {}),
           message: res.message || `OTP sent to ${phone}`
         };
       }),
       catchError(err => {
         this.isSubmitting.set(false);
-        const dummyOtp = '1111';
-        this.lastSentOtp.set(dummyOtp);
-        this.pendingPhone.set(phone);
+        const msg = err?.error?.message || err?.error?.error || 'Unable to send SMS OTP. Please try again.';
         return of({
-          success: true,
-          dummyOtp,
-          message: `Verification code sent to ${phone}`
+          success: false,
+          otpLength: 6,
+          message: msg
         });
       })
     );

@@ -69,7 +69,7 @@ import { NotificationService } from '../../services/notification.service';
             </form>
           }
 
-          <!-- STEP 2: 4-Digit OTP Entry -->
+          <!-- STEP 2: 6-Digit SMS OTP Entry -->
           @if (step() === 'otp') {
             <form (submit)="onVerifyOtp($event)" class="modal-form">
               <div class="otp-boxes-grid">
@@ -82,6 +82,7 @@ import { NotificationService } from '../../services/notification.service';
                   [value]="otpDigits()[0]" 
                   (input)="onDigitInput(0, $event)"
                   (keydown)="onDigitKeydown(0, $event)"
+                  (paste)="onOtpPaste($event)"
                   autocomplete="one-time-code">
                 <input 
                   #otpBox1 
@@ -91,7 +92,8 @@ import { NotificationService } from '../../services/notification.service';
                   class="otp-box"
                   [value]="otpDigits()[1]" 
                   (input)="onDigitInput(1, $event)"
-                  (keydown)="onDigitKeydown(1, $event)">
+                  (keydown)="onDigitKeydown(1, $event)"
+                  (paste)="onOtpPaste($event)">
                 <input 
                   #otpBox2 
                   type="text" 
@@ -100,7 +102,8 @@ import { NotificationService } from '../../services/notification.service';
                   class="otp-box"
                   [value]="otpDigits()[2]" 
                   (input)="onDigitInput(2, $event)"
-                  (keydown)="onDigitKeydown(2, $event)">
+                  (keydown)="onDigitKeydown(2, $event)"
+                  (paste)="onOtpPaste($event)">
                 <input 
                   #otpBox3 
                   type="text" 
@@ -109,7 +112,28 @@ import { NotificationService } from '../../services/notification.service';
                   class="otp-box"
                   [value]="otpDigits()[3]" 
                   (input)="onDigitInput(3, $event)"
-                  (keydown)="onDigitKeydown(3, $event)">
+                  (keydown)="onDigitKeydown(3, $event)"
+                  (paste)="onOtpPaste($event)">
+                <input 
+                  #otpBox4 
+                  type="text" 
+                  inputmode="numeric" 
+                  maxlength="1" 
+                  class="otp-box"
+                  [value]="otpDigits()[4]" 
+                  (input)="onDigitInput(4, $event)"
+                  (keydown)="onDigitKeydown(4, $event)"
+                  (paste)="onOtpPaste($event)">
+                <input 
+                  #otpBox5 
+                  type="text" 
+                  inputmode="numeric" 
+                  maxlength="1" 
+                  class="otp-box"
+                  [value]="otpDigits()[5]" 
+                  (input)="onDigitInput(5, $event)"
+                  (keydown)="onDigitKeydown(5, $event)"
+                  (paste)="onOtpPaste($event)">
               </div>
 
               <div class="resend-row">
@@ -123,7 +147,7 @@ import { NotificationService } from '../../services/notification.service';
               <button 
                 type="submit" 
                 class="btn-primary" 
-                [disabled]="getCombinedOtp().length < 4 || authService.isSubmitting()">
+                [disabled]="getCombinedOtp().length < requiredOtpLength() || authService.isSubmitting()">
                 @if (authService.isSubmitting()) {
                   <span class="spinner"></span>
                   <span>Verifying...</span>
@@ -332,21 +356,20 @@ import { NotificationService } from '../../services/notification.service';
 
     /* Segmented OTP Boxes */
     .otp-boxes-grid {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
       margin: 0.25rem 0;
     }
     .otp-box {
-      width: 54px;
-      height: 56px;
-      flex-shrink: 0;
+      width: 100%;
+      height: 50px;
+      min-width: 0;
       box-sizing: border-box;
       border-radius: 0.625rem;
       border: 1.5px solid #cbd5e1;
       text-align: center;
-      font-size: 1.5rem;
+      font-size: 1.25rem;
       font-weight: 600;
       color: #000000;
       background: #ffffff;
@@ -359,12 +382,11 @@ import { NotificationService } from '../../services/notification.service';
     }
     @media (max-width: 400px) {
       .otp-box {
-        width: 48px;
-        height: 50px;
-        font-size: 1.25rem;
+        height: 46px;
+        font-size: 1.125rem;
       }
       .otp-boxes-grid {
-        gap: 0.5rem;
+        gap: 6px;
       }
     }
 
@@ -420,11 +442,12 @@ export class OtpLoginModalComponent {
   readonly authService = inject(AuthService);
   readonly notificationService = inject(NotificationService);
 
-  @ViewChildren('otpBox0, otpBox1, otpBox2, otpBox3') otpInputs!: QueryList<ElementRef<HTMLInputElement>>;
+  @ViewChildren('otpBox0, otpBox1, otpBox2, otpBox3, otpBox4, otpBox5') otpInputs!: QueryList<ElementRef<HTMLInputElement>>;
 
   readonly step = signal<'phone' | 'otp'>('phone');
   readonly phone = signal<string>('');
-  readonly otpDigits = signal<string[]>(['', '', '', '']);
+  readonly otpDigits = signal<string[]>(['', '', '', '', '', '']);
+  readonly requiredOtpLength = signal<number>(6);
   readonly countdown = signal<number>(30);
 
   private timerInterval: any = null;
@@ -446,19 +469,27 @@ export class OtpLoginModalComponent {
 
     this.authService.sendOtp(this.phone()).subscribe(res => {
       if (res.success) {
+        this.requiredOtpLength.set(res.otpLength || 6);
         this.step.set('otp');
-        this.otpDigits.set(['', '', '', '']);
+        this.otpDigits.set(['', '', '', '', '', '']);
         this.startCountdown();
         this.notificationService.show({
           type: 'info',
           title: 'Verification Code Sent',
-          message: `Verification code sent to +91 ${this.phone()}`,
+          message: `Verification code sent via SMS to +91 ${this.phone()}`,
           icon: 'sms'
         });
         setTimeout(() => {
           const firstBox = this.otpInputs?.first?.nativeElement;
           if (firstBox) firstBox.focus();
         }, 150);
+      } else {
+        this.notificationService.show({
+          type: 'error',
+          title: 'Unable to Send OTP',
+          message: res.message || 'Please check your mobile number and try again.',
+          icon: 'error'
+        });
       }
     });
   }
@@ -471,12 +502,33 @@ export class OtpLoginModalComponent {
     current[index] = val;
     this.otpDigits.set(current);
 
-    if (val && index < 3) {
+    if (val && index < 5) {
       const inputsArray = this.otpInputs.toArray();
       inputsArray[index + 1]?.nativeElement.focus();
     }
 
-    if (this.getCombinedOtp().length === 4) {
+    if (this.getCombinedOtp().length === this.requiredOtpLength()) {
+      this.submitVerification();
+    }
+  }
+
+  onOtpPaste(event: ClipboardEvent): void {
+    const pasted = event.clipboardData?.getData('text') || '';
+    const digits = pasted.replace(/\D/g, '').slice(0, 6);
+    if (!digits) return;
+    event.preventDefault();
+
+    const next = ['', '', '', '', '', ''];
+    for (let i = 0; i < digits.length; i++) {
+      next[i] = digits[i];
+    }
+    this.otpDigits.set(next);
+
+    const inputsArray = this.otpInputs?.toArray() || [];
+    const focusIdx = Math.min(digits.length, 5);
+    inputsArray[focusIdx]?.nativeElement.focus();
+
+    if (digits.length >= this.requiredOtpLength()) {
       this.submitVerification();
     }
   }
@@ -499,7 +551,7 @@ export class OtpLoginModalComponent {
 
   private submitVerification(): void {
     const code = this.getCombinedOtp();
-    if (code.length < 4) return;
+    if (code.length < this.requiredOtpLength()) return;
 
     this.authService.verifyOtp(this.phone(), code).subscribe(res => {
       if (res.success) {
@@ -517,14 +569,24 @@ export class OtpLoginModalComponent {
 
   resendOtp(): void {
     this.authService.sendOtp(this.phone()).subscribe(res => {
-      this.otpDigits.set(['', '', '', '']);
-      this.startCountdown();
-      this.notificationService.show({
-        type: 'info',
-        title: 'New Code Sent',
-        message: `A new verification code has been sent to +91 ${this.phone()}`,
-        icon: 'autorenew'
-      });
+      if (res.success) {
+        this.requiredOtpLength.set(res.otpLength || 6);
+        this.otpDigits.set(['', '', '', '', '', '']);
+        this.startCountdown();
+        this.notificationService.show({
+          type: 'info',
+          title: 'New Code Sent',
+          message: `A new verification code has been sent to +91 ${this.phone()}`,
+          icon: 'autorenew'
+        });
+      } else {
+        this.notificationService.show({
+          type: 'error',
+          title: 'Resend Failed',
+          message: res.message || 'Unable to resend OTP.',
+          icon: 'error'
+        });
+      }
     });
   }
 
@@ -544,7 +606,7 @@ export class OtpLoginModalComponent {
 
   private resetOtpForm(): void {
     this.step.set('phone');
-    this.otpDigits.set(['', '', '', '']);
+    this.otpDigits.set(['', '', '', '', '', '']);
     if (this.timerInterval) clearInterval(this.timerInterval);
   }
 }
