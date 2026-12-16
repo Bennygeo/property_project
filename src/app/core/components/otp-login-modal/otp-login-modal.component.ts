@@ -22,7 +22,7 @@ import { NotificationService } from '../../services/notification.service';
                   Enter your mobile number to continue
                 } @else {
                   Code sent to <strong>+91 {{ phone() }}</strong>
-                  <button type="button" class="btn-link-edit" (click)="step.set('phone')">Edit</button>
+                  <button type="button" class="btn-link-edit" (click)="goToPhoneStep()">Edit</button>
                 }
               </p>
             </div>
@@ -55,6 +55,12 @@ import { NotificationService } from '../../services/notification.service';
                   required />
               </div>
 
+              @if (errorMessage()) {
+                <div class="otp-error-banner" role="alert">
+                  <span>{{ errorMessage() }}</span>
+                </div>
+              }
+
               <button 
                 type="submit" 
                 class="btn-primary" 
@@ -79,6 +85,7 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
+                  [class.otp-box-error]="!!errorMessage()"
                   [value]="otpDigits()[0]" 
                   (input)="onDigitInput(0, $event)"
                   (keydown)="onDigitKeydown(0, $event)"
@@ -90,6 +97,7 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
+                  [class.otp-box-error]="!!errorMessage()"
                   [value]="otpDigits()[1]" 
                   (input)="onDigitInput(1, $event)"
                   (keydown)="onDigitKeydown(1, $event)"
@@ -100,6 +108,7 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
+                  [class.otp-box-error]="!!errorMessage()"
                   [value]="otpDigits()[2]" 
                   (input)="onDigitInput(2, $event)"
                   (keydown)="onDigitKeydown(2, $event)"
@@ -110,6 +119,7 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
+                  [class.otp-box-error]="!!errorMessage()"
                   [value]="otpDigits()[3]" 
                   (input)="onDigitInput(3, $event)"
                   (keydown)="onDigitKeydown(3, $event)"
@@ -120,6 +130,7 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
+                  [class.otp-box-error]="!!errorMessage()"
                   [value]="otpDigits()[4]" 
                   (input)="onDigitInput(4, $event)"
                   (keydown)="onDigitKeydown(4, $event)"
@@ -130,11 +141,18 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
+                  [class.otp-box-error]="!!errorMessage()"
                   [value]="otpDigits()[5]" 
                   (input)="onDigitInput(5, $event)"
                   (keydown)="onDigitKeydown(5, $event)"
                   (paste)="onOtpPaste($event)">
               </div>
+
+              @if (errorMessage()) {
+                <div class="otp-error-banner" role="alert">
+                  <span>{{ errorMessage() }}</span>
+                </div>
+              }
 
               <div class="resend-row">
                 @if (countdown() > 0) {
@@ -380,6 +398,21 @@ import { NotificationService } from '../../services/notification.service';
       border-color: var(--brand-green, #6e5546);
       box-shadow: 0 0 0 3px rgba(199, 52, 52, 0.12);
     }
+    .otp-box-error {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+    .otp-error-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 0.625rem 0.75rem;
+      border-radius: 0.5rem;
+      text-align: center;
+      line-height: 1.35;
+    }
     @media (max-width: 400px) {
       .otp-box {
         height: 46px;
@@ -448,6 +481,7 @@ export class OtpLoginModalComponent {
   readonly phone = signal<string>('');
   readonly otpDigits = signal<string[]>(['', '', '', '', '', '']);
   readonly requiredOtpLength = signal<number>(6);
+  readonly errorMessage = signal<string>('');
   readonly countdown = signal<number>(30);
 
   private timerInterval: any = null;
@@ -457,7 +491,13 @@ export class OtpLoginModalComponent {
     this.resetOtpForm();
   }
 
+  goToPhoneStep(): void {
+    this.errorMessage.set('');
+    this.step.set('phone');
+  }
+
   onPhoneInput(event: Event): void {
+    this.errorMessage.set('');
     const input = event.target as HTMLInputElement;
     const clean = input.value.replace(/\D/g, '').slice(0, 10);
     this.phone.set(clean);
@@ -466,6 +506,7 @@ export class OtpLoginModalComponent {
   onSendOtp(event: Event): void {
     event.preventDefault();
     if (this.phone().length < 10) return;
+    this.errorMessage.set('');
 
     this.authService.sendOtp(this.phone()).subscribe(res => {
       if (res.success) {
@@ -484,10 +525,12 @@ export class OtpLoginModalComponent {
           if (firstBox) firstBox.focus();
         }, 150);
       } else {
+        const msg = res.message || 'Please check your mobile number and try again.';
+        this.errorMessage.set(msg);
         this.notificationService.show({
           type: 'error',
           title: 'Unable to Send OTP',
-          message: res.message || 'Please check your mobile number and try again.',
+          message: msg,
           icon: 'error'
         });
       }
@@ -495,6 +538,7 @@ export class OtpLoginModalComponent {
   }
 
   onDigitInput(index: number, event: Event): void {
+    this.errorMessage.set('');
     const input = event.target as HTMLInputElement;
     const val = input.value.replace(/\D/g, '').slice(-1);
 
@@ -517,6 +561,7 @@ export class OtpLoginModalComponent {
     const digits = pasted.replace(/\D/g, '').slice(0, 6);
     if (!digits) return;
     event.preventDefault();
+    this.errorMessage.set('');
 
     const next = ['', '', '', '', '', ''];
     for (let i = 0; i < digits.length; i++) {
@@ -534,6 +579,7 @@ export class OtpLoginModalComponent {
   }
 
   onDigitKeydown(index: number, event: KeyboardEvent): void {
+    this.errorMessage.set('');
     if (event.key === 'Backspace' && !this.otpDigits()[index] && index > 0) {
       const inputsArray = this.otpInputs.toArray();
       inputsArray[index - 1]?.nativeElement.focus();
@@ -552,22 +598,32 @@ export class OtpLoginModalComponent {
   private submitVerification(): void {
     const code = this.getCombinedOtp();
     if (code.length < this.requiredOtpLength()) return;
+    this.errorMessage.set('');
 
     this.authService.verifyOtp(this.phone(), code).subscribe(res => {
       if (res.success) {
         this.resetOtpForm();
       } else {
+        const msg = res.message || 'Invalid or expired OTP. Please try again.';
+        this.errorMessage.set(msg);
         this.notificationService.show({
           type: 'error',
           title: 'Incorrect OTP Code',
-          message: res.message,
+          message: msg,
           icon: 'lock_reset'
         });
+        const inputsArray = this.otpInputs?.toArray() || [];
+        const lastBox = inputsArray[Math.min(code.length - 1, 5)]?.nativeElement;
+        if (lastBox) {
+          lastBox.focus();
+          lastBox.select();
+        }
       }
     });
   }
 
   resendOtp(): void {
+    this.errorMessage.set('');
     this.authService.sendOtp(this.phone()).subscribe(res => {
       if (res.success) {
         this.requiredOtpLength.set(res.otpLength || 6);
@@ -580,10 +636,12 @@ export class OtpLoginModalComponent {
           icon: 'autorenew'
         });
       } else {
+        const msg = res.message || 'Unable to resend OTP.';
+        this.errorMessage.set(msg);
         this.notificationService.show({
           type: 'error',
           title: 'Resend Failed',
-          message: res.message || 'Unable to resend OTP.',
+          message: msg,
           icon: 'error'
         });
       }
@@ -607,6 +665,7 @@ export class OtpLoginModalComponent {
   private resetOtpForm(): void {
     this.step.set('phone');
     this.otpDigits.set(['', '', '', '', '', '']);
+    this.errorMessage.set('');
     if (this.timerInterval) clearInterval(this.timerInterval);
   }
 }

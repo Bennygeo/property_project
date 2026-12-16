@@ -359,34 +359,12 @@ export class AuthService {
           this.visitorPurposeService.checkOnLogin(user, isFirstLogin);
           return { success: true, user, message: res.message };
         }
-        return { success: false, message: res.message || 'OTP verification failed' };
+        return { success: false, message: (res as any)?.error || res?.message || 'OTP verification failed' };
       }),
       catchError(err => {
         this.isSubmitting.set(false);
-        // Fallback for offline experience
-        if (otp === '1111') {
-          const fallbackUser: User = {
-            id: 1,
-            name: name || 'Arun Kumar',
-            email: undefined,
-            phone: phone || '+91 94441 00000',
-            role: 'buyer',
-            permissions: [...DEFAULT_USER_PERMISSIONS],
-            pointsBalance: 40,
-            createdAt: new Date().toISOString()
-          };
-          this.setCurrentUser(fallbackUser);
-          this.closeOtpModal();
-          this.notificationService.show({
-            type: 'success',
-            title: 'Login Successful',
-            message: `Welcome, ${fallbackUser.name}! Logged in successfully.`,
-            icon: 'verified_user'
-          });
-          this.visitorPurposeService.checkOnLogin(fallbackUser, true);
-          return of({ success: true, user: fallbackUser, message: 'Logged in successfully' });
-        }
-        return of({ success: false, message: 'Invalid verification code. Please enter 1111.' });
+        const msg = err?.error?.error || err?.error?.message || 'Invalid or expired OTP. Please try again.';
+        return of({ success: false, message: msg });
       })
     );
   }
