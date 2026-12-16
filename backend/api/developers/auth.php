@@ -155,17 +155,25 @@ if ($action === 'send_otp') {
 
     $otpRes = TwoFactorOtp::send($db, (string)$user['phone']);
     if (empty($otpRes['success'])) {
-        Response::error((string)($otpRes['error'] ?? 'Failed to send OTP via SMS.'), 502);
+        $status = (int)($otpRes['httpStatus'] ?? 502);
+        $details = [
+            'blocked'             => !empty($otpRes['blocked']),
+            'retryAfter'          => (int)($otpRes['retryAfter'] ?? 0),
+            'dailyLimitReached'   => !empty($otpRes['dailyLimitReached']),
+            'dailySendsRemaining' => $otpRes['dailySendsRemaining'] ?? null,
+        ];
+        Response::error((string)($otpRes['error'] ?? 'Failed to send OTP via SMS.'), $status, $details);
     }
 
     $sendPayload = [
-        'phone'       => $user['phone'],
-        'maskedPhone' => maskPhone((string)$user['phone']),
-        'otpLength'   => (int)($otpRes['otpLength'] ?? 6),
-        'provider'    => (string)($otpRes['provider'] ?? '2factor'),
-        'expiresIn'   => 600,
-        'companyName' => $user['company_name'] ?? 'Authorized Partner',
-        'name'        => $user['name'],
+        'phone'               => $user['phone'],
+        'maskedPhone'         => maskPhone((string)$user['phone']),
+        'otpLength'           => (int)($otpRes['otpLength'] ?? 6),
+        'provider'            => (string)($otpRes['provider'] ?? '2factor'),
+        'expiresIn'           => 600,
+        'dailySendsRemaining' => (int)($otpRes['dailySendsRemaining'] ?? 0),
+        'companyName'         => $user['company_name'] ?? 'Authorized Partner',
+        'name'                => $user['name'],
     ];
     if (isset($otpRes['dummyOtp'])) {
         $sendPayload['dummyOtp'] = $otpRes['dummyOtp'];
@@ -184,7 +192,13 @@ if ($action === 'verify_otp') {
 
     $v = TwoFactorOtp::verify($db, $phone, $otp);
     if (empty($v['valid'])) {
-        Response::error((string)($v['error'] ?: 'Invalid OTP verification code.'), 400);
+        $status = (int)($v['httpStatus'] ?? 400);
+        $details = [
+            'blocked'           => !empty($v['blocked']),
+            'retryAfter'        => (int)($v['retryAfter'] ?? 0),
+            'remainingAttempts' => $v['remainingAttempts'] ?? null,
+        ];
+        Response::error((string)($v['error'] ?: 'Invalid OTP verification code.'), $status, $details);
     }
 
     $user = fetchAuthorizedUserByPhone($db, $phone);
@@ -241,16 +255,24 @@ if ($action === 'password_login_step1') {
 
     $otpRes = TwoFactorOtp::send($db, $regPhone);
     if (empty($otpRes['success'])) {
-        Response::error((string)($otpRes['error'] ?? 'Failed to send 2FA OTP via SMS.'), 502);
+        $status = (int)($otpRes['httpStatus'] ?? 502);
+        $details = [
+            'blocked'             => !empty($otpRes['blocked']),
+            'retryAfter'          => (int)($otpRes['retryAfter'] ?? 0),
+            'dailyLimitReached'   => !empty($otpRes['dailyLimitReached']),
+            'dailySendsRemaining' => $otpRes['dailySendsRemaining'] ?? null,
+        ];
+        Response::error((string)($otpRes['error'] ?? 'Failed to send 2FA OTP via SMS.'), $status, $details);
     }
 
     $step1Payload = [
-        'requiresOtp' => true,
-        'userId'      => (int)$user['id'],
-        'maskedPhone' => maskPhone($regPhone),
-        'otpLength'   => (int)($otpRes['otpLength'] ?? 6),
-        'provider'    => (string)($otpRes['provider'] ?? '2factor'),
-        'companyName' => $user['company_name'] ?? 'Authorized Partner',
+        'requiresOtp'         => true,
+        'userId'              => (int)$user['id'],
+        'maskedPhone'         => maskPhone($regPhone),
+        'otpLength'           => (int)($otpRes['otpLength'] ?? 6),
+        'provider'            => (string)($otpRes['provider'] ?? '2factor'),
+        'dailySendsRemaining' => (int)($otpRes['dailySendsRemaining'] ?? 0),
+        'companyName'         => $user['company_name'] ?? 'Authorized Partner',
     ];
     if (isset($otpRes['dummyOtp'])) {
         $step1Payload['dummyOtp'] = $otpRes['dummyOtp'];
@@ -285,7 +307,13 @@ if ($action === 'verify_2fa_otp') {
 
     $v = TwoFactorOtp::verify($db, (string)($user['phone'] ?? ''), $otp);
     if (empty($v['valid'])) {
-        Response::error((string)($v['error'] ?: 'Invalid 2FA OTP code.'), 400);
+        $status = (int)($v['httpStatus'] ?? 400);
+        $details = [
+            'blocked'           => !empty($v['blocked']),
+            'retryAfter'        => (int)($v['retryAfter'] ?? 0),
+            'remainingAttempts' => $v['remainingAttempts'] ?? null,
+        ];
+        Response::error((string)($v['error'] ?: 'Invalid 2FA OTP code.'), $status, $details);
     }
 
     $payload = buildAuthSuccessPayload($db, $user);

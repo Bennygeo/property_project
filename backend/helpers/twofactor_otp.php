@@ -5,20 +5,23 @@ declare(strict_types=1);
 namespace Mannidam\Helpers;
 
 /**
- * 2Factor.in SMS OTP Helper
+ * 2Factor.in SMS OTP Helper with Rate Limiting
  *
  * Uses:
  * - Send:   GET https://2factor.in/API/V1/{API_KEY}/SMS/+91{LAST10}/AUTOGEN/{TEMPLATE}
  * - Verify: GET https://2factor.in/API/V1/{API_KEY}/SMS/VERIFY/{SESSION_ID}/{OTP}
  *           (fallback: VERIFY3/+91{LAST10}/{OTP})
  *
- * API key and template are read from TWOFACTOR_API_KEY / TWOFACTOR_OTP_TEMPLATE
- * environment variables or MySQL platform_settings (twofactor_api_key, twofactor_otp_template).
- * Falls back to dev dummy OTP '1111' only when no API key is configured.
+ * Rate Limits (per phone_last10):
+ * - Max 5 wrong OTP attempts -> blocked for 60 seconds (1 minute)
+ * - Max 3 OTP sends per calendar day (CURDATE())
  */
 class TwoFactorOtp
 {
     private const BASE_URL = 'https://2factor.in/API/V1';
+    private const MAX_WRONG_ATTEMPTS = 5;
+    private const BLOCK_DURATION_SECONDS = 60;
+    private const MAX_DAILY_SENDS = 3;
 
     private static function getApiKey(): string
     {
@@ -71,6 +74,59 @@ class TwoFactorOtp
                 INDEX idx_phone_expires (phone_last10, expires_at)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
         ");
+    }
+
+    private static function ensureRateLimitTable(\PDO $db): void
+    {
+        $db->exec("
+            CREATE TABLE IF NOT EXISTS otp_rate_limits (
+                phone_last10 VARCHAR(15) PRIMARY KEY,
+                failed_attempts INT UNSIGNED NOT NULL DEFAULT 0,
+                blocked_until DATETIME NULL,
+                daily_send_count INT UNSIGNED NOT NULL DEFAULT 0,
+                daily_send_date DATE NULL,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
+    }
+
+    private static function getRateLimitRow(\PDO $db, string $last10): array
+    {
+        $stmt = $db->prepare("
+            SELECT
+                failed_attempts,
+                blocked_until,
+                COALESCE(TIMESTAMPDIFF(SECOND, NOW(), blocked_until), 0) AS block_remaining_sec,
+                daily_send_count,
+                daily_send_date,
+                CURDATE() AS today
+            FROM otp_rate_limits
+            WHERE phone_last10 = ?
+            LIMIT 1
+        ");
+        $stmt->execute([$last10]);
+        $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+        if (!$row) {
+            $today = (string) $db->query('SELECT CURDATE()')->fetchColumn();
+            return [
+                'failed_attempts' => 0,
+                'blocked_until' => null,
+                'block_remaining_sec' => 0,
+                'daily_send_count' => 0,
+                'daily_send_date' => null,
+                'today' => $today,
+            ];
+        }
+
+        return [
+            'failed_attempts' => (int) ($row['failed_attempts'] ?? 0),
+            'blocked_until' => $row['blocked_until'],
+            'block_remaining_sec' => max(0, (int) ($row['block_remaining_sec'] ?? 0)),
+            'daily_send_count' => (int) ($row['daily_send_count'] ?? 0),
+            'daily_send_date' => $row['daily_send_date'],
+            'today' => (string) ($row['today'] ?? ''),
+        ];
     }
 
     private static function httpGetJson(string $url): array
@@ -136,17 +192,60 @@ class TwoFactorOtp
         if (strlen($last10) !== 10) {
             return [
                 'success' => false,
+                'httpStatus' => 422,
                 'error' => 'Please enter a valid 10-digit Indian mobile number.',
             ];
         }
 
+        self::ensureRateLimitTable($db);
+        $rl = self::getRateLimitRow($db, $last10);
+
+        if ($rl['block_remaining_sec'] > 0) {
+            $sec = (int) $rl['block_remaining_sec'];
+            return [
+                'success' => false,
+                'httpStatus' => 429,
+                'blocked' => true,
+                'retryAfter' => $sec,
+                'error' => "Too many wrong OTP attempts. Please try again in {$sec} seconds.",
+            ];
+        }
+
+        $todayCount = ($rl['daily_send_date'] === $rl['today']) ? (int) $rl['daily_send_count'] : 0;
+        if ($todayCount >= self::MAX_DAILY_SENDS) {
+            return [
+                'success' => false,
+                'httpStatus' => 429,
+                'dailyLimitReached' => true,
+                'dailySendsRemaining' => 0,
+                'error' => 'Daily OTP limit reached (3 of 3 used today). Please try again tomorrow.',
+            ];
+        }
+
+        $recordSend = static function () use ($db, $last10, $todayCount): int {
+            $newCount = $todayCount + 1;
+            $up = $db->prepare('
+                INSERT INTO otp_rate_limits (phone_last10, failed_attempts, blocked_until, daily_send_count, daily_send_date)
+                VALUES (?, 0, NULL, ?, CURDATE())
+                ON DUPLICATE KEY UPDATE
+                    failed_attempts = 0,
+                    blocked_until = NULL,
+                    daily_send_count = VALUES(daily_send_count),
+                    daily_send_date = VALUES(daily_send_date)
+            ');
+            $up->execute([$last10, $newCount]);
+            return max(0, self::MAX_DAILY_SENDS - $newCount);
+        };
+
         if (!self::isConfigured()) {
+            $remaining = $recordSend();
             return [
                 'success' => true,
                 'provider' => 'dev-fallback',
                 'otpLength' => 4,
                 'dummyOtp' => '1111',
                 'sessionId' => 'dev-fallback',
+                'dailySendsRemaining' => $remaining,
             ];
         }
 
@@ -177,11 +276,14 @@ class TwoFactorOtp
             ');
             $ins->execute([$last10, $sessionId]);
 
+            $remaining = $recordSend();
+
             return [
                 'success' => true,
                 'provider' => '2factor',
                 'otpLength' => 6,
                 'sessionId' => $sessionId,
+                'dailySendsRemaining' => $remaining,
             ];
         }
 
@@ -191,6 +293,7 @@ class TwoFactorOtp
 
         return [
             'success' => false,
+            'httpStatus' => 502,
             'error' => $errMsg,
         ];
     }
@@ -200,17 +303,10 @@ class TwoFactorOtp
         $last10 = self::normalizeLast10($phone);
         $cleanOtp = preg_replace('/\D+/', '', trim($otp)) ?? '';
 
-        if (!self::isConfigured()) {
-            $ok = ($cleanOtp === '1111');
-            return [
-                'valid' => $ok,
-                'error' => $ok ? '' : 'Invalid OTP. Please enter 1111 in dev mode.',
-            ];
-        }
-
         if (strlen($last10) !== 10) {
             return [
                 'valid' => false,
+                'httpStatus' => 422,
                 'error' => 'Invalid mobile number.',
             ];
         }
@@ -218,57 +314,134 @@ class TwoFactorOtp
         if ($cleanOtp === '') {
             return [
                 'valid' => false,
+                'httpStatus' => 422,
                 'error' => 'Please enter the OTP sent to your mobile.',
             ];
         }
 
-        self::ensureTable($db);
+        self::ensureRateLimitTable($db);
+        $rl = self::getRateLimitRow($db, $last10);
 
-        $stmt = $db->prepare('
-            SELECT session_id
-            FROM otp_sessions
-            WHERE phone_last10 = ? AND expires_at >= NOW()
-            ORDER BY id DESC
-            LIMIT 1
-        ');
-        $stmt->execute([$last10]);
-        $row = $stmt->fetch(\PDO::FETCH_ASSOC);
-
-        $apiKey = self::getApiKey();
-        if ($row && !empty($row['session_id'])) {
-            $url = self::BASE_URL
-                . '/' . rawurlencode($apiKey)
-                . '/SMS/VERIFY/' . rawurlencode((string) $row['session_id'])
-                . '/' . rawurlencode($cleanOtp);
-        } else {
-            $url = self::BASE_URL
-                . '/' . rawurlencode($apiKey)
-                . '/SMS/VERIFY3/' . rawurlencode('+91' . $last10)
-                . '/' . rawurlencode($cleanOtp);
+        if ($rl['block_remaining_sec'] > 0) {
+            $sec = (int) $rl['block_remaining_sec'];
+            return [
+                'valid' => false,
+                'httpStatus' => 429,
+                'blocked' => true,
+                'retryAfter' => $sec,
+                'remainingAttempts' => 0,
+                'error' => "Too many wrong OTP attempts. Blocked for {$sec} seconds.",
+            ];
         }
 
-        $res = self::httpGetJson($url);
-        $json = $res['body'];
+        if ($rl['blocked_until'] !== null && $rl['block_remaining_sec'] <= 0) {
+            $db->prepare('UPDATE otp_rate_limits SET failed_attempts = 0, blocked_until = NULL WHERE phone_last10 = ?')
+                ->execute([$last10]);
+            $currentFails = 0;
+        } else {
+            $currentFails = (int) $rl['failed_attempts'];
+        }
 
-        if (is_array($json) && strcasecmp((string) ($json['Status'] ?? ''), 'Success') === 0) {
-            $details = (string) ($json['Details'] ?? '');
-            if ($details === '' || stripos($details, 'Matched') !== false || stripos($details, 'Verified') !== false) {
-                $del = $db->prepare('DELETE FROM otp_sessions WHERE phone_last10 = ?');
-                $del->execute([$last10]);
-                return [
-                    'valid' => true,
-                    'error' => '',
-                ];
+        $isMatch = false;
+        $errMsg = 'Invalid or expired OTP.';
+
+        if (!self::isConfigured()) {
+            $isMatch = ($cleanOtp === '1111');
+            $errMsg = 'Invalid OTP. Please enter 1111 in dev mode';
+        } else {
+            self::ensureTable($db);
+
+            $stmt = $db->prepare('
+                SELECT session_id
+                FROM otp_sessions
+                WHERE phone_last10 = ? AND expires_at >= NOW()
+                ORDER BY id DESC
+                LIMIT 1
+            ');
+            $stmt->execute([$last10]);
+            $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+            $apiKey = self::getApiKey();
+            if ($row && !empty($row['session_id'])) {
+                $url = self::BASE_URL
+                    . '/' . rawurlencode($apiKey)
+                    . '/SMS/VERIFY/' . rawurlencode((string) $row['session_id'])
+                    . '/' . rawurlencode($cleanOtp);
+            } else {
+                $url = self::BASE_URL
+                    . '/' . rawurlencode($apiKey)
+                    . '/SMS/VERIFY3/' . rawurlencode('+91' . $last10)
+                    . '/' . rawurlencode($cleanOtp);
+            }
+
+            $res = self::httpGetJson($url);
+            $json = $res['body'];
+
+            if (is_array($json) && strcasecmp((string) ($json['Status'] ?? ''), 'Success') === 0) {
+                $details = (string) ($json['Details'] ?? '');
+                if ($details === '' || stripos($details, 'Matched') !== false || stripos($details, 'Verified') !== false) {
+                    $isMatch = true;
+                }
+            }
+
+            if (!$isMatch) {
+                $errMsg = is_array($json) && !empty($json['Details'])
+                    ? (string) $json['Details']
+                    : ($res['error'] ?? 'Invalid or expired OTP');
             }
         }
 
-        $errMsg = is_array($json) && !empty($json['Details'])
-            ? (string) $json['Details']
-            : ($res['error'] ?? 'Invalid or expired OTP. Please try again.');
+        if ($isMatch) {
+            $db->prepare('DELETE FROM otp_sessions WHERE phone_last10 = ?')->execute([$last10]);
+            $db->prepare('UPDATE otp_rate_limits SET failed_attempts = 0, blocked_until = NULL WHERE phone_last10 = ?')
+                ->execute([$last10]);
+
+            return [
+                'valid' => true,
+                'error' => '',
+            ];
+        }
+
+        $newFails = $currentFails + 1;
+        if ($newFails >= self::MAX_WRONG_ATTEMPTS) {
+            $up = $db->prepare('
+                INSERT INTO otp_rate_limits (phone_last10, failed_attempts, blocked_until, daily_send_count, daily_send_date)
+                VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 60 SECOND), 0, NULL)
+                ON DUPLICATE KEY UPDATE
+                    failed_attempts = VALUES(failed_attempts),
+                    blocked_until = DATE_ADD(NOW(), INTERVAL 60 SECOND)
+            ');
+            $up->execute([$last10, $newFails]);
+
+            return [
+                'valid' => false,
+                'httpStatus' => 429,
+                'blocked' => true,
+                'retryAfter' => self::BLOCK_DURATION_SECONDS,
+                'remainingAttempts' => 0,
+                'error' => 'Too many wrong OTP attempts (5/5). Blocked for 1 minute.',
+            ];
+        }
+
+        $up = $db->prepare('
+            INSERT INTO otp_rate_limits (phone_last10, failed_attempts, blocked_until, daily_send_count, daily_send_date)
+            VALUES (?, ?, NULL, 0, NULL)
+            ON DUPLICATE KEY UPDATE
+                failed_attempts = VALUES(failed_attempts),
+                blocked_until = NULL
+        ');
+        $up->execute([$last10, $newFails]);
+
+        $remaining = self::MAX_WRONG_ATTEMPTS - $newFails;
+        $attemptWord = $remaining === 1 ? 'attempt' : 'attempts';
 
         return [
             'valid' => false,
-            'error' => $errMsg,
+            'httpStatus' => 400,
+            'blocked' => false,
+            'retryAfter' => 0,
+            'remainingAttempts' => $remaining,
+            'error' => "{$errMsg}. {$remaining} {$attemptWord} remaining.",
         ];
     }
 }

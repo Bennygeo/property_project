@@ -89,9 +89,9 @@ export class DeveloperLoginComponent implements OnInit {
           this.errorMessage.set(res?.error || res?.message || 'Unable to send OTP for this mobile number.');
         }
       },
-      error: () => {
+      error: (err) => {
         this.isSubmitting.set(false);
-        this.errorMessage.set('Network error while contacting developer authentication service.');
+        this.errorMessage.set(err?.error?.error || err?.error?.message || 'Network error while contacting developer authentication service.');
       }
     });
   }
@@ -120,9 +120,9 @@ export class DeveloperLoginComponent implements OnInit {
           this.errorMessage.set(res?.error || res?.message || 'Invalid corporate credentials.');
         }
       },
-      error: () => {
+      error: (err) => {
         this.isSubmitting.set(false);
-        this.errorMessage.set('Network error during corporate sign-in.');
+        this.errorMessage.set(err?.error?.error || err?.error?.message || 'Network error during corporate sign-in.');
       }
     });
   }
@@ -156,9 +156,9 @@ export class DeveloperLoginComponent implements OnInit {
           this.errorMessage.set(res?.error || res?.message || 'OTP verification failed.');
         }
       },
-      error: () => {
+      error: (err) => {
         this.isSubmitting.set(false);
-        this.errorMessage.set('Network error while verifying OTP.');
+        this.errorMessage.set(err?.error?.error || err?.error?.message || 'Network error while verifying OTP.');
       }
     });
   }

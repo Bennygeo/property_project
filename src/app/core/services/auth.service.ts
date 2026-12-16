@@ -294,14 +294,23 @@ export class AuthService {
   /**
    * Request SMS OTP from MySQL Backend (2Factor.in)
    */
-  public sendOtp(phone: string): Observable<{ success: boolean; otpLength: number; dummyOtp?: string; message: string }> {
+  public sendOtp(phone: string): Observable<{
+    success: boolean;
+    otpLength: number;
+    dummyOtp?: string;
+    dailySendsRemaining?: number;
+    dailyLimitReached?: boolean;
+    blocked?: boolean;
+    retryAfter?: number;
+    message: string;
+  }> {
     this.isSubmitting.set(true);
     const url = `${environment.apiUrl}/auth/send-otp.php`;
 
     return this.http.post<{
       success: boolean;
       message: string;
-      data?: { phone: string; otpLength?: number; dummyOtp?: string };
+      data?: { phone: string; otpLength?: number; dummyOtp?: string; dailySendsRemaining?: number };
     }>(url, { phone }).pipe(
       map(res => {
         this.isSubmitting.set(false);
@@ -320,15 +329,21 @@ export class AuthService {
           success: true,
           otpLength,
           ...(dummyOtp ? { dummyOtp } : {}),
+          dailySendsRemaining: res.data?.dailySendsRemaining,
           message: res.message || `OTP sent to ${phone}`
         };
       }),
       catchError(err => {
         this.isSubmitting.set(false);
-        const msg = err?.error?.message || err?.error?.error || 'Unable to send SMS OTP. Please try again.';
+        const msg = err?.error?.error || err?.error?.message || 'Unable to send SMS OTP. Please try again.';
+        const details = err?.error?.details || {};
         return of({
           success: false,
           otpLength: 6,
+          blocked: !!details.blocked,
+          retryAfter: Number(details.retryAfter || 0),
+          dailyLimitReached: !!details.dailyLimitReached,
+          dailySendsRemaining: details.dailySendsRemaining,
           message: msg
         });
       })
@@ -338,7 +353,14 @@ export class AuthService {
   /**
    * Verify OTP and Login
    */
-  public verifyOtp(phone: string, otp: string, name?: string): Observable<{ success: boolean; user?: User; message: string }> {
+  public verifyOtp(phone: string, otp: string, name?: string): Observable<{
+    success: boolean;
+    user?: User;
+    blocked?: boolean;
+    retryAfter?: number;
+    remainingAttempts?: number;
+    message: string;
+  }> {
     this.isSubmitting.set(true);
     const url = `${environment.apiUrl}/auth/verify-otp.php`;
 
@@ -364,7 +386,14 @@ export class AuthService {
       catchError(err => {
         this.isSubmitting.set(false);
         const msg = err?.error?.error || err?.error?.message || 'Invalid or expired OTP. Please try again.';
-        return of({ success: false, message: msg });
+        const details = err?.error?.details || {};
+        return of({
+          success: false,
+          blocked: !!details.blocked,
+          retryAfter: Number(details.retryAfter || 0),
+          remainingAttempts: details.remainingAttempts,
+          message: msg
+        });
       })
     );
   }

@@ -64,7 +64,7 @@ import { NotificationService } from '../../services/notification.service';
               <button 
                 type="submit" 
                 class="btn-primary" 
-                [disabled]="phone().length < 10 || authService.isSubmitting()">
+                [disabled]="phone().length < 10 || authService.isSubmitting() || blockCountdown() > 0">
                 @if (authService.isSubmitting()) {
                   <span class="spinner"></span>
                   <span>Sending code...</span>
@@ -85,7 +85,8 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
-                  [class.otp-box-error]="!!errorMessage()"
+                  [class.otp-box-error]="!!errorMessage() || blockCountdown() > 0"
+                  [disabled]="blockCountdown() > 0"
                   [value]="otpDigits()[0]" 
                   (input)="onDigitInput(0, $event)"
                   (keydown)="onDigitKeydown(0, $event)"
@@ -97,7 +98,8 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
-                  [class.otp-box-error]="!!errorMessage()"
+                  [class.otp-box-error]="!!errorMessage() || blockCountdown() > 0"
+                  [disabled]="blockCountdown() > 0"
                   [value]="otpDigits()[1]" 
                   (input)="onDigitInput(1, $event)"
                   (keydown)="onDigitKeydown(1, $event)"
@@ -108,7 +110,8 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
-                  [class.otp-box-error]="!!errorMessage()"
+                  [class.otp-box-error]="!!errorMessage() || blockCountdown() > 0"
+                  [disabled]="blockCountdown() > 0"
                   [value]="otpDigits()[2]" 
                   (input)="onDigitInput(2, $event)"
                   (keydown)="onDigitKeydown(2, $event)"
@@ -119,7 +122,8 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
-                  [class.otp-box-error]="!!errorMessage()"
+                  [class.otp-box-error]="!!errorMessage() || blockCountdown() > 0"
+                  [disabled]="blockCountdown() > 0"
                   [value]="otpDigits()[3]" 
                   (input)="onDigitInput(3, $event)"
                   (keydown)="onDigitKeydown(3, $event)"
@@ -130,7 +134,8 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
-                  [class.otp-box-error]="!!errorMessage()"
+                  [class.otp-box-error]="!!errorMessage() || blockCountdown() > 0"
+                  [disabled]="blockCountdown() > 0"
                   [value]="otpDigits()[4]" 
                   (input)="onDigitInput(4, $event)"
                   (keydown)="onDigitKeydown(4, $event)"
@@ -141,31 +146,43 @@ import { NotificationService } from '../../services/notification.service';
                   inputmode="numeric" 
                   maxlength="1" 
                   class="otp-box"
-                  [class.otp-box-error]="!!errorMessage()"
+                  [class.otp-box-error]="!!errorMessage() || blockCountdown() > 0"
+                  [disabled]="blockCountdown() > 0"
                   [value]="otpDigits()[5]" 
                   (input)="onDigitInput(5, $event)"
                   (keydown)="onDigitKeydown(5, $event)"
                   (paste)="onOtpPaste($event)">
               </div>
 
-              @if (errorMessage()) {
+              @if (blockCountdown() > 0) {
+                <div class="otp-error-banner" role="alert">
+                  <span>Too many wrong OTP attempts. Please try again in {{ blockCountdown() }}s.</span>
+                </div>
+              } @else if (errorMessage()) {
                 <div class="otp-error-banner" role="alert">
                   <span>{{ errorMessage() }}</span>
                 </div>
               }
 
               <div class="resend-row">
-                @if (countdown() > 0) {
+                @if (dailyLimitReached() || dailySendsRemaining() === 0) {
+                  <span class="countdown-text">Daily OTP limit reached (3/3). Try again tomorrow.</span>
+                } @else if (countdown() > 0) {
                   <span class="countdown-text">Resend code in {{ countdown() }}s</span>
                 } @else {
-                  <button type="button" class="btn-resend" (click)="resendOtp()">Resend Code</button>
+                  <button type="button" class="btn-resend" (click)="resendOtp()">
+                    Resend Code
+                    @if (dailySendsRemaining() !== null) {
+                      ({{ dailySendsRemaining() }} left today)
+                    }
+                  </button>
                 }
               </div>
 
               <button 
                 type="submit" 
                 class="btn-primary" 
-                [disabled]="getCombinedOtp().length < requiredOtpLength() || authService.isSubmitting()">
+                [disabled]="getCombinedOtp().length < requiredOtpLength() || authService.isSubmitting() || blockCountdown() > 0">
                 @if (authService.isSubmitting()) {
                   <span class="spinner"></span>
                   <span>Verifying...</span>
@@ -483,8 +500,12 @@ export class OtpLoginModalComponent {
   readonly requiredOtpLength = signal<number>(6);
   readonly errorMessage = signal<string>('');
   readonly countdown = signal<number>(30);
+  readonly blockCountdown = signal<number>(0);
+  readonly dailySendsRemaining = signal<number | null>(null);
+  readonly dailyLimitReached = signal<boolean>(false);
 
   private timerInterval: any = null;
+  private blockTimerInterval: any = null;
 
   closeModal(): void {
     this.authService.closeOtpModal();
@@ -505,12 +526,14 @@ export class OtpLoginModalComponent {
 
   onSendOtp(event: Event): void {
     event.preventDefault();
-    if (this.phone().length < 10) return;
+    if (this.phone().length < 10 || this.blockCountdown() > 0) return;
     this.errorMessage.set('');
 
     this.authService.sendOtp(this.phone()).subscribe(res => {
       if (res.success) {
         this.requiredOtpLength.set(res.otpLength || 6);
+        this.dailySendsRemaining.set(res.dailySendsRemaining ?? null);
+        this.dailyLimitReached.set((res.dailySendsRemaining ?? 1) <= 0);
         this.step.set('otp');
         this.otpDigits.set(['', '', '', '', '', '']);
         this.startCountdown();
@@ -527,6 +550,13 @@ export class OtpLoginModalComponent {
       } else {
         const msg = res.message || 'Please check your mobile number and try again.';
         this.errorMessage.set(msg);
+        if (res.blocked && res.retryAfter) {
+          this.startBlockCountdown(res.retryAfter);
+        }
+        if (res.dailyLimitReached) {
+          this.dailyLimitReached.set(true);
+          this.dailySendsRemaining.set(0);
+        }
         this.notificationService.show({
           type: 'error',
           title: 'Unable to Send OTP',
@@ -597,7 +627,7 @@ export class OtpLoginModalComponent {
 
   private submitVerification(): void {
     const code = this.getCombinedOtp();
-    if (code.length < this.requiredOtpLength()) return;
+    if (code.length < this.requiredOtpLength() || this.blockCountdown() > 0) return;
     this.errorMessage.set('');
 
     this.authService.verifyOtp(this.phone(), code).subscribe(res => {
@@ -606,27 +636,35 @@ export class OtpLoginModalComponent {
       } else {
         const msg = res.message || 'Invalid or expired OTP. Please try again.';
         this.errorMessage.set(msg);
+        if (res.blocked && res.retryAfter) {
+          this.startBlockCountdown(res.retryAfter);
+        }
         this.notificationService.show({
           type: 'error',
-          title: 'Incorrect OTP Code',
+          title: res.blocked ? 'Too Many Attempts' : 'Incorrect OTP Code',
           message: msg,
           icon: 'lock_reset'
         });
-        const inputsArray = this.otpInputs?.toArray() || [];
-        const lastBox = inputsArray[Math.min(code.length - 1, 5)]?.nativeElement;
-        if (lastBox) {
-          lastBox.focus();
-          lastBox.select();
+        if (!res.blocked) {
+          const inputsArray = this.otpInputs?.toArray() || [];
+          const lastBox = inputsArray[Math.min(code.length - 1, 5)]?.nativeElement;
+          if (lastBox) {
+            lastBox.focus();
+            lastBox.select();
+          }
         }
       }
     });
   }
 
   resendOtp(): void {
+    if (this.dailyLimitReached() || this.dailySendsRemaining() === 0 || this.blockCountdown() > 0) return;
     this.errorMessage.set('');
     this.authService.sendOtp(this.phone()).subscribe(res => {
       if (res.success) {
         this.requiredOtpLength.set(res.otpLength || 6);
+        this.dailySendsRemaining.set(res.dailySendsRemaining ?? null);
+        this.dailyLimitReached.set((res.dailySendsRemaining ?? 1) <= 0);
         this.otpDigits.set(['', '', '', '', '', '']);
         this.startCountdown();
         this.notificationService.show({
@@ -638,6 +676,13 @@ export class OtpLoginModalComponent {
       } else {
         const msg = res.message || 'Unable to resend OTP.';
         this.errorMessage.set(msg);
+        if (res.blocked && res.retryAfter) {
+          this.startBlockCountdown(res.retryAfter);
+        }
+        if (res.dailyLimitReached) {
+          this.dailyLimitReached.set(true);
+          this.dailySendsRemaining.set(0);
+        }
         this.notificationService.show({
           type: 'error',
           title: 'Resend Failed',
@@ -646,6 +691,22 @@ export class OtpLoginModalComponent {
         });
       }
     });
+  }
+
+  private startBlockCountdown(seconds: number): void {
+    if (this.blockTimerInterval) clearInterval(this.blockTimerInterval);
+    this.blockCountdown.set(Math.max(1, seconds));
+    this.blockTimerInterval = setInterval(() => {
+      const curr = this.blockCountdown();
+      if (curr <= 1) {
+        clearInterval(this.blockTimerInterval);
+        this.blockCountdown.set(0);
+        this.errorMessage.set('');
+        this.otpDigits.set(['', '', '', '', '', '']);
+      } else {
+        this.blockCountdown.set(curr - 1);
+      }
+    }, 1000);
   }
 
   private startCountdown(): void {
@@ -666,6 +727,10 @@ export class OtpLoginModalComponent {
     this.step.set('phone');
     this.otpDigits.set(['', '', '', '', '', '']);
     this.errorMessage.set('');
+    this.blockCountdown.set(0);
+    this.dailySendsRemaining.set(null);
+    this.dailyLimitReached.set(false);
     if (this.timerInterval) clearInterval(this.timerInterval);
+    if (this.blockTimerInterval) clearInterval(this.blockTimerInterval);
   }
 }

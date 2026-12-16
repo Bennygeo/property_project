@@ -38,15 +38,23 @@ $db = (new Database())->getConnection();
 $result = TwoFactorOtp::send($db, $cleanPhone);
 
 if (empty($result['success'])) {
-    Response::error((string)($result['error'] ?? 'Failed to send SMS OTP.'), 502);
+    $status = (int)($result['httpStatus'] ?? 502);
+    $details = [
+        'blocked'             => !empty($result['blocked']),
+        'retryAfter'          => (int)($result['retryAfter'] ?? 0),
+        'dailyLimitReached'   => !empty($result['dailyLimitReached']),
+        'dailySendsRemaining' => $result['dailySendsRemaining'] ?? null,
+    ];
+    Response::error((string)($result['error'] ?? 'Failed to send SMS OTP.'), $status, $details);
 }
 
 $payload = [
-    'phone'     => $cleanPhone,
-    'otpLength' => (int)($result['otpLength'] ?? 6),
-    'provider'  => (string)($result['provider'] ?? '2factor'),
-    'expiresIn' => 600, // seconds
-    'isDemo'    => false,
+    'phone'               => $cleanPhone,
+    'otpLength'           => (int)($result['otpLength'] ?? 6),
+    'provider'            => (string)($result['provider'] ?? '2factor'),
+    'expiresIn'           => 600, // seconds
+    'isDemo'              => false,
+    'dailySendsRemaining' => (int)($result['dailySendsRemaining'] ?? 0),
 ];
 if (isset($result['dummyOtp'])) {
     $payload['dummyOtp'] = $result['dummyOtp'];

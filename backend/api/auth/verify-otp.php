@@ -42,7 +42,13 @@ $db = (new Database())->getConnection();
 
 $verification = TwoFactorOtp::verify($db, $cleanPhone, $otp);
 if (empty($verification['valid'])) {
-    Response::error((string)($verification['error'] ?: 'Invalid or expired OTP.'), 400);
+    $status = (int)($verification['httpStatus'] ?? 400);
+    $details = [
+        'blocked'           => !empty($verification['blocked']),
+        'retryAfter'        => (int)($verification['retryAfter'] ?? 0),
+        'remainingAttempts' => $verification['remainingAttempts'] ?? null,
+    ];
+    Response::error((string)($verification['error'] ?: 'Invalid or expired OTP.'), $status, $details);
 }
 
 // Standard permissions for new registered users (buyers)
