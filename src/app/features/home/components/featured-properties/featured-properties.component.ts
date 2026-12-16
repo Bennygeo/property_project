@@ -509,7 +509,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
     /* Search Insist Banner (Directs user to Search page after 20 properties) */
     .search-insist-banner {
       margin-top: 2.25rem;
-      background: var(--brand-teal);
+      background: #71866b;
       border-radius: 6px 20px 20px 20px !important;
       border: none;
       padding: 1.75rem 2rem;
@@ -560,7 +560,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       border-radius: 6px;
       font-size: 11px;
       font-weight: 600;
-      color: var(--brand-booked);
+      color: #f5eedc;
       width: fit-content;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -571,8 +571,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #9a7118;
-      box-shadow: 0 0 8px rgba(61, 43, 31, 0.7);
+      background: #f5eedc;
     }
 
     .insist-title {
@@ -591,7 +590,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
 
     .insist-desc {
       font-size: 12px;
-      color: #cbd5e1;
+      color: rgba(255, 255, 255, 0.92);
       margin: 0;
       line-height: 1.7;
     }
@@ -614,7 +613,7 @@ import { PropertyCardComponent } from '../property-card/property-card.component'
       align-items: center;
       gap: 0.5rem;
       background: #ffffff;
-      color: #3d2b1f;
+      color: #3a4c35;
       font-size: 14px;
       font-weight: 600;
       padding: 0.55rem 1.2rem;
