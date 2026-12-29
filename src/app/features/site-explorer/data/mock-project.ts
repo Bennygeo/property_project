@@ -17,46 +17,32 @@ import {
 } from './site-explorer.models';
 
 /**
- * Live 24-plot survey layout (Survey No. 105/7C) built from the exact
- * survey dimensions and GPS coordinates at 12.848497, 80.131211.
+ * Sapphire Gardens — Phase 3 (Urban Tree Group, Thaiyur, OMR)
+ * 60 Ready-to-Build Villa Plots · TNRERA/35/LO/4520/2025
+ * Centered at 12.786354, 80.193027 (5.5 acres).
  */
 
 export const M2_TO_FT2 = 10.7639;
 export const M2_TO_SQYD = 1.19599;
 export const M2_TO_CENTS = 1 / 40.4686;
 
-const BOUNDS: Rect = { x0: -32, y0: -42, x1: 30, y1: 38 };
-const ROTATION_DEG = -15;
-const SHIFT_X = 6;
-const SHIFT_Y = 36;
-
-const shift = (pts: Vec2[]): Vec2[] => pts.map(p => ({ x: p.x + SHIFT_X, y: p.y + SHIFT_Y }));
-const shiftRect = (r: Rect): Rect => ({ x0: r.x0 + SHIFT_X, y0: r.y0 + SHIFT_Y, x1: r.x1 + SHIFT_X, y1: r.y1 + SHIFT_Y });
+const ORIGIN = { lat: 12.786354, lng: 80.193027 };
+const ROTATION_DEG = 0;
 
 export const ZONES: ZoneDef[] = [
-  { id: 'A', label: 'Commercial / Corner', color: '#14b8a6', ratePerFt2: 4500, description: 'Corner & main-road facing plots (120 m²+)' },
-  { id: 'B', label: 'Standard Large', color: '#f59e0b', ratePerFt2: 4200, description: 'Standard plots (100–120 m²)' },
-  { id: 'C', label: 'Standard Medium', color: '#3b82f6', ratePerFt2: 4000, description: 'Mid-size plots (85–100 m²)' },
-  { id: 'D', label: 'Compact', color: '#10b981', ratePerFt2: 3850, description: 'Compact plots (< 85 m²)' }
+  { id: 'A', label: 'Corner / Dual-Road', color: '#c9a23f', ratePerFt2: 3700, description: 'Corner & dual-road facing villa plots' },
+  { id: 'B', label: 'Large Villa Plot', color: '#f59e0b', ratePerFt2: 3600, description: 'Large villa plots (1,250+ sq.ft)' },
+  { id: 'C', label: 'Standard Villa Plot', color: '#3b82f6', ratePerFt2: 3500, description: 'Standard villa plots (1,050–1,249 sq.ft)' },
+  { id: 'D', label: 'Compact Villa Plot', color: '#10b981', ratePerFt2: 3500, description: 'Compact villa plots (< 1,050 sq.ft)' }
 ];
 
 export const STATUSES: StatusDef[] = [
-  { id: 'available', label: 'Available', color: '#10b981' },
-  { id: 'booked', label: 'Booked', color: '#3b82f6' },
+  { id: 'available', label: 'Available', color: '#0d9468' },
+  { id: 'booked', label: 'Booked', color: '#a34949' },
   { id: 'hold', label: 'On Hold', color: '#f59e0b' },
   { id: 'reserved', label: 'Reserved', color: '#8b5cf6' },
-  { id: 'sold', label: 'Sold', color: '#334155' }
+  { id: 'sold', label: 'Sold', color: '#a34949' }
 ];
-
-function polygonArea(pts: Vec2[]): number {
-  let s = 0;
-  for (let i = 0; i < pts.length; i++) {
-    const a = pts[i];
-    const b = pts[(i + 1) % pts.length];
-    s += a.x * b.y - b.x * a.y;
-  }
-  return Math.abs(s) / 2;
-}
 
 function centroid(pts: Vec2[]): Vec2 {
   const c = pts.reduce((acc, p) => ({ x: acc.x + p.x, y: acc.y + p.y }), { x: 0, y: 0 });
@@ -68,6 +54,15 @@ function edgesOf(pts: Vec2[]): PlotEdge[] {
     const b = pts[(i + 1) % pts.length];
     return { a, b, length: Math.hypot(b.x - a.x, b.y - a.y) };
   });
+}
+
+function rectPts(x0: number, y0: number, x1: number, y1: number): Vec2[] {
+  return [
+    { x: x0, y: y0 },
+    { x: x1, y: y0 },
+    { x: x1, y: y1 },
+    { x: x0, y: y1 }
+  ];
 }
 
 const FRONT_VEC: Record<Side, Vec2> = { n: { x: 0, y: 1 }, s: { x: 0, y: -1 }, e: { x: 1, y: 0 }, w: { x: -1, y: 0 } };
@@ -82,289 +77,356 @@ export function facingName(front: Side, rotationDeg = ROTATION_DEG): string {
   return COMPASS[Math.round(bearing / 45) % 8];
 }
 
-interface RawSurveyPlot {
-  no: number;
-  polygon: Vec2[];
-  front: Side;
-  corner?: boolean;
+const AVAILABLE_PLOTS = new Set<number>([6, 10, 29, 34]);
+const PARK_FACING_PLOTS = new Set<number>([29, 31, 32, 33, 34, 35, 36]);
+const ZONE_RATE: Record<ZoneId, number> = { A: 3700, B: 3600, C: 3500, D: 3500 };
+
+function makeRectPlot(
+  no: number,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  areaFt2: number,
+  front: Side,
+  facing: string,
+  corner: boolean
+): Plot {
+  const polygon = rectPts(x0, y0, x1, y1);
+  const width = +(x1 - x0).toFixed(2);
+  const depth = +(y1 - y0).toFixed(2);
+  const areaM2 = +(areaFt2 / M2_TO_FT2).toFixed(2);
+  const zone: ZoneId = corner ? 'A' : areaFt2 >= 1250 ? 'B' : areaFt2 >= 1050 ? 'C' : 'D';
+  const ratePerFt2 = ZONE_RATE[zone];
+  const status: PlotStatus = AVAILABLE_PLOTS.has(no) ? 'available' : 'sold';
+  const parkFacing = PARK_FACING_PLOTS.has(no);
+  return {
+    id: `P${no}`,
+    no,
+    polygon,
+    center: centroid(polygon),
+    front,
+    width,
+    depth,
+    areaM2,
+    areaFt2,
+    zone,
+    status,
+    facing,
+    corner,
+    parkFacing,
+    ratePerFt2,
+    price: Math.round(areaFt2 * ratePerFt2),
+    advanceAmount: corner ? 50000 : 25000,
+    edges: edgesOf(polygon),
+    note: corner
+      ? `Corner plot with ${facing} road frontage`
+      : parkFacing
+        ? 'Adjacent to 40,000 sq.ft Sports Park & OSR'
+        : undefined
+  };
 }
 
-function rectPts(x0: number, y0: number, x1: number, y1: number): Vec2[] {
-  return [
-    { x: x0, y: y0 },
-    { x: x1, y: y0 },
-    { x: x1, y: y1 },
-    { x: x0, y: y1 }
+function buildSapphirePhase3Plots(): Plot[] {
+  const plots: Plot[] = [
+    // Block 1: Far-West Strip (West of Sapphire Garden 4th Main Road 9.0m)
+    makeRectPlot(22, -61.5, 36.3, -46.0, 44.5, 1239, 'e', 'East', false),
+    makeRectPlot(21, -61.5, 28.2, -46.0, 36.3, 1188, 'e', 'East', false),
+    makeRectPlot(20, -61.5, 20.0, -46.0, 28.2, 1188, 'e', 'East', false),
+    makeRectPlot(19, -61.5, 11.8, -46.0, 20.0, 1188, 'e', 'East', false),
+    makeRectPlot(18, -61.5, 3.7, -46.0, 11.8, 1188, 'e', 'East', false),
+    makeRectPlot(17, -61.5, -4.5, -46.0, 3.7, 1188, 'e', 'East', false),
+    makeRectPlot(15, -61.5, -16.0, -53.8, -4.5, 1047, 's', 'South', false),
+    makeRectPlot(16, -53.8, -16.0, -46.0, -4.5, 1112, 's', 'South-East', true),
+    makeRectPlot(14, -54.5, -39.0, -46.0, -25.0, 1355, 'n', 'North-East', true),
+
+    // Block 2: Upper-Middle Block (East of 4th Main Rd, West of Moses Paul Ave)
+    makeRectPlot(23, -37.0, 28.0, -21.0, 44.5, 1464, 'w', 'West', false),
+    makeRectPlot(28, -21.0, 28.0, -5.0, 44.5, 1234, 'e', 'East', false),
+    makeRectPlot(24, -37.0, 15.0, -29.0, 28.0, 1021, 's', 'South-West', true),
+    makeRectPlot(25, -29.0, 15.0, -21.0, 28.0, 904, 's', 'South', false),
+    makeRectPlot(26, -21.0, 15.0, -13.0, 28.0, 904, 's', 'South', false),
+    makeRectPlot(27, -13.0, 15.0, -5.0, 28.0, 892, 's', 'South-East', true),
+
+    // Block 3: Upper-Right Block (East of Moses Paul Ave, South of Park)
+    makeRectPlot(29, 2.2, 24.0, 13.4, 32.5, 898, 'w', 'West', false),
+    makeRectPlot(30, 2.2, 15.0, 13.4, 24.0, 1163, 's', 'South-West', true)
   ];
-}
 
-function zoneFor(area: number): ZoneId {
-  if (area >= 120) return 'A';
-  if (area >= 100) return 'B';
-  if (area >= 85) return 'C';
-  return 'D';
-}
-
-function buildPlots(): Plot[] {
-  const raw: RawSurveyPlot[] = [
-    // ── East Column (Plots 1–7, east of 7.2 m Main Road) ──
-    { no: 1, front: 'w', corner: true, polygon: [{ x: 7.2, y: -8.8 }, { x: 18.3, y: -8.8 }, { x: 17.2, y: 0 }, { x: 7.2, y: 0 }] },
-    { no: 2, front: 'w', polygon: [{ x: 7.2, y: -17.0 }, { x: 18.68, y: -17.0 }, { x: 18.3, y: -8.8 }, { x: 7.2, y: -8.8 }] },
-    { no: 3, front: 'w', polygon: [{ x: 7.2, y: -25.2 }, { x: 19.05, y: -25.2 }, { x: 18.68, y: -17.0 }, { x: 7.2, y: -17.0 }] },
-    { no: 4, front: 'w', polygon: [{ x: 7.2, y: -33.4 }, { x: 19.28, y: -33.4 }, { x: 19.05, y: -25.2 }, { x: 7.2, y: -25.2 }] },
-    { no: 5, front: 'w', polygon: [{ x: 7.2, y: -41.6 }, { x: 19.5, y: -41.6 }, { x: 19.28, y: -33.4 }, { x: 7.2, y: -33.4 }] },
-    { no: 6, front: 'w', polygon: [{ x: 7.2, y: -49.8 }, { x: 19.7, y: -49.8 }, { x: 19.5, y: -41.6 }, { x: 7.2, y: -41.6 }] },
-    { no: 7, front: 'w', polygon: [{ x: 7.2, y: -58.0 }, { x: 19.9, y: -58.0 }, { x: 19.7, y: -49.8 }, { x: 7.2, y: -49.8 }] },
-
-    // ── SE Bottom Pair (Plots 8–9) ──
-    { no: 8, front: 's', corner: true, polygon: rectPts(14.6, -72.55, 21.3, -58.0) },
-    { no: 9, front: 'w', corner: true, polygon: rectPts(7.2, -72.55, 14.6, -58.0) },
-
-    // ── Bottom-West Trio (Plots 10–12) ──
-    { no: 10, front: 'e', corner: true, polygon: [{ x: -7.0, y: -69.5 }, { x: 0, y: -69.5 }, { x: 0, y: -60.2 }, { x: -14.2, y: -60.2 }] },
-    { no: 11, front: 'n', corner: true, polygon: rectPts(-12.2, -60.2, 0, -51.05) },
-    { no: 12, front: 'n', polygon: [{ x: -14.2, y: -60.2 }, { x: -12.2, y: -60.2 }, { x: -12.2, y: -51.05 }, { x: -18.6, y: -51.05 }] },
-
-    // ── Mid-Lower Row (Plots 13–15, fronting South 7.2 m Road) ──
-    { no: 13, front: 's', corner: true, polygon: rectPts(-18.6, -43.85, -12.4, -31.65) },
-    { no: 14, front: 's', polygon: rectPts(-12.4, -43.85, -6.2, -31.65) },
-    { no: 15, front: 's', corner: true, polygon: rectPts(-6.2, -43.85, 0, -31.65) },
-
-    // ── Mid-Upper Row (Plots 16–20, fronting North 7.2 m Road) ──
-    { no: 16, front: 'n', corner: true, polygon: rectPts(-5.93, -31.65, 0, -19.45) },
-    { no: 17, front: 'n', polygon: rectPts(-11.85, -31.65, -5.93, -19.45) },
-    { no: 18, front: 'n', polygon: rectPts(-18.6, -31.65, -11.85, -19.45) },
-    { no: 19, front: 'n', polygon: rectPts(-26.2, -32.5, -18.6, -19.45) },
-    { no: 20, front: 'n', polygon: rectPts(-35.2, -32.5, -26.2, -19.45) },
-
-    // ── North Row (Plots 21–24, fronting North 7.2 m Road) ──
-    { no: 21, front: 's', polygon: rectPts(-35.2, -12.25, -27.0, 0) },
-    { no: 22, front: 's', polygon: rectPts(-27.0, -12.25, -18.0, 0) },
-    { no: 23, front: 's', polygon: rectPts(-18.0, -12.25, -9.0, 0) },
-    { no: 24, front: 's', corner: true, polygon: rectPts(-9.0, -12.25, 0, 0) }
+  // Upper-Right row: Plots 31–36
+  const upperRightRow: [number, number][] = [
+    [31, 1458], [32, 1388], [33, 1257], [34, 1193], [35, 1130], [36, 1116]
   ];
+  upperRightRow.forEach(([no, areaFt2], idx) => {
+    const x0 = 13.4 + idx * 7.9;
+    plots.push(makeRectPlot(no, x0, 15.0, x0 + 7.9, 31.5, areaFt2, 's', 'South', false));
+  });
 
-  const zoneRate = Object.fromEntries(ZONES.map(z => [z.id, z.ratePerFt2])) as Record<ZoneId, number>;
-  const soldNos = new Set([1, 2, 7, 15, 20, 21]);
-  const bookedNos = new Set([4, 9, 11, 18, 24]);
+  // Block 4: Main Center Double-Row Block (between 9th Cross St & 3rd Main Rd)
+  const centerCols = [-37.0, -27.5, -19.5, -11.5, -3.5, 4.5, 12.5, 20.5, 28.5, 36.5, 44.5, 52.5, 61.0];
+  const centerTop: [number, number, string, boolean][] = [
+    [48, 1408, 'North-West', true],
+    [47, 1189, 'North', false],
+    [46, 1189, 'North', false],
+    [45, 1189, 'North', false],
+    [44, 1189, 'North', false],
+    [43, 1189, 'North', false],
+    [42, 1189, 'North', false],
+    [41, 1189, 'North', false],
+    [40, 1189, 'North', false],
+    [39, 1189, 'North', false],
+    [38, 1189, 'North', false],
+    [37, 1197, 'North-East', true]
+  ];
+  centerTop.forEach(([no, areaFt2, facing, corner], idx) => {
+    plots.push(makeRectPlot(no, centerCols[idx], -4.1, centerCols[idx + 1], 7.8, areaFt2, 'n', facing, corner));
+  });
 
-  return raw
-    .sort((a, b) => a.no - b.no)
-    .map(r => {
-      const poly = shift(r.polygon);
-      const xs = poly.map(p => p.x);
-      const ys = poly.map(p => p.y);
-      const width = Math.max(...xs) - Math.min(...xs);
-      const depth = Math.max(...ys) - Math.min(...ys);
-      const areaM2 = polygonArea(poly);
-      const areaFt2 = areaM2 * M2_TO_FT2;
-      const zone = zoneFor(areaM2);
-      const rate = Math.round((zoneRate[zone] * (r.corner ? 1.05 : 1)) / 10) * 10;
-      const status = soldNos.has(r.no) ? 'sold' : bookedNos.has(r.no) ? 'booked' : 'available';
+  const centerBottom: [number, number, string, boolean][] = [
+    [49, 1408, 'South-West', true],
+    [50, 1189, 'South', false],
+    [51, 1189, 'South', false],
+    [52, 1189, 'South', false],
+    [53, 1189, 'South', false],
+    [54, 1189, 'South', false],
+    [55, 1189, 'South', false],
+    [56, 1189, 'South', false],
+    [57, 1189, 'South', false],
+    [58, 1189, 'South', false],
+    [59, 1189, 'South', false],
+    [60, 1193, 'South-East', true]
+  ];
+  centerBottom.forEach(([no, areaFt2, facing, corner], idx) => {
+    plots.push(makeRectPlot(no, centerCols[idx], -16.0, centerCols[idx + 1], -4.1, areaFt2, 's', facing, corner));
+  });
 
-      return {
-        id: `P${r.no}`,
-        no: r.no,
-        polygon: poly,
-        center: centroid(poly),
-        front: r.front,
-        width,
-        depth,
-        areaM2,
-        areaFt2,
-        zone,
-        status,
-        facing: facingName(r.front),
-        corner: !!r.corner,
-        parkFacing: false,
-        ratePerFt2: rate,
-        price: Math.round((areaFt2 * rate) / 1000) * 1000,
-        advanceAmount: r.corner ? 50000 : 25000,
-        edges: edgesOf(poly)
-      } satisfies Plot;
-    });
+  // Block 5: Bottom Row Block (South of Sapphire Garden 3rd Main Road 9.0m)
+  const bottomWest: [number, number, string, boolean][] = [
+    [13, 1291, 'North-West', true],
+    [12, 1128, 'North', false],
+    [11, 1177, 'North', false],
+    [10, 1308, 'North', false],
+    [9, 1363, 'North', false],
+    [8, 1473, 'North', false]
+  ];
+  bottomWest.forEach(([no, areaFt2, facing, corner], idx) => {
+    const x0 = -37.0 + idx * 7.9;
+    plots.push(makeRectPlot(no, x0, -41.0, x0 + 7.9, -25.0, areaFt2, 'n', facing, corner));
+  });
+
+  // Stacked pair West of 2nd Avenue
+  plots.push(makeRectPlot(7, 10.4, -34.0, 22.0, -25.0, 1241, 'n', 'North-East', true));
+  plots.push(makeRectPlot(6, 10.4, -42.5, 22.0, -34.0, 1019, 'e', 'East', false));
+
+  // East of 2nd Avenue: Top row (3, 2, 1) & Bottom pair (4, 5)
+  const bottomEastTop: [number, number, string, boolean][] = [
+    [3, 1138, 'North-West', true],
+    [2, 989, 'North', false],
+    [1, 1149, 'North-East', true]
+  ];
+  bottomEastTop.forEach(([no, areaFt2, facing, corner], idx) => {
+    const x0 = 29.2 + idx * 10.67;
+    plots.push(makeRectPlot(no, x0, -35.5, x0 + 10.67, -25.0, areaFt2, 'n', facing, corner));
+  });
+  plots.push(makeRectPlot(4, 29.2, -44.5, 45.2, -35.5, 884, 'w', 'West', false));
+  plots.push(makeRectPlot(5, 45.2, -44.5, 61.2, -35.5, 1160, 'e', 'East', false));
+
+  return plots.sort((a, b) => a.no - b.no);
 }
-
-const ROAD_WIDENING_POLY = shift([
-  { x: -26.2, y: -50.2 },
-  { x: -25.2, y: -51.25 },
-  { x: -18.6, y: -51.05 },
-  { x: -14.2, y: -60.2 },
-  { x: -7.0, y: -69.5 },
-  { x: 21.3, y: -72.55 },
-  { x: 21.3, y: -75.55 },
-  { x: -9.0, y: -72.0 },
-  { x: -27.0, y: -53.8 }
-]);
-
-const EXISTING_ROAD_POLY = shift([
-  { x: -68.0, y: -53.5 }, // NW end of uniform 7m approach road
-  { x: -27.0, y: -53.8 }, // meets SW widening corner
-  { x: -9.0, y: -72.0 },  // bend at 7.0 m corner
-  { x: 21.3, y: -75.55 }, // SE corner below 3.0 m widening
-  { x: 26.5, y: -76.2 },  // slight east continuation
-  { x: 25.2, y: -82.8 },  // south edge east end
-  { x: 19.5, y: -82.0 },  // south edge below Plot 8
-  { x: -12.8, y: -77.6 }, // outer bend of 22.8 m / 30.8 m road
-  { x: -31.8, y: -59.0 }, // outer bend below 4.0 m corner
-  { x: -68.0, y: -60.5 }  // SW end of uniform 7m approach road
-]);
 
 const ROADS: Road[] = [
   {
-    id: 'r1',
-    name: '7.2m Layout Road',
-    rect: shiftRect({ x0: 0, x1: 7.2, y0: -72.55, y1: 0 }),
-    labelPos: { x: 3.6 + SHIFT_X, y: -36.0 + SHIFT_Y },
-    labelAngleDeg: 90,
+    id: 'rd-4th-main',
+    name: 'Sapphire Garden 4th Main Road (9.0m)',
+    rect: { x0: -46.0, y0: -40.0, x1: -37.0, y1: 45.0 },
+    width: 9.0,
+    axis: 'y',
+    color: '#475569'
+  },
+  {
+    id: 'rd-9th-cross',
+    name: 'Sapphire Garden 9th Cross Street (7.2m)',
+    rect: { x0: -37.0, y0: 7.8, x1: 61.2, y1: 15.0 },
     width: 7.2,
-    axis: 'y'
+    axis: 'x',
+    color: '#475569'
   },
   {
-    id: 'r2',
-    name: '7.2m North Cross Road',
-    rect: shiftRect({ x0: -35.2, x1: 0, y0: -19.45, y1: -12.25 }),
-    labelPos: { x: -17.6 + SHIFT_X, y: -15.85 + SHIFT_Y },
+    id: 'rd-moses-paul',
+    name: 'Moses Paul Avenue (7.2m)',
+    rect: { x0: -5.0, y0: 15.0, x1: 2.2, y1: 45.0 },
     width: 7.2,
-    axis: 'x'
+    axis: 'y',
+    color: '#475569'
   },
   {
-    id: 'r3',
-    name: '7.2m South Cross Road',
-    rect: shiftRect({ x0: -18.6, x1: 0, y0: -51.05, y1: -43.85 }),
-    labelPos: { x: -9.3 + SHIFT_X, y: -47.45 + SHIFT_Y },
+    id: 'rd-3rd-main',
+    name: 'Sapphire Garden 3rd Main Road (9.0m)',
+    rect: { x0: -60.5, y0: -25.0, x1: 61.5, y1: -16.0 },
+    width: 9.0,
+    axis: 'x',
+    color: '#475569'
+  },
+  {
+    id: 'rd-2nd-ave',
+    name: 'Sapphire Garden 2nd Avenue (7.2m)',
+    rect: { x0: 22.0, y0: -44.0, x1: 29.2, y1: -25.0 },
     width: 7.2,
-    axis: 'x'
+    axis: 'y',
+    color: '#475569'
   },
   {
-    id: 'r4',
-    name: 'Road Widening',
-    rect: shiftRect({ x0: -27.0, x1: 21.3, y0: -75.55, y1: -50.2 }),
-    polygon: ROAD_WIDENING_POLY,
-    labelPos: { x: -15.5 + SHIFT_X, y: -62.5 + SHIFT_Y },
-    labelAngleDeg: -50,
-    width: 3.0,
-    axis: 'x'
-  },
-  {
-    id: 'r5',
-    name: '7.0m Existing Road',
-    rect: shiftRect({ x0: -71.5, x1: 26.5, y0: -82.8, y1: -45.5 }),
-    polygon: EXISTING_ROAD_POLY,
-    color: '#1f2937',
-    labelPos: { x: -22.5 + SHIFT_X, y: -67.5 + SHIFT_Y },
-    labelAngleDeg: -45,
-    width: 7.0,
-    axis: 'x'
+    id: 'rd-existing',
+    name: 'Existing Approach Road (9.0m)',
+    rect: { x0: 61.2, y0: -46.0, x1: 70.2, y1: 42.0 },
+    width: 9.0,
+    axis: 'y',
+    color: '#475569'
   }
 ];
-
-const UTIL_BLUE_POLY = shift([
-  { x: -25.8, y: -47.05 },
-  { x: -18.6, y: -47.65 },
-  { x: -18.6, y: -43.85 },
-  { x: -25.2, y: -43.85 }
-]);
-
-const OSR_PINK_POLY = shift([
-  { x: -26.2, y: -50.2 },
-  { x: -22.6, y: -50.2 },
-  { x: -18.6, y: -51.25 },
-  { x: -18.6, y: -47.65 },
-  { x: -25.8, y: -47.05 }
-]);
 
 const AMENITIES: Amenity[] = [
   {
-    id: 'util-blue',
-    name: 'Public Utility (6.6 × 3.8)',
+    id: 'am-park',
+    name: '40,000 sq.ft Sports Park & OSR',
     kind: 'park',
-    rect: shiftRect({ x0: -25.8, x1: -18.6, y0: -47.65, y1: -43.85 }),
-    polygon: UTIL_BLUE_POLY,
-    color: '#0ea5e9',
-    label: '6.6 × 3.8',
-    description: 'Reserved Public Utility block (6.6 m × 3.8 m).'
+    rect: { x0: 2.2, y0: 32.5, x1: 60.8, y1: 42.0 },
+    color: '#1b5e3a',
+    label: 'Sports Park & OSR',
+    description: 'Landscaped sports park & OSR reserve with pedestrian walkway and avenue plantation.'
   },
   {
-    id: 'osr-pink',
-    name: 'OSR Reserve (S.No. 105/7C)',
-    kind: 'park',
-    rect: shiftRect({ x0: -26.2, x1: -18.6, y0: -51.25, y1: -47.05 }),
-    polygon: OSR_PINK_POLY,
-    color: '#059669',
-    label: 'S.No. 105/7C',
-    description: 'Reserved Open Space & OSR block in Survey No. 105/7C.'
+    id: 'am-gate',
+    name: 'Main Entrance Arch',
+    kind: 'gate',
+    rect: { x0: 59.5, y0: 9.0, x1: 62.5, y1: 13.8 },
+    description: 'Gated entrance off Existing Approach Road with 24x7 security.'
   }
 ];
 
-const OUTER_DIMENSIONS: OuterDimension[] = [
-  { pos: { x: -17.6 + SHIFT_X, y: 2.5 + SHIFT_Y }, text: '42.4 m' },
-  { pos: { x: 12.2 + SHIFT_X, y: 2.5 + SHIFT_Y }, text: '10.0 m' },
-  { pos: { x: 21.8 + SHIFT_X, y: -12.6 + SHIFT_Y }, text: '25.20 m', angleDeg: 87 },
-  { pos: { x: 22.8 + SHIFT_X, y: -41.5 + SHIFT_Y }, text: '32.8 m', angleDeg: 88 },
-  { pos: { x: 22.4 + SHIFT_X, y: -57.2 + SHIFT_Y }, text: '1.4 m' },
-  { pos: { x: 24.0 + SHIFT_X, y: -66.5 + SHIFT_Y }, text: '17.4 m', angleDeg: 88 },
-  { pos: { x: 11.0 + SHIFT_X, y: -76.5 + SHIFT_Y }, text: '21.7 m', angleDeg: -6 },
-  { pos: { x: -2.0 + SHIFT_X, y: -74.0 + SHIFT_Y }, text: '7.0 m', angleDeg: -8 },
-  { pos: { x: -25.0 + SHIFT_X, y: -56.5 + SHIFT_Y }, text: '4.0 m', angleDeg: -14 },
-  { pos: { x: -29.0 + SHIFT_X, y: -47.0 + SHIFT_Y }, text: '10.0 m', angleDeg: 80 },
-  { pos: { x: -22.2 + SHIFT_X, y: -41.5 + SHIFT_Y }, text: '6.6 m' },
-  { pos: { x: -21.2 + SHIFT_X, y: -37.5 + SHIFT_Y }, text: '11.0 m', angleDeg: 90 },
-  { pos: { x: -27.2 + SHIFT_X, y: -34.8 + SHIFT_Y }, text: '16.6 m' },
-  { pos: { x: -38.2 + SHIFT_X, y: -16.2 + SHIFT_Y }, text: '33.0 m', angleDeg: 84 },
-  { pos: { x: -20.0 + SHIFT_X, y: -72.0 + SHIFT_Y }, text: '22.8 m', angleDeg: -45 },
-  { pos: { x: 5.5 + SHIFT_X, y: -83.5 + SHIFT_Y }, text: '30.8 m', angleDeg: -6 }
+const BOUNDARY: Vec2[] = [
+  { x: -62.0, y: 45.0 },
+  { x: -4.5, y: 45.0 },
+  { x: 2.2, y: 42.5 },
+  { x: 61.4, y: 42.5 },
+  { x: 61.4, y: 15.2 },
+  { x: 61.4, y: 7.6 },
+  { x: 61.4, y: -45.0 },
+  { x: 29.0, y: -45.0 },
+  { x: 29.0, y: -44.5 },
+  { x: 22.2, y: -44.5 },
+  { x: 22.2, y: -43.0 },
+  { x: 10.2, y: -43.0 },
+  { x: 10.2, y: -41.5 },
+  { x: -37.2, y: -41.5 },
+  { x: -37.2, y: -40.5 },
+  { x: -45.8, y: -40.5 },
+  { x: -45.8, y: -39.5 },
+  { x: -55.0, y: -39.5 },
+  { x: -55.0, y: -25.2 },
+  { x: -62.0, y: -25.2 }
 ];
 
+const OUTER_DIMENSIONS: OuterDimension[] = [
+  { pos: { x: -1, y: 47.5 }, text: '123.3 m (E–W)', angleDeg: 0 },
+  { pos: { x: -63.8, y: 2.0 }, text: '91.1 m (N–S)', angleDeg: -90 }
+];
+
+function poiOffset(lat: number, lng: number): Vec2 {
+  return {
+    x: Math.round((lng - ORIGIN.lng) * 108550),
+    y: Math.round((lat - ORIGIN.lat) * 110630)
+  };
+}
+
 const POIS: Poi[] = [
-  { id: 'dav-school', name: 'DAV Public School', category: 'school', icon: 'school', offset: { x: -420, y: 520 }, driveMins: 4 },
-  { id: 'psbb-school', name: 'PSBB Millennium School', category: 'school', icon: 'school', offset: { x: 640, y: 310 }, driveMins: 5 },
-  { id: 'vit-college', name: 'VIT Chennai Campus', category: 'college', icon: 'account_balance', offset: { x: 1150, y: -480 }, driveMins: 7 },
-  { id: 'tagore-college', name: 'Tagore Engineering College', category: 'college', icon: 'account_balance', offset: { x: -820, y: -540 }, driveMins: 6 },
-  { id: 'chettinad-hosp', name: 'Chettinad Health City Hospital', category: 'hospital', icon: 'local_hospital', offset: { x: 920, y: 840 }, driveMins: 8 },
-  { id: 'apollo-clinic', name: 'Apollo Diagnostics & Clinic', category: 'hospital', icon: 'local_hospital', offset: { x: -560, y: -260 }, driveMins: 4 },
-  { id: 'kandigai-bus', name: 'Kandigai Bus Terminus', category: 'transit', icon: 'directions_bus', offset: { x: 380, y: -220 }, driveMins: 3 },
-  { id: 'vandalur-rly', name: 'Vandalur Railway Station', category: 'transit', icon: 'train', offset: { x: -1350, y: 420 }, driveMins: 9 },
-  { id: 'kelambakkam-junc', name: 'Vandalur–Kelambakkam Rd', category: 'highway', icon: 'signpost', offset: { x: 330, y: 20 }, driveMins: 2 },
-  { id: 'marina-mall', name: 'The Marina Mall', category: 'shopping', icon: 'storefront', offset: { x: 1480, y: 610 }, driveMins: 10 }
+  { id: 'poi-iitm', name: 'IIT Madras Discovery Campus, Thaiyur', category: 'college', icon: 'school', offset: poiOffset(12.7885, 80.1848), driveMins: 3 },
+  { id: 'poi-velammal', name: 'Velammal Vidhyashram, Thaiyur', category: 'school', icon: 'menu_book', offset: poiOffset(12.7908, 80.2145), driveMins: 5 },
+  { id: 'poi-supermarket', name: 'D-Mart Supermarket, Kelambakkam', category: 'shopping', icon: 'local_grocery_store', offset: poiOffset(12.793288, 80.211402), driveMins: 5 },
+  { id: 'poi-chettinad', name: 'Chettinad Hospital & Research Institute', category: 'hospital', icon: 'local_hospital', offset: poiOffset(12.796084, 80.215523), driveMins: 6 },
+  { id: 'poi-petrol', name: 'Shell Petrol Bunk, Kelambakkam', category: 'highway', icon: 'local_gas_station', offset: poiOffset(12.791624, 80.217981), driveMins: 6 },
+  { id: 'poi-bus-stop', name: 'Vandalur Road Junction Bus Stop', category: 'transit', icon: 'directions_bus', offset: poiOffset(12.788758, 80.221253), driveMins: 6 },
+  { id: 'poi-kelambakkam', name: 'Kelambakkam Bus Stand', category: 'transit', icon: 'directions_bus', offset: poiOffset(12.786246, 80.222007), driveMins: 7 },
+  { id: 'poi-siruseri', name: 'Siruseri SIPCOT IT Park', category: 'work', icon: 'apartment', offset: poiOffset(12.8265, 80.2225), driveMins: 10 },
+  { id: 'poi-hindustan', name: 'Hindustan Institute of Technology', category: 'college', icon: 'account_balance', offset: poiOffset(12.8005, 80.2242), driveMins: 8 },
+  { id: 'poi-vandalur', name: 'Vandalur Railway Station', category: 'transit', icon: 'train', offset: poiOffset(12.8926, 80.0846), driveMins: 24 },
+  { id: 'poi-airport', name: 'Chennai International Airport', category: 'transit', icon: 'flight', offset: poiOffset(12.9941, 80.1709), driveMins: 42 }
 ];
 
 const GALLERY: GalleryItem[] = [
-  { src: 'site-explorer/gallery/01-aerial.jpg', title: 'Site Overview', caption: 'Aerial view of the layout' },
-  { src: 'site-explorer/gallery/06-avenue.jpg', title: '7.2m Internal Road', caption: 'Proposed 7.2 m layout road' }
+  {
+    src: 'assets/property-images/sapphire-gardens/01.jpg',
+    title: 'Sapphire Gardens Clubhouse & Sports Zone',
+    caption: '8,000 sq.ft clubhouse (14,000 sq.ft built-up) with 50+ sports & lifestyle amenities'
+  },
+  {
+    src: 'assets/property-images/sapphire-gardens/02.jpg',
+    title: 'Blacktop Internal Roads & Avenue Plantation',
+    caption: '9.0m & 7.2m blacktop roads with pedestrian walkways and solar street lights'
+  },
+  {
+    src: 'assets/property-images/sapphire-gardens/03.jpg',
+    title: '40,000 sq.ft Landscaped Sports Park',
+    caption: 'Up to 1 acre dedicated park and active outdoor recreation zone'
+  },
+  {
+    src: 'assets/property-images/sapphire-gardens/04.jpg',
+    title: 'Ready-to-Build Villa Plots',
+    caption: '60 residential villa plots ranging from 884 to 1,473 sq.ft in Phase 3'
+  },
+  {
+    src: 'assets/property-images/sapphire-gardens/05.jpg',
+    title: 'Peripheral Compound & Gated Security',
+    caption: 'Complete peripheral compound wall with clear street signage and gated entry'
+  },
+  {
+    src: 'assets/property-images/sapphire-gardens/06.jpg',
+    title: 'Prime Thaiyur, OMR Connectivity',
+    caption: '2 mins from IIT Madras Thaiyur Campus and minutes from Siruseri SIPCOT'
+  }
 ];
 
-export const MOCK_PROJECT: SiteProject = {
-  id: 'survey-105-7c',
-  name: 'Survey No. 105/7C Layout',
-  tagline: '24 Approved Residential Plots · 7.2 m Internal Roads',
-  developer: 'Live Survey Layout',
-  rera: 'S.No. 105/7C',
-  location: '12.848497, 80.131211',
-  origin: { lat: 12.84858, lng: 80.13116 },
+const SAPPHIRE_GARDENS_PHASE_3: SiteProject = {
+  id: 'UT-SAPPHIRE-GARDENS',
+  name: 'Sapphire Gardens — Phase 3',
+  tagline: "OMR's First Sports-Themed Plotted Development · 60 Ready-to-Build Villa Plots",
+  developer: 'Urban Tree Group',
+  logo: 'assets/property-images/sapphire-gardens/logo.png',
+  rera: 'TNRERA/35/LO/4520/2025',
+  location: 'Thaiyur, Kelambakkam, OMR, Chennai',
+  origin: ORIGIN,
   rotationDeg: ROTATION_DEG,
-  bounds: BOUNDS,
+  bounds: { x0: -64, y0: -48, x1: 72, y1: 48 },
+  boundary: BOUNDARY,
   outerDimensions: OUTER_DIMENSIONS,
-  entrance: { x: 3.6 + SHIFT_X, y: -72.55 + SHIFT_Y },
-  totalAreaAcres: 0.78,
-  plots: buildPlots(),
+  entrance: { x: 61.2, y: 11.4 },
+  totalAreaAcres: 5.5,
+  plots: buildSapphirePhase3Plots(),
   roads: ROADS,
   amenities: AMENITIES,
   pois: POIS,
   gallery: GALLERY,
   zones: ZONES,
   statuses: STATUSES,
-  contact: { phone: '+91 98765 43210', whatsapp: '919876543210', email: 'sales@example.com', website: 'https://example.com' },
+  contact: {
+    phone: '+91 98400 00000',
+    whatsapp: '919840000000',
+    email: 'concierge@findaplot.in',
+    website: 'https://findaplot.in'
+  },
   highlights: [
-    '24 demarcated residential plots (Plots 1–24)',
-    '7.2 m wide proposed internal layout roads',
-    'Dedicated Road Widening along existing 7.0 m frontage road',
-    'OSR / Public Utility reserve in S.No. 105/7C'
+    "OMR's first sports-themed plotted development across 5.5 acres (60 Villa Plots in Phase 3)",
+    '8,000 sq.ft clubhouse (14,000 sq.ft built-up) with swimming pool, gym, mini theater & futsal court',
+    '40,000 sq.ft landscaped park & avenue plantation with pedestrian walkways',
+    '2 mins from IIT Madras Discovery Campus, Thaiyur & quick access to Siruseri SIPCOT',
+    'Blacktop 9.0m & 7.2m roads, solar street lights & portable ground water source',
+    'Peripheral compound wall, street signage & hassle-free bank loan approval'
   ],
   specifications: [
-    { title: 'Internal Roads', detail: '7.2 m wide proposed layout roads' },
-    { title: 'Frontage Road', detail: '7.0 m existing road with 3.0–3.6 m road widening' },
-    { title: 'OSR / Utility', detail: 'Reserved public utility & open space in S.No. 105/7C' }
+    { title: 'Project & RERA', detail: 'TNRERA/35/LO/4520/2025 · Ready-to-build Phase 3 Villa Plots (884 – 1,473 sq.ft)' },
+    { title: 'Internal Roads', detail: '9.0m (4th & 3rd Main Roads) and 7.2m (9th Cross, Moses Paul & 2nd Ave) blacktop roads' },
+    { title: 'Clubhouse & Park', detail: '14,000 sq.ft built-up sports clubhouse (50+ amenities) + 40,000 sq.ft OSR Park' },
+    { title: 'Utilities & Security', detail: 'Solar street lights, potable ground water, peripheral compound wall & clear title' }
   ]
 };
 
@@ -378,322 +440,8 @@ export function distanceKmBetween(a: { lat: number; lng: number }, b: { lat: num
   return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
 }
 
-interface NearbyProjectConfig {
-  id: string;
-  name: string;
-  tagline: string;
-  developer: string;
-  rera: string;
-  locality: string;
-  origin: { lat: number; lng: number };
-  rotationDeg: number;
-  rows: number;
-  cols: number;
-  plotW: number;
-  plotD: number;
-  roadW: number;
-  baseRate: number;
-  bookedNos: number[];
-  holdNos: number[];
-  reservedNos: number[];
-  soldNos: number[];
-}
-
-function createNearbyProject(cfg: NearbyProjectConfig): SiteProject {
-  const { rows, cols, plotW, plotD, roadW } = cfg;
-  const halfBlockW = cols * plotW;
-  const xMin = -halfBlockW / 2 - roadW / 2;
-  const xMax = halfBlockW / 2 + roadW / 2;
-  const totalH = rows * plotD;
-  const yMax = totalH / 2;
-  const yMin = -totalH / 2 - roadW;
-
-  const plots: Plot[] = [];
-  let no = 1;
-  const booked = new Set(cfg.bookedNos);
-  const hold = new Set(cfg.holdNos);
-  const reserved = new Set(cfg.reservedNos);
-  const sold = new Set(cfg.soldNos);
-
-  // Two symmetric plot columns flanking a central internal road, plus a south frontage row.
-  const leftCols = Math.ceil(cols / 2);
-  const rightCols = Math.floor(cols / 2);
-  const leftX0 = -roadW / 2 - leftCols * plotW;
-  const rightX0 = roadW / 2;
-
-  for (let r = 0; r < rows; r++) {
-    const y1 = yMax - r * plotD;
-    const y0 = y1 - plotD;
-
-    for (let c = 0; c < leftCols; c++) {
-      const px0 = leftX0 + c * plotW;
-      const px1 = px0 + plotW;
-      const poly = rectPts(px0, y0, px1, y1);
-      const areaM2 = plotW * plotD;
-      const areaFt2 = areaM2 * M2_TO_FT2;
-      const corner = r === 0 || r === rows - 1 || c === 0;
-      const zone: ZoneId = corner ? 'A' : areaM2 >= 110 ? 'B' : areaM2 >= 90 ? 'C' : 'D';
-      const rate = cfg.baseRate + (corner ? 300 : zone === 'B' ? 150 : 0);
-      const status: PlotStatus = sold.has(no)
-        ? 'sold'
-        : booked.has(no)
-          ? 'booked'
-          : hold.has(no)
-            ? 'hold'
-            : reserved.has(no)
-              ? 'reserved'
-              : 'available';
-      plots.push({
-        id: `P${no}`,
-        no,
-        polygon: poly,
-        center: centroid(poly),
-        front: c === leftCols - 1 ? 'e' : 's',
-        width: plotW,
-        depth: plotD,
-        areaM2,
-        areaFt2,
-        zone,
-        status,
-        facing: facingName(c === leftCols - 1 ? 'e' : 's', cfg.rotationDeg),
-        corner,
-        parkFacing: r === 0 && c === 0,
-        ratePerFt2: rate,
-        price: Math.round(areaFt2 * rate),
-        edges: edgesOf(poly)
-      });
-      no++;
-    }
-
-    for (let c = 0; c < rightCols; c++) {
-      const px0 = rightX0 + c * plotW;
-      const px1 = px0 + plotW;
-      const poly = rectPts(px0, y0, px1, y1);
-      const areaM2 = plotW * plotD;
-      const areaFt2 = areaM2 * M2_TO_FT2;
-      const corner = r === 0 || r === rows - 1 || c === rightCols - 1;
-      const zone: ZoneId = corner ? 'A' : areaM2 >= 110 ? 'B' : areaM2 >= 90 ? 'C' : 'D';
-      const rate = cfg.baseRate + (corner ? 300 : zone === 'B' ? 150 : 0);
-      const status: PlotStatus = sold.has(no)
-        ? 'sold'
-        : booked.has(no)
-          ? 'booked'
-          : hold.has(no)
-            ? 'hold'
-            : reserved.has(no)
-              ? 'reserved'
-              : 'available';
-      plots.push({
-        id: `P${no}`,
-        no,
-        polygon: poly,
-        center: centroid(poly),
-        front: c === 0 ? 'w' : 's',
-        width: plotW,
-        depth: plotD,
-        areaM2,
-        areaFt2,
-        zone,
-        status,
-        facing: facingName(c === 0 ? 'w' : 's', cfg.rotationDeg),
-        corner,
-        parkFacing: r === 0 && c === rightCols - 1,
-        ratePerFt2: rate,
-        price: Math.round(areaFt2 * rate),
-        edges: edgesOf(poly)
-      });
-      no++;
-    }
-  }
-
-  const roads: Road[] = [
-    {
-      id: `${cfg.id}-main-rd`,
-      name: `${roadW.toFixed(1)}m Internal Road`,
-      rect: { x0: -roadW / 2, x1: roadW / 2, y0: yMin, y1: yMax },
-      width: roadW,
-      axis: 'y',
-      color: '#475569'
-    },
-    {
-      id: `${cfg.id}-front-rd`,
-      name: 'Approach Road',
-      rect: { x0: leftX0 - 4, x1: rightX0 + rightCols * plotW + 4, y0: yMin, y1: yMin + roadW },
-      width: roadW,
-      axis: 'x',
-      color: '#334155'
-    }
-  ];
-
-  const osrW = Math.min(18, Math.max(12, plotW * 1.4));
-  const osrX0 = rightX0 + rightCols * plotW - osrW;
-  const amenities: Amenity[] = [
-    {
-      id: `${cfg.id}-osr`,
-      name: 'OSR Park Reserve',
-      kind: 'park',
-      rect: { x0: osrX0, x1: osrX0 + osrW, y0: yMax + 2, y1: yMax + 11 },
-      color: '#5c6e49',
-      label: 'OSR Park',
-      description: 'Dedicated Open Space Reserve & landscaped pocket park.'
-    }
-  ];
-
-  const outerBounds: Rect = {
-    x0: Math.min(xMin, leftX0) - 6,
-    x1: Math.max(xMax, rightX0 + rightCols * plotW) + 6,
-    y0: yMin - 6,
-    y1: yMax + 14
-  };
-
-  return {
-    id: cfg.id,
-    name: cfg.name,
-    tagline: cfg.tagline,
-    developer: cfg.developer,
-    rera: cfg.rera,
-    location: `${cfg.locality} (${cfg.origin.lat.toFixed(4)}, ${cfg.origin.lng.toFixed(4)})`,
-    origin: cfg.origin,
-    rotationDeg: cfg.rotationDeg,
-    bounds: outerBounds,
-    outerDimensions: [
-      { pos: { x: 0, y: yMax + 13 }, text: `${(rightX0 + rightCols * plotW - leftX0).toFixed(1)} m` },
-      { pos: { x: leftX0 - 4.5, y: 0 }, text: `${totalH.toFixed(1)} m`, angleDeg: 90 }
-    ],
-    entrance: { x: 0, y: yMin + roadW / 2 },
-    totalAreaAcres: Number((((rightX0 + rightCols * plotW - leftX0) * totalH) / 4046.86).toFixed(2)),
-    plots,
-    roads,
-    amenities,
-    pois: [
-      { id: `${cfg.id}-school`, name: `${cfg.locality} Public School`, category: 'school', icon: 'school', offset: { x: -340, y: 290 }, driveMins: 3 },
-      { id: `${cfg.id}-college`, name: `${cfg.locality} Arts & Engg College`, category: 'college', icon: 'account_balance', offset: { x: 780, y: -420 }, driveMins: 6 },
-      { id: `${cfg.id}-hospital`, name: `${cfg.locality} Multi-Speciality Hospital`, category: 'hospital', icon: 'local_hospital', offset: { x: 520, y: 460 }, driveMins: 5 },
-      { id: `${cfg.id}-bus`, name: `${cfg.locality} Bus Stand`, category: 'transit', icon: 'directions_bus', offset: { x: -210, y: -190 }, driveMins: 2 },
-      { id: `${cfg.id}-junc`, name: `${cfg.locality} Main Highway`, category: 'highway', icon: 'signpost', offset: { x: 240, y: 120 }, driveMins: 2 }
-    ],
-    gallery: GALLERY,
-    zones: ZONES.map(z => ({ ...z, ratePerFt2: cfg.baseRate + (z.id === 'A' ? 300 : z.id === 'B' ? 150 : 0) })),
-    statuses: STATUSES,
-    contact: { phone: '+91 98765 43210', whatsapp: '919876543210', email: 'sales@example.com', website: 'https://example.com' },
-    highlights: [
-      `${plots.length} CMDA / DTCP-ready residential plots`,
-      `${roadW.toFixed(1)} m blacktop internal avenue road`,
-      `Clear patta & immediate registration at ${cfg.locality}`,
-      'Dedicated OSR park & street lighting'
-    ],
-    specifications: [
-      { title: 'Internal Roads', detail: `${roadW.toFixed(1)} m blacktop avenue road` },
-      { title: 'Plot Sizes', detail: `${Math.round(plotW * plotD * M2_TO_FT2)} ft² standard rectangular plots` },
-      { title: 'OSR / Park', detail: '10% reserved landscaped open space' }
-    ]
-  };
-}
-
-const NEARBY_MOCK_PROJECTS: SiteProject[] = [
-  createNearbyProject({
-    id: 'evergreen-melakottaiyur',
-    name: 'Evergreen Enclave · Melakottaiyur',
-    tagline: '18 Villa Plots · 9.0 m Blacktop Avenue',
-    developer: 'Find a Plot Curated',
-    rera: 'TN/01/Layout/2025/114',
-    locality: 'Melakottaiyur',
-    origin: { lat: 12.8588, lng: 80.1415 },
-    rotationDeg: -8,
-    rows: 9,
-    cols: 2,
-    plotW: 10.5,
-    plotD: 9.2,
-    roadW: 9.0,
-    baseRate: 3950,
-    bookedNos: [2, 6, 11],
-    holdNos: [4],
-    reservedNos: [14],
-    soldNos: [1, 7, 15]
-  }),
-  createNearbyProject({
-    id: 'vandalur-greens',
-    name: 'Vandalur Greens · Rathinamangalam',
-    tagline: '20 Residential Plots · Near Outer Ring Road',
-    developer: 'Find a Plot Curated',
-    rera: 'TN/01/Layout/2025/208',
-    locality: 'Rathinamangalam',
-    origin: { lat: 12.8565, lng: 80.1105 },
-    rotationDeg: 12,
-    rows: 10,
-    cols: 2,
-    plotW: 9.8,
-    plotD: 8.8,
-    roadW: 7.5,
-    baseRate: 3600,
-    bookedNos: [3, 9, 17],
-    holdNos: [12],
-    reservedNos: [5],
-    soldNos: [2, 8, 13, 19]
-  }),
-  createNearbyProject({
-    id: 'mambakkam-heights',
-    name: 'Mambakkam Heights · Mambakkam',
-    tagline: '16 Corner & Park-Facing Plots · Gated',
-    developer: 'Find a Plot Curated',
-    rera: 'TN/01/Layout/2025/319',
-    locality: 'Mambakkam',
-    origin: { lat: 12.8382, lng: 80.1585 },
-    rotationDeg: -22,
-    rows: 8,
-    cols: 2,
-    plotW: 11.2,
-    plotD: 9.6,
-    roadW: 9.0,
-    baseRate: 4100,
-    bookedNos: [4, 10],
-    holdNos: [7],
-    reservedNos: [13],
-    soldNos: [1, 6, 12]
-  }),
-  createNearbyProject({
-    id: 'ponmar-lakeview',
-    name: 'Ponmar Lakeview · Ponmar',
-    tagline: '22 Ready-to-Build Plots · Sweet Ground Water',
-    developer: 'Find a Plot Curated',
-    rera: 'TN/01/Layout/2025/412',
-    locality: 'Ponmar',
-    origin: { lat: 12.8832, lng: 80.1340 },
-    rotationDeg: 5,
-    rows: 11,
-    cols: 2,
-    plotW: 9.5,
-    plotD: 8.6,
-    roadW: 7.2,
-    baseRate: 3750,
-    bookedNos: [5, 11, 18],
-    holdNos: [9],
-    reservedNos: [20],
-    soldNos: [1, 3, 14, 16]
-  }),
-  createNearbyProject({
-    id: 'kelambakkam-palms',
-    name: 'Kelambakkam Palms · Pudupakkam',
-    tagline: '14 Boutique Plots · 5 Mins to OMR Corridor',
-    developer: 'Find a Plot Curated',
-    rera: 'TN/01/Layout/2025/526',
-    locality: 'Pudupakkam',
-    origin: { lat: 12.8155, lng: 80.1575 },
-    rotationDeg: -14,
-    rows: 7,
-    cols: 2,
-    plotW: 11.5,
-    plotD: 10.0,
-    roadW: 9.0,
-    baseRate: 4300,
-    bookedNos: [2, 8],
-    holdNos: [5],
-    reservedNos: [11],
-    soldNos: [1, 9]
-  })
-];
-
-export const MOCK_PROJECTS: SiteProject[] = [MOCK_PROJECT, ...NEARBY_MOCK_PROJECTS];
+export const MOCK_PROJECT: SiteProject = SAPPHIRE_GARDENS_PHASE_3;
+export const MOCK_PROJECTS: SiteProject[] = [SAPPHIRE_GARDENS_PHASE_3];
 
 export function formatINR(value: number): string {
   if (value >= 1e7) return `₹${(value / 1e7).toFixed(2)} Cr`;

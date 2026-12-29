@@ -15,14 +15,17 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
 $method = $_SERVER['REQUEST_METHOD'];
 $db = (new Database())->getConnection();
+AuthToken::requireAdmin($db);
 
 // Ensure sales_lead_interactions table exists and has advisor_notes column
 $db->exec("

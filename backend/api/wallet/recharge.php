@@ -7,10 +7,14 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../config/razorpay.php';
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
+use Mannidam\Config\RazorpayConfig;
 use Mannidam\Helpers\Response;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
@@ -23,23 +27,30 @@ if (empty($input)) {
     $input = $_POST;
 }
 
-$userId = (int)($input['userId'] ?? $_POST['userId'] ?? $_GET['userId'] ?? 1);
 $points = (int)($input['points'] ?? $_POST['points'] ?? $_GET['points'] ?? 0);
 $bonus = (int)($input['bonus'] ?? $_POST['bonus'] ?? $_GET['bonus'] ?? 0);
 $amountRupees = (float)($input['amountRupees'] ?? $_POST['amountRupees'] ?? $_GET['amountRupees'] ?? 0.0);
 $paymentMethod = trim((string)($input['paymentMethod'] ?? $_POST['paymentMethod'] ?? $_GET['paymentMethod'] ?? 'UPI / Razorpay'));
-$razorpayPaymentId = trim((string)($input['razorpayPaymentId'] ?? $_POST['razorpayPaymentId'] ?? $_GET['razorpayPaymentId'] ?? 'pay_' . substr(bin2hex(random_bytes(6)), 0, 12)));
+$razorpayOrderId = trim((string)($input['razorpay_order_id'] ?? $input['razorpayOrderId'] ?? $input['orderId'] ?? ''));
+$razorpayPaymentId = trim((string)($input['razorpay_payment_id'] ?? $input['razorpayPaymentId'] ?? $_POST['razorpayPaymentId'] ?? ''));
+$razorpaySignature = trim((string)($input['razorpay_signature'] ?? $input['razorpaySignature'] ?? ''));
 
-if ($userId <= 0) {
-    Response::error('Invalid user identifier', 422);
+$db = (new Database())->getConnection();
+$auth = AuthToken::requireUser($db);
+$userId = (int)$auth['userId'];
+
+if (empty($razorpayOrderId) || empty($razorpayPaymentId) || empty($razorpaySignature)) {
+    Response::error('Missing required Razorpay payment verification credentials.', 422);
+}
+
+if (!RazorpayConfig::verifySignature($razorpayOrderId, $razorpayPaymentId, $razorpaySignature)) {
+    Response::error('Invalid Razorpay payment signature. Wallet recharge denied.', 403);
 }
 
 $totalPointsCredited = $points + $bonus;
 if ($totalPointsCredited <= 0) {
     Response::error('Invalid recharge points amount', 422);
 }
-
-$db = (new Database())->getConnection();
 
 try {
     $db->beginTransaction();

@@ -115,14 +115,24 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   hudTheme = signal<'dark' | 'light'>(
     (() => {
       try {
-        const saved = localStorage.getItem('sx.hudTheme');
+        const saved = localStorage.getItem('sx.hudTheme.v2');
         if (saved === 'light' || saved === 'dark') return saved;
       } catch {}
-      return 'dark';
+      return 'light';
     })(),
   );
-  infraOpen = signal(true);
+  projectInfoOpen = signal(false);
+  nearbyDismissed = signal(false);
+  infraOpen = signal(false);
   isFullscreen = signal(false);
+
+  // ── plot detail tabs, shape diagram & EMI calculator ──
+  plotCardTab = signal<'papers' | 'cost'>('papers');
+  dimUnit = signal<'ft' | 'm'>('ft');
+  buildFloors = signal<0 | 1 | 2>(0);
+  emiDownPct = signal(30);
+  emiRate = signal(9);
+  emiYears = signal(15);
 
   // ── layers ──
   mapType = signal<MapType>(
@@ -180,6 +190,21 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   facingFilter = signal<Set<string>>(new Set());
   cornerOnly = signal(false);
   parkOnly = signal(false);
+  mobileToolsOpen = signal(false);
+  plotView = signal<'list' | 'grid'>((() => {
+    try { return localStorage.getItem('sx.plotView.v1') === 'grid' ? 'grid' : 'list'; } catch { return 'list'; }
+  })());
+  plotSearch = signal('');
+  plotSort = signal<'no' | 'price-asc' | 'price-desc' | 'area-desc'>('no');
+  drawerTab = signal<'projects' | 'plots' | 'nearby'>('projects');
+  readonly nearbyCats: { id: 'all' | 'school' | 'college' | 'hospital' | 'transit' | 'other'; label: string }[] = [
+    { id: 'all', label: 'All' },
+    { id: 'school', label: 'Schools' },
+    { id: 'college', label: 'Colleges' },
+    { id: 'hospital', label: 'Hospitals' },
+    { id: 'transit', label: 'Transit' },
+    { id: 'other', label: 'Other' }
+  ];
 
   readonly facings = ['North', 'East', 'South', 'West'];
 
@@ -231,6 +256,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       const distKm = idx === 0 ? 0 : distanceKmBetween(anchor, proj.origin);
       return {
         id: proj.id,
+        index: idx + 1,
         name: proj.name,
         location: proj.location,
         distanceKm: distKm,
@@ -242,6 +268,24 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
         seats
       };
     });
+  });
+
+  activeCard = computed(() => this.projectCards().find(c => c.id === this.activeProject().id) ?? null);
+  nearbyProjectCards = computed(() => this.projectCards().filter(c => c.id !== this.activeProject().id));
+
+  expandedPlotList = computed(() => {
+    const card = this.activeCard();
+    if (!card) return { rows: [] as { plot: Plot; status: PlotStatus; matchesFilter: boolean }[], total: 0, available: 0 };
+    const q = this.plotSearch().trim().toLowerCase().replace(/^plot\s*/, '');
+    let rows = card.seats.filter(s => s.matchesFilter);
+    if (q) rows = rows.filter(s => String(s.plot.no).startsWith(q) || `phase 3/${s.plot.no}`.includes(q));
+    const sort = this.plotSort();
+    rows = [...rows].sort((a, b) =>
+      sort === 'price-asc' ? a.plot.price - b.plot.price :
+      sort === 'price-desc' ? b.plot.price - a.plot.price :
+      sort === 'area-desc' ? b.plot.areaFt2 - a.plot.areaFt2 :
+      a.plot.no - b.plot.no);
+    return { rows, total: rows.length, available: rows.filter(r => r.status === 'available').length };
   });
   livePlots = computed(() => {
     const states = this.bookingService.plotStates();
@@ -449,11 +493,148 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   emi = computed(() => {
     const p = this.selected();
     if (!p) return 0;
-    const principal = p.price * 0.8;
-    const r = 0.0875 / 12;
-    const n = 15 * 12;
+    const principal = p.price * (1 - this.emiDownPct() / 100);
+    const r = (this.emiRate() / 100) / 12;
+    const n = this.emiYears() * 12;
+    if (r <= 0 || n <= 0) return principal / Math.max(1, n);
     return (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
   });
+
+  nearestOtherProject = computed(() => {
+    const active = this.activeProject();
+    const others = this.projects.filter(p => p.id !== active.id);
+    if (!others.length) return null;
+    let best = others[0];
+    let bestKm = distanceKmBetween(active.origin, best.origin);
+    for (let i = 1; i < others.length; i++) {
+      const km = distanceKmBetween(active.origin, others[i].origin);
+      if (km < bestKm) {
+        bestKm = km;
+        best = others[i];
+      }
+    }
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const pl of best.plots) {
+      for (const pt of pl.polygon) {
+        if (pt.x < minX) minX = pt.x;
+        if (pt.x > maxX) maxX = pt.x;
+        if (pt.y < minY) minY = pt.y;
+        if (pt.y > maxY) maxY = pt.y;
+      }
+    }
+    const w = Math.max(1, maxX - minX);
+    const h = Math.max(1, maxY - minY);
+    const pad = 2;
+    const vw = 56 - pad * 2;
+    const vh = 42 - pad * 2;
+    const s = Math.min(vw / w, vh / h);
+    const ox = pad + (vw - w * s) / 2;
+    const oy = pad + (vh - h * s) / 2;
+    const miniPlots = best.plots.map(pl => ({
+      points: pl.polygon.map(pt => `${(ox + (pt.x - minX) * s).toFixed(1)},${(oy + (maxY - pt.y) * s).toFixed(1)}`).join(' '),
+      fill: pl.status === 'available' ? '#0d9468' : pl.status === 'booked' ? '#a34949' : '#52525b'
+    }));
+    const availablePlots = best.plots.filter(p => p.status === 'available').length;
+    const startingPrice = Math.min(...best.plots.map(p => p.price));
+    return {
+      id: best.id,
+      name: best.name,
+      distanceKm: bestKm,
+      driveMins: Math.max(2, Math.round(bestKm * 2.4)),
+      availablePlots,
+      totalPlots: best.plots.length,
+      startingPrice,
+      miniPlots
+    };
+  });
+
+  showNearbyCard = computed(
+    () => this.zoom() < 16.0 && !this.selected() && !this.activePoi() && !this.nearbyDismissed() && !!this.nearestOtherProject()
+  );
+
+  hoverDetail = computed(() => {
+    const h = this.hover();
+    if (!h) return null;
+    const p = h.plot;
+    const widthFt = (p.width * 3.28084).toFixed(1);
+    const depthFt = (p.depth * 3.28084).toFixed(1);
+    const cents = (p.areaM2 / 40.4686).toFixed(2);
+    const roadLabel = p.corner ? '30 ft Corner Rd' : '24 ft Layout Rd';
+    const surveyNo = `Phase 3 / #${p.no}`;
+    const advanceAmount = p.advanceAmount ?? (p.corner ? 50000 : 25000);
+    const loan = p.price * 0.7;
+    const r = 0.09 / 12;
+    const n = 15 * 12;
+    const estEmi = Math.round((loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+    const maxW = typeof window !== 'undefined' ? window.innerWidth - 290 : 1000;
+    const maxH = typeof window !== 'undefined' ? window.innerHeight - 260 : 700;
+    const left = Math.max(12, Math.min(h.x + 14, maxW));
+    const top = Math.max(12, Math.min(h.y - 12, maxH));
+    return { plot: p, left, top, widthFt, depthFt, cents, roadLabel, surveyNo, advanceAmount, estEmi };
+  });
+
+  selectedPlotDiagram = computed(() => {
+    const p = this.selected();
+    if (!p) return null;
+    const isFt = this.dimUnit() === 'ft';
+    const factor = isFt ? 3.28084 : 1;
+    const unit = isFt ? 'ft' : 'm';
+    const nsLen = p.front === 'n' || p.front === 's' ? p.width : p.depth;
+    const ewLen = p.front === 'n' || p.front === 's' ? p.depth : p.width;
+    const fmt = (m: number) => `${isFt ? Math.round(m * factor) : (m * factor).toFixed(1)} ${unit}`;
+
+    const maxW = 148;
+    const maxH = 82;
+    const scale = Math.min(maxW / Math.max(1, nsLen), maxH / Math.max(1, ewLen));
+    const boxW = Math.max(76, Math.round(nsLen * scale));
+    const boxH = Math.max(48, Math.round(ewLen * scale));
+    const boxX = Math.round((260 - boxW) / 2);
+    const boxY = Math.round((136 - boxH) / 2);
+
+    const sideNames: Record<'n' | 's' | 'e' | 'w', string> = { n: 'North', s: 'South', e: 'East', w: 'West' };
+    return {
+      northLabel: fmt(nsLen),
+      southLabel: fmt(nsLen),
+      eastLabel: fmt(ewLen),
+      westLabel: fmt(ewLen),
+      roadEdge: p.front,
+      roadSideLabel: `${sideNames[p.front]} side`,
+      roadWidthLabel: p.corner ? '30 ft Road' : '24 ft Road',
+      surveyNo: `Phase 3 / #${p.no}`,
+      shapeLabel: Math.abs(p.width - p.depth) < 1.2 ? 'Square / Regular' : 'Rectangular',
+      buildablePerFloorFt2: Math.round(p.areaFt2 * 0.58),
+      boxW,
+      boxH,
+      boxX,
+      boxY
+    };
+  });
+
+  selectedCostBreakdown = computed(() => {
+    const p = this.selected();
+    if (!p) return null;
+    const plotPrice = p.price;
+    const stampDuty = Math.round(plotPrice * 0.07);
+    const regFee = Math.round(plotPrice * 0.02);
+    const totalAllIn = plotPrice + stampDuty + regFee;
+    const downPct = this.emiDownPct();
+    const downPayment = Math.round(plotPrice * (downPct / 100));
+    const loanAmount = Math.max(0, plotPrice - downPayment);
+    const r = (this.emiRate() / 100) / 12;
+    const n = this.emiYears() * 12;
+    const monthlyEmi = r > 0 && n > 0
+      ? Math.round((loanAmount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1))
+      : Math.round(loanAmount / Math.max(1, n));
+    return { plotPrice, stampDuty, regFee, totalAllIn, downPct, downPayment, loanAmount, monthlyEmi };
+  });
+
+  readonly selectedPapersList = [
+    { name: 'Approved Layout Plan', status: 'Verified · Ready to view' },
+    { name: 'Patta / Chitta', status: 'Clear & Verified' },
+    { name: 'Encumbrance Certificate (EC)', status: 'Nil Encumbrance · Verified' },
+    { name: 'Parent Deed Chain', status: '30-Year Clear Title' },
+    { name: 'RERA Registration', status: 'Registered Layout' }
+  ];
 
   whatsappLink = computed(() => {
     const p = this.selected();
@@ -543,12 +724,19 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
         }
         const base = this.plotsById.get(id)!;
         const st = this.bookingService.plotStates()[id]?.status ?? base.status;
+        if (st === 'sold') {
+          this.hover.set(null);
+          return;
+        }
         this.hover.set({ plot: { ...base, status: st }, x, y });
       },
       onView: v => {
         this.heading.set(v.heading);
         this.tilt.set(v.tilt);
         this.zoom.set(v.zoom);
+        if (v.zoom >= 16.0 && this.nearbyDismissed()) {
+          this.nearbyDismissed.set(false);
+        }
       },
       onMeasure: m => this.measure.set(m),
       onProjectActivate: projectId => this.onEngineProjectActivated(projectId),
@@ -564,6 +752,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       }
     });
     this.engine = engine;
+    this.syncMapInsets();
     const res = await engine.init();
     this.mode.set(res.mode);
     if (res.error) this.modeNote.set(res.error);
@@ -578,6 +767,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       this.mapType.set('satellite');
     }
     engine.setMapType(this.mapType());
+    this.prefetchPoiDistances();
 
     const params = new URLSearchParams(window.location.search);
     setTimeout(() => {
@@ -591,6 +781,14 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
   private readUrlState(): void {
     const params = new URLSearchParams(window.location.search);
+    const projectId = params.get('project');
+    if (projectId) {
+      const found = this.projects.find(p => p.id === projectId);
+      if (found) {
+        this.activeProject.set(found);
+        this.expandedProjectId.set(found.id);
+      }
+    }
     const color = params.get('color') as ColorMode | null;
     if (color && ['status', 'zone', 'price'].includes(color)) this.colorMode.set(color);
     const st = params.get('status');
@@ -602,12 +800,48 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
   // ───────────────────────────── actions ─────────────────────────────
 
+  private syncMapInsets(): void {
+    if (!this.engine || typeof window === 'undefined') return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (w <= 768) {
+      this.engine.setViewInsets({
+        left: 0,
+        right: 0,
+        top: 64,
+        bottom: this.selectedId() ? Math.min(380, Math.round(h * 0.48)) : 98
+      });
+    } else {
+      this.engine.setViewInsets({
+        left: this.projectsOpen() ? 348 : 16,
+        right: this.selectedId() ? 408 : 68,
+        top: 68,
+        bottom: 72
+      });
+    }
+  }
+
+  setProjectsOpen(open: boolean): void {
+    if (open && typeof window !== 'undefined' && window.innerWidth < 1180 && this.selectedId()) {
+      this.selectPlot(null, false);
+    }
+    this.projectsOpen.set(open);
+    this.syncMapInsets();
+    if (this.selectedId()) {
+      this.engine?.select(this.selectedId(), true);
+    }
+  }
+
   selectProject(projectId: string, fly = true): void {
     const target = this.projects.find(p => p.id === projectId);
     if (!target) return;
     this.expandedProjectId.set(projectId);
+    this.plotSearch.set('');
+    this.nearbyDismissed.set(false);
     this.onEngineProjectActivated(projectId);
+    this.syncMapInsets();
     this.engine?.setActiveProject(projectId, fly);
+    this.prefetchPoiDistances();
   }
 
   toggleProjectExpand(projectId: string): void {
@@ -618,12 +852,33 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     this.selectProject(projectId, true);
   }
 
-  pickSeatPlot(projectId: string, plot: Plot, fly = false): void {
+  openProjectPlots(projectId: string): void {
+    this.selectProject(projectId, true);
+    this.drawerTab.set('plots');
+  }
+
+  pickSeatPlot(projectId: string, plot: Plot, fly = true): void {
     if (projectId !== this.activeProject().id) {
-      this.selectProject(projectId, fly);
+      // Switch project without its own home-fly; the plot fly below handles the camera.
+      this.selectProject(projectId, false);
+    }
+    if (fly && typeof window !== 'undefined' && window.innerWidth < 1180) {
+      this.projectsOpen.set(false);
     }
     this.selectedId.set(plot.id);
+    this.syncMapInsets();
     this.engine?.select(plot.id, fly);
+    if (fly && this.panel() && this.panel() !== 'shortlist') this.panel.set(null);
+  }
+
+  setPlotView(v: 'list' | 'grid'): void {
+    this.plotView.set(v);
+    try { localStorage.setItem('sx.plotView.v1', v); } catch {}
+  }
+
+  clearPlotListFilters(): void {
+    this.plotSearch.set('');
+    this.resetFilters();
   }
 
   bookSeatPlot(projectId: string, plot: Plot): void {
@@ -638,6 +893,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   showAllProjects(): void {
     this.selectedId.set(null);
     this.hover.set(null);
+    this.syncMapInsets();
     this.engine?.select(null, false);
     this.engine?.showAllProjects();
   }
@@ -657,6 +913,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       this.activeProject.set(target);
       this.selectedId.set(null);
       this.hover.set(null);
+      this.syncMapInsets();
       this.areaMin.set(this.areaBounds[0]);
       this.areaMax.set(this.areaBounds[1]);
       void this.bookingService.init(target.id, target.plots);
@@ -665,13 +922,28 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
   selectPlot(id: string | null, fly = true): void {
     if (this.measuring()) return;
+    if (id) {
+      const st = this.bookingService.plotStates()[id]?.status ?? this.plotsById.get(id)?.status;
+      if (st === 'sold') {
+        this.selectedId.set(null);
+        this.syncMapInsets();
+        this.engine?.select(null, false);
+        return;
+      }
+    }
+    if (id && typeof window !== 'undefined' && window.innerWidth < 1180) {
+      this.projectsOpen.set(false);
+    }
     this.selectedId.set(id);
+    this.syncMapInsets();
     this.engine?.select(id, fly || !!id);
     if (id && this.panel() && this.panel() !== 'shortlist') this.panel.set(null);
   }
 
   stepPlot(dir: number): void {
-    const list = this.filtersActive() ? this.filtered() : this.project.plots;
+    const baseList = this.filtersActive() ? this.filtered() : this.project.plots;
+    const states = this.bookingService.plotStates();
+    const list = baseList.filter(p => (states[p.id]?.status ?? p.status) !== 'sold');
     if (!list.length) return;
     const idx = list.findIndex(p => p.id === this.selectedId());
     const next = list[(idx + dir + list.length) % list.length];
@@ -694,7 +966,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   toggleHudTheme(mode?: 'dark' | 'light'): void {
     const next = mode ?? (this.hudTheme() === 'dark' ? 'light' : 'dark');
     this.hudTheme.set(next);
-    try { localStorage.setItem('sx.hudTheme', next); } catch {}
+    try { localStorage.setItem('sx.hudTheme.v2', next); } catch {}
   }
 
   toggleFullscreen(): void {
@@ -868,6 +1140,19 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  private prefetchPoiDistances(): void {
+    const proj = this.activeProject();
+    const cache = this.poiDistanceCache();
+    for (const poi of proj.pois) {
+      const cacheKey = `${proj.id}:${poi.id}`;
+      const existing = cache[cacheKey];
+      if (!existing || (!existing.loading && (!existing.routeOffsets || existing.routeOffsets.length < 2))) {
+        const distanceKm = +(Math.hypot(poi.offset.x, poi.offset.y) / 1000 * 1.25).toFixed(1);
+        void this.calculateGoogleDistance({ ...poi, distanceKm });
+      }
+    }
+  }
+
   private async calculateGoogleDistance(poi: Poi & { distanceKm: number }): Promise<void> {
     const proj = this.activeProject();
     const cacheKey = `${proj.id}:${poi.id}`;
@@ -949,6 +1234,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
               loading: false
             };
             this.poiDistanceCache.update(c => ({ ...c, [cacheKey]: entry }));
+            this.engine?.updatePoiPinDistance(poi.id, entry.distanceText);
             if (this.activePoi() === poi.id) {
               this.engine?.showPoi({ ...poi, ...entry });
             }
@@ -965,7 +1251,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       const osrmUrl =
         `https://router.project-osrm.org/route/v1/driving/` +
         `${startLng.toFixed(6)},${startLat.toFixed(6)};${destLng.toFixed(6)},${destLat.toFixed(6)}` +
-        `?overview=full&geometries=geojson`;
+        `?overview=simplified&geometries=geojson`;
       const resp = await fetch(osrmUrl);
       if (resp.ok) {
         const json = await resp.json();
@@ -985,6 +1271,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
             loading: false
           };
           this.poiDistanceCache.update(c => ({ ...c, [cacheKey]: entry }));
+          this.engine?.updatePoiPinDistance(poi.id, entry.distanceText);
           if (this.activePoi() === poi.id) {
             this.engine?.showPoi({ ...poi, ...entry });
           }
@@ -1000,10 +1287,15 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       distanceText: `${fallbackKm.toFixed(1)} km`,
       driveMins: fallbackMins,
       durationText: `${fallbackMins} mins`,
+      routeOffsets: [{ x: 0, y: 0 }, { x: poi.offset.x, y: poi.offset.y }],
       source: 'estimated' as const,
       loading: false
     };
     this.poiDistanceCache.update(c => ({ ...c, [cacheKey]: fallbackEntry }));
+    this.engine?.updatePoiPinDistance(poi.id, fallbackEntry.distanceText);
+    if (this.activePoi() === poi.id) {
+      this.engine?.showPoi({ ...poi, ...fallbackEntry });
+    }
     if (this.activePoi() === poi.id) {
       this.engine?.showPoi({ ...poi, ...fallbackEntry });
     }
@@ -1071,7 +1363,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       margin: 6,
       image: 'logo.svg',
       qrOptions: { errorCorrectionLevel: 'H' as const },
-      dotsOptions: { type: 'rounded' as const, gradient: { type: 'linear' as const, rotation: 0.8, colorStops: [{ offset: 0, color: '#0f766e' }, { offset: 1, color: '#16a34a' }] } },
+      dotsOptions: { type: 'rounded' as const, gradient: { type: 'linear' as const, rotation: 0.8, colorStops: [{ offset: 0, color: '#3d2b1f' }, { offset: 1, color: '#c9a23f' }] } },
       cornersSquareOptions: { type: 'extra-rounded' as const, color: '#0f3d3a' },
       cornersDotOptions: { type: 'dot' as const, color: '#16a34a' },
       backgroundOptions: { color: '#ffffff' },
@@ -1313,8 +1605,6 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       this.stepLightbox(e.key === 'ArrowRight' ? 1 : -1);
     } else if (this.selectedId() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
       this.stepPlot(e.key === 'ArrowRight' ? 1 : -1);
-    } else if (e.key.toLowerCase() === 'm') {
-      this.toggleMeasure();
     } else if (e.key.toLowerCase() === 'h') {
       this.home();
     } else if (e.key === '3') {

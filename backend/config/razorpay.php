@@ -29,12 +29,13 @@ class RazorpayConfig {
             return false;
         }
 
-        // Test mode bypass for test payments
-        if (str_starts_with($paymentId, 'pay_test_') || 
+        // Test mode bypass strictly restricted to explicit local development environments
+        $isLocalEnv = strtolower((string)(getenv('APP_ENV') ?: ($_ENV['APP_ENV'] ?? ''))) === 'local';
+        if ($isLocalEnv && (
+            str_starts_with($paymentId, 'pay_test_') || 
             str_starts_with($paymentId, 'pay_rzp_test_') || 
-            str_contains($paymentId, 'test') || 
-            str_starts_with($signature, 'sig_test_') || 
-            str_contains($signature, 'test')) {
+            str_starts_with($signature, 'sig_test_')
+        )) {
             return true;
         }
 

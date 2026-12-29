@@ -23,6 +23,7 @@ import { TopupDialogComponent } from '../../../home/components/topup-dialog/topu
 import { ToastComponent } from '../../../home/components/toast/toast.component';
 import { PropertyMediaModalComponent } from '../../../home/components/property-media-modal/property-media-modal.component';
 import { SecureVideoPlayerComponent } from '../../../../shared/components/secure-video-player/secure-video-player.component';
+import { MOCK_PROJECTS } from '../../../site-explorer/data/mock-project';
 
 export type MediaStageTab = 'photos' | 'walkthrough' | 'drone';
 export type DetailContextTab = 'infrastructure' | 'legal_specs' | 'location_transit';
@@ -499,38 +500,41 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
     const p = this.property();
     if (!p) return [];
     const rate = Number(p.sqftRate || 0);
-    const raw = String(p.availablePlotSizes || '').trim();
-    const tokens = raw
-      .split(/[,;|]+/)
-      .map(s => s.trim())
-      .filter(s => s && s.toUpperCase() !== 'NULL' && s.toUpperCase() !== 'UNDEFINED');
+    let minSz = Number(p.minPlotSize || 0);
+    let maxSz = Number(p.maxPlotSize || 0);
 
-    if (tokens.length > 0) {
-      return tokens.slice(0, 8).map(tok => {
-        const numMatch = tok.replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
-        const numSqft = numMatch ? Number(numMatch[1]) : 0;
-        const hasSqftUnit = /sq/i.test(tok);
-        const sizeLabel = hasSqftUnit ? tok : (numSqft > 0 ? `${numSqft.toLocaleString('en-IN')} sq.ft` : tok);
-        const estPrice = (rate > 0 && numSqft >= 100)
-          ? this.formatPriceIndian(String(Math.round(numSqft * rate))).replace(/^Starting\s+/i, '').trim()
-          : '';
-        return { sizeLabel, estPrice };
-      });
+    if (!minSz || !maxSz) {
+      const cleaned = String(p.sqft || p.availablePlotSizes || '')
+        .replace(/\(.*?\)/g, ' ')
+        .replace(/#\s*\d+/g, ' ')
+        .replace(/,/g, '');
+      const nums = (cleaned.match(/\b\d{3,5}\b/g) || [])
+        .map(Number)
+        .filter(n => n >= 200 && n <= 50000);
+      if (nums.length > 0) {
+        if (!minSz) minSz = Math.min(...nums);
+        if (!maxSz) maxSz = Math.max(...nums);
+      }
     }
 
-    const minSz = Number(p.minPlotSize || 0);
-    const maxSz = Number(p.maxPlotSize || 0);
-    const sizes: number[] = [];
-    if (minSz > 0) sizes.push(minSz);
-    if (minSz > 0 && maxSz > minSz) {
-      const mid = Math.round(((minSz + maxSz) / 2) / 50) * 50;
-      if (mid > minSz && mid < maxSz) sizes.push(mid);
-      sizes.push(maxSz);
+    if (minSz <= 0) return [];
+
+    const fmtPrice = (sqft: number) =>
+      rate > 0 ? this.formatPriceIndian(String(Math.round(sqft * rate))).replace(/^Starting\s+/i, '').trim() : '';
+
+    if (maxSz > minSz) {
+      const minP = fmtPrice(minSz);
+      const maxP = fmtPrice(maxSz);
+      return [{
+        sizeLabel: `${minSz.toLocaleString('en-IN')} – ${maxSz.toLocaleString('en-IN')} sq.ft`,
+        estPrice: minP && maxP ? `${minP} – ${maxP}` : minP
+      }];
     }
-    return sizes.map(sz => ({
-      sizeLabel: `${sz.toLocaleString('en-IN')} sq.ft`,
-      estPrice: rate > 0 ? this.formatPriceIndian(String(Math.round(sz * rate))).replace(/^Starting\s+/i, '').trim() : ''
-    }));
+
+    return [{
+      sizeLabel: `${minSz.toLocaleString('en-IN')} sq.ft`,
+      estPrice: fmtPrice(minSz)
+    }];
   });
 
   readonly corridorGrowthCards = computed<{ icon: 'infra' | 'residential' | 'hubs'; title: string; detail: string }[]>(() => {
@@ -827,6 +831,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
   private siteVisitPromptTimer: any = null;
   private hasPromptedSiteVisitForSession = false;
   readonly isSiteVisitPromptOpen = signal<boolean>(false);
+  readonly siteVisitStep = signal<1 | 2>(1);
   readonly promptVisitDate = signal<string>('');
   readonly promptVisitSlot = signal<string>('morning');
   readonly promptBuyerName = signal<string>('');
@@ -1461,9 +1466,11 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
 
   closeSiteVisitPrompt(): void {
     this.isSiteVisitPromptOpen.set(false);
+    this.siteVisitStep.set(1);
   }
 
   openSiteVisitModal(): void {
+    this.siteVisitStep.set(1);
     if (this.isViewRestricted() || this.isEntitlementExhausted() || this.isBlockedForGuest() || this.property()?.isViewRestricted) {
       this.notificationService.show({
         type: 'warning',
@@ -1540,6 +1547,10 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
 
   @HostListener('document:keydown', ['$event'])
   onFullscreenKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && this.isTourPopupOpen()) {
+      this.closeTourPopup();
+      return;
+    }
     if (!this.isFullscreenOpen()) return;
     if (event.key === 'Escape') {
       this.closeFullscreen();
@@ -1569,6 +1580,64 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
 
   selectExpertQuickReply(msg: string): void {
     this.expertWaMessage.set(msg);
+  }
+
+  readonly projectVideoEnded = signal<boolean>(false);
+  readonly popupVideoNeedsPlay = signal<boolean>(false);
+  readonly isTourPopupOpen = signal<boolean>(false);
+  private lastTourPopupPropId: string | null = null;
+  private readonly autoOpenTourPopupEffect = effect(() => {
+    const prop = this.property();
+    if (!prop || this.isLoading() || this.isBlockedForGuest()) return;
+    if (this.getProjectTourVideoUrl(prop) && this.lastTourPopupPropId !== prop.id) {
+      this.lastTourPopupPropId = prop.id;
+      this.projectVideoEnded.set(false);
+      this.popupVideoNeedsPlay.set(false);
+      this.isTourPopupOpen.set(true);
+    }
+  });
+
+  openTourPopup(): void {
+    this.projectVideoEnded.set(false);
+    this.popupVideoNeedsPlay.set(false);
+    this.isTourPopupOpen.set(true);
+  }
+
+  closeTourPopup(): void {
+    this.isTourPopupOpen.set(false);
+  }
+
+  tryAutoplayPopupVideo(videoEl: HTMLVideoElement): void {
+    const p = videoEl.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        this.popupVideoNeedsPlay.set(true);
+      });
+    }
+  }
+
+  playPopupVideo(videoEl: HTMLVideoElement): void {
+    this.popupVideoNeedsPlay.set(false);
+    this.projectVideoEnded.set(false);
+    void videoEl.play();
+  }
+
+  hasInteractiveLayout(prop: Property | null | undefined): boolean {
+    return !!prop && MOCK_PROJECTS.some(p => p.id === prop.id);
+  }
+
+  getProjectTourVideoUrl(prop: Property | null | undefined): string | null {
+    return prop?.id === 'UT-SAPPHIRE-GARDENS' ? 'assets/property-images/sapphire-gardens/tour.mp4' : null;
+  }
+
+  getProjectLogoUrl(prop: Property | null | undefined): string | null {
+    return MOCK_PROJECTS.find(p => p.id === prop?.id)?.logo ?? null;
+  }
+
+  replayProjectVideo(videoEl: HTMLVideoElement): void {
+    this.projectVideoEnded.set(false);
+    videoEl.currentTime = 0;
+    void videoEl.play();
   }
 
   sendExpertWhatsAppMessage(): void {

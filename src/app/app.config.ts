@@ -1,9 +1,10 @@
 import { ApplicationConfig, ErrorHandler, Injectable, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withInMemoryScrolling, withPreloading, PreloadingStrategy, Route } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { Observable, of, timer } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { routes } from './app.routes';
+import { authTokenInterceptor } from './core/interceptors/auth-token.interceptor';
 
 /**
  * Selective delayed preloading strategy:
@@ -53,7 +54,7 @@ export const appConfig: ApplicationConfig = {
       }),
       withPreloading(SelectivePreloadingStrategy)
     ),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([authTokenInterceptor])),
     { provide: ErrorHandler, useClass: GlobalChunkErrorHandler }
   ]
 };

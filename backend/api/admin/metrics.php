@@ -11,16 +11,19 @@ require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/settings.php';
 require_once __DIR__ . '/../../helpers/free_agent_reply.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
 use Mannidam\Helpers\Settings;
 use Mannidam\Helpers\FreeAgentReply;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
 $method = $_SERVER['REQUEST_METHOD'];
 $db = (new Database())->getConnection();
+AuthToken::requireAdmin($db);
 
 if ($method === 'GET') {
     // 1. Visitors Today (Sessions created today across active sessions and browsing events)

@@ -14,14 +14,14 @@ namespace Mannidam\Helpers;
  *
  * Rate Limits (per phone_last10):
  * - Max 5 wrong OTP attempts -> blocked for 60 seconds (1 minute)
- * - Max 3 OTP sends per calendar day (CURDATE())
+ * - Max 15 OTP sends per calendar day (CURDATE())
  */
 class TwoFactorOtp
 {
     private const BASE_URL = 'https://2factor.in/API/V1';
     private const MAX_WRONG_ATTEMPTS = 5;
     private const BLOCK_DURATION_SECONDS = 60;
-    private const MAX_DAILY_SENDS = 3;
+    private const MAX_DAILY_SENDS = 15;
 
     private static function getApiKey(): string
     {
@@ -218,7 +218,7 @@ class TwoFactorOtp
                 'httpStatus' => 429,
                 'dailyLimitReached' => true,
                 'dailySendsRemaining' => 0,
-                'error' => 'Daily OTP limit reached (3 of 3 used today). Please try again tomorrow.',
+                'error' => 'Daily OTP limit reached (' . self::MAX_DAILY_SENDS . ' of ' . self::MAX_DAILY_SENDS . ' used today). Please try again tomorrow.',
             ];
         }
 

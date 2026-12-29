@@ -1,4 +1,4 @@
-<div class="sx-root" [class.sx-drawer-open]="projectsOpen()" [class.sx-theme-dark]="hudTheme() === 'dark'">
+<div class="sx-root" [class.sx-drawer-open]="projectsOpen()" [class.sx-plot-open]="!!selected()" [class.sx-theme-dark]="hudTheme() === 'dark'">
   <!-- Full-bleed Map + Three.js Canvas Host -->
   <div #mapHost class="sx-map-host"></div>
 
@@ -10,7 +10,7 @@
         <div>
           <div class="sx-live-badge">
             <span class="sx-live-dot"></span>
-            <span>LIVE BOOKING OPEN</span>
+            <span>Live booking open</span>
           </div>
           <div class="sx-drawer-sub">6 Projects within 5 km</div>
         </div>
@@ -18,120 +18,237 @@
       <button
         type="button"
         class="sx-drawer-close"
-        (click)="projectsOpen.set(false)"
+        (click)="setProjectsOpen(false)"
         title="Collapse project panel"
         aria-label="Collapse project panel">
         <span class="material-symbols-outlined">menu_open</span>
       </button>
     </div>
 
-    <div class="sx-drawer-tools">
-      <button
-        type="button"
-        class="sx-drawer-tool-btn"
-        (click)="showAllProjects()"
-        title="Zoom out to see all 6 blinking project dots within 5 km">
-        <span class="material-symbols-outlined">radar</span>
-        <span>View All 5 km</span>
+    <nav class="sx-dtabs" role="tablist" aria-label="Drawer sections">
+      <button type="button" role="tab" class="sx-dtab" [class.is-active]="drawerTab() === 'projects'" [attr.aria-selected]="drawerTab() === 'projects'" (click)="drawerTab.set('projects')">
+        Projects <span class="sx-dtab-count">{{ projectCards().length }}</span>
       </button>
-      <button
-        type="button"
-        class="sx-drawer-tool-btn"
-        [class.is-active]="availableOnlyQuick()"
-        (click)="toggleAvailableOnly()"
-        title="Highlight only available plots for instant booking">
-        <span class="material-symbols-outlined">check_circle</span>
-        <span>Available Only</span>
+      <button type="button" role="tab" class="sx-dtab" [class.is-active]="drawerTab() === 'plots'" [attr.aria-selected]="drawerTab() === 'plots'" (click)="drawerTab.set('plots')">
+        Plots <span class="sx-dtab-count">{{ activeCard()?.availablePlots ?? 0 }}</span>
       </button>
-    </div>
-
-    <!-- Interactive Layout Filter Bar (applies across all 6 projects) -->
-    <div class="sx-drawer-filters">
-      <div class="sx-df-row">
-        <span class="sx-df-lbl">Facing</span>
-        <div class="sx-df-chips">
-          @for (f of facings; track f) {
-            <button
-              type="button"
-              class="sx-df-chip"
-              [class.is-active]="facingFilter().has(f)"
-              (click)="toggleFacing(f)">
-              {{ f[0] }}
-            </button>
-          }
-          <button
-            type="button"
-            class="sx-df-chip"
-            [class.is-active]="cornerOnly()"
-            (click)="cornerOnly.set(!cornerOnly())">
-            Corner
-          </button>
-        </div>
-      </div>
-
-      <div class="sx-df-row">
-        <span class="sx-df-lbl">Size ft²</span>
-        <div class="sx-df-chips">
-          <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'all'" (click)="sizeBucket.set('all')">All</button>
-          <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'compact'" (click)="sizeBucket.set('compact')">&lt;1000</button>
-          <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'medium'" (click)="sizeBucket.set('medium')">1k–1.25k</button>
-          <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'large'" (click)="sizeBucket.set('large')">1250+</button>
-          @if (drawerHasFilter()) {
-            <button type="button" class="sx-df-clear" (click)="resetFilters()">Reset</button>
-          }
-        </div>
-      </div>
-    </div>
+      <button type="button" role="tab" class="sx-dtab" [class.is-active]="drawerTab() === 'nearby'" [attr.aria-selected]="drawerTab() === 'nearby'" (click)="drawerTab.set('nearby')">
+        Nearby <span class="sx-dtab-count">{{ nearby().length }}</span>
+      </button>
+    </nav>
 
     <div class="sx-drawer-list">
-      @for (item of projectCards(); track item.id) {
-        <div class="sx-proj-group" [class.is-expanded]="expandedProjectId() === item.id">
-          <button
-            type="button"
-            class="sx-proj-item"
-            [class.is-active]="item.id === project.id"
-            (click)="toggleProjectExpand(item.id)">
-            <div class="sx-proj-item-top">
-              <span class="sx-proj-item-dot" [class.is-active]="item.id === project.id"></span>
-              <strong class="sx-proj-item-name">{{ item.name }}</strong>
-              <span class="sx-open-pill">
-                {{ drawerHasFilter() ? (item.matchingCount + '/' + item.totalPlots + ' Match') : (item.availablePlots + ' Open') }}
-              </span>
-            </div>
-            <div class="sx-proj-item-meta">
-              <span>{{ item.distanceKm === 0 ? 'Primary Site' : (item.distanceKm | number: '1.1-1') + ' km' }}</span>
-              <span>·</span>
-              <span>{{ item.availablePlots }} Avail</span>
-              <span>·</span>
-              <span class="sx-proj-price">{{ formatINR(item.startingPrice) }}+</span>
-            </div>
-          </button>
+      @switch (drawerTab()) {
+        @case ('projects') {
+          <div class="sx-tab-toolbar">
+            <span class="sx-tab-caption">{{ projectCards().length }} projects within 5 km</span>
+            <button type="button" class="sx-drawer-tool-btn" (click)="showAllProjects()" title="Zoom out to see all projects within 5 km">
+              <span class="material-symbols-outlined">radar</span><span>View on map</span>
+            </button>
+          </div>
 
-          @if (expandedProjectId() === item.id) {
-            <div class="sx-seat-panel">
-              <div class="sx-seat-panel-head">
-                <span>Select Plot Number</span>
-                <button type="button" class="sx-details-link-btn" (click)="openProjectDetails(item.id)">
-                  Project Details →
+          @if (activeCard(); as item) {
+            <div class="sx-proj-sec-hdr">
+              <span>Active Project</span>
+              <span>#{{ item.index }}</span>
+            </div>
+            <div class="sx-proj-group" [class.is-expanded]="expandedProjectId() === item.id">
+              <button type="button" class="sx-proj-row is-active" (click)="toggleProjectExpand(item.id)">
+                <span class="sx-proj-ptag is-active">P{{ item.index }}</span>
+                <span class="sx-proj-row-main">
+                  <strong class="sx-proj-row-name">{{ item.name }}</strong>
+                  <span class="sx-proj-row-meta">
+                    {{ item.distanceKm === 0 ? 'Primary Site' : (item.distanceKm | number: '1.1-1') + ' km' }} · {{ item.totalPlots }} plots · <span class="sx-proj-price">{{ formatINR(item.startingPrice) }}+</span>
+                  </span>
+                </span>
+                <span class="sx-proj-row-right">
+                  <span class="sx-open-pill">{{ drawerHasFilter() ? (item.matchingCount + '/' + item.totalPlots + ' Match') : (item.availablePlots + ' Open') }}</span>
+                  <span class="material-symbols-outlined sx-proj-chev" [class.is-open]="expandedProjectId() === item.id">expand_more</span>
+                </span>
+              </button>
+
+              @if (expandedProjectId() === item.id) {
+                <div class="sx-seat-panel">
+                  <div class="sx-seat-panel-head">
+                    <span>Select Plot Number</span>
+                    <button type="button" class="sx-details-link-btn" (click)="openProjectDetails(item.id)">Project Details →</button>
+                  </div>
+                  <div class="sx-seat-grid" role="grid" aria-label="Plot numbers for {{ item.name }}">
+                    @for (seat of item.seats; track seat.plot.id) {
+                      <button
+                        type="button"
+                        class="sx-seat-box"
+                        [class.st-available]="seat.status === 'available'"
+                        [class.st-hold]="seat.status === 'hold'"
+                        [class.st-booked]="seat.status === 'booked'"
+                        [class.st-reserved]="seat.status === 'reserved'"
+                        [class.st-sold]="seat.status === 'sold'"
+                        [class.is-selected]="selectedId() === seat.plot.id && item.id === project.id"
+                        [class.is-disabled]="!seat.matchesFilter"
+                        [disabled]="!seat.matchesFilter"
+                        (click)="pickSeatPlot(item.id, seat.plot, true)"
+                        title="Plot {{ seat.plot.no }} · {{ statusOf(seat.status).label }} · {{ seat.plot.areaFt2 | number: '1.0-0' }} ft² · {{ seat.plot.facing }} · {{ formatINR(seat.plot.price) }}">
+                        {{ seat.plot.no }}
+                      </button>
+                    }
+                  </div>
+                  @if (item.id === project.id && selected(); as sp) {
+                    <div class="sx-seat-action-bar">
+                      <div class="sx-seat-info">
+                        <strong>Plot #{{ sp.no }} · {{ formatINR(sp.price) }}</strong>
+                        <span>{{ sp.areaFt2 | number: '1.0-0' }} ft² · {{ sp.facing }} · {{ statusOf(sp.status).label }}</span>
+                      </div>
+                      <div class="sx-seat-btns">
+                        <button type="button" class="sx-seat-btn-view" (click)="pickSeatPlot(item.id, sp, true)">
+                          View Plot
+                        </button>
+                        @if (sp.status === 'available') {
+                          <button type="button" class="sx-seat-btn-book" (click)="bookSeatPlot(item.id, sp)">
+                            Book Now
+                          </button>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @if (nearbyProjectCards().length > 0) {
+            <div class="sx-proj-sec-hdr">
+              <span>Nearby Projects · &lt; 5 km</span>
+              <span>{{ nearbyProjectCards().length }}</span>
+            </div>
+            @for (item of nearbyProjectCards(); track item.id) {
+              <div class="sx-proj-group">
+                <button type="button" class="sx-proj-row" (click)="selectProject(item.id, true)">
+                  <span class="sx-proj-ptag">P{{ item.index }}</span>
+                  <span class="sx-proj-row-main">
+                    <strong class="sx-proj-row-name">{{ item.name }}</strong>
+                    <span class="sx-proj-row-meta">
+                      {{ item.distanceKm === 0 ? 'Primary Site' : (item.distanceKm | number: '1.1-1') + ' km' }} · {{ item.totalPlots }} plots · <span class="sx-proj-price">{{ formatINR(item.startingPrice) }}+</span>
+                    </span>
+                  </span>
+                  <span class="sx-proj-row-right">
+                    <span class="sx-open-pill">{{ drawerHasFilter() ? (item.matchingCount + '/' + item.totalPlots + ' Match') : (item.availablePlots + ' Open') }}</span>
+                    <span class="material-symbols-outlined sx-proj-chev">expand_more</span>
+                  </span>
                 </button>
               </div>
-              <div class="sx-seat-grid" role="grid" aria-label="Plot numbers for {{ item.name }}">
-                @for (seat of item.seats; track seat.plot.id) {
+            }
+          }
+        }
+
+        @case ('plots') {
+          @if (activeCard(); as item) {
+            <div class="sx-plots-ctx">
+              <div class="sx-plots-ctx-main">
+                <strong>{{ item.name }}</strong>
+                <span>{{ item.distanceKm === 0 ? 'Primary Site' : (item.distanceKm | number: '1.1-1') + ' km away' }} · from {{ formatINR(item.startingPrice) }}</span>
+              </div>
+              <div class="sx-plots-ctx-actions">
+                <button type="button" class="sx-details-link-btn" (click)="drawerTab.set('projects')">Change</button>
+                <button type="button" class="sx-details-link-btn" (click)="openProjectDetails(item.id)">Details →</button>
+              </div>
+            </div>
+
+            <div class="sx-drawer-filters">
+              <div class="sx-df-row">
+                <span class="sx-df-lbl">Facing</span>
+                <div class="sx-df-chips">
+                  @for (f of facings; track f) {
+                    <button
+                      type="button"
+                      class="sx-df-chip"
+                      [class.is-active]="facingFilter().has(f)"
+                      (click)="toggleFacing(f)">
+                      {{ f[0] }}
+                    </button>
+                  }
                   <button
                     type="button"
-                    class="sx-seat-box"
-                    [class.st-available]="seat.status === 'available'"
-                    [class.st-hold]="seat.status === 'hold'"
-                    [class.st-booked]="seat.status === 'booked'"
-                    [class.st-reserved]="seat.status === 'reserved'"
-                    [class.st-sold]="seat.status === 'sold'"
-                    [class.is-selected]="selectedId() === seat.plot.id && item.id === project.id"
-                    [class.is-disabled]="!seat.matchesFilter"
-                    [disabled]="!seat.matchesFilter"
-                    (click)="pickSeatPlot(item.id, seat.plot, false)"
-                    title="Plot {{ seat.plot.no }} · {{ statusOf(seat.status).label }} · {{ seat.plot.areaFt2 | number: '1.0-0' }} ft² · {{ seat.plot.facing }} · {{ formatINR(seat.plot.price) }}">
-                    {{ seat.plot.no }}
+                    class="sx-df-chip"
+                    [class.is-active]="cornerOnly()"
+                    (click)="cornerOnly.set(!cornerOnly())">
+                    Corner
                   </button>
+                </div>
+              </div>
+
+              <div class="sx-df-row">
+                <span class="sx-df-lbl">Size ft²</span>
+                <div class="sx-df-chips">
+                  <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'all'" (click)="sizeBucket.set('all')">All</button>
+                  <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'compact'" (click)="sizeBucket.set('compact')">&lt;1000</button>
+                  <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'medium'" (click)="sizeBucket.set('medium')">1k–1.25k</button>
+                  <button type="button" class="sx-df-chip" [class.is-active]="sizeBucket() === 'large'" (click)="sizeBucket.set('large')">1250+</button>
+                  @if (drawerHasFilter()) {
+                    <button type="button" class="sx-df-clear" (click)="resetFilters()">Reset</button>
+                  }
+                </div>
+              </div>
+
+              <div class="sx-df-row">
+                <span class="sx-df-lbl">Status</span>
+                <div class="sx-df-chips">
+                  <button type="button" class="sx-df-chip" [class.is-active]="availableOnlyQuick()" (click)="toggleAvailableOnly()">Available only</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sx-tab-body">
+              <div class="sx-pl-tools">
+                <label class="sx-pl-search">
+                  <span class="material-symbols-outlined">search</span>
+                  <input
+                    type="search"
+                    placeholder="Plot or survey no."
+                    [value]="plotSearch()"
+                    (input)="plotSearch.set($any($event.target).value)"
+                    aria-label="Search plot or survey number" />
+                </label>
+                <div class="sx-pl-summary">
+                  <span>{{ expandedPlotList().total }} plots · <em>{{ expandedPlotList().available }} available</em></span>
+                  <select class="sx-pl-sort" [value]="plotSort()" (change)="plotSort.set($any($event.target).value)" aria-label="Sort plots">
+                    <option value="no">Plot no.</option>
+                    <option value="price-asc">Price: low to high</option>
+                    <option value="price-desc">Price: high to low</option>
+                    <option value="area-desc">Largest first</option>
+                  </select>
+                </div>
+              </div>
+              <div class="sx-pl-list" role="list" aria-label="Plots in {{ item.name }}">
+                @for (row of expandedPlotList().rows; track row.plot.id) {
+                  <button
+                    type="button"
+                    role="listitem"
+                    class="sx-pl-row"
+                    [class.is-selected]="selectedId() === row.plot.id && item.id === project.id"
+                    [class.is-off]="row.status !== 'available'"
+                    (click)="pickSeatPlot(item.id, row.plot, true)"
+                    title="Plot {{ row.plot.no }} · {{ statusOf(row.status).label }}">
+                    <span
+                      class="sx-pl-no"
+                      [class.st-available]="row.status === 'available'"
+                      [class.st-hold]="row.status === 'hold'"
+                      [class.st-booked]="row.status === 'booked'"
+                      [class.st-reserved]="row.status === 'reserved'"
+                      [class.st-sold]="row.status === 'sold'">{{ row.plot.no }}</span>
+                    <span class="sx-pl-main">
+                      <span class="sx-pl-area">{{ row.plot.areaFt2 | number: '1.0-0' }} ft²</span>
+                      <span class="sx-pl-meta">{{ row.plot.facing }} facing{{ row.plot.corner ? ' · Corner' : '' }}{{ row.plot.parkFacing ? ' · Park' : '' }}</span>
+                    </span>
+                    <span class="sx-pl-side">
+                      <span class="sx-pl-price">{{ formatINR(row.plot.price) }}</span>
+                      <span class="sx-pl-status"><i [style.background]="statusOf(row.status).color"></i>{{ statusOf(row.status).label }}</span>
+                    </span>
+                  </button>
+                } @empty {
+                  <div class="sx-pl-empty">
+                    No plots match.
+                    <button type="button" class="sx-details-link-btn" (click)="clearPlotListFilters()">Clear filters</button>
+                  </div>
                 }
               </div>
 
@@ -155,25 +272,57 @@
               }
             </div>
           }
-        </div>
+        }
+
+        @case ('nearby') {
+          <div class="sx-tab-toolbar sx-tab-toolbar-col">
+            <span class="sx-tab-caption">Around {{ project.name }}</span>
+            <div class="sx-df-chips">
+              @for (c of nearbyCats; track c.id) {
+                <button type="button" class="sx-df-chip" [class.is-active]="poiCategoryFilter() === c.id" (click)="setPoiCategory(c.id)">{{ c.label }}</button>
+              }
+            </div>
+          </div>
+          <div class="sx-tab-body">
+            <div class="sx-pl-list" role="list" aria-label="Nearby places">
+              @for (poi of filteredNearby(); track poi.id) {
+                <button type="button" role="listitem" class="sx-nb-row" [class.is-selected]="activePoi() === poi.id" (click)="focusPoi(poi)" title="Show route to {{ poi.name }}">
+                  <span class="material-symbols-outlined sx-nb-ico">{{ poi.icon }}</span>
+                  <span class="sx-pl-main">
+                    <span class="sx-pl-area">{{ poi.name }}</span>
+                    <span class="sx-pl-meta">{{ poiCategoryLabel(poi.category) }}</span>
+                  </span>
+                  <span class="sx-pl-side">
+                    <span class="sx-pl-price">{{ poi.loading ? '…' : poi.distanceText }}</span>
+                    <span class="sx-pl-status">{{ poi.driveMins }} min drive</span>
+                  </span>
+                </button>
+              } @empty {
+                <div class="sx-pl-empty">No places in this category.</div>
+              }
+            </div>
+          </div>
+        }
       }
     </div>
 
-    <div class="sx-drawer-foot">
-      <div class="sx-drawer-legend-row">
-        <span><i class="sx-dot-em"></i>Available</span>
-        <span><i class="sx-dot-am"></i>On Hold</span>
-        <span><i class="sx-dot-sl"></i>Booked / Sold</span>
+    @if (drawerTab() !== 'nearby') {
+      <div class="sx-drawer-foot">
+        <div class="sx-drawer-legend-row">
+          <span><i class="sx-dot-em"></i>Available</span>
+          <span><i class="sx-dot-am"></i>On Hold</span>
+          <span><i class="sx-dot-sl"></i>Booked / Sold</span>
+        </div>
+        <div class="sx-drawer-note">15-min instant lock · 100% refundable token</div>
       </div>
-      <div class="sx-drawer-note">15-min instant lock · 100% refundable token</div>
-    </div>
+    }
   </aside>
 
   <!-- Loading Overlay -->
   @if (loading()) {
     <div class="sx-loading" role="status" aria-live="polite">
       <div class="sx-loading-card">
-        <img src="logo.svg" alt="Find a Plot" class="sx-loading-logo" width="110" height="74" />
+        <img src="logo.svg" alt="Find a Plot" class="sx-loading-logo" width="46" height="30" />
         <div class="sx-spinner"></div>
         <div class="sx-loading-title">{{ project.name }}</div>
         <div class="sx-loading-sub">Preparing Site Masterplan &amp; Satellite Overlay…</div>
@@ -181,50 +330,67 @@
     </div>
   }
 
-  <!-- Top-Left: Pro Analytics Header + Infrastructure & Accessibility Widget -->
-  <header class="sx-top-left">
-    <div class="sx-pro-header">
-      <div class="sx-pro-top">
-        <img src="logo.svg" alt="Find a Plot" class="sx-brand-logo" width="44" height="30" />
-        <div class="sx-pro-title-blk">
-          <div class="sx-pro-title-row">
-            <span class="sx-pro-name">{{ project.name }}</span>
-            <span class="sx-pro-sep">|</span>
-            <span class="sx-pro-dash">PRO ANALYTICS DASHBOARD</span>
-          </div>
-          <div class="sx-pro-sub-row">
-            <span class="sx-rera-pill">RERA REGISTERED</span>
-            <span class="sx-pro-coords">{{ projectCoords() }}</span>
-            <button type="button" class="sx-pro-details-btn" (click)="openProjectDetails()">Details</button>
-            <button
-              type="button"
-              class="sx-pro-mode-btn"
-              [class.sx-mode-google]="mode() === 'google'"
-              (click)="togglePanel('settings')"
-              title="Configure Google Maps API Key & Vector Map ID">
-              <span class="sx-mode-dot"></span>
-              <span>{{ mode() === 'google' ? 'Google Maps' : 'Preview Mode' }}</span>
-            </button>
-          </div>
+  <!-- Top-Left: Unified Single-Bar Header (visible only when left drawer is hidden) -->
+  @if (!projectsOpen()) {
+    <header class="sx-top-left">
+      <div class="sx-mini-brand">
+        <button
+          type="button"
+          class="sx-mini-bar-btn"
+          (click)="setProjectsOpen(true)"
+          aria-label="Open projects list"
+          title="Projects ({{ projectCards().length }})">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+
+        <div class="sx-mini-center">
+          <button type="button" class="sx-logo-home-btn" (click)="home()" title="Reset View Home (H)" aria-label="Reset map view home">
+            <img src="logo.svg" alt="Find a Plot" class="sx-mini-logo" width="36" height="24" />
+          </button>
+          <span class="sx-mini-name">{{ project.name }}</span>
         </div>
+
+        <button
+          type="button"
+          class="sx-mini-bar-btn sx-mini-bar-right"
+          [class.is-active]="projectInfoOpen()"
+          (click)="projectInfoOpen.set(!projectInfoOpen())"
+          [attr.aria-expanded]="projectInfoOpen()"
+          aria-label="Toggle project info"
+          title="Project overview, stats &amp; nearby infrastructure">
+          <span class="material-symbols-outlined">{{ projectInfoOpen() ? 'close' : 'info' }}</span>
+        </button>
       </div>
 
-      <div class="sx-kpi-strip">
-        <span class="sx-kpi-pill sx-kpi-teal">AVAILABLE: <strong>{{ availableCount() }} / {{ project.plots.length }}</strong></span>
-        <span class="sx-kpi-pill sx-kpi-amber">RESERVED: <strong>{{ reservedCount() }}</strong></span>
-        <span class="sx-kpi-pill sx-kpi-slate">SOLD: <strong>{{ soldCount() }}</strong></span>
-        <span class="sx-kpi-pill sx-kpi-live"><span class="sx-live-dot" aria-hidden="true"></span>LIVE BOOKINGS OPEN</span>
-        <span class="sx-kpi-pill sx-kpi-price">AVG. PRICE: <strong>₹{{ avgPricePerSqft() | number: '1.0-0' }}/sq.ft</strong></span>
-      </div>
-    </div>
+    @if (projectInfoOpen()) {
+      <section class="sx-info-popover" aria-label="Project details and nearby infrastructure">
+        <div class="sx-pro-sub-row">
+          <span class="sx-rera-pill">RERA REGISTERED</span>
+          <span class="sx-pro-coords">{{ projectCoords() }}</span>
+          <button type="button" class="sx-pro-details-btn" (click)="openProjectDetails()">Details</button>
+          <button
+            type="button"
+            class="sx-pro-mode-btn"
+            [class.sx-mode-google]="mode() === 'google'"
+            (click)="togglePanel('settings')"
+            title="Configure Google Maps API Key & Vector Map ID">
+            <span class="sx-mode-dot"></span>
+            <span>{{ mode() === 'google' ? 'Google Maps' : 'Preview Mode' }}</span>
+          </button>
+        </div>
 
-    @if (infraOpen()) {
-      <section class="sx-infra-card" aria-label="Infrastructure and Accessibility">
+        <div class="sx-kpi-strip">
+          <span class="sx-kpi-pill sx-kpi-gold">AVAILABLE: <strong>{{ availableCount() }} / {{ project.plots.length }}</strong></span>
+          <span class="sx-kpi-pill sx-kpi-amber">RESERVED: <strong>{{ reservedCount() }}</strong></span>
+          <span class="sx-kpi-pill sx-kpi-slate">SOLD: <strong>{{ soldCount() }}</strong></span>
+          <span class="sx-kpi-pill sx-kpi-live"><span class="sx-live-dot" aria-hidden="true"></span>LIVE BOOKINGS OPEN</span>
+          <span class="sx-kpi-pill sx-kpi-price">AVG. PRICE: <strong>₹{{ avgPricePerSqft() | number: '1.0-0' }}/sq.ft</strong></span>
+        </div>
+
+        <div class="sx-info-divider"></div>
+
         <div class="sx-infra-head">
           <span>INFRASTRUCTURE &amp; ACCESSIBILITY</span>
-          <button type="button" class="sx-infra-close" (click)="infraOpen.set(false)" title="Minimize widget" aria-label="Minimize Infrastructure widget">
-            <span class="material-symbols-outlined">close</span>
-          </button>
         </div>
         <div class="sx-infra-list">
           @for (item of infraItems(); track item.poi.id) {
@@ -244,30 +410,13 @@
           }
         </div>
       </section>
-    } @else {
-      <button type="button" class="sx-infra-reopen" (click)="infraOpen.set(true)">
-        <span class="material-symbols-outlined">analytics</span>
-        <span>Infrastructure &amp; Accessibility</span>
-      </button>
     }
   </header>
+  }
 
   <!-- Top-Right: Unified Utility Toolbar + Compass -->
   <div class="sx-top-right-col">
     <div class="sx-top-toolbar">
-      <button
-        type="button"
-        class="sx-tb-btn"
-        [class.sx-active]="panel() === 'bookings'"
-        (click)="togglePanel('bookings')"
-        title="My Plot Bookings">
-        <span class="material-symbols-outlined">confirmation_number</span>
-        <span>My Bookings</span>
-        @if (confirmedBookingsCount() > 0) {
-          <span class="sx-badge-count sx-badge-green">{{ confirmedBookingsCount() }}</span>
-        }
-      </button>
-
       <button
         type="button"
         class="sx-tb-btn"
@@ -279,16 +428,6 @@
         @if (shortlist().size > 0) {
           <span class="sx-badge-count">{{ shortlist().size }}</span>
         }
-      </button>
-
-      <button
-        type="button"
-        class="sx-tb-btn"
-        [class.sx-active]="projectsOpen()"
-        (click)="projectsOpen.set(!projectsOpen())"
-        title="Toggle nearby projects list">
-        <span class="material-symbols-outlined">layers</span>
-        <span>Projects ({{ projectCards().length }})</span>
       </button>
 
       <button
@@ -357,30 +496,6 @@
     </div>
   </div>
 
-  <!-- Measure HUD Bar -->
-  @if (measuring()) {
-    <div class="sx-measure-bar">
-      <span class="material-symbols-outlined sx-measure-icon">straighten</span>
-      <div class="sx-measure-stats">
-        @if (measure().points === 0) {
-          <span>Click points on the map to measure distance</span>
-        } @else if (measure().points === 1) {
-          <span>1 point placed — click next point</span>
-        } @else {
-          <strong>{{ measure().total | number: '1.2-2' }} m</strong>
-          <span class="sx-muted">({{ measure().total * 3.28084 | number: '1.1-1' }} ft · {{ measure().points }} pts)</span>
-        }
-      </div>
-      <div class="sx-measure-actions">
-        @if (measure().points > 0) {
-          <button type="button" class="sx-mini-btn" (click)="undoMeasure()">Undo</button>
-          <button type="button" class="sx-mini-btn" (click)="clearMeasure()">Clear</button>
-        }
-        <button type="button" class="sx-mini-btn sx-primary" (click)="toggleMeasure()">Done</button>
-      </div>
-    </div>
-  }
-
   <!-- Right Vertical Grouped Tool Rail -->
   <nav class="sx-tool-rail" aria-label="Map tools">
     <div class="sx-rail-group">
@@ -402,23 +517,8 @@
     </div>
 
     <div class="sx-rail-group">
-      <button type="button" class="sx-rail-btn" [class.sx-active]="measuring()" (click)="toggleMeasure()" title="Measure Distance (M)">
-        <span class="material-symbols-outlined">straighten</span>
-      </button>
-      <button type="button" class="sx-rail-btn" [class.sx-active]="panel() === 'layers'" (click)="togglePanel('layers')" title="Map Themes & 3D Layers">
-        <span class="material-symbols-outlined">layers</span>
-      </button>
-      <button type="button" class="sx-rail-btn" (click)="home()" title="Reset Camera Home (H)">
-        <span class="material-symbols-outlined">home</span>
-      </button>
       <button type="button" class="sx-rail-btn" [class.sx-active]="panel() === 'info'" (click)="togglePanel('info')" title="Project Info">
         <span class="material-symbols-outlined">info</span>
-      </button>
-    </div>
-
-    <div class="sx-rail-group">
-      <button type="button" class="sx-rail-btn" [class.sx-active]="isFullscreen()" (click)="toggleFullscreen()" title="Toggle Fullscreen">
-        <span class="material-symbols-outlined">{{ isFullscreen() ? 'fullscreen_exit' : 'fullscreen' }}</span>
       </button>
       <button type="button" class="sx-rail-btn" [class.sx-active]="panel() === 'filters'" (click)="togglePanel('filters')" title="Filter Plots">
         <span class="material-symbols-outlined">tune</span>
@@ -433,25 +533,68 @@
   </nav>
 
   <!-- Hover Tooltip -->
-  @if (hover(); as h) {
+  @if (hoverDetail(); as h) {
     <div
       class="sx-tooltip"
-      [style.left.px]="h.x + 14"
-      [style.top.px]="h.y - 12">
+      [style.left.px]="h.left"
+      [style.top.px]="h.top">
       <div class="sx-tt-head">
-        <strong>Plot {{ h.plot.no }}</strong>
+        <div class="sx-tt-title-grp">
+          <strong>Plot #{{ h.plot.no }}</strong>
+          @if (h.plot.corner) {
+            <span class="sx-tt-badge">Corner</span>
+          }
+          @if (h.plot.parkFacing) {
+            <span class="sx-tt-badge sx-tt-park">Park</span>
+          }
+        </div>
         <span class="sx-tt-status" [style.color]="statusOf(h.plot.status).color">
           <span class="sx-dot" [style.background]="statusOf(h.plot.status).color"></span>
           {{ statusOf(h.plot.status).label }}
         </span>
       </div>
-      <div class="sx-tt-row">
-        <span>{{ h.plot.areaFt2 | number: '1.0-0' }} ft² ({{ h.plot.areaM2 | number: '1.0-0' }} m²)</span>
-        <span>{{ h.plot.facing }}</span>
+
+      <div class="sx-tt-price-box">
+        <div>
+          <div class="sx-tt-price-val">{{ formatINR(h.plot.price) }}</div>
+          <div class="sx-tt-rate">₹{{ h.plot.ratePerFt2 | number: '1.0-0' }}/sq.ft</div>
+        </div>
+        <div class="sx-tt-emi">
+          <span>Est. EMI</span>
+          <strong>{{ formatINR(h.estEmi) }}/mo</strong>
+        </div>
       </div>
-      <div class="sx-tt-price">
+
+      <div class="sx-tt-grid">
+        <div class="sx-tt-cell">
+          <span>Area</span>
+          <strong>{{ h.plot.areaFt2 | number: '1.0-0' }} sq.ft · {{ h.cents }}¢</strong>
+        </div>
+        <div class="sx-tt-cell">
+          <span>Dimensions</span>
+          <strong>{{ h.widthFt }} × {{ h.depthFt }} ft</strong>
+        </div>
+        <div class="sx-tt-cell">
+          <span>Facing</span>
+          <strong>{{ h.plot.facing }}</strong>
+        </div>
+        <div class="sx-tt-cell">
+          <span>Road</span>
+          <strong>{{ h.roadLabel }}</strong>
+        </div>
+        <div class="sx-tt-cell">
+          <span>Survey No.</span>
+          <strong>{{ h.surveyNo }}</strong>
+        </div>
+        <div class="sx-tt-cell">
+          <span>Token</span>
+          <strong>{{ formatINR(h.advanceAmount) }}</strong>
+        </div>
+      </div>
+
+      <div class="sx-tt-foot">
         <span>{{ zoneOf(h.plot.zone).label }}</span>
-        <strong>{{ formatINR(h.plot.price) }}</strong>
+        <span>Click for Shape, Cost &amp; Papers →</span>
       </div>
     </div>
   }
@@ -460,21 +603,18 @@
   @if (selected(); as p) {
     <aside class="sx-plot-card" aria-label="Selected Plot Details">
       <div class="sx-pc-head">
-        <div>
-          <div class="sx-pc-eyebrow">
-            <span class="sx-status-pill" [style.--st-color]="statusOf(p.status).color">
-              <span class="sx-dot" [style.background]="statusOf(p.status).color"></span>
-              {{ statusOf(p.status).label }}
-            </span>
-            <span class="sx-zone-pill" [style.--z-color]="zoneOf(p.zone).color">{{ zoneOf(p.zone).label }}</span>
-            @if (p.corner) {
-              <span class="sx-tag-pill">Corner</span>
-            }
-            @if (p.parkFacing) {
-              <span class="sx-tag-pill sx-park">Park Facing</span>
-            }
-          </div>
-          <h2 class="sx-pc-title">Plot {{ p.no }}</h2>
+        <div class="sx-pc-eyebrow">
+          <span class="sx-status-pill" [style.--st-color]="statusOf(p.status).color">
+            <span class="sx-dot" [style.background]="statusOf(p.status).color"></span>
+            {{ statusOf(p.status).label }}
+          </span>
+          <span class="sx-zone-pill" [style.--z-color]="zoneOf(p.zone).color">{{ zoneOf(p.zone).label }}</span>
+          @if (p.corner) {
+            <span class="sx-tag-pill">Corner</span>
+          }
+          @if (p.parkFacing) {
+            <span class="sx-tag-pill sx-park">Park Facing</span>
+          }
         </div>
 
         <div class="sx-pc-nav">
@@ -499,84 +639,79 @@
       </div>
 
       <div class="sx-pc-price-row">
-        <div>
+        <div class="sx-pc-title-line">
+          <h2 class="sx-pc-title">Plot {{ p.no }}</h2>
           <div class="sx-pc-price">{{ formatINR(p.price) }}</div>
-          <div class="sx-pc-rate">₹{{ p.ratePerFt2 | number: '1.0-0' }}/ft² · Est. EMI {{ formatINR(emi()) }}/mo</div>
         </div>
+        <div class="sx-pc-rate">₹{{ p.ratePerFt2 | number: '1.0-0' }}/ft² · Est. EMI {{ formatINR(emi()) }}/mo</div>
       </div>
 
-      <div class="sx-pc-grid">
-        <div class="sx-pc-stat">
-          <span class="sx-stat-lbl">Area (ft²)</span>
-          <strong>{{ p.areaFt2 | number: '1.0-0' }} ft²</strong>
-        </div>
-        <div class="sx-pc-stat">
-          <span class="sx-stat-lbl">Area (m²)</span>
-          <strong>{{ p.areaM2 | number: '1.1-1' }} m²</strong>
-        </div>
-        <div class="sx-pc-stat">
-          <span class="sx-stat-lbl">Sq. Yards</span>
-          <strong>{{ p.areaM2 * M2_TO_SQYD | number: '1.0-0' }} yd²</strong>
-        </div>
-        <div class="sx-pc-stat">
-          <span class="sx-stat-lbl">Cents</span>
-          <strong>{{ p.areaM2 * M2_TO_CENTS | number: '1.2-2' }} ¢</strong>
-        </div>
-        <div class="sx-pc-stat">
-          <span class="sx-stat-lbl">Dimensions</span>
-          <strong>{{ p.width | number: '1.1-1' }} × {{ p.depth | number: '1.1-1' }} m</strong>
-        </div>
-        <div class="sx-pc-stat">
-          <span class="sx-stat-lbl">Facing</span>
-          <strong>{{ p.facing }}</strong>
-        </div>
+      <!-- 2-Tab Buyer Switcher: Papers (Primary) | Cost & EMI -->
+      <div class="sx-pc-tabs" role="tablist" aria-label="Plot details tabs">
+        <button type="button" role="tab" class="sx-pc-tab" [class.is-active]="plotCardTab() === 'papers'" (click)="plotCardTab.set('papers')">Papers</button>
+        <button type="button" role="tab" class="sx-pc-tab" [class.is-active]="plotCardTab() === 'cost'" (click)="plotCardTab.set('cost')">Cost &amp; EMI</button>
       </div>
 
-      @if (p.note) {
-        <div class="sx-pc-note">
-          <span class="material-symbols-outlined">info</span>
-          <span>{{ p.note }}</span>
-        </div>
-      }
+      <div class="sx-pc-scroll">
+        @if (plotCardTab() === 'cost') {
+          @if (selectedCostBreakdown(); as cb) {
+            <div class="sx-cost-table">
+              <div class="sx-cost-row"><span>Plot price</span><strong>{{ formatINR(cb.plotPrice) }}</strong></div>
+              <div class="sx-cost-row"><span>Stamp duty (7%)</span><strong>{{ formatINR(cb.stampDuty) }}</strong></div>
+              <div class="sx-cost-row"><span>Registration fee (2%)</span><strong>{{ formatINR(cb.regFee) }}</strong></div>
+              <div class="sx-cost-row sx-cost-total"><span>Total to plan for</span><strong>{{ formatINR(cb.totalAllIn) }}</strong></div>
+            </div>
 
-      <!-- Bus-ticket-style Booking / Hold Status Action -->
-      <div class="sx-pc-book-bar">
-        @if (p.status === 'available') {
-          <button type="button" class="sx-btn-book" (click)="openBooking(p)">
-            <span class="material-symbols-outlined">event_seat</span>
-            <span>Book Plot Now · ₹{{ (p.advanceAmount ?? 25000) | number: '1.0-0' }} Refundable Token</span>
-          </button>
-        } @else if (p.status === 'hold') {
-          @if (selectedState()?.holdBySelf) {
-            <div class="sx-hold-banner">
-              <span>Blocked for your payment · <strong>{{ bookingService.formatMMSS(selectedHoldRemainingSec()) }}</strong></span>
-              <div class="sx-hold-btns">
-                <button type="button" class="sx-mini-btn sx-primary" (click)="openBooking(p)">Resume Payment</button>
-                <button type="button" class="sx-mini-btn" (click)="abandonHoldAndClose()">Release</button>
+            <div class="sx-emi-box">
+              <div class="sx-emi-head">
+                <span>Monthly loan payment</span>
+                <strong>{{ formatINR(cb.monthlyEmi) }} / mo</strong>
               </div>
-            </div>
-          } @else {
-            <div class="sx-locked-banner">
-              <span class="material-symbols-outlined">lock_clock</span>
-              <span>Locked by another buyer · Check back in <strong>{{ bookingService.formatMMSS(selectedHoldRemainingSec()) }}</strong></span>
-            </div>
-          }
-        } @else if (p.status === 'booked') {
-          @if (selectedState()?.bookedBySelf) {
-            <button type="button" class="sx-btn-cancel-sm" (click)="openCancelByPlotId(p.id)">
-              <span class="material-symbols-outlined">receipt_long</span>
-              <span>Booked by You · View / Cancel Booking</span>
-            </button>
-          } @else {
-            <div class="sx-locked-banner">
-              <span class="material-symbols-outlined">bookmark_added</span>
-              <span>Already Booked</span>
+              <div class="sx-slider-row">
+                <div class="sx-slider-lbl">
+                  <span>Your own money ({{ cb.downPct }}%)</span>
+                  <strong>{{ formatINR(cb.downPayment) }}</strong>
+                </div>
+                <input type="range" min="10" max="90" step="5" [value]="emiDownPct()" (input)="emiDownPct.set(+$any($event.target).value)" />
+              </div>
+              <div class="sx-slider-row">
+                <div class="sx-slider-lbl">
+                  <span>Interest rate</span>
+                  <strong>{{ emiRate() }}% p.a.</strong>
+                </div>
+                <input type="range" min="7" max="14" step="0.25" [value]="emiRate()" (input)="emiRate.set(+$any($event.target).value)" />
+              </div>
+              <div class="sx-slider-row">
+                <div class="sx-slider-lbl">
+                  <span>Years to repay</span>
+                  <strong>{{ emiYears() }} years</strong>
+                </div>
+                <input type="range" min="3" max="25" step="1" [value]="emiYears()" (input)="emiYears.set(+$any($event.target).value)" />
+              </div>
             </div>
           }
         } @else {
-          <div class="sx-locked-banner sx-sold-banner">
-            <span class="material-symbols-outlined">verified</span>
-            <span>Sold Out</span>
+          <div class="sx-paper-list">
+            @for (doc of selectedPapersList; track doc.name) {
+              <div class="sx-paper-row">
+                <div>
+                  <strong>{{ doc.name }}</strong>
+                  <span>{{ doc.status }}</span>
+                </div>
+                <span class="material-symbols-outlined sx-paper-ok">verified</span>
+              </div>
+            }
+          </div>
+          <button type="button" class="sx-paper-plan-btn" (click)="togglePanel('brochure')">
+            <span class="material-symbols-outlined">description</span>
+            <span>Open Approved Layout Plan / Brochure</span>
+          </button>
+        }
+
+        @if (p.note) {
+          <div class="sx-pc-note">
+            <span class="material-symbols-outlined">info</span>
+            <span>{{ p.note }}</span>
           </div>
         }
       </div>
@@ -588,7 +723,7 @@
           target="_blank"
           rel="noopener">
           <span class="material-symbols-outlined">chat</span>
-          <span>Inquire Plot {{ p.no }}</span>
+          <span>WhatsApp</span>
         </a>
         <button type="button" class="sx-btn-sec" (click)="togglePanel('share')">
           <span class="material-symbols-outlined">share</span>
@@ -681,7 +816,72 @@
         <button type="button" [class.sx-active]="colorMode() === 'zone'" (click)="setColorMode('zone')">Zones</button>
         <button type="button" [class.sx-active]="colorMode() === 'price'" (click)="setColorMode('price')">Price</button>
       </div>
+
+      <button
+        type="button"
+        class="sx-mobile-shortlist-btn"
+        [class.is-active]="panel() === 'shortlist'"
+        (click)="togglePanel('shortlist'); mobileToolsOpen.set(false)"
+        aria-label="Saved Shortlist"
+        title="Shortlist">
+        <span class="material-symbols-outlined">favorite</span>
+        @if (shortlist().size > 0) {
+          <span class="sx-mobile-badge">{{ shortlist().size }}</span>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="sx-mobile-more-btn"
+        [class.is-active]="mobileToolsOpen()"
+        (click)="mobileToolsOpen.set(!mobileToolsOpen())"
+        aria-label="More map tools"
+        title="Color mode, Gallery, Brochure & Nearby">
+        <span class="material-symbols-outlined">more_horiz</span>
+      </button>
+
+      <a class="sx-dock-wa sx-mobile-inquire-btn" [href]="whatsappLink()" target="_blank" rel="noopener">
+        <span class="material-symbols-outlined">chat</span>
+        <span>{{ selected() ? 'Plot ' + selected()!.no : 'Inquire' }}</span>
+      </a>
     </div>
+
+    @if (mobileToolsOpen()) {
+      <div class="sx-mobile-tools-pop" role="dialog" aria-label="Map tools and color mode">
+        <div class="sx-mobile-seg" role="group" aria-label="Color coding mode">
+          <button type="button" [class.sx-active]="colorMode() === 'status'" (click)="setColorMode('status'); mobileToolsOpen.set(false)">Status</button>
+          <button type="button" [class.sx-active]="colorMode() === 'zone'" (click)="setColorMode('zone'); mobileToolsOpen.set(false)">Zones</button>
+          <button type="button" [class.sx-active]="colorMode() === 'price'" (click)="setColorMode('price'); mobileToolsOpen.set(false)">Price</button>
+        </div>
+        <div class="sx-mobile-pop-links">
+          <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'gallery'" (click)="togglePanel('gallery'); mobileToolsOpen.set(false)">
+            <span class="material-symbols-outlined">photo_library</span><span>Gallery</span>
+          </button>
+          <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'brochure'" (click)="togglePanel('brochure'); mobileToolsOpen.set(false)">
+            <span class="material-symbols-outlined">menu_book</span><span>Brochure</span>
+          </button>
+          <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'nearby'" (click)="togglePanel('nearby'); mobileToolsOpen.set(false)">
+            <span class="material-symbols-outlined">near_me</span><span>Nearby</span>
+          </button>
+          <a class="sx-dock-btn" [href]="directionsUrl()" target="_blank" rel="noopener" (click)="mobileToolsOpen.set(false)">
+            <span class="material-symbols-outlined">directions</span><span>Route</span>
+          </a>
+          <button type="button" class="sx-dock-btn" (click)="locateMe(); mobileToolsOpen.set(false)">
+            <span class="material-symbols-outlined">my_location</span><span>GPS</span>
+          </button>
+        </div>
+        <div class="sx-mobile-pop-sec">
+          <button type="button" class="sx-mobile-sec-btn" [class.sx-active]="panel() === 'settings'" (click)="togglePanel('settings'); mobileToolsOpen.set(false)">
+            <span class="material-symbols-outlined">settings</span>
+            <span>Settings</span>
+          </button>
+          <button type="button" class="sx-mobile-sec-btn" (click)="toggleHudTheme(); mobileToolsOpen.set(false)">
+            <span class="material-symbols-outlined">{{ hudTheme() === 'dark' ? 'light_mode' : 'dark_mode' }}</span>
+            <span>{{ hudTheme() === 'dark' ? 'Light' : 'Dark' }}</span>
+          </button>
+        </div>
+      </div>
+    }
 
     <div class="sx-bb-actions">
       <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'gallery'" (click)="togglePanel('gallery')">
@@ -706,7 +906,7 @@
       </button>
       <a class="sx-dock-wa" [href]="whatsappLink()" target="_blank" rel="noopener">
         <span class="material-symbols-outlined">chat</span>
-        <span>{{ selected() ? 'Inquire Plot ' + selected()!.no : 'Inquire Project' }}</span>
+        <span>WhatsApp</span>
       </a>
     </div>
   </footer>
@@ -1007,7 +1207,7 @@
         <div class="sx-modal-head">
           <div>
             <h3>Nearby Landmarks &amp; Road Routes</h3>
-            <p class="sx-modal-sub">Select a category or click any 3D landmark card to draw its road route &amp; distance</p>
+            <p class="sx-modal-sub">Select a category or click any landmark card to draw its road route &amp; distance</p>
           </div>
           <button type="button" class="sx-mini-icon" (click)="togglePanel(null)">
             <span class="material-symbols-outlined">close</span>
@@ -1019,7 +1219,7 @@
             <button type="button" class="sx-poi-cat-tile"
               [class.is-active]="poiCategoryFilter() === cat.id"
               (click)="setPoiCategory(cat.id)">
-              <span class="sx-3d-icon-btn sx-cat-{{ cat.catClass }}">
+              <span class="sx-poi-icon sx-cat-{{ cat.catClass }}">
                 <span class="material-symbols-outlined">{{ cat.icon }}</span>
               </span>
               <div class="sx-cat-tile-txt">
@@ -1035,7 +1235,7 @@
             <button type="button" class="sx-poi-card" [class.sx-active]="activePoi() === poi.id"
               (click)="focusPoi(poi)">
               <div class="sx-poi-card-top">
-                <span class="sx-3d-icon-btn sx-cat-{{ poi.category }}">
+                <span class="sx-poi-icon sx-cat-{{ poi.category }}">
                   <span class="material-symbols-outlined">{{ poi.icon }}</span>
                 </span>
                 <span class="sx-poi-dist-pill" [class.is-calculated]="activePoi() === poi.id || poi.source">
@@ -1060,10 +1260,10 @@
       </section>
     }
 
-    <!-- ACTIVE 3D LANDMARK DISTANCE HUD (Shown when any 3D map pin is clicked) -->
+    <!-- ACTIVE LANDMARK DISTANCE HUD (Shown when any nearby map pin is clicked) -->
     @if (activePoiDetail(); as ap) {
       <div class="sx-poi-active-hud" role="status" aria-live="polite">
-        <span class="sx-3d-icon-btn sx-cat-{{ ap.category }}">
+        <span class="sx-poi-icon sx-cat-{{ ap.category }}">
           <span class="material-symbols-outlined">{{ ap.icon }}</span>
         </span>
         <div class="sx-poi-active-info">

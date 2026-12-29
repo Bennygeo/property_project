@@ -10,13 +10,19 @@ import { Amenity, ColorMode, Plot, PlotStatus, Rect, SiteProject, Vec2 } from '.
 const FILTERED_COLOR = new THREE.Color('#5c564e');
 const SELECTED_COLOR = new THREE.Color('#0ea5e9');
 const WHITE = new THREE.Color('#ffffff');
-const PRICE_STOPS = ['#10b981', '#14b8a6', '#f59e0b', '#f97316', '#ef4444'].map(c => new THREE.Color(c));
+const PRICE_STOPS = ['#10b981', '#c9a23f', '#f59e0b', '#f97316', '#ef4444'].map(c => new THREE.Color(c));
 
 export interface StyleState {
   colorMode: ColorMode;
   visible: Set<string> | null;
   selectedId: string | null;
   hoveredId: string | null;
+}
+
+export interface SurroundingRoad {
+  points: Vec2[];
+  width: number;
+  name?: string;
 }
 
 interface PlotVisual {
@@ -105,9 +111,14 @@ export class SiteScene {
   private measureGroup = new THREE.Group();
   private poiGroup = new THREE.Group();
   private poiModelsGroup = new THREE.Group();
+  private projectLinkGroup = new THREE.Group();
+  private surroundingRoadsGroup = new THREE.Group();
   private lastPoiPoints: THREE.Vector3[] | null = null;
+  private lastProjectLinks: { to: THREE.Vector3; isNearest: boolean; archSign: number }[] | null = null;
   private currentZoom = 17.5;
   private lastRenderedRouteZoom = 17.5;
+  private lastRenderedLinkZoom = 17.5;
+  private layoutVisible = true;
   private selectedOutline: THREE.LineLoop | null = null;
   private priceMin = 0;
   private priceMax = 1;
@@ -116,7 +127,7 @@ export class SiteScene {
   constructor(private project: SiteProject) {
     this.site.rotation.z = (project.rotationDeg * Math.PI) / 180;
     this.root.add(this.site);
-    this.root.add(this.measureGroup, this.poiGroup, this.poiModelsGroup);
+    this.root.add(this.measureGroup, this.poiGroup, this.poiModelsGroup, this.projectLinkGroup, this.surroundingRoadsGroup);
     this.site.add(this.selectionGroup);
     const prices = project.plots.map(p => p.price);
     this.priceMin = Math.min(...prices);
@@ -150,7 +161,7 @@ export class SiteScene {
   }
 
   private buildRoads(): void {
-    const defaultRoadMat = new THREE.MeshBasicMaterial({ color: 0x26303c });
+    const defaultRoadMat = new THREE.MeshBasicMaterial({ color: 0x27272a });
     const curbMat = new THREE.LineBasicMaterial({ color: 0x94a3b8 });
     const dash = new THREE.LineDashedMaterial({ color: 0xe2e8f0, dashSize: 2.2, gapSize: 2.2 });
     const existingDash = new THREE.LineDashedMaterial({ color: 0xe2e8f0, dashSize: 2.6, gapSize: 2.2 });
@@ -394,13 +405,13 @@ export class SiteScene {
       } else if (id === selectedId) {
         v.top.opacity = 0.94;
       } else if (v.plot.status === 'available') {
-        v.top.opacity = 0.86;
+        v.top.opacity = 0.95;
       } else if (v.plot.status === 'hold') {
         v.top.opacity = 0.84;
       } else if (v.plot.status === 'booked' || v.plot.status === 'reserved') {
-        v.top.opacity = 0.65;
+        v.top.opacity = 0.45;
       } else {
-        v.top.opacity = 0.56;
+        v.top.opacity = 0.34;
       }
       v.label.visible = isVisible || id === selectedId;
       const outlineHex = !isVisible
@@ -465,21 +476,28 @@ export class SiteScene {
     return v.plot.edges.map(e => {
       const n = this.outwardNormal(e.a, e.b);
       const mid = { x: (e.a.x + e.b.x) / 2 + n.x * 2.2, y: (e.a.y + e.b.y) / 2 + n.y * 2.2 };
-      return { pos: this.localToWorld(mid, z), text: `${e.length.toFixed(2)} m` };
+      return { pos: this.localToWorld(mid, z), text: `${(e.length * 3.28084).toFixed(1)} ft` };
     });
   }
 
   // ───────────────────────────── frame update ─────────────────────────────
 
-  tick(timeMs: number): boolean {
-    if (this.selectedOutline) {
-      (this.selectedOutline.material as THREE.LineBasicMaterial).opacity = 0.55 + 0.45 * Math.sin(timeMs / 260) ** 2;
-      return true;
-    }
+  tick(_timeMs: number): boolean {
     return false;
   }
 
   // ───────────────────────────── layers & helpers ─────────────────────────────
+
+  isLayoutVisible(): boolean {
+    return this.layoutVisible;
+  }
+
+  setLayoutVisible(visible: boolean): void {
+    this.layoutVisible = visible;
+    this.site.visible = visible;
+    this.measureGroup.visible = visible;
+    this.surroundingRoadsGroup.visible = visible;
+  }
 
   setDim(value: number): void {
     this.baseDim = value;
@@ -490,8 +508,11 @@ export class SiteScene {
     this.currentZoom = zoom;
     this.zoomDimFactor = THREE.MathUtils.clamp((zoom - 13) / 2.5, 0, 1);
     this.syncDim();
-    if (this.lastPoiPoints && Math.abs(zoom - this.lastRenderedRouteZoom) >= 0.5) {
+    if (this.lastPoiPoints && Math.abs(zoom - this.lastRenderedRouteZoom) >= 0.25) {
       this.renderPoiRibbon(this.lastPoiPoints, zoom);
+    }
+    if (this.lastProjectLinks && Math.abs(zoom - this.lastRenderedLinkZoom) >= 0.25) {
+      this.renderProjectLinks(this.lastProjectLinks, zoom);
     }
   }
 
@@ -547,65 +568,59 @@ export class SiteScene {
   }
 
   private buildOuterBoundary(): void {
-    const isSurvey = this.project.id === 'samooha' || this.project.roads.some(r => r.id === 'r1');
     const b = this.project.bounds;
-    const rawPts: Vec2[] = isSurvey
-      ? [
-          { x: -35.2 + 6, y: 0 + 36 },
-          { x: 17.2 + 6, y: 0 + 36 },
-          { x: 18.3 + 6, y: -8.8 + 36 },
-          { x: 18.68 + 6, y: -17.0 + 36 },
-          { x: 19.05 + 6, y: -25.2 + 36 },
-          { x: 19.28 + 6, y: -33.4 + 36 },
-          { x: 19.5 + 6, y: -41.6 + 36 },
-          { x: 19.7 + 6, y: -49.8 + 36 },
-          { x: 19.9 + 6, y: -58.0 + 36 },
-          { x: 21.3 + 6, y: -58.0 + 36 },
-          { x: 21.3 + 6, y: -72.55 + 36 },
-          { x: -9.0 + 6, y: -72.0 + 36 },
-          { x: -27.0 + 6, y: -53.8 + 36 },
-          { x: -26.2 + 6, y: -50.2 + 36 },
-          { x: -25.8 + 6, y: -47.05 + 36 },
-          { x: -25.2 + 6, y: -43.85 + 36 },
-          { x: -18.6 + 6, y: -43.85 + 36 },
-          { x: -18.6 + 6, y: -32.5 + 36 },
-          { x: -35.2 + 6, y: -32.5 + 36 },
-          { x: -35.2 + 6, y: 0 + 36 }
-        ]
+    const rawPts: Vec2[] = this.project.boundary?.length
+      ? [...this.project.boundary, this.project.boundary[0]]
       : [
-          { x: b.x0 - 0.8, y: b.y0 - 0.8 },
-          { x: b.x1 + 0.8, y: b.y0 - 0.8 },
-          { x: b.x1 + 0.8, y: b.y1 + 0.8 },
-          { x: b.x0 - 0.8, y: b.y1 + 0.8 },
-          { x: b.x0 - 0.8, y: b.y0 - 0.8 }
+          { x: b.x0 - 0.6, y: b.y0 - 0.6 },
+          { x: b.x1 + 0.6, y: b.y0 - 0.6 },
+          { x: b.x1 + 0.6, y: b.y1 + 0.6 },
+          { x: b.x0 - 0.6, y: b.y1 + 0.6 },
+          { x: b.x0 - 0.6, y: b.y0 - 0.6 }
         ];
 
-    const casingPts = rawPts.map(p => new THREE.Vector3(p.x, p.y, 0.26));
-    const casingMat = new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide, depthTest: false });
-    const casingRibbon = new THREE.Mesh(this.buildRibbonGeometry(casingPts, 0.72, 0.26), casingMat);
-    casingRibbon.renderOrder = 13;
-    this.site.add(casingRibbon);
+    const wallMat = new THREE.MeshBasicMaterial({ color: 0xe6dfd3 });
+    const copingMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const pillarMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const capMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f });
 
-    const casingJointGeo = new THREE.CircleGeometry(0.72, 12);
-    for (let i = 0; i < casingPts.length - 1; i++) {
-      const cj = new THREE.Mesh(casingJointGeo, casingMat);
-      cj.position.set(casingPts[i].x, casingPts[i].y, 0.261);
-      cj.renderOrder = 13;
-      this.site.add(cj);
+    const ent = this.project.entrance;
+    for (let i = 0; i < rawPts.length - 1; i++) {
+      const a = rawPts[i];
+      const c = rawPts[i + 1];
+      const dx = c.x - a.x;
+      const dy = c.y - a.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 0.2) continue;
+
+      const mx = (a.x + c.x) / 2;
+      const my = (a.y + c.y) / 2;
+      // Leave the main entrance arch gap open.
+      if (ent && len < 10 && Math.hypot(mx - ent.x, my - ent.y) < 4.5) continue;
+
+      const angle = Math.atan2(dy, dx);
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(len, 0.46, 0.85), wallMat);
+      wall.position.set(mx, my, 0.425);
+      wall.rotation.z = angle;
+      this.site.add(wall);
+
+      const coping = new THREE.Mesh(new THREE.BoxGeometry(len, 0.58, 0.14), copingMat);
+      coping.position.set(mx, my, 0.88);
+      coping.rotation.z = angle;
+      this.site.add(coping);
     }
 
-    const pts3 = rawPts.map(p => new THREE.Vector3(p.x, p.y, 0.28));
-    const yellowMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, depthTest: false });
-    const ribbon = new THREE.Mesh(this.buildRibbonGeometry(pts3, 0.38, 0.28), yellowMat);
-    ribbon.renderOrder = 14;
-    this.site.add(ribbon);
+    const pillarGeo = new THREE.BoxGeometry(0.82, 0.82, 1.15);
+    const capGeo = new THREE.BoxGeometry(0.96, 0.96, 0.14);
+    for (let i = 0; i < rawPts.length - 1; i++) {
+      const pt = rawPts[i];
+      const pillar = new THREE.Mesh(pillarGeo, pillarMat);
+      pillar.position.set(pt.x, pt.y, 0.575);
+      this.site.add(pillar);
 
-    const jointGeo = new THREE.CircleGeometry(0.38, 12);
-    for (let i = 0; i < pts3.length - 1; i++) {
-      const jo = new THREE.Mesh(jointGeo, yellowMat);
-      jo.position.set(pts3[i].x, pts3[i].y, 0.281);
-      jo.renderOrder = 14;
-      this.site.add(jo);
+      const cap = new THREE.Mesh(capGeo, capMat);
+      cap.position.set(pt.x, pt.y, 1.18);
+      this.site.add(cap);
     }
   }
 
@@ -707,18 +722,20 @@ export class SiteScene {
     // True screen-pixel sizing via meters-per-pixel: ~9px gold stroke + ~15px espresso border at any zoom
     const cosLat = Math.cos((this.project.origin.lat * Math.PI) / 180);
     const mpp = (156543.03392 * cosLat) / Math.pow(2, zoom);
-    const casingHalf = THREE.MathUtils.clamp(7.5 * mpp, 2.2, 60);
-    const innerHalf = THREE.MathUtils.clamp(4.5 * mpp, 1.3, 36);
-    const pinOuterR = THREE.MathUtils.clamp(10.0 * mpp, 3.2, 72);
-    const pinInnerR = THREE.MathUtils.clamp(6.0 * mpp, 1.9, 44);
+    const casingHalf = THREE.MathUtils.clamp(7.5 * mpp, 2.2, 600);
+    const innerHalf = THREE.MathUtils.clamp(4.5 * mpp, 1.3, 360);
+    const pinOuterR = THREE.MathUtils.clamp(10.0 * mpp, 3.2, 720);
+    const pinInnerR = THREE.MathUtils.clamp(6.0 * mpp, 1.9, 440);
 
     const casingMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, side: THREE.DoubleSide, depthTest: false, depthWrite: false });
     const innerMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, depthTest: false, depthWrite: false });
 
     const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, casingHalf, 0.18), casingMat);
     casingMesh.renderOrder = 2;
+    casingMesh.frustumCulled = false;
     const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(pathPts, innerHalf, 0.18), innerMat);
     innerMesh.renderOrder = 3;
+    innerMesh.frustumCulled = false;
     this.poiGroup.add(casingMesh, innerMesh);
 
     // Smooth circular joint caps at vertices
@@ -746,6 +763,238 @@ export class SiteScene {
       inner.position.set(p.x, p.y, 0.18);
       inner.renderOrder = 5;
       this.poiGroup.add(outer, inner);
+    }
+  }
+
+  setProjectLinks(links: { to: THREE.Vector3; isNearest: boolean; archSign: number }[] | null): void {
+    if (!links || links.length === 0) {
+      this.lastProjectLinks = null;
+      this.projectLinkGroup.clear();
+      return;
+    }
+    this.lastProjectLinks = links;
+    this.renderProjectLinks(links, this.currentZoom);
+  }
+
+  private renderProjectLinks(links: { to: THREE.Vector3; isNearest: boolean; archSign: number }[], zoom: number): void {
+    this.lastRenderedLinkZoom = zoom;
+    this.projectLinkGroup.clear();
+
+    const cosLat = Math.cos((this.project.origin.lat * Math.PI) / 180);
+    const mpp = (156543.03392 * cosLat) / Math.pow(2, zoom);
+    const origin = new THREE.Vector3(0, 0, 0.2);
+
+    const casingMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, depthTest: false, depthWrite: false });
+    const nearestMat = new THREE.MeshBasicMaterial({ color: 0x0d9468, side: THREE.DoubleSide, depthTest: false, depthWrite: false });
+    const otherMat = new THREE.MeshBasicMaterial({ color: 0x3f3f46, side: THREE.DoubleSide, depthTest: false, depthWrite: false });
+
+    const originOuterR = THREE.MathUtils.clamp(7.5 * mpp, 2.5, 520);
+    const originInnerR = THREE.MathUtils.clamp(4.5 * mpp, 1.5, 320);
+
+    for (const link of links) {
+      const b = link.to;
+      const dx = b.x;
+      const dy = b.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 10) continue;
+
+      const nx = -dy / dist;
+      const ny = dx / dist;
+      const arch = Math.min(dist * 0.14, 340) * link.archSign;
+      const ctrl = new THREE.Vector3(dx / 2 + nx * arch, dy / 2 + ny * arch, 0.2);
+
+      const arcPts: THREE.Vector3[] = [];
+      const steps = 18;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const omt = 1 - t;
+        arcPts.push(new THREE.Vector3(
+          2 * omt * t * ctrl.x + t * t * b.x,
+          2 * omt * t * ctrl.y + t * t * b.y,
+          0.2
+        ));
+      }
+
+      const casingHalf = link.isNearest ? THREE.MathUtils.clamp(5.2 * mpp, 2.0, 380) : THREE.MathUtils.clamp(4.0 * mpp, 1.6, 300);
+      const innerHalf = link.isNearest ? THREE.MathUtils.clamp(3.0 * mpp, 1.2, 220) : THREE.MathUtils.clamp(2.2 * mpp, 1.0, 170);
+      const dotOuterR = link.isNearest ? originOuterR : THREE.MathUtils.clamp(6.0 * mpp, 2.0, 400);
+      const dotInnerR = link.isNearest ? originInnerR : THREE.MathUtils.clamp(3.5 * mpp, 1.2, 240);
+      const innerMat = link.isNearest ? nearestMat : otherMat;
+
+      const casingMesh = new THREE.Mesh(this.buildRibbonGeometry(arcPts, casingHalf, 0.2), casingMat);
+      casingMesh.renderOrder = link.isNearest ? 3 : 1;
+      casingMesh.frustumCulled = false;
+      const innerMesh = new THREE.Mesh(this.buildRibbonGeometry(arcPts, innerHalf, 0.2), innerMat);
+      innerMesh.renderOrder = link.isNearest ? 4 : 2;
+      innerMesh.frustumCulled = false;
+      this.projectLinkGroup.add(casingMesh, innerMesh);
+
+      const destOuter = new THREE.Mesh(new THREE.CircleGeometry(dotOuterR, 20), casingMat);
+      destOuter.position.set(b.x, b.y, 0.2);
+      destOuter.renderOrder = 5;
+      const destInner = new THREE.Mesh(new THREE.CircleGeometry(dotInnerR, 20), innerMat);
+      destInner.position.set(b.x, b.y, 0.2);
+      destInner.renderOrder = 6;
+      this.projectLinkGroup.add(destOuter, destInner);
+    }
+
+    const startOuter = new THREE.Mesh(new THREE.CircleGeometry(originOuterR, 20), casingMat);
+    startOuter.position.copy(origin);
+    startOuter.renderOrder = 5;
+    const startInner = new THREE.Mesh(new THREE.CircleGeometry(originInnerR, 20), nearestMat);
+    startInner.position.copy(origin);
+    startInner.renderOrder = 6;
+    this.projectLinkGroup.add(startOuter, startInner);
+  }
+
+  setSurroundingRoads(roads: SurroundingRoad[]): void {
+    while (this.surroundingRoadsGroup.children.length) {
+      const child = this.surroundingRoadsGroup.children.pop() as THREE.Object3D;
+      const obj = child as THREE.Mesh;
+      obj.geometry?.dispose?.();
+      const mat = obj.material as THREE.Material | THREE.Material[] | undefined;
+      if (Array.isArray(mat)) mat.forEach(m => m.dispose());
+      else mat?.dispose?.();
+    }
+    if (!roads.length) return;
+
+    const rad = (-this.project.rotationDeg * Math.PI) / 180;
+    const cosR = Math.cos(rad);
+    const sinR = Math.sin(rad);
+    const b = this.project.bounds;
+    const distOutsideBounds = (p: Vec2): number => {
+      const lx = p.x * cosR - p.y * sinR;
+      const ly = p.x * sinR + p.y * cosR;
+      const dx = lx < b.x0 ? b.x0 - lx : lx > b.x1 ? lx - b.x1 : 0;
+      const dy = ly < b.y0 ? b.y0 - ly : ly > b.y1 ? ly - b.y1 : 0;
+      return Math.hypot(dx, dy);
+    };
+
+    const roadColor = new THREE.Color('#2d3138');
+    const dashMat = new THREE.LineDashedMaterial({
+      color: 0xe2e8f0,
+      dashSize: 2.4,
+      gapSize: 2.4,
+      transparent: true,
+      opacity: 0.35
+    });
+
+    for (const road of roads) {
+      const pts = road.points;
+      if (pts.length < 2) continue;
+      const halfW = road.width / 2;
+      const n = pts.length;
+      const positions = new Float32Array(n * 2 * 3);
+      const alphas = new Float32Array(n * 2);
+      const indices: number[] = [];
+      const linePts: THREE.Vector3[] = [];
+
+      for (let i = 0; i < n; i++) {
+        const p = pts[i];
+        linePts.push(new THREE.Vector3(p.x, p.y, 0.055));
+
+        let nx = 0;
+        let ny = 0;
+        if (i === 0) {
+          const dx = pts[1].x - p.x;
+          const dy = pts[1].y - p.y;
+          const len = Math.hypot(dx, dy) || 1;
+          nx = -dy / len;
+          ny = dx / len;
+        } else if (i === n - 1) {
+          const dx = p.x - pts[i - 1].x;
+          const dy = p.y - pts[i - 1].y;
+          const len = Math.hypot(dx, dy) || 1;
+          nx = -dy / len;
+          ny = dx / len;
+        } else {
+          const dx1 = p.x - pts[i - 1].x;
+          const dy1 = p.y - pts[i - 1].y;
+          const l1 = Math.hypot(dx1, dy1) || 1;
+          const n1x = -dy1 / l1;
+          const n1y = dx1 / l1;
+
+          const dx2 = pts[i + 1].x - p.x;
+          const dy2 = pts[i + 1].y - p.y;
+          const l2 = Math.hypot(dx2, dy2) || 1;
+          const n2x = -dy2 / l2;
+          const n2y = dx2 / l2;
+
+          let mx = n1x + n2x;
+          let my = n1y + n2y;
+          const mLen = Math.hypot(mx, my);
+          if (mLen < 0.001) {
+            nx = n1x;
+            ny = n1y;
+          } else {
+            mx /= mLen;
+            my /= mLen;
+            const dot = mx * n1x + my * n1y;
+            const scale = Math.min(1.6, 1 / Math.max(0.4, dot));
+            nx = mx * scale;
+            ny = my * scale;
+          }
+        }
+
+        const t = Math.max(0, Math.min(1, 1 - distOutsideBounds(p) / 50));
+        const alpha = t * t * (3 - 2 * t);
+
+        const idx = i * 2;
+        positions[idx * 3] = p.x + nx * halfW;
+        positions[idx * 3 + 1] = p.y + ny * halfW;
+        positions[idx * 3 + 2] = 0.05;
+        alphas[idx] = alpha;
+
+        positions[(idx + 1) * 3] = p.x - nx * halfW;
+        positions[(idx + 1) * 3 + 1] = p.y - ny * halfW;
+        positions[(idx + 1) * 3 + 2] = 0.05;
+        alphas[idx + 1] = alpha;
+
+        if (i < n - 1) {
+          indices.push(idx, idx + 1, idx + 2, idx + 1, idx + 3, idx + 2);
+        }
+      }
+
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geom.setAttribute('aAlpha', new THREE.BufferAttribute(alphas, 1));
+      geom.setIndex(indices);
+
+      const mat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        uniforms: {
+          uColor: { value: roadColor },
+          uOpacity: { value: 0.82 }
+        },
+        vertexShader: `
+          attribute float aAlpha;
+          varying float vAlpha;
+          void main() {
+            vAlpha = aAlpha;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          uniform float uOpacity;
+          varying float vAlpha;
+          void main() {
+            gl_FragColor = vec4(uColor, uOpacity * vAlpha);
+          }
+        `
+      });
+
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.renderOrder = -1;
+      mesh.frustumCulled = false;
+      this.surroundingRoadsGroup.add(mesh);
+
+      const centerLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(linePts), dashMat);
+      centerLine.computeLineDistances();
+      centerLine.renderOrder = 0;
+      this.surroundingRoadsGroup.add(centerLine);
     }
   }
 

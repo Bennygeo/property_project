@@ -8,9 +8,13 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
+use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
@@ -18,10 +22,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     Response::error('Method not allowed', 405);
 }
 
+$db = (new Database())->getConnection();
+AuthToken::requireUser($db);
+
 // Target directory for uploaded property images
 $uploadBaseDir = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'properties';
 if (!is_dir($uploadBaseDir)) {
-    if (!mkdir($uploadBaseDir, 0777, true) && !is_dir($uploadBaseDir)) {
+    if (!mkdir($uploadBaseDir, 0755, true) && !is_dir($uploadBaseDir)) {
         Response::error('Failed to create server upload directory', 500);
     }
 }
@@ -127,14 +134,9 @@ function processSingleUpload(string $originalName, string $tmpPath, int $size, s
     ];
 
     if (!isset($allowedMimes[$mimeType])) {
-        // Also check extension fallback for cameras/browsers that report octet-stream
-        $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-        if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'avif', 'pdf'])) {
-            return ['success' => false, 'error' => "File '{$originalName}' is not a supported format. Allowed: JPG, PNG, WEBP, GIF, AVIF, HEIC, PDF."];
-        }
-    } else {
-        $ext = $allowedMimes[$mimeType];
+        return ['success' => false, 'error' => "File '{$originalName}' has unsupported MIME type '{$mimeType}'. Allowed: JPG, PNG, WEBP, GIF, AVIF, HEIC, PDF."];
     }
+    $ext = $allowedMimes[$mimeType];
 
     // Generate secure random filename
     $filename = 'prop_' . date('Ymd_His') . '_' . bin2hex(random_bytes(6)) . '.' . $ext;

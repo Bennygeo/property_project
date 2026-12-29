@@ -10,10 +10,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../config/razorpay.php';
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Config\RazorpayConfig;
 use Mannidam\Helpers\Response;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
@@ -30,19 +32,20 @@ $orderId   = trim((string)($input['razorpay_order_id'] ?? $input['razorpayOrderI
 $paymentId = trim((string)($input['razorpay_payment_id'] ?? $input['razorpayPaymentId'] ?? $input['paymentId'] ?? ''));
 $signature = trim((string)($input['razorpay_signature'] ?? $input['razorpaySignature'] ?? $input['signature'] ?? ''));
 $planId    = trim((string)($input['planId'] ?? ''));
-$userId    = max(1, (int)($input['userId'] ?? 1));
 
 if (empty($orderId) || empty($paymentId) || empty($signature) || empty($planId)) {
     Response::error('Missing required Razorpay payment credentials or plan ID', 422);
 }
+
+$db = (new Database())->getConnection();
+$auth = AuthToken::requireUser($db);
+$userId = (int)$auth['userId'];
 
 // 1. Cryptographic Signature Verification
 $isValid = RazorpayConfig::verifySignature($orderId, $paymentId, $signature);
 if (!$isValid) {
     Response::error('Invalid Razorpay signature. Potential tampering detected — plan activation denied.', 403);
 }
-
-$db = (new Database())->getConnection();
 
 try {
     $db->beginTransaction();

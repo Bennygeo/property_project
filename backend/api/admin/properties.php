@@ -11,15 +11,18 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/property_master_helper.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
 use Mannidam\Helpers\PropertyMasterHelper;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
 $method = $_SERVER['REQUEST_METHOD'];
 $db = (new Database())->getConnection();
+AuthToken::requireAdmin($db);
 
 // Determine which table to use
 $useProjectsTable = true;

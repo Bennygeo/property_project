@@ -64,23 +64,15 @@ export interface PropertyTypeOption {
             Explore multiple developers, compare projects, discover emerging locations and shortlist your ideal plot with professional guidance.
           </p>
 
-          <!-- Buy / Resale Plots / Apartments / Post / Commercial Mode Tabs -->
+          <!-- Plots / Apartments / Commercial Mode Tabs -->
           <div class="hero-buy-sell-tabs" role="tablist" aria-label="Search and listing modes">
             <button 
               type="button" 
               class="buy-sell-tab-btn" 
               [class.active]="activeHeroTab() === 'buy'" 
               (click)="setHeroTab('buy')" 
-              title="Explore new gated plot projects">
-              <span>New Plots</span>
-            </button>
-            <button 
-              type="button" 
-              class="buy-sell-tab-btn" 
-              [class.active]="activeHeroTab() === 'resale-plots'" 
-              (click)="setHeroTab('resale-plots')" 
-              title="Explore verified resale plots from direct owners">
-              <span>Resale Plots</span>
+              title="Explore new gated plot projects and verified resale plots">
+              <span>Plots</span>
             </button>
             <button 
               type="button" 
@@ -98,16 +90,6 @@ export interface PropertyTypeOption {
               title="Explore commercial plots and retail spaces">
               <span>Commercial</span>
             </button>
-            @if (propertyService.hasAgriculturalProperties()) {
-              <button 
-                type="button" 
-                class="buy-sell-tab-btn" 
-                [class.active]="activeHeroTab() === 'agricultural'" 
-                (click)="setHeroTab('agricultural')" 
-                title="Explore agricultural land and farm plots">
-                <span>Agriculture</span>
-              </button>
-            }
           </div>
         </div>
 
@@ -2855,7 +2837,8 @@ export class HeroSearchComponent implements OnInit {
     { value: 'Gated CMDA Plots', label: 'New Plot Projects', icon: 'terrain', desc: 'Sanctioned residential layouts' },
     { value: 'Resale Plots', label: 'Resale Plots', icon: 'sell', desc: 'Verified owner & investor plots' },
     { value: 'Apartments & Flats', label: 'Apartments & Flats', icon: 'apartment', desc: 'New launches & ready-to-move flats' },
-    { value: 'Commercial', label: 'Commercial Plots', icon: 'domain', desc: 'Grade-A retail & office parks' },
+    { value: 'Resale Flats', label: 'Resale Flats', icon: 'home_work', desc: 'Ready-to-move owner resale flats' },
+    { value: 'Commercial Spaces', label: 'Commercial Plots & Spaces', icon: 'domain', desc: 'Grade-A retail, commercial plots & office parks' },
     { value: 'Agricultural Lands', label: 'Agricultural & Farm Land', icon: 'yard', desc: 'Agri land & managed farm plots' }
   ];
 

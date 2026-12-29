@@ -36,8 +36,8 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
         </div>
       </div>
 
-      <!-- Real Loaded Data: Continuous Marquee Scrolling Effect (First 10 Developers) -->
-      <div *ngIf="!isLoading()" class="marquee-wrapper" aria-label="Top 10 verified developers marquee">
+      <!-- Real Loaded Data: Continuous Marquee Scrolling Effect (only when 5+ developers) -->
+      <div *ngIf="!isLoading()" class="marquee-wrapper" [class.marquee-static]="topDevelopers().length < 5" aria-label="Top 10 verified developers marquee">
         <div class="marquee-group">
           <article *ngFor="let dev of topDevelopers(); trackBy: trackByName" class="developer-card marquee-card">
             <a [routerLink]="['/builder', dev.name]" class="card-main-link"
@@ -55,7 +55,7 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
           </article>
         </div>
 
-        <div class="marquee-group" aria-hidden="true">
+        <div *ngIf="topDevelopers().length >= 5" class="marquee-group" aria-hidden="true">
           <article *ngFor="let dev of topDevelopers(); trackBy: trackByName" class="developer-card marquee-card">
             <a [routerLink]="['/builder', dev.name]" class="card-main-link"
               [title]="'View projects developed by ' + dev.name" tabindex="-1">
@@ -191,6 +191,17 @@ import { PropertyService, DeveloperSummary } from '../../../../core/services/pro
     .marquee-wrapper:hover .marquee-group,
     .marquee-wrapper:focus-within .marquee-group {
       animation-play-state: paused;
+    }
+
+    .marquee-wrapper.marquee-static {
+      mask-image: none;
+      -webkit-mask-image: none;
+      overflow-x: auto;
+    }
+
+    .marquee-wrapper.marquee-static .marquee-group {
+      animation: none;
+      transform: none;
     }
 
     @keyframes scrollMarquee {

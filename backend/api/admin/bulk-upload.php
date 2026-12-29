@@ -16,11 +16,13 @@ require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/settings.php';
 require_once __DIR__ . '/../../helpers/media.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
 use Mannidam\Helpers\Settings;
 use Mannidam\Helpers\Media;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
@@ -34,9 +36,14 @@ if (!$input) {
 }
 
 $db = (new Database())->getConnection();
+$adminAuth = AuthToken::requireAdmin($db);
 
 $action = $input['action'] ?? 'import';
 $clearExisting = !empty($input['clearExisting']);
+
+if (($action === 'clear_all' || $clearExisting) && !in_array($adminAuth['role'], ['super_admin', 'admin'], true)) {
+    Response::error('Only Super Admin or Admin can clear database records.', 403);
+}
 
 // Check if legacy properties BASE TABLE exists (ignore MySQL VIEWs)
 $hasPropertiesTable = false;

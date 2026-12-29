@@ -6,9 +6,6 @@
  * 
  * Usage via CLI:
  *   php backend/database/run_migration.php
- * 
- * Usage via Browser:
- *   http://localhost/backend/database/run_migration.php?token=prod_migrate_2026
  */
 
 declare(strict_types=1);
@@ -21,13 +18,10 @@ use Mannidam\Helpers\Response;
 
 Response::initCors();
 
-// Security token for web execution
-$token = $_GET['token'] ?? '';
-$isCli = (php_sapi_name() === 'cli');
-
-if (!$isCli && $token !== 'prod_migrate_2026') {
-    Response::error('Unauthorized: Pass ?token=prod_migrate_2026 to execute migration', 403);
-    exit;
+// Strictly CLI-only execution
+if (php_sapi_name() !== 'cli') {
+    http_response_code(403);
+    exit('Forbidden: CLI execution only');
 }
 
 try {

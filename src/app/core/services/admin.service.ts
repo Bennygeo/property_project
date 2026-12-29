@@ -342,6 +342,9 @@ export class AdminService {
           this.currentAdmin.set(admData);
           this.activePersona.set(admData);
           localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(admData));
+          if (res.data.admin.token) {
+            localStorage.setItem('findaplot_admin_token', String(res.data.admin.token));
+          }
           localStorage.setItem('findaplot_auth_user', JSON.stringify({
             id: admData.id,
             name: admData.name,
@@ -379,6 +382,7 @@ export class AdminService {
     this.currentAdmin.set(null);
     this.activePersona.set(ADMIN_PERSONAS[0]);
     localStorage.removeItem(ADMIN_STORAGE_KEY);
+    localStorage.removeItem('findaplot_admin_token');
     localStorage.removeItem('mannidam_admin_session');
     try {
       const u = JSON.parse(localStorage.getItem('findaplot_auth_user') || '{}');

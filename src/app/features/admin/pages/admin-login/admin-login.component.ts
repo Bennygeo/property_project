@@ -14,7 +14,6 @@ export interface AdminCredentialInfo {
   avatarInitials: string;
   badgeColor: string;
   email: string;
-  defaultPassword: string;
   department?: string;
   responsibility?: string;
   dashboardRoute: string;
@@ -30,7 +29,6 @@ export const ADMIN_CREDENTIALS: AdminCredentialInfo[] = [
     avatarInitials: 'BE',
     badgeColor: 'purple',
     email: 'benny@findaplot.com',
-    defaultPassword: 'benny@2026',
     department: 'Platform Governance & Technology',
     responsibility: 'Full platform access & role management',
     dashboardRoute: '/admin'
@@ -44,7 +42,6 @@ export const ADMIN_CREDENTIALS: AdminCredentialInfo[] = [
     avatarInitials: 'CB',
     badgeColor: 'cyan',
     email: 'developer@casagrand.com',
-    defaultPassword: 'developer@2026',
     department: 'Casagrand Premier Builder Workspace',
     responsibility: 'Access only authorized company and projects',
     dashboardRoute: '/developer'
@@ -58,7 +55,6 @@ export const ADMIN_CREDENTIALS: AdminCredentialInfo[] = [
     avatarInitials: 'SE',
     badgeColor: 'indigo',
     email: 'sales@findaplot.in',
-    defaultPassword: 'sales@2026',
     department: 'Investor Relations & Direct Sales',
     responsibility: 'Manage assigned leads and customer follow-ups',
     dashboardRoute: '/portal/sales'
@@ -72,7 +68,6 @@ export const ADMIN_CREDENTIALS: AdminCredentialInfo[] = [
     avatarInitials: 'PA',
     badgeColor: 'emerald',
     email: 'advisor@findaplot.in',
-    defaultPassword: 'advisor@2026',
     department: 'Cadastral & Investment Advisory',
     responsibility: 'Manage advisory sessions and recommendations',
     dashboardRoute: '/portal/advisor'
@@ -86,7 +81,6 @@ export const ADMIN_CREDENTIALS: AdminCredentialInfo[] = [
     avatarInitials: 'OE',
     badgeColor: 'amber',
     email: 'operations@findaplot.in',
-    defaultPassword: 'operations@2026',
     department: 'Field Operations & Verification',
     responsibility: 'Manage site visits and coordination',
     dashboardRoute: '/portal/operations'
@@ -100,7 +94,6 @@ export const ADMIN_CREDENTIALS: AdminCredentialInfo[] = [
     avatarInitials: 'FA',
     badgeColor: 'green',
     email: 'finance@findaplot.in',
-    defaultPassword: 'finance@2026',
     department: 'Corporate Accounts & Settlements',
     responsibility: 'Payments, subscriptions and commissions',
     dashboardRoute: '/portal/finance'
@@ -114,7 +107,6 @@ export const ADMIN_CREDENTIALS: AdminCredentialInfo[] = [
     avatarInitials: 'GA',
     badgeColor: 'rose',
     email: 'gis@findaplot.in',
-    defaultPassword: 'gis@2026',
     department: 'Spatial Data, GIS & Media Production',
     responsibility: 'Localities, maps, media and project information',
     dashboardRoute: '/portal/gis'
@@ -145,9 +137,8 @@ export class AdminLoginComponent {
 
   quickSelect(cred: AdminCredentialInfo): void {
     this.loginId.set(cred.email);
-    this.password.set(cred.defaultPassword);
+    this.password.set('');
     this.errorMessage.set('');
-    this.onSubmit();
   }
 
   onSubmit(): void {

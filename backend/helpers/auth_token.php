@@ -201,4 +201,90 @@ class AuthToken {
             'claims'      => $claims,
         ];
     }
+
+    /**
+     * Strictly verifies Bearer JWT for any active authenticated user (buyer, developer, or staff/admin).
+     */
+    public static function requireUser(PDO $db): array {
+        self::ensureUsersAuthColumns($db);
+
+        $token = self::getBearerToken();
+        if (!$token) {
+            self::deny('Authentication required. Please sign in.', 401);
+        }
+
+        $claims = self::verify($token);
+        if (!$claims) {
+            self::deny('Session expired or invalid token. Please sign in again.', 401);
+        }
+
+        $userId = (int)($claims['userId'] ?? 0);
+        if ($userId <= 0) {
+            self::deny('Invalid session claims.', 401);
+        }
+
+        $stmt = $db->prepare("
+            SELECT id, name, email, phone, role, developer_id, status, permissions,
+                   COALESCE(token_version, 1) AS token_version
+            FROM users
+            WHERE id = ?
+            LIMIT 1
+        ");
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$user) {
+            self::deny('Account not found. Please sign in again.', 401);
+        }
+
+        $status = strtolower(trim((string)($user['status'] ?? 'active')));
+        if ($status !== 'active') {
+            self::deny('Account has been suspended or revoked.', 403);
+        }
+
+        $dbTokenVer = (int)($user['token_version'] ?? 1);
+        $claimTokenVer = (int)($claims['tokenVersion'] ?? 1);
+        if ($dbTokenVer !== $claimTokenVer) {
+            self::deny('Your session has been invalidated. Please sign in again.', 401);
+        }
+
+        $role = strtolower(trim((string)($user['role'] ?? 'buyer')));
+        $perms = [];
+        if (!empty($user['permissions'])) {
+            $decoded = json_decode((string)$user['permissions'], true);
+            if (is_array($decoded)) {
+                $perms = $decoded;
+            }
+        }
+
+        return [
+            'user'        => $user,
+            'userId'      => (int)$user['id'],
+            'role'        => $role,
+            'developerId' => (int)($user['developer_id'] ?? 0),
+            'permissions' => $perms,
+            'claims'      => $claims,
+        ];
+    }
+
+    /**
+     * Strictly verifies Bearer JWT and enforces an authorized admin/staff role.
+     */
+    public static function requireAdmin(PDO $db, ?array $allowedRoles = null): array {
+        $ctx = self::requireUser($db);
+        $roles = $allowedRoles ?? [
+            'super_admin',
+            'admin',
+            'co_admin',
+            'sales_executive',
+            'property_advisor',
+            'operations_executive',
+            'finance_admin',
+            'content_gis_admin',
+        ];
+        if (!in_array($ctx['role'], $roles, true)) {
+            self::deny('Access denied: Administrative authorization required.', 403);
+        }
+        return $ctx;
+    }
 }

@@ -1,8 +1,8 @@
 /// <reference types="google.maps" />
 import * as THREE from 'three';
 import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
-import { ColorMode, PlotStatus, SiteProject } from '../data/site-explorer.models';
-import { SiteScene } from './site-scene';
+import { ColorMode, PlotStatus, SiteProject, Vec2 } from '../data/site-explorer.models';
+import { SiteScene, SurroundingRoad } from './site-scene';
 
 /**
  * SiteMapEngine — renders the plotted layout with Three.js either
@@ -98,6 +98,7 @@ export class SiteMapEngine {
   private lastVisibleIds: Set<string> | null = null;
   private lastDim = 0;
   private lastShowLabels = true;
+  private viewInsets = { left: 0, right: 0, top: 0, bottom: 0 };
 
   private driver!: Driver;
   private mapEl!: HTMLDivElement;
@@ -118,6 +119,7 @@ export class SiteMapEngine {
   private measurePts: THREE.Vector3[] = [];
   private disposed = false;
   private listeners: [string, EventListener, boolean][] = [];
+  private surroundingRoadsCache = new Map<string, SurroundingRoad[]>();
 
   constructor(private host: HTMLElement, readonly projects: SiteProject[], activeProjectId: string, private opts: EngineOptions) {
     this.worldOrigin = projects[0].origin;
@@ -142,6 +144,121 @@ export class SiteMapEngine {
     this.content.applyStyle({ colorMode: this.lastColorMode, visible: this.lastVisibleIds });
     this.content.setDim(this.lastDim);
     this.content.setLayer('labels', this.lastShowLabels);
+    void this.loadSurroundingRoads(proj);
+  }
+
+  private distOutsideBounds(p: Vec2, proj: SiteProject): number {
+    const rad = (-proj.rotationDeg * Math.PI) / 180;
+    const lx = p.x * Math.cos(rad) - p.y * Math.sin(rad);
+    const ly = p.x * Math.sin(rad) + p.y * Math.cos(rad);
+    const b = proj.bounds;
+    const dx = lx < b.x0 ? b.x0 - lx : lx > b.x1 ? lx - b.x1 : 0;
+    const dy = ly < b.y0 ? b.y0 - ly : ly > b.y1 ? ly - b.y1 : 0;
+    return Math.hypot(dx, dy);
+  }
+
+  private async loadSurroundingRoads(proj: SiteProject): Promise<void> {
+    const cached = this.surroundingRoadsCache.get(proj.id);
+    if (cached) {
+      this.content.setSurroundingRoads(cached);
+      this.driver?.requestRender();
+      return;
+    }
+
+    const b = proj.bounds;
+    const maxCorner = Math.max(
+      Math.hypot(b.x0, b.y0),
+      Math.hypot(b.x1, b.y0),
+      Math.hypot(b.x1, b.y1),
+      Math.hypot(b.x0, b.y1)
+    );
+    const queryRadius = Math.ceil(maxCorner + 55);
+    const query = `[out:json][timeout:10];way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street)$"](around:${queryRadius},${proj.origin.lat},${proj.origin.lng});out body;>;out skel qt;`;
+
+    const widthByHighway: Record<string, number> = {
+      motorway: 12,
+      trunk: 12,
+      primary: 11,
+      secondary: 9.5,
+      tertiary: 8.5,
+      residential: 7.0,
+      unclassified: 7.0,
+      service: 5.0,
+      living_street: 5.0
+    };
+
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 10000);
+      const resp = await fetch('https://overpass-api.de/api/interpreter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `data=${encodeURIComponent(query)}`,
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      if (!resp.ok) return;
+
+      const data = await resp.json() as {
+        elements?: Array<{ type: string; id: number; lat?: number; lon?: number; nodes?: number[]; tags?: Record<string, string> }>;
+      };
+      const elements = data?.elements ?? [];
+      const cosLat = Math.cos((proj.origin.lat * Math.PI) / 180);
+      const nodes = new Map<number, Vec2>();
+      for (const el of elements) {
+        if (el.type === 'node' && typeof el.lat === 'number' && typeof el.lon === 'number') {
+          nodes.set(el.id, {
+            x: (el.lon - proj.origin.lng) * EARTH_M_PER_DEG * cosLat,
+            y: (el.lat - proj.origin.lat) * 110540
+          });
+        }
+      }
+
+      const roads: SurroundingRoad[] = [];
+      for (const el of elements) {
+        if (el.type !== 'way' || !el.nodes?.length) continue;
+        const hw = el.tags?.['highway'] ?? 'residential';
+        const width = widthByHighway[hw] ?? 7.0;
+        const rawPts = el.nodes.map(id => nodes.get(id)).filter((p): p is Vec2 => !!p);
+        if (rawPts.length < 2) continue;
+
+        // Subdivide long segments into ~4m steps for smooth 50m clipping and fade-out.
+        const dense: Vec2[] = [rawPts[0]];
+        for (let i = 1; i < rawPts.length; i++) {
+          const a = rawPts[i - 1];
+          const c = rawPts[i];
+          const segLen = Math.hypot(c.x - a.x, c.y - a.y);
+          const steps = Math.max(1, Math.ceil(segLen / 4));
+          for (let s = 1; s <= steps; s++) {
+            const t = s / steps;
+            dense.push({ x: a.x + (c.x - a.x) * t, y: a.y + (c.y - a.y) * t });
+          }
+        }
+
+        let current: Vec2[] = [];
+        for (const pt of dense) {
+          if (this.distOutsideBounds(pt, proj) <= 50) {
+            current.push(pt);
+          } else if (current.length >= 2) {
+            roads.push({ points: current, width, name: el.tags?.['name'] });
+            current = [];
+          } else {
+            current = [];
+          }
+        }
+        if (current.length >= 2) {
+          roads.push({ points: current, width, name: el.tags?.['name'] });
+        }
+      }
+
+      this.surroundingRoadsCache.set(proj.id, roads);
+      if (!this.disposed && this.activeProject.id === proj.id) {
+        this.content.setSurroundingRoads(roads);
+        this.driver?.requestRender();
+      }
+    } catch {
+      // Silently ignore network/timeout errors when offline.
+    }
   }
 
   // ── lifecycle ──
@@ -218,8 +335,8 @@ export class SiteMapEngine {
         }
       }
 
-      if (this.content.root.visible !== showLayout) {
-        this.content.root.visible = showLayout;
+      if (this.content.isLayoutVisible() !== showLayout) {
+        this.content.setLayoutVisible(showLayout);
         if (!showLayout) {
           this.hoveredId = null;
           this.host.style.cursor = '';
@@ -235,17 +352,6 @@ export class SiteMapEngine {
     });
   }
 
-  private getPoiModelImage(category: string): string {
-    switch (category) {
-      case 'school': return 'site-explorer/landmarks/school-3d.png';
-      case 'college': return 'site-explorer/landmarks/college-3d.png';
-      case 'hospital': return 'site-explorer/landmarks/hospital-3d.png';
-      case 'transit': return 'site-explorer/landmarks/transit-3d.png';
-      case 'highway': return 'site-explorer/landmarks/highway-3d.png';
-      default: return 'site-explorer/landmarks/shopping-3d.png';
-    }
-  }
-
   private refreshPoiMarkers(): void {
     for (const key of [...this.labels.keys()]) {
       if (key.startsWith('poi-mark-') || key === 'site-origin-pin') this.removeLabel(key);
@@ -259,28 +365,34 @@ export class SiteMapEngine {
     const rad = (this.activeProject.rotationDeg * Math.PI) / 180;
     const rx = cx * Math.cos(rad) - topY * Math.sin(rad);
     const ry = cx * Math.sin(rad) + topY * Math.cos(rad);
+    const availCount = this.activeProject.plots.filter(p => p.status === 'available').length;
+    const totalCount = this.activeProject.plots.length;
     this.setLabel(
       'site-origin-pin',
       new THREE.Vector3(off.x + rx, off.y + ry, 2.2),
       `<div class="sx-our-project-pin">` +
-        `<span class="sx-op-dot"><span class="material-symbols-outlined">home</span></span>` +
-        `<span>Our Project</span>` +
+        (this.activeProject.logo
+          ? `<span class="sx-site-thumb"><img class="sx-site-logo" src="${this.activeProject.logo}" alt="${this.activeProject.name}" /></span>`
+          : `<span class="sx-op-badge"><span class="material-symbols-outlined">home</span></span>`) +
+        `<div class="sx-op-txt">` +
+          `<span class="sx-op-eyebrow">OUR PROJECT</span>` +
+          `<b>${this.activeProject.name}</b>` +
+          `<small>${availCount} / ${totalCount} plots available · ${this.activeProject.rera}</small>` +
+        `</div>` +
       `</div>`
     );
 
     for (const poi of this.activeProject.pois) {
       const key = `poi-mark-${poi.id}`;
       const estKm = +(Math.hypot(poi.offset.x, poi.offset.y) / 1000 * 1.25).toFixed(1);
-      const modelSrc = this.getPoiModelImage(poi.category);
       this.setLabel(
         key,
         new THREE.Vector3(off.x + poi.offset.x, off.y + poi.offset.y, 1.6),
-        `<button type="button" class="sx-3d-map-pin sx-poi-cat-${poi.category}" data-poi-id="${poi.id}" data-poi-cat="${poi.category}" title="Click to calculate road route to ${poi.name}">` +
+        `<button type="button" class="sx-poi-map-pin sx-poi-cat-${poi.category}" data-poi-id="${poi.id}" data-poi-cat="${poi.category}" title="Click to calculate road route to ${poi.name}">` +
           `<span class="sx-poi-gold-pill">` +
             `<span class="sx-pin-circle sx-cat-${poi.category}"><span class="material-symbols-outlined">${poi.icon}</span></span>` +
-            `<span class="sx-poi-pill-txt"><b>${poi.name}</b><small class="sx-pin-km">(${estKm.toFixed(1)} km)</small></span>` +
+            `<span class="sx-poi-pill-txt"><b>${poi.name}</b><small class="sx-pin-km">· ${estKm.toFixed(1)} km</small></span>` +
           `</span>` +
-          `<img class="sx-poi-3d-model" src="${modelSrc}" alt="${poi.name}" loading="lazy" />` +
         `</button>`
       );
       const entry = this.labels.get(key);
@@ -306,22 +418,152 @@ export class SiteMapEngine {
     }
   }
 
+  private miniLayoutSvg(proj: SiteProject): string {
+    if (!proj.plots.length) return '';
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const pl of proj.plots) {
+      for (const pt of pl.polygon) {
+        if (pt.x < minX) minX = pt.x;
+        if (pt.x > maxX) maxX = pt.x;
+        if (pt.y < minY) minY = pt.y;
+        if (pt.y > maxY) maxY = pt.y;
+      }
+    }
+    const w = Math.max(1, maxX - minX);
+    const h = Math.max(1, maxY - minY);
+    const pad = 2;
+    const vw = 44 - pad * 2;
+    const vh = 32 - pad * 2;
+    const s = Math.min(vw / w, vh / h);
+    const ox = pad + (vw - w * s) / 2;
+    const oy = pad + (vh - h * s) / 2;
+    const polys = proj.plots.map(pl => {
+      const fill = pl.status === 'available' ? '#0d9468' : pl.status === 'booked' ? '#a34949' : '#52525b';
+      const pts = pl.polygon.map(pt => `${(ox + (pt.x - minX) * s).toFixed(1)},${(oy + (maxY - pt.y) * s).toFixed(1)}`).join(' ');
+      return `<polygon points="${pts}" fill="${fill}" stroke="#ffffff" stroke-width="0.45"/>`;
+    }).join('');
+    return `<svg viewBox="0 0 44 32" class="sx-site-mini-svg" aria-hidden="true">${polys}</svg>`;
+  }
+
   private syncProjectPins(layoutVisible: boolean): void {
+    const activePos = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
+    let nearestProj: SiteProject | null = null;
+    let nearestDistM = Infinity;
+    const distByProj = new Map<string, number>();
+    const within5Km: { proj: SiteProject; dx: number; dy: number; dist: number; angle: number }[] = [];
+
+    for (const proj of this.projects) {
+      if (proj.id === this.activeProject.id) {
+        distByProj.set(proj.id, 0);
+        continue;
+      }
+      const pos = this.latLngToWorld(proj.origin.lat, proj.origin.lng);
+      const dx = pos.x - activePos.x;
+      const dy = pos.y - activePos.y;
+      const d = Math.hypot(dx, dy);
+      distByProj.set(proj.id, d);
+      if (d < nearestDistM) {
+        nearestDistM = d;
+        nearestProj = proj;
+      }
+      if (d <= 5000) {
+        within5Km.push({ proj, dx, dy, dist: d, angle: Math.atan2(dy, dx) });
+      }
+    }
+
+    const activeCtaKeys = new Set<string>();
+    if (!layoutVisible && within5Km.length > 0 && !this.labels.has('poi-active')) {
+      within5Km.sort((a, b) => a.angle - b.angle);
+      const links = within5Km.map((item, idx) => {
+        const archSign = idx % 2 === 0 ? 1 : -1;
+        const isNearest = item.proj.id === nearestProj?.id;
+        return { to: new THREE.Vector3(item.dx, item.dy, 0.2), isNearest, archSign, item };
+      });
+      this.content.setProjectLinks(links.map(l => ({ to: l.to, isNearest: l.isNearest, archSign: l.archSign })));
+
+      for (const l of links) {
+        const { proj, dx, dy, dist } = l.item;
+        const ctaKey = `project-link-cta-${proj.id}`;
+        activeCtaKeys.add(ctaKey);
+        const arch = Math.min(dist * 0.14, 340) * l.archSign;
+        const nx = -dy / (dist || 1);
+        const ny = dx / (dist || 1);
+        const ctrlX = dx / 2 + nx * arch;
+        const ctrlY = dy / 2 + ny * arch;
+        const t = 0.56;
+        const omt = 1 - t;
+        const midX = activePos.x + 2 * omt * t * ctrlX + t * t * dx;
+        const midY = activePos.y + 2 * omt * t * ctrlY + t * t * dy;
+
+        const existingCta = this.labels.get(ctaKey);
+        const tagLabel = l.isNearest ? 'NEAREST PROJECT' : 'NEARBY PROJECT';
+        const distText = `${(dist / 1000).toFixed(1)} km`;
+        if (!existingCta) {
+          const targetId = proj.id;
+          this.setLabel(
+            ctaKey,
+            new THREE.Vector3(midX, midY, 0.3),
+            `<button type="button" class="sx-link-cta ${l.isNearest ? 'is-nearest' : ''}" title="Explore ${proj.name}">` +
+              `<span class="sx-link-meta">` +
+                `<span class="sx-link-tag">${tagLabel}</span>` +
+                `<span class="sx-link-dist">${distText}</span>` +
+              `</span>` +
+              `<span class="sx-link-action">View →</span>` +
+            `</button>`
+          );
+          const ctaEntry = this.labels.get(ctaKey);
+          ctaEntry?.el.querySelector('button')?.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            this.setActiveProject(targetId, true);
+            this.opts.onProjectActivate?.(targetId);
+          });
+        } else {
+          existingCta.pos.set(midX, midY, 0.3);
+          const btn = existingCta.el.querySelector('button');
+          btn?.classList.toggle('is-nearest', l.isNearest);
+          const tagEl = existingCta.el.querySelector('.sx-link-tag');
+          if (tagEl) tagEl.textContent = tagLabel;
+          const distEl = existingCta.el.querySelector('.sx-link-dist');
+          if (distEl) distEl.textContent = distText;
+        }
+      }
+    } else {
+      this.content.setProjectLinks(null);
+    }
+
+    for (const key of [...this.labels.keys()]) {
+      if (key.startsWith('project-link-cta') && !activeCtaKeys.has(key)) {
+        this.removeLabel(key);
+      }
+    }
+
     for (const proj of this.projects) {
       const key = `site-pin-${proj.id}`;
       const isCurrent = proj.id === this.activeProject.id;
+      const isNearest = !layoutVisible && nearestProj?.id === proj.id;
       const shouldShow = !layoutVisible || !isCurrent;
       if (!shouldShow) {
         this.removeLabel(key);
         continue;
       }
       const existing = this.labels.get(key);
+      const avail = proj.plots.filter(p => p.status === 'available').length;
+      const distKm = ((distByProj.get(proj.id) ?? 0) / 1000).toFixed(1);
+      const eyebrow = isCurrent ? 'OUR PROJECT' : isNearest ? `NEAREST · ${distKm} km` : `${distKm} km AWAY`;
       if (!existing) {
         const pos = this.latLngToWorld(proj.origin.lat, proj.origin.lng);
         this.setLabel(
           key,
           new THREE.Vector3(pos.x, pos.y, 0),
-          `<button type="button" class="sx-site-pin ${isCurrent ? 'is-active' : ''}" title="Fly to ${proj.name}"><span class="sx-site-pin-dot"></span><span>${proj.name}</span></button>`
+          `<button type="button" class="sx-site-pin ${isCurrent ? 'is-active' : ''} ${isNearest ? 'is-nearest' : ''}" title="View ${proj.name}">` +
+            `<span class="sx-site-thumb">${proj.logo ? `<img class="sx-site-logo" src="${proj.logo}" alt="${proj.name}" />` : this.miniLayoutSvg(proj)}</span>` +
+            `<div class="sx-op-txt">` +
+              `<span class="sx-op-eyebrow">${eyebrow}</span>` +
+              `<b>${proj.name}</b>` +
+              `<small>${avail} / ${proj.plots.length} open · View →</small>` +
+            `</div>` +
+          `</button>`
         );
         const btn = this.labels.get(key)?.el.querySelector('button');
         btn?.addEventListener('click', e => {
@@ -333,6 +575,9 @@ export class SiteMapEngine {
       } else {
         const btn = existing.el.querySelector('button');
         btn?.classList.toggle('is-active', isCurrent);
+        btn?.classList.toggle('is-nearest', isNearest);
+        const eb = existing.el.querySelector('.sx-op-eyebrow');
+        if (eb) eb.textContent = eyebrow;
       }
     }
   }
@@ -385,13 +630,24 @@ export class SiteMapEngine {
     this.driver?.requestRender();
   }
 
+  setViewInsets(insets: Partial<{ left: number; right: number; top: number; bottom: number }>): void {
+    this.viewInsets = {
+      left: Math.max(0, insets.left ?? this.viewInsets.left),
+      right: Math.max(0, insets.right ?? this.viewInsets.right),
+      top: Math.max(0, insets.top ?? this.viewInsets.top),
+      bottom: Math.max(0, insets.bottom ?? this.viewInsets.bottom)
+    };
+  }
+
   select(id: string | null, fly = true): void {
     this.content.applyStyle({ selectedId: id });
     this.refreshEdgeLabels();
     if (id && fly) {
       const c = this.content.plotWorldCenter(id)!;
       const cur = this.driver.getCamera();
-      this.flyTo({ x: c.x, y: c.y, zoom: Math.max(cur.zoom, 19.6), tilt: cur.tilt, heading: cur.heading });
+      const zoom = Math.max(cur.zoom, 19.3);
+      const pos = this.offsetForInsets(c.x, c.y, zoom, cur.heading);
+      this.flyTo({ x: pos.x, y: pos.y, zoom, tilt: cur.tilt, heading: cur.heading });
     }
     this.driver?.requestRender();
   }
@@ -470,6 +726,13 @@ export class SiteMapEngine {
     }
   }
 
+  updatePoiPinDistance(poiId: string, distanceText: string): void {
+    const kmEl = this.labels.get(`poi-mark-${poiId}`)?.el.querySelector('.sx-pin-km');
+    if (kmEl) {
+      kmEl.textContent = `· ${distanceText}`;
+    }
+  }
+
   clearPoiRoute(selectedPoiId: string | null = null): void {
     for (const [key, entry] of this.labels) {
       if (key.startsWith('poi-mark-')) {
@@ -514,7 +777,7 @@ export class SiteMapEngine {
     const pinEntry = this.labels.get(`poi-mark-${poi.id}`);
     const kmEl = pinEntry?.el.querySelector('.sx-pin-km');
     if (kmEl) {
-      kmEl.textContent = `(${distLabel})`;
+      kmEl.textContent = `· ${distLabel}`;
     }
 
     const midPt = routePts[Math.floor(routePts.length / 2)];
@@ -524,7 +787,7 @@ export class SiteMapEngine {
       'poi-active',
       new THREE.Vector3(labelX, labelY, 1.8),
       `<div class="sx-poi-pin">
-        <span class="sx-3d-pin-badge sx-cat-${poi.category || 'school'}"><span class="material-symbols-outlined">${poi.icon}</span></span>
+        <span class="sx-poi-badge sx-cat-${poi.category || 'school'}"><span class="material-symbols-outlined">${poi.icon}</span></span>
         <div class="sx-poi-pin-txt">
           <span class="sx-route-eyebrow">ACTIVE ROUTE</span>
           <b>${poi.name}</b>
@@ -586,16 +849,63 @@ export class SiteMapEngine {
 
   // ── internals ──
 
+  private offsetForInsets(x: number, y: number, zoom: number, headingDeg: number): { x: number; y: number } {
+    const { left, right, top, bottom } = this.viewInsets;
+    const shiftX = (left - right) / 2;
+    const shiftY = (top - bottom) / 2;
+    if (Math.abs(shiftX) < 1 && Math.abs(shiftY) < 1) return { x, y };
+    const mpp = this.metersPerPixel(zoom);
+    const h = THREE.MathUtils.degToRad(headingDeg);
+    const fx = Math.sin(h);
+    const fy = Math.cos(h);
+    const rx = fy;
+    const ry = -fx;
+    return {
+      x: x - shiftX * mpp * rx + shiftY * mpp * fx,
+      y: y - shiftX * mpp * ry + shiftY * mpp * fy
+    };
+  }
+
   private homeTarget(tilted: boolean): CameraTarget {
     const b = this.activeProject.bounds;
+    let minX = b.x0, maxX = b.x1, minY = b.y0, maxY = b.y1;
+    if (this.activeProject.plots.length) {
+      minX = Infinity; maxX = -Infinity; minY = Infinity; maxY = -Infinity;
+      for (const plot of this.activeProject.plots) {
+        for (const p of plot.polygon) {
+          if (p.x < minX) minX = p.x;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.y > maxY) maxY = p.y;
+        }
+      }
+    }
+    const plotW = Math.max(10, maxX - minX);
+    const plotH = Math.max(10, maxY - minY);
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+
+    const { w, h } = this.driver?.viewport() ?? { w: 1200, h: 800 };
+    const { left, right, top, bottom } = this.viewInsets;
+    const availW = Math.max(240, w - left - right - 48);
+    const availH = Math.max(240, h - top - bottom - 56);
+    const occ = tilted ? 0.85 : 0.75;
+    const mpp = Math.max((plotW * 1.15) / (availW * occ), (plotH * 1.15) / (availH * occ));
+    const zoom = Math.log2((MPP_Z0 * Math.cos((this.worldOrigin.lat * Math.PI) / 180)) / mpp);
+
     const off = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
-    const span = Math.hypot(b.x1 - b.x0, b.y1 - b.y0) * (tilted ? 0.9 : 1.05);
+    const localCy = cy - (tilted ? 25 : 22 * mpp);
+    const r = (this.activeProject.rotationDeg * Math.PI) / 180;
+    const heading = (360 - this.activeProject.rotationDeg) % 360;
+    const wx = off.x + cx * Math.cos(r) - localCy * Math.sin(r);
+    const wy = off.y + cx * Math.sin(r) + localCy * Math.cos(r);
+    const pos = this.offsetForInsets(wx, wy, zoom, heading);
     return {
-      x: off.x,
-      y: off.y + (tilted ? -25 : 0),
-      zoom: this.zoomForSpan(span),
+      x: pos.x,
+      y: pos.y,
+      zoom,
       tilt: tilted ? 52 : 0,
-      heading: (360 - this.activeProject.rotationDeg) % 360
+      heading
     };
   }
 
@@ -714,11 +1024,11 @@ export class SiteMapEngine {
       const len = Math.hypot(b.x - a.x, b.y - a.y);
       segments.push(len);
       const mid = a.clone().lerp(b, 0.5);
-      this.setLabel(`m-${i}`, mid, `<div class="sx-measure-tag">${len.toFixed(2)} m <small>${(len * 3.28084).toFixed(1)} ft</small></div>`);
+      this.setLabel(`m-${i}`, mid, `<div class="sx-measure-tag">${(len * 3.28084).toFixed(1)} ft</div>`);
     }
     const total = segments.reduce((s, v) => s + v, 0);
     if (segments.length > 1) {
-      this.setLabel('m-total', this.measurePts[this.measurePts.length - 1], `<div class="sx-measure-tag sx-total">Total ${total.toFixed(2)} m</div>`);
+      this.setLabel('m-total', this.measurePts[this.measurePts.length - 1], `<div class="sx-measure-tag sx-total">Total ${(total * 3.28084).toFixed(1)} ft</div>`);
     }
     this.opts.onMeasure({ points: this.measurePts.length, segments, total });
     this.driver?.requestRender();
@@ -755,7 +1065,9 @@ export class SiteMapEngine {
     if (!this.driver || !this.labels.size) return;
     const { w, h } = this.driver.viewport();
     this.driver.viewProjection(this.vp);
-    for (const { el, pos } of this.labels.values()) {
+
+    const projected = new Map<string, { el: HTMLElement; x: number; y: number }>();
+    for (const [key, { el, pos }] of this.labels) {
       this.v4.set(pos.x, pos.y, pos.z, 1).applyMatrix4(this.vp);
       if (this.v4.w <= 0) {
         el.style.display = 'none';
@@ -768,7 +1080,72 @@ export class SiteMapEngine {
         continue;
       }
       el.style.display = '';
-      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      if (!key.startsWith('site-pin-') && !key.startsWith('project-link-cta-')) {
+        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      } else {
+        projected.set(key, { el, x, y });
+      }
+    }
+
+    // Zero-overlap collision resolution for zoomed-out project cards & connector CTAs
+    if (projected.size > 0) {
+      const placed: { l: number; r: number; t: number; b: number }[] = [];
+      const pad = 6;
+      const overlaps = (box: { l: number; r: number; t: number; b: number }) =>
+        placed.some(p => box.l < p.r + pad && box.r + pad > p.l && box.t < p.b + pad && box.b + pad > p.t);
+
+      const siteEntries = [...projected.entries()]
+        .filter(([k]) => k.startsWith('site-pin-'))
+        .sort((a, b) => {
+          const aAct = a[1].el.querySelector('.is-active') ? 0 : a[1].el.querySelector('.is-nearest') ? 1 : 2;
+          const bAct = b[1].el.querySelector('.is-active') ? 0 : b[1].el.querySelector('.is-nearest') ? 1 : 2;
+          return aAct - bAct;
+        });
+
+      for (const [, item] of siteEntries) {
+        const bw = item.el.offsetWidth || 210;
+        const bh = item.el.offsetHeight || 46;
+        const offsets: [number, number][] = [[0, 0], [0, -52], [0, 52], [90, 0], [-90, 0], [90, -52], [-90, -52]];
+        let chosen: { x: number; y: number; box: { l: number; r: number; t: number; b: number } } | null = null;
+        for (const [ox, oy] of offsets) {
+          const nx = item.x + ox;
+          const ny = item.y + oy;
+          const box = { l: nx - bw / 2, r: nx + bw / 2, t: ny - bh, b: ny };
+          if (!overlaps(box)) {
+            chosen = { x: nx, y: ny, box };
+            break;
+          }
+        }
+        if (chosen) {
+          placed.push(chosen.box);
+          item.el.style.transform = `translate(${chosen.x.toFixed(1)}px, ${chosen.y.toFixed(1)}px)`;
+        } else {
+          item.el.style.display = 'none';
+        }
+      }
+
+      const ctaEntries = [...projected.entries()].filter(([k]) => k.startsWith('project-link-cta-'));
+      for (const [, item] of ctaEntries) {
+        const bw = item.el.offsetWidth || 110;
+        const bh = item.el.offsetHeight || 26;
+        const offsets: [number, number][] = [[0, 0], [0, -30], [0, 30]];
+        let chosen: { x: number; y: number; box: { l: number; r: number; t: number; b: number } } | null = null;
+        for (const [ox, oy] of offsets) {
+          const nx = item.x + ox;
+          const ny = item.y + oy;
+          const box = { l: nx - bw / 2, r: nx + bw / 2, t: ny - bh / 2, b: ny + bh / 2 };
+          if (!overlaps(box)) {
+            chosen = { x: nx, y: ny, box };
+            break;
+          }
+        }
+        if (chosen) {
+          placed.push(chosen.box);
+          item.el.style.transform = `translate(${chosen.x.toFixed(1)}px, ${chosen.y.toFixed(1)}px)`;
+        } else {
+          item.el.style.display = 'none';
+        }
+      }
     }
   }
 }

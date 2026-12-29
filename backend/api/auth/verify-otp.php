@@ -10,10 +10,12 @@ require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/settings.php';
 require_once __DIR__ . '/../../helpers/twofactor_otp.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
 use Mannidam\Helpers\TwoFactorOtp;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
@@ -138,8 +140,13 @@ if (empty($decodedPermissions) && ($user['role'] ?? 'buyer') === 'buyer') {
     $decodedPermissions = $defaultBuyerPermissionsList;
 }
 
-// Mock auth token
-$token = 'findaplot_token_' . bin2hex(random_bytes(16));
+AuthToken::ensureUsersAuthColumns($db);
+$token = AuthToken::issue([
+    'userId'       => (int)$user['id'],
+    'role'         => strtolower((string)($user['role'] ?: 'buyer')),
+    'developerId'  => !empty($user['developer_id']) ? (int)$user['developer_id'] : 0,
+    'tokenVersion' => (int)($user['token_version'] ?? 1),
+]);
 
 Response::success([
     'user' => [

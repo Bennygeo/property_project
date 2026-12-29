@@ -8,9 +8,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
@@ -22,6 +24,7 @@ $input = json_decode(file_get_contents('php://input'), true) ?? [];
 $phone = trim($input['phone'] ?? '');
 
 $db = (new Database())->getConnection();
+AuthToken::requireAdmin($db, ['super_admin', 'admin']);
 
 // Ensure table exists
 $db->exec("

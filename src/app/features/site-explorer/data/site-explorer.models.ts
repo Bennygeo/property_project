@@ -184,6 +184,7 @@ export interface SiteProject {
   name: string;
   tagline: string;
   developer: string;
+  logo?: string;
   rera: string;
   location: string;
   origin: { lat: number; lng: number };

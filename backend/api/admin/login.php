@@ -48,7 +48,7 @@ $adminPersonas = [
         'title'          => 'Super Administrator & Technology Director',
         'department'     => 'Platform Governance & Technology',
         'responsibility' => 'Platform Architecture, Role Governance & Engineering',
-        'passwords'      => ['benny@2026', 'Benny@2026', 'benny123', 'admin', 'admin123', 'admin@2026', '1111'],
+        'passwords'      => ['benny@2026', 'Benny@2026', 'admin@2026'],
         'aliases'        => ['benny', 'admin', 'superadmin', 'benny@findaplot.com', 'admin@findaplot.com', 'admin@findaplot.in', 'benny@mannidam.com', 'bennygeo@gmail.com', 'benny_gj@yahoo.co.in']
     ],
     'ezhil' => [
@@ -60,7 +60,7 @@ $adminPersonas = [
         'title'          => 'Photography & Marketing',
         'department'     => 'Media Production & Visual Marketing',
         'responsibility' => 'Photography and marketing',
-        'passwords'      => ['ezhil@2026', 'Ezhil@2026', 'ezhil123', '1111'],
+        'passwords'      => ['ezhil@2026', 'Ezhil@2026'],
         'aliases'        => ['ezhil', 'ezhil@findaplot.com', 'ezhil@mannidam.com']
     ],
     'ram' => [
@@ -72,7 +72,7 @@ $adminPersonas = [
         'title'          => 'Marketing, Broker Relations & Site Promotion',
         'department'     => 'Broker Network & Site Promotion',
         'responsibility' => 'Marketing and site promotion',
-        'passwords'      => ['ram@2026', 'Ram@2026', 'ram123', '1111'],
+        'passwords'      => ['ram@2026', 'Ram@2026'],
         'aliases'        => ['ram', 'ram@findaplot.com', 'ram@mannidam.com']
     ],
     'developer' => [
@@ -84,7 +84,7 @@ $adminPersonas = [
         'title'          => 'Authorized Builder Promoter',
         'department'     => 'Casagrand Premier Builder Workspace',
         'responsibility' => 'Casagrand Project Portfolios & Plot Inventory',
-        'passwords'      => ['developer@2026', 'dev@2026', '1111'],
+        'passwords'      => ['developer@2026', 'dev@2026'],
         'aliases'        => ['developer', 'developer@casagrand.com']
     ],
     'sales' => [
@@ -96,7 +96,7 @@ $adminPersonas = [
         'title'          => 'Senior Sales & Lead Acquisition Specialist',
         'department'     => 'Investor Relations & Direct Sales',
         'responsibility' => 'Manage assigned buyer leads and customer follow-ups',
-        'passwords'      => ['sales@2026', '1111'],
+        'passwords'      => ['sales@2026'],
         'aliases'        => ['sales', 'sales@findaplot.in']
     ],
     'advisor' => [
@@ -108,7 +108,7 @@ $adminPersonas = [
         'title'          => 'Principal Land & Property Advisor',
         'department'     => 'Cadastral & Investment Advisory',
         'responsibility' => 'Manage investor advisory sessions and property recommendations',
-        'passwords'      => ['advisor@2026', '1111'],
+        'passwords'      => ['advisor@2026'],
         'aliases'        => ['advisor', 'advisor@findaplot.in']
     ],
     'operations' => [
@@ -120,7 +120,7 @@ $adminPersonas = [
         'title'          => 'Site Visit Coordinator & Field Officer',
         'department'     => 'Field Operations & Verification',
         'responsibility' => 'Manage physical site visits, schedules and promoter coordination',
-        'passwords'      => ['operations@2026', 'ops@2026', '1111'],
+        'passwords'      => ['operations@2026', 'ops@2026'],
         'aliases'        => ['operations', 'operations@findaplot.in']
     ],
     'finance' => [
@@ -132,7 +132,7 @@ $adminPersonas = [
         'title'          => 'Finance Controller & Ledger Auditor',
         'department'     => 'Corporate Accounts & Settlements',
         'responsibility' => 'Payments, credit adjustments, subscriptions and commissions',
-        'passwords'      => ['finance@2026', '1111'],
+        'passwords'      => ['finance@2026'],
         'aliases'        => ['finance', 'finance@findaplot.in']
     ],
     'gis' => [
@@ -144,7 +144,7 @@ $adminPersonas = [
         'title'          => 'GIS Surveyor & Digital Content Administrator',
         'department'     => 'Spatial Data, GIS & Media Production',
         'responsibility' => 'Localities, spatial maps, media showcases and project metadata',
-        'passwords'      => ['gis@2026', '1111'],
+        'passwords'      => ['gis@2026'],
         'aliases'        => ['gis', 'gis@findaplot.in']
     ]
 ];
@@ -272,12 +272,8 @@ if (!$admin) {
 // 5. Password Validation
 $isPasswordValid = false;
 
-// Universal pre-production passkey
-if ($password === '1111') {
-    $isPasswordValid = true;
-}
 // Check bcrypt hash
-elseif (!empty($admin['password_hash']) && password_verify($password, $admin['password_hash'])) {
+if (!empty($admin['password_hash']) && password_verify($password, $admin['password_hash'])) {
     $isPasswordValid = true;
 }
 // Check persona known passwords

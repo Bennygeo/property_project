@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
@@ -23,6 +25,7 @@ $adminId = (int)($_GET['admin_id'] ?? 103);
 $filterOtherAdminId = !empty($_GET['other_admin_id']) ? (int)$_GET['other_admin_id'] : null;
 
 $db = (new Database())->getConnection();
+AuthToken::requireAdmin($db);
 
 // 1. Fetch Admin User Record
 $stmt = $db->prepare("SELECT id, name, email, phone, role, points_balance, created_at FROM users WHERE id = :id AND role = 'admin' LIMIT 1");

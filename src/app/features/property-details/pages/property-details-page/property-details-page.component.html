@@ -52,6 +52,14 @@
             (prop.masterDetails?.developerMaintenanceYears === 1 ? ' Year Free Maintenance' : ' Years Free
             Maintenance')) : 'Free Maintenance Included' }}
           </span>
+          @if (hasInteractiveLayout(prop)) {
+          <a [routerLink]="['/site-explorer']" [queryParams]="{ project: prop.id }" class="dsh-top-explore-btn"
+            title="Open interactive plot layout">
+            <span class="material-symbols-outlined">map</span>
+            <span>Explore Plots</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+          }
         </div>
 
         <h1 class="dsh-title">{{ prop.projectName || prop.project_name || prop.masterDetails?.projectName || prop.title
@@ -127,11 +135,13 @@
             </div>
             <div class="dsh-spec-cell">
               <span class="dsh-spec-label">Super Built-up / UDS</span>
-              <strong class="dsh-spec-val">{{ prop.superBuiltupSqft ? ((prop.superBuiltupSqft | number:'1.0-0') + ' sq.ft' + (prop.udsSqft ? ' · ' + prop.udsSqft + ' UDS' : '')) : prop.sqft }}</strong>
+              <strong class="dsh-spec-val">{{ prop.superBuiltupSqft ? ((prop.superBuiltupSqft | number:'1.0-0') + '
+                sq.ft' + (prop.udsSqft ? ' · ' + prop.udsSqft + ' UDS' : '')) : prop.sqft }}</strong>
             </div>
             <div class="dsh-spec-cell">
               <span class="dsh-spec-label">Possession</span>
-              <strong class="dsh-spec-val">{{ (prop.possessionStatus || 'Ready to Move') + (prop.furnishingStatus ? ' · ' + prop.furnishingStatus : '') }}</strong>
+              <strong class="dsh-spec-val">{{ (prop.possessionStatus || 'Ready to Move') + (prop.furnishingStatus ? ' ·
+                ' + prop.furnishingStatus : '') }}</strong>
             </div>
             } @else {
             <div class="dsh-spec-cell">
@@ -321,7 +331,41 @@
         </div>
         } @else if (activeMediaTab() === 'walkthrough') {
         <div class="dsh-video-card">
-          @if (mobileYoutubeEmbedUrl(); as ytUrl) {
+          @if (getProjectTourVideoUrl(prop); as localTourUrl) {
+          <div class="fap-tour-video-wrap">
+            <video #dshTourVideo class="fap-tour-video" [src]="localTourUrl" [poster]="displayedPhotoUrl()" controls
+              playsinline preload="metadata" (play)="projectVideoEnded.set(false)"
+              (ended)="projectVideoEnded.set(true)">
+            </video>
+            @if (getProjectLogoUrl(prop); as logoUrl) {
+            <div class="fap-video-watermark" aria-hidden="true">
+              <img [src]="logoUrl" [alt]="prop.title + ' logo'" />
+            </div>
+            }
+            <div class="fap-brand-watermark" aria-hidden="true">
+              <img src="logo.svg" alt="" />
+            </div>
+            @if (projectVideoEnded()) {
+            <div class="fap-video-end-overlay">
+              @if (getProjectLogoUrl(prop); as logoUrl) {
+              <img class="fap-end-logo" [src]="logoUrl" [alt]="prop.title" />
+              }
+              <p class="fap-end-title">Explore {{ prop.projectName || prop.title }} in Interactive 2D/3D</p>
+              <div class="fap-end-actions">
+                <a [routerLink]="['/site-explorer']" [queryParams]="{ project: prop.id }" class="fap-end-explore-btn">
+                  <span class="material-symbols-outlined">map</span>
+                  <span>Explore Plots</span>
+                  <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+                <button type="button" class="fap-end-replay-btn" (click)="replayProjectVideo(dshTourVideo)">
+                  <span class="material-symbols-outlined">replay</span>
+                  <span>Replay</span>
+                </button>
+              </div>
+            </div>
+            }
+          </div>
+          } @else if (mobileYoutubeEmbedUrl(); as ytUrl) {
           @if (!isMobileVideoPlaying()) {
           <div class="med-video-poster" (click)="startMobileVideo()" role="button" tabindex="0"
             (keydown.enter)="startMobileVideo()" aria-label="Play site video tour">
@@ -458,6 +502,13 @@
           </button>
 
           <div class="med-story-actions">
+            @if (hasInteractiveLayout(prop)) {
+            <a [routerLink]="['/site-explorer']" [queryParams]="{ project: prop.id }" class="med-top-explore-btn"
+              (click)="$event.stopPropagation()" aria-label="Explore interactive plot map">
+              <span class="material-symbols-outlined">map</span>
+              <span>Explore</span>
+            </a>
+            }
             @if (!isViewRestricted() && storySegmentIndices().length > 1) {
             <button type="button" class="story-ctrl-btn" (click)="toggleStoryPause($event)"
               [attr.aria-label]="isStoryPaused() ? 'Play gallery' : 'Pause gallery'">
@@ -605,7 +656,8 @@
       @if (isApartment()) {
       <div class="med-split-tour med-split-tour--reverse">
         <div class="med-split-left">
-          <span class="med-eyebrow">{{ prop.listingOrigin === 'resale' ? 'RESALE FLAT SPECIFICATIONS' : 'APARTMENT SPECIFICATIONS' }}</span>
+          <span class="med-eyebrow">{{ prop.listingOrigin === 'resale' ? 'RESALE FLAT SPECIFICATIONS' : 'APARTMENT
+            SPECIFICATIONS' }}</span>
           <h2 class="med-heading">Flat Configuration &amp; Areas</h2>
         </div>
 
@@ -617,15 +669,21 @@
             </div>
             <div class="med-plot-stat">
               <span class="med-plot-stat-lbl">Super Built-up Area</span>
-              <strong class="med-plot-stat-val">{{ prop.superBuiltupSqft ? ((prop.superBuiltupSqft | number:'1.0-0') + ' sq.ft') : prop.sqft }}</strong>
+              <strong class="med-plot-stat-val">{{ prop.superBuiltupSqft ? ((prop.superBuiltupSqft | number:'1.0-0') + '
+                sq.ft') : prop.sqft }}</strong>
             </div>
             <div class="med-plot-stat">
               <span class="med-plot-stat-lbl">UDS / Carpet Area</span>
-              <strong class="med-plot-stat-val">{{ (prop.udsSqft ? prop.udsSqft + ' sq.ft UDS' : '') + (prop.carpetAreaSqft ? (prop.udsSqft ? ' · ' : '') + prop.carpetAreaSqft + ' sq.ft Carpet' : '') || 'Verified' }}</strong>
+              <strong class="med-plot-stat-val">{{ (prop.udsSqft ? prop.udsSqft + ' sq.ft UDS' : '') +
+                (prop.carpetAreaSqft ? (prop.udsSqft ? ' · ' : '') + prop.carpetAreaSqft + ' sq.ft Carpet' : '') ||
+                'Verified' }}</strong>
             </div>
             <div class="med-plot-stat">
               <span class="med-plot-stat-lbl">Floor &amp; Furnishing</span>
-              <strong class="med-plot-stat-val">{{ (prop.apartmentDetails?.floorNumber ? (prop.apartmentDetails?.floorNumber + (prop.apartmentDetails?.totalFloors ? ' of ' + prop.apartmentDetails?.totalFloors + ' Floors' : '')) : (prop.facingOrView || 'Standard')) + (prop.furnishingStatus ? ' · ' + prop.furnishingStatus : '') }}</strong>
+              <strong class="med-plot-stat-val">{{ (prop.apartmentDetails?.floorNumber ?
+                (prop.apartmentDetails?.floorNumber + (prop.apartmentDetails?.totalFloors ? ' of ' +
+                prop.apartmentDetails?.totalFloors + ' Floors' : '')) : (prop.facingOrView || 'Standard')) +
+                (prop.furnishingStatus ? ' · ' + prop.furnishingStatus : '') }}</strong>
             </div>
           </div>
 
@@ -694,7 +752,8 @@
       <div class="med-split-tour">
         <div class="med-split-left">
           <span class="med-eyebrow">TOUR</span>
-          <h2 class="med-heading">{{ isApartment() ? 'Experience the Flat Before the Viewing' : 'Experience the Plot Before the Viewing' }}</h2>
+          <h2 class="med-heading">{{ isApartment() ? 'Experience the Flat Before the Viewing' : 'Experience the Plot
+            Before the Viewing' }}</h2>
         </div>
 
         <div class="med-split-right">
@@ -1048,14 +1107,22 @@
         <div class="med-gmap-card">
           <div class="med-gmap-header">
             <span class="med-gmap-tag">G-MAP</span>
-            @if (!isViewRestricted()) {
-            <a [href]="getMobileMapsUrl(prop)" target="_blank" rel="noopener" class="med-gmap-link">
-              <span>Open Directions</span>
-              <span class="material-symbols-outlined">open_in_new</span>
-            </a>
-            } @else {
-            <a routerLink="/subscriptions" class="med-gmap-link">Upgrade for Exact Pin</a>
-            }
+            <div class="med-gmap-links">
+              @if (hasInteractiveLayout(prop)) {
+              <a [routerLink]="['/site-explorer']" [queryParams]="{ project: prop.id }" class="med-gmap-link">
+                <span>Interactive Layout</span>
+                <span class="material-symbols-outlined">map</span>
+              </a>
+              }
+              @if (!isViewRestricted()) {
+              <a [href]="getMobileMapsUrl(prop)" target="_blank" rel="noopener" class="med-gmap-link">
+                <span>Open Directions</span>
+                <span class="material-symbols-outlined">open_in_new</span>
+              </a>
+              } @else {
+              <a routerLink="/subscriptions" class="med-gmap-link">Upgrade for Exact Pin</a>
+              }
+            </div>
           </div>
           <div class="med-gmap-canvas" [class.has-embed]="!isViewRestricted()">
             @if (!isViewRestricted()) {
@@ -1380,7 +1447,8 @@
           <div class="med-wa-widget">
             <div class="med-wa-header">
               <div class="med-wa-avatar-wrap">
-                <img src="assets/site-visit-coordinator.png" alt="Find a Plot Expert" class="med-wa-avatar" loading="lazy">
+                <img src="assets/site-visit-coordinator.png" alt="Find a Plot Expert" class="med-wa-avatar"
+                  loading="lazy">
                 <span class="med-wa-online-dot" aria-hidden="true"></span>
               </div>
               <div class="med-wa-header-info">
@@ -1388,52 +1456,45 @@
                 <div class="med-wa-status">Typically replies within minutes</div>
               </div>
               <svg class="med-wa-brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.266-5.047-4.453-.141-.188-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375h.563c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"/>
+                <path
+                  d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.266-5.047-4.453-.141-.188-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375h.563c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z" />
               </svg>
             </div>
 
             <div class="med-wa-body">
               <div class="med-wa-bubble">
                 <p class="med-wa-bubble-hi">Hi there! 👋</p>
-                <p class="med-wa-bubble-text">Not sure which plot fits you best? Pick a quick option below or type your message for a free 15-min walkthrough of <strong>{{ prop.projectName || prop.title }}</strong>.</p>
+                <p class="med-wa-bubble-text">Not sure which plot fits you best? Pick a quick option below or type your
+                  message for a free 15-min walkthrough of <strong>{{ prop.projectName || prop.title }}</strong>.</p>
                 <span class="med-wa-bubble-time">Just now</span>
               </div>
 
               <div class="med-wa-quick-list">
                 @for (qr of expertQuickReplies; track qr) {
-                  <button
-                    type="button"
-                    class="med-wa-quick-pill"
-                    [class.active]="expertWaMessage() === qr"
-                    (click)="selectExpertQuickReply(qr)">
-                    {{ qr }}
-                  </button>
+                <button type="button" class="med-wa-quick-pill" [class.active]="expertWaMessage() === qr"
+                  (click)="selectExpertQuickReply(qr)">
+                  {{ qr }}
+                </button>
                 }
               </div>
             </div>
 
             <div class="med-wa-composer">
-              <svg class="med-wa-composer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <circle cx="12" cy="12" r="9.5"/>
-                <path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2" stroke-linecap="round"/>
-                <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/>
-                <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/>
+              <svg class="med-wa-composer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2" stroke-linecap="round" />
+                <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none" />
+                <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none" />
               </svg>
-              <input
-                type="text"
-                class="med-wa-input"
-                aria-label="WhatsApp message to Find a Plot Expert"
-                placeholder="Type your message..."
-                [value]="expertWaMessage()"
-                (input)="expertWaMessage.set($any($event.target).value)"
-                (keydown.enter)="sendExpertWhatsAppMessage()">
-              <button
-                type="button"
-                class="med-wa-send-btn"
-                (click)="sendExpertWhatsAppMessage()"
+              <input type="text" class="med-wa-input" aria-label="WhatsApp message to Find a Plot Expert"
+                placeholder="Type your message..." [value]="expertWaMessage()"
+                (input)="expertWaMessage.set($any($event.target).value)" (keydown.enter)="sendExpertWhatsAppMessage()">
+              <button type="button" class="med-wa-send-btn" (click)="sendExpertWhatsAppMessage()"
                 aria-label="Send message on WhatsApp">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/>
+                  <path
+                    d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
                 </svg>
               </button>
             </div>
@@ -1492,7 +1553,8 @@
       <div class="med-footer-inner">
         <div class="med-brand-sig">
           <span class="med-eyebrow">PRESENTED BY FIND A PLOT</span>
-          <strong class="med-sig-title">{{ prop.projectName || prop.project_name || prop.masterDetails?.projectName || prop.title }}@if (prop.locality) { · {{ prop.locality }} }</strong>
+          <strong class="med-sig-title">{{ prop.projectName || prop.project_name || prop.masterDetails?.projectName ||
+            prop.title }}@if (prop.locality) { · {{ prop.locality }} }</strong>
         </div>
 
         <div class="med-interested-block">
@@ -1646,6 +1708,14 @@
               <span class="material-symbols-outlined">event_available</span>
               <span>Schedule Site Visit</span>
             </button>
+            }
+
+            @if (hasInteractiveLayout(prop)) {
+            <a [routerLink]="['/site-explorer']" [queryParams]="{ project: prop.id }" class="btn-hdr-explorer"
+              title="Explore live plot availability on interactive map">
+              <span class="material-symbols-outlined">map</span>
+              <span>Interactive Plot Map</span>
+            </a>
             }
 
             <div class="hdr-utility-actions">
@@ -1938,7 +2008,8 @@
             <div>
               <h2>Apartment &amp; Building Specifications</h2>
               <p class="hanu-card-subtitle">
-                {{ prop.listingOrigin === 'resale' ? 'Verified Resale Flat · Ready Inspection' : 'Developer Residence · RERA & CMDA Specs' }}
+                {{ prop.listingOrigin === 'resale' ? 'Verified Resale Flat · Ready Inspection' : 'Developer Residence ·
+                RERA & CMDA Specs' }}
               </p>
             </div>
             <span class="fap-type-pill fap-pill-apt">{{ prop.bhkConfig || prop.bhkBadge || 'Apartment' }}</span>
@@ -1951,11 +2022,13 @@
             </div>
             <div class="hanu-spec-item">
               <span class="spec-label">Super Built-up Area</span>
-              <span class="spec-value">{{ prop.superBuiltupSqft ? (prop.superBuiltupSqft | number) + ' sq.ft' : (prop.sqft || '—') }}</span>
+              <span class="spec-value">{{ prop.superBuiltupSqft ? (prop.superBuiltupSqft | number) + ' sq.ft' :
+                (prop.sqft || '—') }}</span>
             </div>
             <div class="hanu-spec-item">
               <span class="spec-label">Carpet Area</span>
-              <span class="spec-value">{{ prop.carpetAreaSqft ? (prop.carpetAreaSqft | number) + ' sq.ft' : 'Standard' }}</span>
+              <span class="spec-value">{{ prop.carpetAreaSqft ? (prop.carpetAreaSqft | number) + ' sq.ft' : 'Standard'
+                }}</span>
             </div>
             <div class="hanu-spec-item">
               <span class="spec-label">UDS (Land Share)</span>
@@ -1963,7 +2036,8 @@
             </div>
             <div class="hanu-spec-item">
               <span class="spec-label">Floor / Total Floors</span>
-              <span class="spec-value">{{ prop.apartmentDetails?.floorNumber || 'Multiple' }} / {{ prop.apartmentDetails?.totalFloors || '—' }}</span>
+              <span class="spec-value">{{ prop.apartmentDetails?.floorNumber || 'Multiple' }} / {{
+                prop.apartmentDetails?.totalFloors || '—' }}</span>
             </div>
             <div class="hanu-spec-item">
               <span class="spec-label">Furnishing</span>
@@ -1979,7 +2053,8 @@
             </div>
             <div class="hanu-spec-item">
               <span class="spec-label">Lift &amp; Power Backup</span>
-              <span class="spec-value">{{ prop.apartmentDetails?.liftAvailable !== false ? 'Lift Available' : 'No Lift' }} · {{ prop.apartmentDetails?.powerBackup || 'DG Backup' }}</span>
+              <span class="spec-value">{{ prop.apartmentDetails?.liftAvailable !== false ? 'Lift Available' : 'No Lift'
+                }} · {{ prop.apartmentDetails?.powerBackup || 'DG Backup' }}</span>
             </div>
           </div>
 
@@ -1987,7 +2062,8 @@
           <div class="fap-floorplans-wrap">
             <div class="fap-fp-tabs">
               @for (fp of prop.floorPlans; track fp.id; let idx = $index) {
-              <button type="button" class="fap-fp-tab" [class.active]="activeFloorPlanIndex() === idx" (click)="activeFloorPlanIndex.set(idx)">
+              <button type="button" class="fap-fp-tab" [class.active]="activeFloorPlanIndex() === idx"
+                (click)="activeFloorPlanIndex.set(idx)">
                 {{ fp.type || fp.name }}
               </button>
               }
@@ -2020,7 +2096,8 @@
           <div class="hanu-card-header">
             <div>
               <h2>Resale Plot &amp; Direct Seller Audit</h2>
-              <p class="hanu-card-subtitle">Verified individual resale plot with title chain, Patta &amp; Encumbrance status</p>
+              <p class="hanu-card-subtitle">Verified individual resale plot with title chain, Patta &amp; Encumbrance
+                status</p>
             </div>
             <span class="fap-type-pill fap-pill-resale">
               {{ prop.sellerType === 'owner' ? 'Direct Owner' : 'Verified Seller' }}
@@ -2039,11 +2116,13 @@
             </div>
             <div class="hanu-spec-item">
               <span class="spec-label">Patta / Chitta</span>
-              <span class="spec-value">{{ prop.resalePlotDetails?.pattaAvailable !== false ? 'Individual Patta Ready' : 'Applied' }}</span>
+              <span class="spec-value">{{ prop.resalePlotDetails?.pattaAvailable !== false ? 'Individual Patta Ready' :
+                'Applied' }}</span>
             </div>
             <div class="hanu-spec-item">
               <span class="spec-label">EC (Encumbrance)</span>
-              <span class="spec-value">{{ prop.resalePlotDetails?.ecClear !== false ? '100% Clear Title' : 'Under Review' }}</span>
+              <span class="spec-value">{{ prop.resalePlotDetails?.ecClear !== false ? '100% Clear Title' : 'Under
+                Review' }}</span>
             </div>
             <div class="hanu-spec-item">
               <span class="spec-label">Property Age</span>
@@ -2878,6 +2957,14 @@
             </button>
             }
 
+            @if (hasInteractiveLayout(prop)) {
+            <a [routerLink]="['/site-explorer']" [queryParams]="{ project: prop.id }" class="btn-hdr-explorer"
+              title="Explore live plot availability on interactive map">
+              <span class="material-symbols-outlined">map</span>
+              <span>Interactive Plot Map</span>
+            </a>
+            }
+
             <div class="hdr-utility-actions">
               <button type="button" class="btn-hdr-utility" (click)="shareProperty()" title="Share Property Dossier">
                 <span class="material-symbols-outlined">share</span>
@@ -3124,6 +3211,8 @@
 
       <!-- Modal Header -->
       <div class="sv-header">
+        <div class="sv-step-pill">Step {{ siteVisitStep() }} of 2 · {{ siteVisitStep() === 1 ? 'Visit Details' : 'Budget
+          & Loan Pre-Check' }}</div>
         <h3 id="sv-modal-title" class="sv-title">Schedule a Site Visit</h3>
         <p class="sv-subtitle">
           Pick your preferred date and time slot to inspect the property and boundaries in person.
@@ -3131,6 +3220,7 @@
       </div>
 
       <!-- Quick Property Highlight Strip -->
+      @if (siteVisitStep() === 1) {
       <div class="sv-property-strip">
         <img [src]="prop.freePhotos[0] || prop.imageUrl" [alt]="prop.title" class="sv-prop-thumb" loading="lazy">
         <div class="sv-prop-info">
@@ -3145,9 +3235,11 @@
           </div>
         </div>
       </div>
+      }
 
       <!-- Quick Booking Form -->
       <form class="sv-form" (submit)="submitPromptSiteVisit($event)">
+        @if (siteVisitStep() === 1) {
         <div class="sv-form-grid">
 
           <!-- Date -->
@@ -3225,6 +3317,7 @@
           </div>
         </div>
 
+        } @else {
         <!-- Optional Free Pre-Qualification Strip (Zero CIBIL Impact) -->
         <div class="sv-qual-box">
           <div class="sv-qual-head">
@@ -3272,15 +3365,28 @@
 
           @if (loanFundingMode() === 'loan') {
           <div class="sv-qual-readout">
-            <span>Est. Plot Loan Eligible: <strong>{{ formatPriceIndian(loanEligibilitySummary().eligibleLoan) }}</strong></span>
+            <span>Est. Plot Loan Eligible: <strong>{{ formatPriceIndian(loanEligibilitySummary().eligibleLoan)
+                }}</strong></span>
             <span>·</span>
             <span>Est. EMI: <strong>₹{{ loanEligibilitySummary().estimatedEmi | number: '1.0-0' }}/mo</strong></span>
           </div>
           }
         </div>
+        }
 
         <!-- Action Buttons Row -->
         <div class="sv-actions-row">
+          @if (siteVisitStep() === 1) {
+          <button type="button" class="sv-btn-primary" (click)="siteVisitStep.set(2)">
+            <span>Next: Loan Pre-Check</span>
+            <span>Next</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+          } @else {
+          <button type="button" class="sv-btn-back" (click)="siteVisitStep.set(1)">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Back</span>
+          </button>
           <button type="submit" class="sv-btn-primary" [disabled]="isSubmittingPromptVisit()">
             @if (isSubmittingPromptVisit()) {
             <span class="sv-spinner"></span>
@@ -3290,6 +3396,7 @@
             <span>Schedule Site Visit</span>
             }
           </button>
+          }
 
           <a [href]="getPromptWhatsAppUrl()" target="_blank" rel="noopener" class="sv-btn-wa"
             (click)="closeSiteVisitPrompt()" title="Coordinate on WhatsApp">
@@ -3319,7 +3426,8 @@
       <div class="lc-head">
         <span class="lc-eyebrow">FREE PLOT LOAN ELIGIBILITY · NO CIBIL IMPACT</span>
         <h3 id="lc-modal-title" class="lc-title">Check Your Plot Loan Eligibility</h3>
-        <p class="lc-sub">Instant bank FOIR estimate for <strong>{{ prop.projectName || prop.title }}</strong> ({{ formatPriceIndian(prop.price) }}) — no PAN or credit pull required.</p>
+        <p class="lc-sub">Instant bank FOIR estimate for <strong>{{ prop.projectName || prop.title }}</strong> ({{
+          formatPriceIndian(prop.price) }}) — no PAN or credit pull required.</p>
       </div>
 
       <div class="lc-controls">
@@ -3397,11 +3505,12 @@
           </div>
         </div>
         <div class="lc-status-pill" [class.is-good]="loanEligibilitySummary().isPlotCovered">
-          <span class="material-symbols-outlined">{{ loanEligibilitySummary().isPlotCovered ? 'check_circle' : 'info' }}</span>
+          <span class="material-symbols-outlined">{{ loanEligibilitySummary().isPlotCovered ? 'check_circle' : 'info'
+            }}</span>
           <span>
             {{ loanEligibilitySummary().isPlotCovered
-              ? 'Your income comfortably covers this plot (up to 80% LTV).'
-              : 'Higher down payment recommended based on current EMI capacity.' }}
+            ? 'Your income comfortably covers this plot (up to 80% LTV).'
+            : 'Higher down payment recommended based on current EMI capacity.' }}
           </span>
         </div>
       </div>
@@ -3418,6 +3527,59 @@
       </div>
     </div>
   </div>
+  }
+
+  @if (property(); as prop) {
+  @if (isTourPopupOpen() && getProjectTourVideoUrl(prop); as popupTourUrl) {
+  <div class="fap-tour-modal-backdrop" (click)="closeTourPopup()" role="dialog" aria-modal="true"
+    [attr.aria-label]="(prop.projectName || prop.title) + ' Video Tour'">
+    <div class="fap-tour-modal-card" (click)="$event.stopPropagation()">
+      <div class="fap-tour-modal-body">
+        <button type="button" class="fap-tour-modal-close" (click)="closeTourPopup()" aria-label="Close video">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+        <video #popupTourVideo class="fap-popup-video" [src]="popupTourUrl" [poster]="displayedPhotoUrl()" autoplay
+          muted controls playsinline preload="auto" (loadeddata)="tryAutoplayPopupVideo(popupTourVideo)"
+          (play)="projectVideoEnded.set(false); popupVideoNeedsPlay.set(false)" (ended)="projectVideoEnded.set(true)">
+        </video>
+        @if (getProjectLogoUrl(prop); as logoUrl) {
+        <div class="fap-video-watermark is-top-left" aria-hidden="true">
+          <img [src]="logoUrl" [alt]="prop.title + ' logo'" />
+        </div>
+        }
+        <div class="fap-brand-watermark" aria-hidden="true">
+          <img src="logo.svg" alt="" />
+        </div>
+        @if (popupVideoNeedsPlay() && !projectVideoEnded()) {
+        <button type="button" class="fap-popup-play-btn" (click)="playPopupVideo(popupTourVideo)"
+          aria-label="Play tour video">
+          <span class="material-symbols-outlined">play_arrow</span>
+        </button>
+        }
+        @if (projectVideoEnded()) {
+        <div class="fap-video-end-overlay">
+          @if (getProjectLogoUrl(prop); as logoUrl) {
+          <img class="fap-end-logo" [src]="logoUrl" [alt]="prop.title" />
+          }
+          <p class="fap-end-title">Explore {{ prop.projectName || prop.title }} in Interactive 2D/3D</p>
+          <div class="fap-end-actions">
+            <a [routerLink]="['/site-explorer']" [queryParams]="{ project: prop.id }" class="fap-end-explore-btn"
+              (click)="closeTourPopup()">
+              <span class="material-symbols-outlined">map</span>
+              <span>Explore Plots</span>
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+            <button type="button" class="fap-end-replay-btn" (click)="replayProjectVideo(popupTourVideo)">
+              <span class="material-symbols-outlined">replay</span>
+              <span>Replay</span>
+            </button>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  }
   }
 
   <!-- Footer -->

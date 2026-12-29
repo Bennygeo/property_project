@@ -270,6 +270,13 @@ import { LocationService } from '../../../../core/services/location.service';
                 </button>
               }
 
+              <!-- Post Property FREE CTA (moved from mobile top bar) -->
+              <a class="drawer-post-prop-btn" routerLink="/post-property" (click)="closeMobileMenu()">
+                <span class="material-symbols-outlined">add_home_work</span>
+                <span>Post Property</span>
+                <span class="free-tag">FREE</span>
+              </a>
+
               <!-- Main Navigation Links in Drawer -->
               <div class="drawer-section">
                 <nav class="drawer-nav">
@@ -1758,6 +1765,29 @@ import { LocationService } from '../../../../core/services/location.service';
       .wallet-pill { padding: 0.25rem 0.5rem; gap: 0.35rem; }
       .pts-number { font-size: 11px; }
       .topup-btn { padding: 1px 4px; font-size: 9px; }
+    }
+    .drawer-post-prop-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      background: #3d2b1f;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+    .drawer-post-prop-btn .material-symbols-outlined {
+      font-size: 18px;
+    }
+    @media (max-width: 768px) {
+      .brand-link { display: none !important; }
+      .post-prop-free-btn { display: none !important; }
     }
     @media (max-width: 640px) {
       .hidden-sm { display: none; }

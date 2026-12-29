@@ -8,9 +8,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/auth_token.php';
 
 use Mannidam\Config\Database;
 use Mannidam\Helpers\Response;
+use Mannidam\Helpers\AuthToken;
 
 Response::initCors();
 
@@ -19,18 +21,19 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $input = Response::getJsonInput();
-$userId = (int)($input['userId'] ?? $_POST['userId'] ?? $_GET['userId'] ?? 0);
 $confirmation = strtoupper(trim((string)($input['confirmation'] ?? $_POST['confirmation'] ?? $_GET['confirmation'] ?? '')));
-
-if ($userId <= 0) {
-    Response::error('Invalid user identifier', 422);
-}
 
 if ($confirmation !== 'DELETE') {
     Response::error('Please type "DELETE" to confirm account termination', 400);
 }
 
 $db = (new Database())->getConnection();
+$auth = AuthToken::requireUser($db);
+$userId = (int)$auth['userId'];
+
+if (in_array($auth['role'], ['admin', 'super_admin'], true)) {
+    Response::error('Protected administrative accounts cannot be deleted via self-service.', 403);
+}
 
 // Verify user exists
 $checkStmt = $db->prepare("SELECT id, name, phone FROM users WHERE id = ?");
