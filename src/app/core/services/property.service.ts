@@ -307,6 +307,23 @@ export class PropertyService {
   public readonly totalApiProperties = signal<number>(0);
   public readonly hasAgriculturalProperties = signal<boolean>(false);
   public readonly businessWhatsAppNumber = signal<string>('919486140936');
+  public readonly showImmediateOffers = signal<boolean>(false);
+  private publicSettingsLoaded = false;
+
+  public loadPublicSettings(): void {
+    if (this.publicSettingsLoaded) return;
+    this.publicSettingsLoaded = true;
+    const tryGet = (url: string) => this.http.get<any>(url);
+    tryGet(`${environment.apiUrl}/public-settings.php`).pipe(
+      catchError(() => tryGet('/p_demo_5/backend/api/public-settings.php')),
+      catchError(() => tryGet('/P_demo_5/backend/api/public-settings.php')),
+      catchError(() => of(null))
+    ).subscribe((res: any) => {
+      if (res && res.success && res.data) {
+        this.showImmediateOffers.set(!!res.data.immediateOffersEnabled);
+      }
+    });
+  }
 
   public getBusinessWhatsAppUrl(title?: string, id?: string): string {
     const num = this.businessWhatsAppNumber();

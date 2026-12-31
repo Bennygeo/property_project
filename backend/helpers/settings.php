@@ -28,7 +28,8 @@ class Settings {
             'whatsapp_auto_reply_enabled'  => '1',
             'whatsapp_auto_reply_agent'    => 'cadastral_concierge',
             'whatsapp_free_agent_model'    => 'local_real_estate_ai',
-            'whatsapp_auto_reply_template' => 'Hi {name}! Thank you for inquiring about {property} in {locality}. Our AI Concierge has logged your request. This property is DTCP/TNRERA verified with clear title deeds. Would you like our executive to share the legal cadastral dossier or book a free chauffeur site visit?'
+            'whatsapp_auto_reply_template' => 'Hi {name}! Thank you for inquiring about {property} in {locality}. Our AI Concierge has logged your request. This property is DTCP/TNRERA verified with clear title deeds. Would you like our executive to share the legal cadastral dossier or book a free chauffeur site visit?',
+            'immediate_offers_enabled'     => '0'
         ];
 
         try {

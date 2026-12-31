@@ -533,6 +533,8 @@ if ($method === 'POST') {
         } catch (\Throwable $e) {}
 
         if ($useProjectsTable) {
+            try { $db->prepare("DELETE FROM project_interactive_plots WHERE project_id = ?")->execute([$propId]); } catch (\Throwable $e) {}
+            try { $db->prepare("DELETE FROM project_interactive_layouts WHERE project_id = ?")->execute([$propId]); } catch (\Throwable $e) {}
             try { $db->prepare("DELETE FROM project_details WHERE project_id = ?")->execute([$propId]); } catch (\Throwable $e) {}
             try { $db->prepare("DELETE FROM property_plot_details WHERE property_id = ?")->execute([$propId]); } catch (\Throwable $e) {}
             try { $db->prepare("DELETE FROM property_subdivided_plots WHERE property_id = ?")->execute([$propId]); } catch (\Throwable $e) {}

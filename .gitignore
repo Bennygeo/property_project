@@ -52,3 +52,4 @@ bundles/
 graphify-out/
 /final
 /final_package
+backend/database/backups/

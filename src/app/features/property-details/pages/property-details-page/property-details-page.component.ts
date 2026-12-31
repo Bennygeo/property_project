@@ -23,7 +23,6 @@ import { TopupDialogComponent } from '../../../home/components/topup-dialog/topu
 import { ToastComponent } from '../../../home/components/toast/toast.component';
 import { PropertyMediaModalComponent } from '../../../home/components/property-media-modal/property-media-modal.component';
 import { SecureVideoPlayerComponent } from '../../../../shared/components/secure-video-player/secure-video-player.component';
-import { MOCK_PROJECTS } from '../../../site-explorer/data/mock-project';
 
 export type MediaStageTab = 'photos' | 'walkthrough' | 'drone';
 export type DetailContextTab = 'infrastructure' | 'legal_specs' | 'location_transit';
@@ -1623,7 +1622,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
   }
 
   hasInteractiveLayout(prop: Property | null | undefined): boolean {
-    return !!prop && MOCK_PROJECTS.some(p => p.id === prop.id);
+    return !!(prop as any)?.hasInteractiveLayout;
   }
 
   getProjectTourVideoUrl(prop: Property | null | undefined): string | null {
@@ -1631,7 +1630,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
   }
 
   getProjectLogoUrl(prop: Property | null | undefined): string | null {
-    return MOCK_PROJECTS.find(p => p.id === prop?.id)?.logo ?? null;
+    return (prop as any)?.interactiveLayoutLogo ?? (prop as any)?.developerLogo ?? null;
   }
 
   replayProjectVideo(videoEl: HTMLVideoElement): void {

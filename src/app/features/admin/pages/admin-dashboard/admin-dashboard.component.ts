@@ -170,6 +170,7 @@ export type AdminActiveTab =
   | 'site_visits'
   | 'post_property'
   | 'plot_studio'
+  | 'interactive_layouts'
   | 'all_directory'
   | 'developers'
   | 'financials'
@@ -490,6 +491,7 @@ export class AdminDashboardComponent {
       site_visits: 'Site Visit Requests & Field Escort Desk',
       post_property: 'Post New Property',
       plot_studio: 'Plot Partition Studio 3D',
+      interactive_layouts: 'Interactive Plot Layouts',
       all_directory: 'All Properties & Audit Trail',
       developers: 'Developer Portfolios & RERA',
       financials: 'Credits & Revenue Ledger',
@@ -545,6 +547,9 @@ export class AdminDashboardComponent {
     }
     if (tab === 'buyer_workspaces' || tab === 'site_visits') {
       this.workspaceService.fetchAdminWorkspaces().subscribe();
+    }
+    if (tab === 'interactive_layouts') {
+      this.loadInteractiveLayoutProjects();
     }
   }
 
@@ -663,6 +668,8 @@ export class AdminDashboardComponent {
   readonly whatsappStatusFilter = signal<string>('all');
   readonly isWhatsappSettingsOpen = signal<boolean>(false);
   readonly isSavingWhatsappSettings = signal<boolean>(false);
+  readonly immediateOffersEnabled = signal<boolean>(false);
+  readonly isSavingImmediateOffers = signal<boolean>(false);
   readonly isGeneratingTestReply = signal<boolean>(false);
   readonly testReplyPreview = signal<string>('');
   readonly testReplyModelUsed = signal<string>('');
@@ -817,6 +824,9 @@ export class AdminDashboardComponent {
           whatsapp_free_agent_model: s.whatsapp_free_agent_model || 'local_real_estate_ai',
           whatsapp_auto_reply_template: s.whatsapp_auto_reply_template || ''
         });
+        const isOffersOn = s.immediate_offers_enabled === '1' || s.immediate_offers_enabled === true;
+        this.immediateOffersEnabled.set(isOffersOn);
+        this.propertyService.showImmediateOffers.set(isOffersOn);
         if (res.data.fullWhatsAppNumber) {
           this.propertyService.businessWhatsAppNumber.set(res.data.fullWhatsAppNumber);
         }
@@ -833,6 +843,32 @@ export class AdminDashboardComponent {
             isLive: !!mc.isLive
           });
         }
+      }
+    });
+  }
+
+  toggleImmediateOffers(): void {
+    const nextVal = !this.immediateOffersEnabled();
+    this.isSavingImmediateOffers.set(true);
+    this.immediateOffersEnabled.set(nextVal);
+    this.propertyService.showImmediateOffers.set(nextVal);
+    const tryPost = (url: string) => this.http.post<any>(url, {
+      action: 'update_settings',
+      immediate_offers_enabled: nextVal ? '1' : '0'
+    });
+    tryPost(`${environment.apiUrl}/admin/settings.php`).pipe(
+      catchError(() => tryPost('/p_demo_5/backend/api/admin/settings.php')),
+      catchError(() => tryPost('/P_demo_5/backend/api/admin/settings.php')),
+      catchError(() => of(null))
+    ).subscribe((res: any) => {
+      this.isSavingImmediateOffers.set(false);
+      if (res && res.success) {
+        this.notificationService.show({
+          type: 'success',
+          title: 'Homepage Banner Updated',
+          message: nextVal ? 'Immediate Selling Offers banner is now visible on the homepage.' : 'Immediate Selling Offers banner is now hidden.',
+          icon: 'visibility'
+        });
       }
     });
   }
@@ -4807,6 +4843,123 @@ export class AdminDashboardComponent {
       title: 'Template Downloaded',
       message: 'Comprehensive Bulk Upload template downloaded with all 73 fields matching projects and project_details database schema.',
       icon: 'download'
+    });
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // INTERACTIVE PLOT LAYOUTS (DB-BACKED STATUS MANAGEMENT)
+  // ═══════════════════════════════════════════════════════════════════════
+
+  readonly interactiveLayoutProjects = signal<any[]>([]);
+  readonly selectedInteractiveLayout = signal<any | null>(null);
+  readonly interactivePlots = signal<any[]>([]);
+  readonly interactivePlotFilter = signal<string>('all');
+  readonly interactivePlotSearch = signal<string>('');
+  readonly isLoadingInteractiveLayouts = signal<boolean>(false);
+  readonly isUpdatingInteractivePlot = signal<string | null>(null);
+
+  readonly filteredInteractivePlots = computed(() => {
+    const filter = this.interactivePlotFilter();
+    const query = this.interactivePlotSearch().trim().toLowerCase();
+    return this.interactivePlots().filter(p => {
+      if (filter !== 'all' && p.status !== filter) return false;
+      if (query) {
+        const noStr = String(p.no || '').toLowerCase();
+        const zoneStr = String(p.zone || '').toLowerCase();
+        const facingStr = String(p.facing || '').toLowerCase();
+        return noStr.includes(query) || zoneStr.includes(query) || facingStr.includes(query);
+      }
+      return true;
+    });
+  });
+
+  private interactiveLayoutGet(query = '') {
+    const suffix = query ? `?${query}` : '';
+    const tryGet = (url: string) => this.http.get<any>(url);
+    return tryGet(`${environment.apiUrl}/admin/interactive-layouts.php${suffix}`).pipe(
+      catchError(() => tryGet(`/p_demo_5/backend/api/admin/interactive-layouts.php${suffix}`)),
+      catchError(() => tryGet(`/P_demo_5/backend/api/admin/interactive-layouts.php${suffix}`)),
+      catchError(() => tryGet(`/backend/api/admin/interactive-layouts.php${suffix}`)),
+      catchError(() => of(null))
+    );
+  }
+
+  private interactiveLayoutPost(body: any) {
+    const tryPost = (url: string) => this.http.post<any>(url, body);
+    return tryPost(`${environment.apiUrl}/admin/interactive-layouts.php`).pipe(
+      catchError(() => tryPost('/p_demo_5/backend/api/admin/interactive-layouts.php')),
+      catchError(() => tryPost('/P_demo_5/backend/api/admin/interactive-layouts.php')),
+      catchError(() => tryPost('/backend/api/admin/interactive-layouts.php')),
+      catchError(() => of(null))
+    );
+  }
+
+  loadInteractiveLayoutProjects(): void {
+    this.isLoadingInteractiveLayouts.set(true);
+    this.interactiveLayoutGet().subscribe(res => {
+      this.isLoadingInteractiveLayouts.set(false);
+      if (res?.success && Array.isArray(res.data?.projects)) {
+        this.interactiveLayoutProjects.set(res.data.projects);
+      }
+    });
+  }
+
+  openInteractiveLayoutProject(projectId: string): void {
+    this.isLoadingInteractiveLayouts.set(true);
+    this.interactivePlotFilter.set('all');
+    this.interactivePlotSearch.set('');
+    this.interactiveLayoutGet(`projectId=${encodeURIComponent(projectId)}`).subscribe(res => {
+      this.isLoadingInteractiveLayouts.set(false);
+      if (res?.success && res.data?.project) {
+        this.selectedInteractiveLayout.set(res.data.project);
+        this.interactivePlots.set(Array.isArray(res.data.plots) ? res.data.plots : []);
+      } else {
+        this.notificationService.show({
+          type: 'error',
+          title: 'Failed to Load Layout',
+          message: 'Could not load interactive plots for this project.',
+          icon: 'error'
+        });
+      }
+    });
+  }
+
+  closeInteractiveLayoutProject(): void {
+    this.selectedInteractiveLayout.set(null);
+    this.interactivePlots.set([]);
+    this.loadInteractiveLayoutProjects();
+  }
+
+  updateInteractivePlotStatus(plotId: string, status: 'available' | 'booked' | 'hold' | 'reserved' | 'sold'): void {
+    const project = this.selectedInteractiveLayout();
+    if (!project) return;
+    this.isUpdatingInteractivePlot.set(plotId);
+
+    this.interactiveLayoutPost({
+      action: 'update_plot_status',
+      projectId: project.projectId,
+      plotId,
+      status
+    }).subscribe(res => {
+      this.isUpdatingInteractivePlot.set(null);
+      if (res?.success) {
+        this.interactivePlots.update(list =>
+          list.map(p => (p.id === plotId ? { ...p, status } : p))
+        );
+        this.notificationService.show({
+          type: 'success',
+          title: 'Plot Status Updated',
+          message: `Plot status changed to ${status.toUpperCase()}.`,
+          icon: 'check_circle'
+        });
+      } else {
+        this.notificationService.show({
+          type: 'error',
+          title: 'Update Failed',
+          message: res?.message || 'Unable to update plot status.',
+          icon: 'error'
+        });
+      }
     });
   }
 

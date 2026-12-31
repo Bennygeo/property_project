@@ -71,6 +71,14 @@
           }
         </button>
 
+        <button type="button" class="sidebar-nav-item" [class.active]="activeTab() === 'interactive_layouts'"
+          (click)="setTab('interactive_layouts')">
+          <span class="material-symbols-outlined nav-icon">grid_view</span>
+          @if (!isSidebarCollapsed()) {
+          <span class="nav-label">Interactive Layouts</span>
+          }
+        </button>
+
         <button type="button" class="sidebar-nav-item" [class.active]="activeTab() === 'bulk_upload'"
           (click)="setTab('bulk_upload')">
           <span class="material-symbols-outlined nav-icon text-cyan">upload_file</span>
@@ -526,6 +534,12 @@
             <span class="tab-badge-studio">3D LIVE</span>
           </button>
 
+          <button type="button" class="admin-nav-item" [class.active]="activeTab() === 'interactive_layouts'"
+            (click)="setTab('interactive_layouts')">
+            <span class="material-symbols-outlined">grid_view</span>
+            <span>Interactive Layouts</span>
+          </button>
+
           <button type="button" class="admin-nav-item" [class.active]="activeTab() === 'all_directory'"
             (click)="setTab('all_directory')">
             <span class="material-symbols-outlined">table_view</span>
@@ -648,6 +662,24 @@
                 Logged in as: <strong>{{ adminService.activePersona().name }}</strong>
               </span>
             </div>
+          </div>
+
+          <!-- Storefront Feature Toggle: Immediate Selling Offers -->
+          <div class="feature-toggle-card">
+            <div class="ftc-info">
+              <span class="material-symbols-outlined ftc-icon">campaign</span>
+              <div>
+                <h4 class="ftc-title">Homepage "Immediate Selling Offers" Banner</h4>
+                <p class="ftc-desc">
+                  Enable or hide the Immediate Selling Offers / Distress Deals scrolling banner on the homepage. Keep hidden until live verified deals are ready.
+                </p>
+              </div>
+            </div>
+            <button type="button" class="ftc-toggle-btn" [class.is-on]="immediateOffersEnabled()"
+              [disabled]="isSavingImmediateOffers()" (click)="toggleImmediateOffers()">
+              <span class="ftc-dot"></span>
+              <span>{{ immediateOffersEnabled() ? 'Enabled (Visible)' : 'Hidden (Disabled)' }}</span>
+            </button>
           </div>
 
           <!-- Pending Items List -->
@@ -2744,6 +2776,132 @@
             </div>
           </div>
 
+        </section>
+        }
+
+        <!-- TAB CONTENT: INTERACTIVE PLOT LAYOUTS (DB-BACKED) -->
+        @if (activeTab() === 'interactive_layouts') {
+        <section class="tab-pane-section">
+          @if (!selectedInteractiveLayout()) {
+          <div class="il-header">
+            <div>
+              <h2 class="il-title">Interactive Plot Layouts</h2>
+              <p class="il-subtitle">Select a project with an interactive site-explorer layout to manage individual plot statuses.</p>
+            </div>
+            <button type="button" class="il-btn-secondary" (click)="loadInteractiveLayoutProjects()" [disabled]="isLoadingInteractiveLayouts()">
+              <span class="material-symbols-outlined">refresh</span>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          @if (isLoadingInteractiveLayouts()) {
+          <div class="il-empty">Loading interactive layout projects...</div>
+          } @else if (interactiveLayoutProjects().length === 0) {
+          <div class="il-empty">No projects with interactive plot layouts found in the database.</div>
+          } @else {
+          <div class="il-grid">
+            @for (proj of interactiveLayoutProjects(); track proj.projectId) {
+            <button type="button" class="il-card" (click)="openInteractiveLayoutProject(proj.projectId)">
+              <div class="il-card-top">
+                <span class="il-project-id">{{ proj.projectId }}</span>
+                <span class="il-open-hint">Manage Plots →</span>
+              </div>
+              <h3 class="il-card-name">{{ proj.name }}</h3>
+              <p class="il-card-loc">{{ proj.location }}</p>
+              <div class="il-card-stats">
+                <span class="il-stat"><strong>{{ proj.totalPlots }}</strong> Total</span>
+                <span class="il-stat is-available"><strong>{{ proj.availableCount }}</strong> Available</span>
+                <span class="il-stat is-sold"><strong>{{ proj.soldCount }}</strong> Sold</span>
+                @if (proj.bookedCount > 0) {
+                <span class="il-stat is-booked"><strong>{{ proj.bookedCount }}</strong> Booked</span>
+                }
+                @if (proj.holdCount > 0) {
+                <span class="il-stat is-hold"><strong>{{ proj.holdCount }}</strong> Hold</span>
+                }
+                @if (proj.reservedCount > 0) {
+                <span class="il-stat is-reserved"><strong>{{ proj.reservedCount }}</strong> Reserved</span>
+                }
+              </div>
+            </button>
+            }
+          </div>
+          }
+          } @else {
+          <div class="il-header">
+            <div class="il-header-left">
+              <button type="button" class="il-btn-secondary" (click)="closeInteractiveLayoutProject()">
+                <span class="material-symbols-outlined">arrow_back</span>
+                <span>All Projects</span>
+              </button>
+              <div>
+                <h2 class="il-title">{{ selectedInteractiveLayout().name }}</h2>
+                <p class="il-subtitle">{{ selectedInteractiveLayout().projectId }} · {{ selectedInteractiveLayout().location }}</p>
+              </div>
+            </div>
+            <div class="il-count-summary">{{ filteredInteractivePlots().length }} of {{ interactivePlots().length }} plots</div>
+          </div>
+
+          <div class="il-toolbar">
+            <div class="dir-search-wrap il-search">
+              <span class="material-symbols-outlined search-icon">search</span>
+              <input type="text" class="dir-search-input" placeholder="Search plot #, zone, or facing..."
+                [value]="interactivePlotSearch()" (input)="interactivePlotSearch.set($any($event.target).value)" />
+            </div>
+            <div class="il-filter-pills">
+              @for (st of ['all', 'available', 'booked', 'hold', 'reserved', 'sold']; track st) {
+              <button type="button" class="il-pill" [class.is-active]="interactivePlotFilter() === st"
+                (click)="interactivePlotFilter.set(st)">
+                {{ st === 'all' ? 'All' : (st | titlecase) }}
+              </button>
+              }
+            </div>
+          </div>
+
+          @if (isLoadingInteractiveLayouts()) {
+          <div class="il-empty">Loading plots...</div>
+          } @else {
+          <div class="il-table-wrap">
+            <table class="il-table">
+              <thead>
+                <tr>
+                  <th>Plot #</th>
+                  <th>Area (sq.ft)</th>
+                  <th>Facing</th>
+                  <th>Zone</th>
+                  <th>Price</th>
+                  <th>Current Status</th>
+                  <th>Change Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (plot of filteredInteractivePlots(); track plot.id) {
+                <tr>
+                  <td class="il-plot-no">{{ plot.id.startsWith('P4-') ? 'Ph 4 · ' : 'Ph 3 · ' }}Plot {{ plot.no }}</td>
+                  <td>{{ plot.areaFt2 }} sq.ft</td>
+                  <td>{{ plot.facing }}</td>
+                  <td>{{ plot.zone }}</td>
+                  <td>₹{{ plot.price | number:'1.0-0' }}</td>
+                  <td>
+                    <span class="il-status-badge" [attr.data-status]="plot.status">{{ plot.status | titlecase }}</span>
+                  </td>
+                  <td>
+                    <select class="il-status-select" [value]="plot.status"
+                      [disabled]="isUpdatingInteractivePlot() === plot.id"
+                      (change)="updateInteractivePlotStatus(plot.id, $any($event.target).value)">
+                      <option value="available">Available</option>
+                      <option value="booked">Booked</option>
+                      <option value="hold">Hold</option>
+                      <option value="reserved">Reserved</option>
+                      <option value="sold">Sold</option>
+                    </select>
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          }
+          }
         </section>
         }
 

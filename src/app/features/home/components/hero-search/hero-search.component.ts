@@ -50,8 +50,10 @@ export interface PropertyTypeOption {
         <div class="hero-bg-bottom-melt"></div>
       </div>
 
-      <!-- Docked Header Banner (Directly below header) -->
-      <app-deals-scrolling-banner />
+      <!-- Docked Header Banner (Directly below header, controlled by Admin toggle) -->
+      @if (propertyService.showImmediateOffers()) {
+        <app-deals-scrolling-banner />
+      }
 
       <!-- Direct Registry Gateway & Buyer Matchmaking Cards (Below Banner, Above Search Console) -->
       <!-- <app-land-intent-strip /> -->
@@ -3019,6 +3021,7 @@ export class HeroSearchComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.propertyService.loadPublicSettings();
     this.refreshUserSearchHistory();
     // Defer non-critical search dropdown metadata (corridors & builders) until after initial mobile LCP/TBT window
     setTimeout(() => {

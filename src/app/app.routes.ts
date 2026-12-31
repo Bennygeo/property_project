@@ -6,12 +6,11 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    canMatch: [() => typeof window !== 'undefined' && /^\/plotter(\/|$)/i.test(window.location.pathname)],
     loadComponent: () => import('./features/site-explorer/pages/site-explorer-page/site-explorer-page.component').then(m => m.SiteExplorerPageComponent),
-    title: 'Aranya Meadows — Interactive 3D Site Explorer'
+    title: 'Find a Plot — Interactive Plot Explorer'
   },
   {
-    path: '',
+    path: 'home',
     loadComponent: () => import('./features/home/pages/home-page/home-page.component').then(m => m.HomePageComponent),
     title: 'Find a Plot — See Every Detail. Choose with Confidence.'
   },

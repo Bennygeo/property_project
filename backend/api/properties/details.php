@@ -793,6 +793,21 @@ $faqs = [
 ];
 
 // Assemble Response
+$hasInteractiveLayout = false;
+$interactiveLayoutLogo = null;
+try {
+    $chkLayoutTable = (bool)$db->query("SHOW TABLES LIKE 'project_interactive_layouts'")->fetch();
+    if ($chkLayoutTable) {
+        $ilStmt = $db->prepare("SELECT logo FROM project_interactive_layouts WHERE project_id = ? LIMIT 1");
+        $ilStmt->execute([$propId]);
+        $ilRow = $ilStmt->fetch(PDO::FETCH_ASSOC);
+        if ($ilRow !== false) {
+            $hasInteractiveLayout = true;
+            $interactiveLayoutLogo = !empty($ilRow['logo']) ? $ilRow['logo'] : null;
+        }
+    }
+} catch (\Throwable $e) {}
+
 $response = [
     // Consolidated Schema Properties
     'id'                     => $id,
@@ -985,6 +1000,8 @@ $response = [
     'localityBenchmark'      => $localityBenchmark,
     'masterDetails'          => $isViewRestricted ? null : $masterDetails,
     'subdividedPlots'        => [],
+    'hasInteractiveLayout'   => $hasInteractiveLayout,
+    'interactiveLayoutLogo'  => $interactiveLayoutLogo,
     // PRD M06 Entitlement & Paywall Metadata
     'isViewRestricted'       => $isViewRestricted,
     'isMasked'               => $isViewRestricted,

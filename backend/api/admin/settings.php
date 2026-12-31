@@ -110,6 +110,12 @@ if ($method === 'POST') {
             Settings::set('whatsapp_auto_reply_enabled', $autoReplyOn, 'whatsapp', 'AI free agent auto-reply toggle');
         }
 
+        if (array_key_exists('immediate_offers_enabled', $input)) {
+            $val = $input['immediate_offers_enabled'];
+            $offersOn = ($val === true || $val === '1' || $val === 1 || $val === 'true') ? '1' : '0';
+            Settings::set('immediate_offers_enabled', $offersOn, 'features', 'Show Immediate Selling Offers banner on homepage');
+        }
+
         if (!empty($agentPersona)) {
             Settings::set('whatsapp_auto_reply_agent', $agentPersona, 'whatsapp', 'Active agent persona');
         }

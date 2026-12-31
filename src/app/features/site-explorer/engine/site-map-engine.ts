@@ -43,6 +43,7 @@ export interface EngineOptions {
   onView: (v: ViewState) => void;
   onMeasure: (m: MeasureState) => void;
   onProjectActivate?: (projectId: string) => void;
+  onPinDropped?: (lat: number, lng: number) => void;
   onPoiClick?: (poiId: string) => void;
   onGoogleError?: (message: string) => void;
 }
@@ -262,6 +263,40 @@ export class SiteMapEngine {
   }
 
   // ── lifecycle ──
+  private radiusKm = 5;
+  private dropPinMode = false;
+  private customRadiusCenter: { x: number; y: number } | null = null;
+
+  setDropPinMode(on: boolean): void {
+    this.dropPinMode = on;
+    if (this.host) {
+      this.host.style.cursor = on ? 'crosshair' : '';
+    }
+  }
+
+  resetRadiusCenter(): void {
+    this.customRadiusCenter = null;
+    this.content.setRadiusCenter(0, 0);
+    this.removeLabel('custom-radius-pin');
+    if (this.driver) {
+      this.syncRadiusLabel(this.driver.getCamera().zoom);
+      this.syncProjectPins(this.content.isLayoutVisible());
+      this.driver.requestRender();
+    }
+  }
+
+  setRadiusKm(km: number, zoomToFit = true): void {
+    this.radiusKm = km;
+    this.content.setRadiusKm(km);
+    if (this.driver) {
+      this.syncRadiusLabel(this.driver.getCamera().zoom);
+      if (zoomToFit) {
+        const off = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
+        this.flyTo({ x: off.x, y: off.y, zoom: this.zoomForSpan(km * 2350), tilt: 0, heading: 0 }, 950);
+      }
+      this.driver.requestRender();
+    }
+  }
 
   async init(): Promise<{ mode: EngineMode; error?: string }> {
     this.mapEl = document.createElement('div');
@@ -348,6 +383,7 @@ export class SiteMapEngine {
       this.content.setZoom(c.zoom);
       this.syncPoiVisibility(showLayout, c.zoom >= 13.5);
       this.syncProjectPins(showLayout);
+      this.syncRadiusLabel(c.zoom);
       this.opts.onView({ heading: c.heading, tilt: c.tilt, zoom: c.zoom });
     });
   }
@@ -377,7 +413,7 @@ export class SiteMapEngine {
         `<div class="sx-op-txt">` +
           `<span class="sx-op-eyebrow">OUR PROJECT</span>` +
           `<b>${this.activeProject.name}</b>` +
-          `<small>${availCount} / ${totalCount} plots available · ${this.activeProject.rera}</small>` +
+          `<small>${availCount} / ${totalCount} plots available</small>` +
         `</div>` +
       `</div>`
     );
@@ -445,8 +481,21 @@ export class SiteMapEngine {
     return `<svg viewBox="0 0 44 32" class="sx-site-mini-svg" aria-hidden="true">${polys}</svg>`;
   }
 
+  private syncRadiusLabel(zoom: number): void {
+    if (zoom <= 15.0) {
+      const anchor = this.customRadiusCenter ?? this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
+      this.setLabel(
+        'radius-5km-label',
+        new THREE.Vector3(anchor.x, anchor.y + this.radiusKm * 1000, 1.5),
+        `<div class="sx-radius-badge">${this.radiusKm} km radius</div>`
+      );
+    } else {
+      this.removeLabel('radius-5km-label');
+    }
+  }
+
   private syncProjectPins(layoutVisible: boolean): void {
-    const activePos = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
+    const activePos = this.customRadiusCenter ?? this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
     let nearestProj: SiteProject | null = null;
     let nearestDistM = Infinity;
     const distByProj = new Map<string, number>();
@@ -466,7 +515,7 @@ export class SiteMapEngine {
         nearestDistM = d;
         nearestProj = proj;
       }
-      if (d <= 5000) {
+      if (d <= this.radiusKm * 1000) {
         within5Km.push({ proj, dx, dy, dist: d, angle: Math.atan2(dy, dx) });
       }
     }
@@ -542,7 +591,8 @@ export class SiteMapEngine {
       const key = `site-pin-${proj.id}`;
       const isCurrent = proj.id === this.activeProject.id;
       const isNearest = !layoutVisible && nearestProj?.id === proj.id;
-      const shouldShow = !layoutVisible || !isCurrent;
+      const hasActiveRoute = this.labels.has('poi-active');
+      const shouldShow = (!layoutVisible || !isCurrent) && !(isCurrent && hasActiveRoute);
       if (!shouldShow) {
         this.removeLabel(key);
         continue;
@@ -1002,6 +1052,30 @@ export class SiteMapEngine {
 
   private handleClick(clientX: number, clientY: number): void {
     if (!this.driver) return;
+    if (this.dropPinMode) {
+      this.setNdc(clientX, clientY);
+      const p = new THREE.Vector3();
+      if (this.raycaster.ray.intersectPlane(this.groundPlane, p)) {
+        this.customRadiusCenter = { x: p.x, y: p.y };
+        const off = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
+        this.content.setRadiusCenter(p.x - off.x, p.y - off.y);
+        this.setLabel(
+          'custom-radius-pin',
+          new THREE.Vector3(p.x, p.y, 1.8),
+          '<div class="sx-dropped-pin"><span class="material-symbols-outlined">push_pin</span><span>Radius Center</span></div>'
+        );
+        this.setDropPinMode(false);
+        const cur = this.driver.getCamera();
+        const targetZoom = cur.zoom > 14.5 ? this.zoomForSpan(this.radiusKm * 2350) : cur.zoom;
+        this.flyTo({ x: p.x, y: p.y, zoom: targetZoom, tilt: 0, heading: 0 }, 750);
+        this.syncRadiusLabel(targetZoom);
+        this.syncProjectPins(this.content.isLayoutVisible());
+        this.driver.requestRender();
+        const ll = this.worldToLatLng(p.x, p.y);
+        this.opts.onPinDropped?.(ll.lat, ll.lng);
+      }
+      return;
+    }
     if (this.measureOn) {
       this.setNdc(clientX, clientY);
       const p = new THREE.Vector3();

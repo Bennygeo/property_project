@@ -113,6 +113,14 @@ export class SiteScene {
   private poiModelsGroup = new THREE.Group();
   private projectLinkGroup = new THREE.Group();
   private surroundingRoadsGroup = new THREE.Group();
+  private radiusRingGroup = new THREE.Group();
+  private radiusMeters = 5000;
+  private radiusFillMat!: THREE.MeshBasicMaterial;
+  private radiusInnerGlowMat!: THREE.MeshBasicMaterial;
+  private radiusOutsideMaskMat!: THREE.MeshBasicMaterial;
+  private radiusBorderMat!: THREE.MeshBasicMaterial;
+  private radiusDashMat!: THREE.LineDashedMaterial;
+  private radiusHalfDashMat!: THREE.LineDashedMaterial;
   private lastPoiPoints: THREE.Vector3[] | null = null;
   private lastProjectLinks: { to: THREE.Vector3; isNearest: boolean; archSign: number }[] | null = null;
   private currentZoom = 17.5;
@@ -127,7 +135,7 @@ export class SiteScene {
   constructor(private project: SiteProject) {
     this.site.rotation.z = (project.rotationDeg * Math.PI) / 180;
     this.root.add(this.site);
-    this.root.add(this.measureGroup, this.poiGroup, this.poiModelsGroup, this.projectLinkGroup, this.surroundingRoadsGroup);
+    this.root.add(this.measureGroup, this.poiGroup, this.poiModelsGroup, this.projectLinkGroup, this.surroundingRoadsGroup, this.radiusRingGroup);
     this.site.add(this.selectionGroup);
     const prices = project.plots.map(p => p.price);
     this.priceMin = Math.min(...prices);
@@ -142,10 +150,10 @@ export class SiteScene {
     // Dim layer (0% by default; user can still adjust via Layers panel).
     this.dimPlane = new THREE.Mesh(
       new THREE.PlaneGeometry(20000, 20000),
-      new THREE.MeshBasicMaterial({ color: 0x0f1419, transparent: true, opacity: 0, depthWrite: false })
+      new THREE.MeshBasicMaterial({ color: 0x0f1419, transparent: true, opacity: 0, depthTest: false, depthWrite: false })
     );
     this.dimPlane.position.z = 0.03;
-    this.dimPlane.renderOrder = -2;
+    this.dimPlane.renderOrder = -5;
     this.dimPlane.visible = false;
     this.root.add(this.dimPlane);
 
@@ -155,33 +163,94 @@ export class SiteScene {
     this.buildRoadLabels();
     this.buildOuterDimensions();
     this.buildOuterBoundary();
+    this.buildPhaseDivider();
+    this.buildRadiusRing();
     this.buildPoiMarkers();
 
     this.site.add(this.labels);
   }
 
   private buildRoads(): void {
-    const defaultRoadMat = new THREE.MeshBasicMaterial({ color: 0x27272a });
-    const curbMat = new THREE.LineBasicMaterial({ color: 0x94a3b8 });
-    const dash = new THREE.LineDashedMaterial({ color: 0xe2e8f0, dashSize: 2.2, gapSize: 2.2 });
-    const existingDash = new THREE.LineDashedMaterial({ color: 0xe2e8f0, dashSize: 2.6, gapSize: 2.2 });
-    const crosswalkMat = new THREE.MeshBasicMaterial({ color: 0xf1f5f9 });
+    const defaultRoadMat = new THREE.MeshBasicMaterial({ color: 0x2d3138, transparent: true, opacity: 0.85, depthTest: false, depthWrite: false });
+    const approachRoadMat = new THREE.MeshBasicMaterial({ color: 0x2d3138, transparent: true, opacity: 0.78, depthTest: false, depthWrite: false });
+    const curbMat = new THREE.LineBasicMaterial({ color: 0x94a3b8, depthTest: false, depthWrite: false });
+    const dash = new THREE.LineDashedMaterial({ color: 0xe2e8f0, dashSize: 2.2, gapSize: 2.2, depthTest: false, depthWrite: false });
+    const existingDash = new THREE.LineDashedMaterial({ color: 0xe2e8f0, dashSize: 2.4, gapSize: 2.4, transparent: true, opacity: 0.38, depthTest: false, depthWrite: false });
+    const crosswalkMat = new THREE.MeshBasicMaterial({ color: 0xf1f5f9, depthTest: false, depthWrite: false });
 
     for (const road of this.project.roads) {
       const r = road.rect;
       const cx = (r.x0 + r.x1) / 2;
       const cy = (r.y0 + r.y1) / 2;
-      const mat = road.color ? new THREE.MeshBasicMaterial({ color: road.color }) : defaultRoadMat;
+      const isApproach = road.id === 'rd-existing' || road.id.startsWith('rd-east-branch') || road.id === 'r5';
+      const mat = isApproach ? approachRoadMat : defaultRoadMat;
       if (road.polygon?.length) {
-        const shape = new THREE.Shape(road.polygon.map(p => new THREE.Vector2(p.x, p.y)));
-        const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape), mat);
+        let mesh: THREE.Mesh;
+        if (isApproach) {
+          const shape = new THREE.Shape(road.polygon.map(p => new THREE.Vector2(p.x, p.y)));
+          const geom = new THREE.ShapeGeometry(shape);
+          const pos = geom.getAttribute('position');
+          const alphas = new Float32Array(pos.count);
+          const minX = Math.min(...road.polygon.map(p => p.x));
+          const maxX = Math.max(...road.polygon.map(p => p.x));
+          const minY = Math.min(...road.polygon.map(p => p.y));
+          const maxY = Math.max(...road.polygon.map(p => p.y));
+          for (let i = 0; i < pos.count; i++) {
+            const px = pos.getX(i);
+            const py = pos.getY(i);
+            let t = 1;
+            if (road.id.startsWith('rd-east-branch')) {
+              const span = Math.max(1, maxX - minX);
+              t = Math.max(0, Math.min(1, 1 - (px - minX) / span));
+            } else {
+              if (py < -25) t = Math.max(0, Math.min(1, (py - minY) / Math.max(1, -25 - minY)));
+              else if (py > 102) t = Math.max(0, Math.min(1, (maxY - py) / Math.max(1, maxY - 102)));
+            }
+            alphas[i] = t * t * (3 - 2 * t);
+          }
+          geom.setAttribute('aAlpha', new THREE.BufferAttribute(alphas, 1));
+          const fadeMat = new THREE.ShaderMaterial({
+            transparent: true,
+            depthTest: false,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+            uniforms: {
+              uColor: { value: new THREE.Color('#2d3138') },
+              uOpacity: { value: 0.78 }
+            },
+            vertexShader: `
+              attribute float aAlpha;
+              varying float vAlpha;
+              void main() {
+                vAlpha = aAlpha;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+              }
+            `,
+            fragmentShader: `
+              uniform vec3 uColor;
+              uniform float uOpacity;
+              varying float vAlpha;
+              void main() {
+                gl_FragColor = vec4(uColor, uOpacity * vAlpha);
+              }
+            `
+          });
+          mesh = new THREE.Mesh(geom, fadeMat);
+        } else {
+          const shape = new THREE.Shape(road.polygon.map(p => new THREE.Vector2(p.x, p.y)));
+          mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape), mat);
+        }
         mesh.position.z = 0.08;
+        mesh.renderOrder = isApproach ? 1 : 2;
         this.site.add(mesh);
-        const curb = new THREE.LineLoop(
-          new THREE.BufferGeometry().setFromPoints(road.polygon.map(p => new THREE.Vector3(p.x, p.y, 0.1))),
-          curbMat
-        );
-        this.site.add(curb);
+        if (!isApproach) {
+          const curb = new THREE.LineLoop(
+            new THREE.BufferGeometry().setFromPoints(road.polygon.map(p => new THREE.Vector3(p.x, p.y, 0.1))),
+            curbMat
+          );
+          curb.renderOrder = 3;
+          this.site.add(curb);
+        }
 
         if (road.id === 'r5') {
           const spinePts = [
@@ -193,17 +262,42 @@ export class SiteScene {
           ];
           const centerLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(spinePts), existingDash);
           centerLine.computeLineDistances();
+          centerLine.renderOrder = 4;
           this.site.add(centerLine);
 
           for (let i = 0; i < 5; i++) {
             const x = 0.95 + i * 1.32 + 6;
             const bar = flatRect({ x0: x - 0.35, x1: x + 0.35, y0: -74.5 + 36, y1: -72.7 + 36 }, 0.12, crosswalkMat);
+            bar.renderOrder = 4;
             this.site.add(bar);
+          }
+        } else {
+          let centerPts: THREE.Vector3[] = [];
+          if (road.polygon.length === 4) {
+            const [p0, p1, p2, p3] = road.polygon;
+            centerPts = road.axis === 'x'
+              ? [new THREE.Vector3((p0.x + p3.x) / 2, (p0.y + p3.y) / 2, 0.11), new THREE.Vector3((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, 0.11)]
+              : [new THREE.Vector3((p0.x + p1.x) / 2, (p0.y + p1.y) / 2, 0.11), new THREE.Vector3((p2.x + p3.x) / 2, (p2.y + p3.y) / 2, 0.11)];
+          } else if (road.polygon.length >= 6 && road.polygon.length % 2 === 0) {
+            const half = road.polygon.length / 2;
+            for (let i = 0; i < half; i++) {
+              const a = road.polygon[i];
+              const b = road.polygon[road.polygon.length - 1 - i];
+              centerPts.push(new THREE.Vector3((a.x + b.x) / 2, (a.y + b.y) / 2, 0.11));
+            }
+          }
+          if (centerPts.length >= 2) {
+            const centerLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(centerPts), isApproach ? existingDash : dash);
+            centerLine.computeLineDistances();
+            centerLine.renderOrder = 4;
+            this.site.add(centerLine);
           }
         }
         continue;
       }
-      this.site.add(flatRect(r, 0.08, mat));
+      const roadMesh = flatRect(r, 0.08, mat);
+      roadMesh.renderOrder = 2;
+      this.site.add(roadMesh);
 
       const pts =
         road.axis === 'x'
@@ -211,6 +305,7 @@ export class SiteScene {
           : [new THREE.Vector3(cx, r.y0 + 1, 0.11), new THREE.Vector3(cx, r.y1 - 1, 0.11)];
       const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), dash);
       line.computeLineDistances();
+      line.renderOrder = 4;
       this.site.add(line);
     }
   }
@@ -228,9 +323,9 @@ export class SiteScene {
       const h = 2.6;
       const mesh = new THREE.Mesh(
         new THREE.PlaneGeometry(h * aspect, h),
-        new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false })
+        new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthTest: false, depthWrite: false })
       );
-      mesh.renderOrder = 4;
+      mesh.renderOrder = 9;
       if (road.labelPos) {
         mesh.position.set(road.labelPos.x, road.labelPos.y, 0.22);
         if (road.labelAngleDeg) mesh.rotation.z = (road.labelAngleDeg * Math.PI) / 180;
@@ -257,10 +352,10 @@ export class SiteScene {
       const h = 2.1;
       const mesh = new THREE.Mesh(
         new THREE.PlaneGeometry(h * aspect, h),
-        new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false })
+        new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthTest: false, depthWrite: false })
       );
       mesh.position.set(dim.pos.x, dim.pos.y, 0.25);
-      mesh.renderOrder = 4;
+      mesh.renderOrder = 9;
       if (dim.angleDeg) mesh.rotation.z = (dim.angleDeg * Math.PI) / 180;
       this.labels.add(mesh);
     }
@@ -270,16 +365,17 @@ export class SiteScene {
     for (const plot of this.project.plots) {
       const shape = new THREE.Shape(plot.polygon.map(p => new THREE.Vector2(p.x, p.y)));
       const geom = new THREE.ShapeGeometry(shape);
-      const top = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92 });
+      const top = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92, depthTest: false, depthWrite: false });
       const mesh = new THREE.Mesh(geom, top);
       mesh.position.z = 0.09;
       mesh.userData['plotId'] = plot.id;
-      mesh.renderOrder = 1;
+      mesh.renderOrder = 5;
 
       const outline = new THREE.LineLoop(
         new THREE.BufferGeometry().setFromPoints(plot.polygon.map(p => new THREE.Vector3(p.x, p.y, 0.04))),
-        new THREE.LineBasicMaterial({ color: 0xd6ccbc })
+        new THREE.LineBasicMaterial({ color: 0xd6ccbc, depthTest: false, depthWrite: false })
       );
+      outline.renderOrder = 6;
       mesh.add(outline);
 
       const { texture, aspect } = textTexture(String(plot.no), {
@@ -290,10 +386,10 @@ export class SiteScene {
       const lh = Math.min(plot.width, plot.depth) * 0.34;
       const label = new THREE.Mesh(
         new THREE.PlaneGeometry(lh * aspect, lh),
-        new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false })
+        new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthTest: false, depthWrite: false })
       );
       label.position.set(plot.center.x, plot.center.y, 0.06);
-      label.renderOrder = 2;
+      label.renderOrder = 9;
       mesh.add(label);
 
       this.site.add(mesh);
@@ -302,30 +398,52 @@ export class SiteScene {
     }
   }
 
+  private buildPhaseDivider(): void {
+    const hasPhase4 = this.project.plots.some(p => p.id.startsWith('P4-'));
+    const hasPhase3 = this.project.plots.some(p => p.id.startsWith('P') && !p.id.startsWith('P4-'));
+    if (!hasPhase4 || !hasPhase3) return;
+    const pts = [
+      new THREE.Vector3(-57.5, 45.2, 0.2),
+      new THREE.Vector3(2.2, 40.72, 0.2),
+      new THREE.Vector3(61.3, 36.33, 0.2)
+    ];
+    const line = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineDashedMaterial({ color: 0xfbbf24, dashSize: 2.0, gapSize: 1.2, transparent: true, opacity: 0.92, depthTest: false, depthWrite: false })
+    );
+    line.computeLineDistances();
+    line.renderOrder = 8;
+    this.site.add(line);
+  }
+
   private buildAmenities(): void {
-    const lawn = new THREE.MeshBasicMaterial({ color: 0x5c6e49 });
-    const track = new THREE.MeshBasicMaterial({ color: 0x946b50 });
+    const lawn = new THREE.MeshBasicMaterial({ color: 0x5c6e49, depthTest: false, depthWrite: false });
+    const track = new THREE.MeshBasicMaterial({ color: 0x946b50, depthTest: false, depthWrite: false });
 
     for (const a of this.project.amenities) {
       if (a.kind !== 'park') continue;
       const r = a.rect;
       const w = r.x1 - r.x0;
       const d = r.y1 - r.y0;
-      const mat = a.color ? new THREE.MeshBasicMaterial({ color: a.color }) : lawn;
+      const mat = a.color ? new THREE.MeshBasicMaterial({ color: a.color, depthTest: false, depthWrite: false }) : lawn;
       if (a.polygon?.length) {
         const shape = new THREE.Shape(a.polygon.map(p => new THREE.Vector2(p.x, p.y)));
         const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape), mat);
         mesh.position.z = 0.09;
+        mesh.renderOrder = 3;
         this.site.add(mesh);
         if (a.color) {
           const border = new THREE.LineLoop(
             new THREE.BufferGeometry().setFromPoints(a.polygon.map(p => new THREE.Vector3(p.x, p.y, 0.14))),
-            new THREE.LineBasicMaterial({ color: 0xffffff })
+            new THREE.LineBasicMaterial({ color: 0xffffff, depthTest: false, depthWrite: false })
           );
+          border.renderOrder = 4;
           this.site.add(border);
         }
       } else {
-        this.site.add(flatRect(r, 0.09, mat));
+        const parkMesh = flatRect(r, 0.09, mat);
+        parkMesh.renderOrder = 3;
+        this.site.add(parkMesh);
       }
       if (a.label) {
         const { texture, aspect } = textTexture(a.label, {
@@ -337,16 +455,16 @@ export class SiteScene {
         const lh = 1.6;
         const lbl = new THREE.Mesh(
           new THREE.PlaneGeometry(lh * aspect, lh),
-          new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false })
+          new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthTest: false, depthWrite: false })
         );
         const pts = a.polygon?.length ? a.polygon : [{ x: r.x0, y: r.y0 }, { x: r.x1, y: r.y1 }];
         const lx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
         const ly = pts.reduce((s, p) => s + p.y, 0) / pts.length;
         lbl.position.set(lx, ly, 0.24);
-        lbl.renderOrder = 4;
+        lbl.renderOrder = 9;
         this.labels.add(lbl);
       }
-      if (w >= 20 && d >= 10) {
+      if (!a.polygon?.length && w >= 20 && d >= 10) {
         const outer = rectShape(inset(r, 1.2));
         const inner = rectShape(inset(r, 2.6));
         outer.holes.push(inner);
@@ -366,6 +484,10 @@ export class SiteScene {
       const f = t * (PRICE_STOPS.length - 1);
       const i = Math.min(PRICE_STOPS.length - 2, Math.floor(f));
       return PRICE_STOPS[i].clone().lerp(PRICE_STOPS[i + 1], f - i);
+    }
+    if (plot.id.startsWith('P4-')) {
+      if (plot.status === 'available') return new THREE.Color('#15803d');
+      if (plot.status === 'sold') return new THREE.Color('#9f3b58');
     }
     return new THREE.Color(this.project.statuses.find(s => s.id === plot.status)!.color);
   }
@@ -399,6 +521,7 @@ export class SiteScene {
       } else if (id === hoveredId && isVisible) {
         color.lerp(WHITE, 0.22);
       }
+      const isPhase4 = v.plot.id.startsWith('P4-');
       v.top.color.copy(color);
       if (!isVisible) {
         v.top.opacity = 0.28;
@@ -411,16 +534,16 @@ export class SiteScene {
       } else if (v.plot.status === 'booked' || v.plot.status === 'reserved') {
         v.top.opacity = 0.45;
       } else {
-        v.top.opacity = 0.34;
+        v.top.opacity = isPhase4 ? 0.29 : 0.34;
       }
       v.label.visible = isVisible || id === selectedId;
       const outlineHex = !isVisible
         ? 0x64748b
         : v.plot.status === 'available'
-          ? 0xffffff
+          ? (isPhase4 ? 0xfde68a : 0xffffff)
           : v.plot.status === 'hold'
             ? 0xfef3c7
-            : 0x94a3b8;
+            : (isPhase4 ? 0xc49aa8 : 0x94a3b8);
       (v.outline.material as THREE.LineBasicMaterial).color.setHex(outlineHex);
     }
 
@@ -504,10 +627,29 @@ export class SiteScene {
     this.syncDim();
   }
 
+  setRadiusCenter(x: number, y: number): void {
+    this.radiusRingGroup.position.set(x, y, 0);
+  }
+
+  setRadiusKm(km: number): void {
+    this.radiusMeters = km * 1000;
+    this.radiusRingGroup.clear();
+    this.buildRadiusRing();
+    this.setZoom(this.currentZoom);
+  }
+
   setZoom(zoom: number): void {
     this.currentZoom = zoom;
     this.zoomDimFactor = THREE.MathUtils.clamp((zoom - 13) / 2.5, 0, 1);
     this.syncDim();
+    const radiusFactor = THREE.MathUtils.clamp((15.2 - zoom) / 1.0, 0, 1);
+    this.radiusRingGroup.visible = radiusFactor > 0.02;
+    if (this.radiusOutsideMaskMat) this.radiusOutsideMaskMat.opacity = 0.22 * radiusFactor;
+    if (this.radiusFillMat) this.radiusFillMat.opacity = 0.14 * radiusFactor;
+    if (this.radiusInnerGlowMat) this.radiusInnerGlowMat.opacity = 0.14 * radiusFactor;
+    if (this.radiusHalfDashMat) this.radiusHalfDashMat.opacity = 0.35 * radiusFactor;
+    if (this.radiusBorderMat) this.radiusBorderMat.opacity = 0.6 * radiusFactor;
+    if (this.radiusDashMat) this.radiusDashMat.opacity = 0.95 * radiusFactor;
     if (this.lastPoiPoints && Math.abs(zoom - this.lastRenderedRouteZoom) >= 0.25) {
       this.renderPoiRibbon(this.lastPoiPoints, zoom);
     }
@@ -567,6 +709,104 @@ export class SiteScene {
     }
   }
 
+  private buildRadiusRing(): void {
+    const R = this.radiusMeters;
+    const segments = 128;
+    const halfW = Math.max(15, R * 0.005);
+
+    this.radiusOutsideMaskMat = new THREE.MeshBasicMaterial({
+      color: 0x0f172a,
+      transparent: true,
+      opacity: 0.22,
+      depthTest: false,
+      depthWrite: false
+    });
+    const outsideMask = new THREE.Mesh(
+      new THREE.RingGeometry(R, Math.max(45000, R * 5), segments),
+      this.radiusOutsideMaskMat
+    );
+    outsideMask.position.z = 0.03;
+    outsideMask.renderOrder = -4;
+    this.radiusRingGroup.add(outsideMask);
+
+    this.radiusFillMat = new THREE.MeshBasicMaterial({
+      color: 0xfef3c7,
+      transparent: true,
+      opacity: 0.14,
+      depthTest: false,
+      depthWrite: false
+    });
+    const fill = new THREE.Mesh(new THREE.CircleGeometry(R, segments), this.radiusFillMat);
+    fill.position.z = 0.04;
+    fill.renderOrder = -3;
+    this.radiusRingGroup.add(fill);
+
+    this.radiusInnerGlowMat = new THREE.MeshBasicMaterial({
+      color: 0xfbbf24,
+      transparent: true,
+      opacity: 0.14,
+      depthTest: false,
+      depthWrite: false
+    });
+    const innerGlow = new THREE.Mesh(new THREE.RingGeometry(R * 0.9, R, segments), this.radiusInnerGlowMat);
+    innerGlow.position.z = 0.05;
+    innerGlow.renderOrder = -2;
+    this.radiusRingGroup.add(innerGlow);
+
+    const halfPts: THREE.Vector3[] = [];
+    const halfR = R * 0.5;
+    for (let i = 0; i <= segments; i++) {
+      const a = (i / segments) * Math.PI * 2;
+      halfPts.push(new THREE.Vector3(Math.cos(a) * halfR, Math.sin(a) * halfR, 0.12));
+    }
+    this.radiusHalfDashMat = new THREE.LineDashedMaterial({
+      color: 0xffffff,
+      dashSize: R * 0.025,
+      gapSize: R * 0.025,
+      transparent: true,
+      opacity: 0.35,
+      depthTest: false,
+      depthWrite: false
+    });
+    const halfLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(halfPts), this.radiusHalfDashMat);
+    halfLine.computeLineDistances();
+    halfLine.renderOrder = -1;
+    this.radiusRingGroup.add(halfLine);
+
+    this.radiusBorderMat = new THREE.MeshBasicMaterial({
+      color: 0x3d2b1f,
+      transparent: true,
+      opacity: 0.6,
+      depthTest: false,
+      depthWrite: false
+    });
+    const border = new THREE.Mesh(new THREE.RingGeometry(R - halfW, R + halfW, segments), this.radiusBorderMat);
+    border.position.z = 0.14;
+    border.renderOrder = 0;
+    this.radiusRingGroup.add(border);
+
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i <= segments; i++) {
+      const a = (i / segments) * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(a) * R, Math.sin(a) * R, 0.16));
+    }
+    this.radiusDashMat = new THREE.LineDashedMaterial({
+      color: 0xfbbf24,
+      dashSize: R * 0.036,
+      gapSize: R * 0.02,
+      transparent: true,
+      opacity: 0.95,
+      depthTest: false,
+      depthWrite: false
+    });
+    const dashLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), this.radiusDashMat);
+    dashLine.computeLineDistances();
+    dashLine.renderOrder = 1;
+    this.radiusRingGroup.add(dashLine);
+
+    this.radiusRingGroup.visible = false;
+  }
+
   private buildOuterBoundary(): void {
     const b = this.project.bounds;
     const rawPts: Vec2[] = this.project.boundary?.length
@@ -579,10 +819,10 @@ export class SiteScene {
           { x: b.x0 - 0.6, y: b.y0 - 0.6 }
         ];
 
-    const wallMat = new THREE.MeshBasicMaterial({ color: 0xe6dfd3 });
-    const copingMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const pillarMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const capMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f });
+    const wallMat = new THREE.MeshBasicMaterial({ color: 0xe6dfd3, depthTest: false, depthWrite: false });
+    const copingMat = new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false, depthWrite: false });
+    const pillarMat = new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false, depthWrite: false });
+    const capMat = new THREE.MeshBasicMaterial({ color: 0x3d2b1f, depthTest: false, depthWrite: false });
 
     const ent = this.project.entrance;
     for (let i = 0; i < rawPts.length - 1; i++) {
@@ -602,11 +842,13 @@ export class SiteScene {
       const wall = new THREE.Mesh(new THREE.BoxGeometry(len, 0.46, 0.85), wallMat);
       wall.position.set(mx, my, 0.425);
       wall.rotation.z = angle;
+      wall.renderOrder = 7;
       this.site.add(wall);
 
       const coping = new THREE.Mesh(new THREE.BoxGeometry(len, 0.58, 0.14), copingMat);
       coping.position.set(mx, my, 0.88);
       coping.rotation.z = angle;
+      coping.renderOrder = 7;
       this.site.add(coping);
     }
 
@@ -616,10 +858,12 @@ export class SiteScene {
       const pt = rawPts[i];
       const pillar = new THREE.Mesh(pillarGeo, pillarMat);
       pillar.position.set(pt.x, pt.y, 0.575);
+      pillar.renderOrder = 7;
       this.site.add(pillar);
 
       const cap = new THREE.Mesh(capGeo, capMat);
       cap.position.set(pt.x, pt.y, 1.18);
+      cap.renderOrder = 7;
       this.site.add(cap);
     }
   }
