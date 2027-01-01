@@ -252,7 +252,7 @@ import { SecureVideoPlayerComponent } from '../../../../shared/components/secure
 
             <div class="footer-actions">
               <a 
-                [href]="prop.whatsappUrl || 'https://wa.me/919486140936'" 
+                [href]="prop.whatsappUrl || 'https://wa.me/919841744956'" 
                 target="_blank" 
                 rel="noopener"
                 class="btn-concierge-wa">

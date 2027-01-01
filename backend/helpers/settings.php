@@ -22,7 +22,7 @@ class Settings {
         }
 
         $defaults = [
-            'whatsapp_number'             => '9486140936',
+            'whatsapp_number'             => '9841744956',
             'whatsapp_country_code'        => '91',
             'whatsapp_display_name'        => 'Find a Plot Concierge Desk',
             'whatsapp_auto_reply_enabled'  => '1',
@@ -69,11 +69,11 @@ class Settings {
     }
 
     /**
-     * Get full WhatsApp number with country code (e.g. 919486140936).
+     * Get full WhatsApp number with country code (e.g. 919841744956).
      */
     public static function getWhatsAppFullNumber(): string {
         $cc = preg_replace('/[^\d]/', '', self::get('whatsapp_country_code', '91'));
-        $num = preg_replace('/[^\d]/', '', self::get('whatsapp_number', '9486140936'));
+        $num = preg_replace('/[^\d]/', '', self::get('whatsapp_number', '9841744956'));
         // If number already starts with country code, do not duplicate
         if (str_starts_with($num, $cc)) {
             return $num;

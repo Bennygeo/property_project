@@ -1562,11 +1562,11 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
 
   getPromptWhatsAppUrl(): string {
     const prop = this.property();
-    if (!prop) return 'https://wa.me/919486140936';
+    if (!prop) return 'https://wa.me/919841744956';
     const dateStr = this.promptVisitDate() || 'this week';
     const slotStr = this.promptVisitSlot() || 'morning';
     const msg = `Hi Find a Plot Concierge, I have been reviewing ${prop.title} (REF: ${prop.id}) in ${prop.locality || prop.city} and would like to arrange a site visit on ${dateStr} (${slotStr}). Please share available coordinator contact and exact coordinates.`;
-    return `https://wa.me/919486140936?text=${encodeURIComponent(msg)}`;
+    return `https://wa.me/919841744956?text=${encodeURIComponent(msg)}`;
   }
 
   readonly expertQuickReplies: string[] = [
@@ -1646,7 +1646,7 @@ export class PropertyDetailsPageComponent implements OnInit, AfterViewInit, OnDe
       ? `\n\nProject: ${prop.projectName || prop.title} (${prop.locality || prop.city}, REF: ${prop.id})`
       : '';
     const waMatch = prop?.whatsappUrl?.match(/wa\.me\/(\d+)/);
-    const phone = waMatch ? waMatch[1] : '919486140936';
+    const phone = waMatch ? waMatch[1] : '919841744956';
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(draft + context)}`, '_blank', 'noopener');
   }
 }

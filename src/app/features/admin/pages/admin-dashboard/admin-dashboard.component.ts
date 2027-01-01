@@ -797,7 +797,7 @@ export class AdminDashboardComponent {
     whatsapp_free_agent_model: string;
     whatsapp_auto_reply_template: string;
   }>({
-    whatsapp_number: '9486140936',
+    whatsapp_number: '9841744956',
     whatsapp_country_code: '91',
     whatsapp_display_name: 'Find a Plot Concierge Desk',
     whatsapp_auto_reply_enabled: true,
@@ -816,7 +816,7 @@ export class AdminDashboardComponent {
       if (res && res.success && res.data) {
         const s = res.data.settings || {};
         this.whatsappConfig.set({
-          whatsapp_number: s.whatsapp_number || '9486140936',
+          whatsapp_number: s.whatsapp_number || '9841744956',
           whatsapp_country_code: s.whatsapp_country_code || '91',
           whatsapp_display_name: s.whatsapp_display_name || 'Find a Plot Concierge Desk',
           whatsapp_auto_reply_enabled: s.whatsapp_auto_reply_enabled === '1' || s.whatsapp_auto_reply_enabled === true,
@@ -1040,7 +1040,7 @@ export class AdminDashboardComponent {
     const tryPost = (url: string) => this.http.post<any>(url, {
       action: 'create_test_whatsapp',
       name: 'Benny (Test Investor)',
-      phone: '9486140936',
+      phone: '9841744956',
       message: 'Hi Find a Plot, I am interested in viewing the verified legal Patta & TNRERA dossier on WhatsApp.'
     });
 
@@ -1112,7 +1112,7 @@ export class AdminDashboardComponent {
       propertyId: lead.propertyId,
       messageText: text,
       senderType: asAiAgent ? 'ai_agent' : 'admin',
-      senderName: asAiAgent ? 'Find a Plot AI Concierge' : 'Admin Benny (9486140936)',
+      senderName: asAiAgent ? 'Find a Plot AI Concierge' : 'Admin Benny (9841744956)',
       isAutoReply: asAiAgent ? 1 : 0
     };
 
@@ -1131,9 +1131,9 @@ export class AdminDashboardComponent {
             leadId: lead.id,
             propertyId: lead.propertyId,
             userPhone: lead.contactPhone,
-            businessPhone: '9486140936',
+            businessPhone: '9841744956',
             senderType: asAiAgent ? 'ai_agent' : 'admin',
-            senderName: asAiAgent ? 'Find a Plot AI Concierge' : 'Admin Benny (9486140936)',
+            senderName: asAiAgent ? 'Find a Plot AI Concierge' : 'Admin Benny (9841744956)',
             messageText: text,
             isAutoReply: asAiAgent ? 1 : 0,
             createdAt: res.data.createdAt || new Date().toISOString()
@@ -1231,7 +1231,7 @@ export class AdminDashboardComponent {
         this.notificationService.show({
           type: 'success',
           title: 'Conversation Thread Seeded',
-          message: 'Multi-turn chat for 9498400967 & 9486140936 is ready!',
+          message: 'Multi-turn chat for 9498400967 & 9841744956 is ready!',
           icon: 'chat'
         });
         this.loadDashboardMetrics();
@@ -2337,7 +2337,7 @@ export class AdminDashboardComponent {
       catchError(() => of({
         success: true,
         data: [{
-          userPhone: '9486140936',
+          userPhone: '9841744956',
           totalViewed: 5,
           plotsCount: 4,
           flatsCount: 1,
@@ -2346,7 +2346,7 @@ export class AdminDashboardComponent {
           priceRange: '22 Lakhs to 35 Lakhs',
           avgPriceFormatted: '29.2 Lakhs',
           topLocalities: ['Tambaram', 'Vandalur', 'Perungalathur'],
-          mindsetBrief: '9486140936 user viewed between 22 Lakhs to 35 Lakhs, He viewed 4 plots and 1 flat, so the 80% of interest towards plots and optionally viewed flats.',
+          mindsetBrief: '9841744956 user viewed between 22 Lakhs to 35 Lakhs, He viewed 4 plots and 1 flat, so the 80% of interest towards plots and optionally viewed flats.',
           buyerArchetype: 'Strategic Land Investor',
           urgency: 'High Intent (Ready Buyer)',
           recommendation: 'Pitch CMDA/DTCP registered plots in Tambaram, Vandalur, Perungalathur within 22 Lakhs - 35 Lakhs with clear Patta and instant registration.'
@@ -4249,7 +4249,7 @@ export class AdminDashboardComponent {
           const noBrokerage = String(getCol(23, 'nobrokerage', 'zerobrokerage') || 'Yes').trim();
           const featured = String(getCol(24, 'featured', 'isfeatured', 'highlighted') || 'No').trim();
           const freeAccess = String(getCol(25, 'freeaccess', 'freeview') || 'Yes').trim();
-          const whatsappNumber = String(getCol(26, 'whatsappnumber', 'whatsapp', 'phone', 'contactpersonphone', 'mobile') || '919486140936').trim();
+          const whatsappNumber = String(getCol(26, 'whatsappnumber', 'whatsapp', 'phone', 'contactpersonphone', 'mobile') || '919841744956').trim();
           const submittedBy = String(getCol(27, 'submittedby', 'submittedbyname') || developer).trim();
           const reviewedBy = String(getCol(28, 'reviewedby', 'reviewedbyname') || 'Chief Registry Auditor').trim();
           const reviewNotes = String(getCol(29, 'reviewnotes', 'auditnotes') || 'Verified against master plan').trim();
@@ -4626,7 +4626,7 @@ export class AdminDashboardComponent {
       'Yes',                                            // No Brokerage (Yes/No)
       'Yes',                                            // Featured (Yes/No)
       'Yes',                                            // Free Access (Yes/No)
-      '919486140936',                                   // WhatsApp Number
+      '919841744956',                                   // WhatsApp Number
       'Greenfield Housing Ltd',                         // Submitted By
       'Chief Registry Auditor',                         // Reviewed By
       'DTCP sanction & cadastral boundary stones physically verified', // Review Notes
@@ -4702,7 +4702,7 @@ export class AdminDashboardComponent {
       'Yes',                                            // No Brokerage (Yes/No)
       'Yes',                                            // Featured (Yes/No)
       'No',                                             // Free Access (Yes/No)
-      '919486140936',                                   // WhatsApp Number
+      '919841744956',                                   // WhatsApp Number
       'Prestige Estates Projects',                      // Submitted By
       'Senior Urban Planner',                           // Reviewed By
       'Verified CMDA/DTCP order & RERA project certificate', // Review Notes
@@ -4778,7 +4778,7 @@ export class AdminDashboardComponent {
       'Yes',                                            // No Brokerage (Yes/No)
       'No',                                             // Featured (Yes/No)
       'Yes',                                            // Free Access (Yes/No)
-      '919486140936',                                   // WhatsApp Number
+      '919841744956',                                   // WhatsApp Number
       'Sri Krishna Properties',                         // Submitted By
       'Agricultural Land Officer',                      // Reviewed By
       'Freehold title with sweet groundwater source',   // Review Notes

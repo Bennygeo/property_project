@@ -164,7 +164,7 @@ class PropertyMasterHelper {
         $noBrokerage = $toBoolInt($pick(['noBrokerage', 'no_brokerage'], 'Yes'), 1);
         $featured = $toBoolInt($pick(['featured', 'isFeatured'], 'No'), 0);
         $freeAccess = $toBoolInt($pick(['freeAccess', 'free_access'], 'No'), 0);
-        $whatsappNumber = trim((string)$pick(['whatsappNumber', 'whatsapp_number', 'contactPersonPhone'], '9486140936'));
+        $whatsappNumber = trim((string)$pick(['whatsappNumber', 'whatsapp_number', 'contactPersonPhone'], '9841744956'));
         $coverImage = trim((string)$pick(['coverImage', 'cover_image', 'mainImageUrl'], ''));
         $interactiveMap = trim((string)$pick(['interactiveMap', 'interactive_map', 'interactiveMapUrl', 'googleMapsLink'], ''));
         $totalUnits = trim((string)$pick(['totalUnits', 'total_units'], ''));
@@ -305,7 +305,7 @@ class PropertyMasterHelper {
                 ':no_brokerage'         => $noBrokerage,
                 ':featured'             => $featured,
                 ':free_access'          => $freeAccess,
-                ':whatsapp_number'      => $whatsappNumber !== '' ? $whatsappNumber : '9486140936',
+                ':whatsapp_number'      => $whatsappNumber !== '' ? $whatsappNumber : '9841744956',
                 ':cover_image'          => $coverImage !== '' ? $coverImage : null,
                 ':interactive_map'      => $interactiveMap !== '' ? $interactiveMap : null,
                 ':total_units'          => $totalUnits !== '' ? $totalUnits : null,

@@ -342,7 +342,7 @@ export class UserBehaviorService {
         this.fetchBackendMindset(clean);
       } else {
         const stored = localStorage.getItem(STORAGE_PHONE_KEY);
-        if (stored && stored !== '9486140936' && stored !== 'Guest Visitor') {
+        if (stored && stored !== '9841744956' && stored !== 'Guest Visitor') {
           this.activeUserPhone.set(stored);
           this.fetchBackendMindset(stored);
         } else {
@@ -357,7 +357,7 @@ export class UserBehaviorService {
     if (user && user.phone) return user.phone.trim();
     try {
       const stored = localStorage.getItem(STORAGE_PHONE_KEY) || localStorage.getItem('mannidam_active_buyer_phone');
-      if (stored && stored !== '9486140936') return stored;
+      if (stored && stored !== '9841744956') return stored;
     } catch { }
     return 'Guest Visitor';
   }
@@ -475,10 +475,10 @@ export class UserBehaviorService {
 
   /**
    * Simulate user scenario:
-   * Exactly matches prompt: 4 plots + 1 flat between 20L - 40L for 9486140936 (80% Plots)
+   * Exactly matches prompt: 4 plots + 1 flat between 20L - 40L for 9841744956 (80% Plots)
    */
   public simulateUserPromptScenario(openDrawer: boolean = true): void {
-    this.activeUserPhone.set('9486140936');
+    this.activeUserPhone.set('9841744956');
     const mockViews: BrowsingRecord[] = [
       {
         propertyId: 'prop-plot-05',

@@ -37,6 +37,8 @@ type Panel =
   | 'gallery'
   | 'brochure'
   | 'info'
+  | 'availability'
+  | 'meeting'
   | 'layers'
   | 'nearby'
   | 'shortlist'
@@ -157,7 +159,14 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   isFullscreen = signal(false);
 
   // ── plot detail tabs, shape diagram & EMI calculator ──
-  plotCardTab = signal<'papers' | 'cost' | 'checks'>('papers');
+  plotCardTab = signal<'papers' | 'cost' | 'checks'>('cost');
+  homeGuideOpen = signal(true);
+  reelStep = signal<0 | 1 | 2>(0);
+  private reelTimer?: ReturnType<typeof setInterval>;
+  selectedLocalityKey = signal<string>('');
+  localityCardCollapsed = signal(false);
+  localityModalOpen = signal(false);
+  projectExplicitlySelected = signal(false);
   dimUnit = signal<'ft' | 'm'>('ft');
   buildFloors = signal<0 | 1 | 2>(0);
   emiDownPct = signal(30);
@@ -188,7 +197,14 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   openFilterDropdown = signal<'budget' | 'size' | 'facing' | 'radius' | null>(null);
   mobileFilterSheetOpen = signal(false);
   activeFilterCount = computed(
-    () => (this.previewBudget() ? 1 : 0) + (this.sizeBucket() !== 'all' ? 1 : 0) + (this.facingFilter().size > 0 ? 1 : 0)
+    () =>
+      (this.previewBudget() ? 1 : 0) +
+      (this.sizeBucket() !== 'all' ? 1 : 0) +
+      (this.facingFilter().size > 0 ? 1 : 0) +
+      (this.cornerOnly() ? 1 : 0) +
+      (this.parkOnly() ? 1 : 0) +
+      (this.commercialOnly() ? 1 : 0) +
+      (this.ewsOnly() ? 1 : 0)
   );
 
   readonly budgetOptions: ReadonlyArray<{ value: string; label: string }> = [
@@ -337,13 +353,33 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     }
   ];
 
+  compareProjectFilter = signal<string>('all');
+
+  allPlotsIndex = computed(() => {
+    const map = new Map<string, { plot: Plot; project: SiteProject }>();
+    for (const proj of this.projectsList()) {
+      for (const pl of proj.plots ?? []) {
+        map.set(pl.id, { plot: pl, project: proj });
+      }
+    }
+    return map;
+  });
+
   availablePlotsForCompare = computed(() => {
     const states = this.bookingService.plotStates();
-    const p = this.activeProject();
-    return (p?.plots ?? [])
-      .map(pl => ({ ...pl, status: states[pl.id]?.status ?? pl.status }))
-      .filter(pl => pl.status === 'available')
-      .slice(0, 14);
+    const filterProjId = this.compareProjectFilter();
+    const activeId = this.activeProject().id;
+    const list: { plot: Plot; project: SiteProject }[] = [];
+    for (const proj of this.projectsList()) {
+      if (filterProjId !== 'all' && proj.id !== filterProjId) continue;
+      for (const pl of proj.plots ?? []) {
+        const status = proj.id === activeId ? (states[pl.id]?.status ?? pl.status) : pl.status;
+        if (status === 'available') {
+          list.push({ plot: { ...pl, status }, project: proj });
+        }
+      }
+    }
+    return list.slice(0, 30);
   });
 
   openRailSection(sec: 'radius' | 'projects' | 'compare' | 'guide' | 'sources'): void {
@@ -364,9 +400,14 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   }
 
   selectPlotFromCompare(plotId: string): void {
+    const entry = this.allPlotsIndex().get(plotId);
+    const targetProjectId = entry?.project.id;
     if (!this.liveMapBooted()) {
-      void this.bootLiveMap().then(() => this.selectPlot(plotId, true));
+      void this.bootLiveMap(targetProjectId).then(() => this.selectPlot(plotId, true));
       return;
+    }
+    if (targetProjectId && targetProjectId !== this.activeProject().id) {
+      this.selectProject(targetProjectId, false);
     }
     this.selectPlot(plotId, true);
   }
@@ -389,6 +430,10 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     this.previewFacing.set('');
     this.sizeBucket.set('all');
     this.facingFilter.set(new Set());
+    this.cornerOnly.set(false);
+    this.parkOnly.set(false);
+    this.commercialOnly.set(false);
+    this.ewsOnly.set(false);
     this.openFilterDropdown.set(null);
   }
 
@@ -400,20 +445,6 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     if (km <= 10) return 1.18;
     return 1.32;
   }
-  readonly chennaiPreviewPins: ReadonlyArray<{
-    id: string;
-    corridor: string;
-    meta: string;
-    px: number;
-    py: number;
-  }> = [
-    { id: 'c-omr', corridor: 'Project 1', meta: '14 plots · RERA', px: 68, py: 69 },
-    { id: 'c-ecr', corridor: 'Project 2', meta: '9 plots · Coastal', px: 80, py: 44 },
-    { id: 'c-gst', corridor: 'Project 3', meta: '18 plots · Ready', px: 30, py: 69 },
-    { id: 'c-west', corridor: 'Project 4', meta: '11 plots · Gated', px: 21, py: 41 },
-    { id: 'c-north', corridor: 'Project 5', meta: '12 plots · Approved', px: 42, py: 26 },
-    { id: 'c-south', corridor: 'Project 6', meta: '16 plots · Open', px: 63, py: 32 },
-  ];
   comparePlotIds = signal<string[]>([]);
   compareModalOpen = signal(false);
   landCheckStore = signal<Record<string, { status: 'pending' | 'reviewed' | 'flagged'; note: string }>>(
@@ -500,7 +531,10 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   facingFilter = signal<Set<string>>(new Set());
   cornerOnly = signal(false);
   parkOnly = signal(false);
+  commercialOnly = signal(false);
+  ewsOnly = signal(false);
   mobileToolsOpen = signal(false);
+  desktopToolsOpen = signal(false);
   plotView = signal<'list' | 'grid'>((() => {
     try { return localStorage.getItem('sx.plotView.v1') === 'grid' ? 'grid' : 'list'; } catch { return 'list'; }
   })());
@@ -528,8 +562,21 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       this.facingFilter().size > 0 ||
       this.sizeBucket() !== 'all' ||
       this.cornerOnly() ||
+      this.parkOnly() ||
+      this.commercialOnly() ||
+      this.ewsOnly() ||
       !!this.previewBudget()
   );
+
+  private isCommercialPlot(plot: Plot): boolean {
+    const raw = plot as unknown as { commercial?: boolean; type?: string };
+    return Boolean(raw.commercial) || /commercial|shop|retail/i.test(`${raw.type ?? ''} ${plot.note ?? ''}`);
+  }
+
+  private isEwsPlot(plot: Plot): boolean {
+    const raw = plot as unknown as { ews?: boolean; type?: string };
+    return Boolean(raw.ews) || /\bews\b/i.test(`${raw.type ?? ''} ${plot.note ?? ''}`);
+  }
 
   private plotMatchesDrawerFilters(plot: Plot, status: PlotStatus): boolean {
     const statuses = this.statusFilter();
@@ -548,6 +595,9 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     if (budget === '30l-45l' && (plot.price < 3_000_000 || plot.price > 4_500_000)) return false;
     if (budget === 'above-45l' && plot.price <= 4_500_000) return false;
     if (this.cornerOnly() && !plot.corner) return false;
+    if (this.parkOnly() && !plot.parkFacing) return false;
+    if (this.commercialOnly() && !this.isCommercialPlot(plot)) return false;
+    if (this.ewsOnly() && !this.isEwsPlot(plot)) return false;
     return true;
   }
 
@@ -562,6 +612,9 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     this.facingFilter();
     this.sizeBucket();
     this.cornerOnly();
+    this.parkOnly();
+    this.commercialOnly();
+    this.ewsOnly();
     this.phaseFilter();
     this.previewBudget();
 
@@ -593,6 +646,165 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   });
 
   hasMultiplePhases = computed(() => this.activeProject().plots.some(p => p.id.startsWith('P4-')));
+
+  localityCorridors = computed(() => {
+    const projs = this.projectsList();
+    if (!projs.length) return [];
+
+    const catalog = this.catalogProperties();
+    const active = this.activeProject();
+    const states = this.bookingService.plotStates();
+
+    const allRates: number[] = [];
+    for (const p of projs) {
+      const r = p.plots.map(pl => pl.ratePerFt2).filter(x => x > 0);
+      if (r.length) allRates.push(Math.round(r.reduce((a, b) => a + b, 0) / r.length));
+    }
+    for (const c of catalog) {
+      const cr = Number(c?.sqftRate || 0);
+      if (cr > 0) allRates.push(cr);
+    }
+    const globalAvgRate = allRates.length
+      ? Math.round(allRates.reduce((a, b) => a + b, 0) / allRates.length)
+      : 0;
+
+    return projs.map(proj => {
+      const rates = proj.plots.map(p => p.ratePerFt2).filter(r => r > 0);
+      const projRate = rates.length
+        ? Math.round(rates.reduce((a, b) => a + b, 0) / rates.length)
+        : 0;
+
+      const locLower = (proj.location || '').toLowerCase();
+      const locTokens = locLower.split(/[,\-–/]+/).map(s => s.trim()).filter(s => s.length > 2);
+
+      const matchingCatalog = catalog.filter(c => {
+        const hay = `${c?.locality ?? ''} ${c?.city ?? ''} ${c?.district ?? ''}`.toLowerCase();
+        return locTokens.some(t => hay.includes(t));
+      });
+
+      const peerRates = matchingCatalog
+        .map(c => Number(c?.sqftRate || 0))
+        .filter(r => r > 0);
+      const benchAvg = Number(matchingCatalog.find(c => c?.localityBenchmark?.avgSqftRate)?.localityBenchmark?.avgSqftRate || 0);
+      const areaAvg = benchAvg > 0
+        ? benchAvg
+        : peerRates.length >= 2
+          ? Math.round(peerRates.reduce((a, b) => a + b, 0) / peerRates.length)
+          : (globalAvgRate || projRate);
+
+      const layoutsCount = Math.max(
+        projs.filter(p => (p.location || '').toLowerCase() === locLower).length,
+        matchingCatalog.length,
+        1
+      );
+
+      const diffPct = areaAvg > 0 ? Math.round(((projRate - areaAvg) / areaAvg) * 100) : 0;
+      const state: 'below' | 'par' | 'demand' = diffPct <= -3 ? 'below' : diffPct >= 3 ? 'demand' : 'par';
+      const absPct = Math.abs(diffPct);
+      const diffPerSqft = Math.abs(projRate - areaAvg);
+      const savings1200 = ((diffPerSqft * 1200) / 100000).toFixed(1);
+      const scaleMax = Math.max(projRate, areaAvg, 1);
+
+      const stripText = state === 'below'
+        ? `₹${diffPerSqft.toLocaleString('en-IN')}/sq.ft lower · ₹${savings1200}L less (1,200 ft²)`
+        : state === 'demand'
+          ? `Prime positioning · +₹${diffPerSqft.toLocaleString('en-IN')}/sq.ft vs ₹${areaAvg.toLocaleString('en-IN')} avg`
+          : `At market par · ₹${projRate.toLocaleString('en-IN')}/sq.ft across ${layoutsCount} layout${layoutsCount > 1 ? 's' : ''}`;
+
+      const workPoi = proj.pois.find(p => p.category === 'work');
+      const highwayPoi = proj.pois.find(p => p.category === 'highway');
+      const transitPoi = proj.pois.find(p => p.category === 'transit');
+      const parkAmenity = proj.amenities.find(a => a.kind === 'park');
+      const openCount = proj.plots.filter(pl => {
+        const st = proj.id === active.id ? (states[pl.id]?.status ?? pl.status) : pl.status;
+        return st === 'available';
+      }).length;
+
+      const catMatch = matchingCatalog[0];
+      const employment = workPoi
+        ? `${workPoi.name} (${workPoi.driveMins} min)`
+        : (catMatch?.employmentHubs || proj.developer);
+      const highway = highwayPoi
+        ? `${highwayPoi.name} (${highwayPoi.driveMins} min)`
+        : (proj.roads[0]?.name || proj.location);
+      const green = parkAmenity
+        ? (parkAmenity.label || parkAmenity.name)
+        : (proj.totalAreaAcres ? `${proj.totalAreaAcres} Acres Layout` : 'Gated Layout');
+      const appreciation = `${openCount} open of ${proj.plots.length} plots`;
+
+      const positives: string[] = [
+        ...(proj.highlights?.slice(0, 3) ?? []),
+      ];
+      if (!positives.length) {
+        positives.push(`${proj.rera || 'RERA Registered'} · ${proj.developer}`);
+        if (highwayPoi) positives.push(`Direct access via ${highwayPoi.name} (${highwayPoi.driveMins} min)`);
+        if (parkAmenity) positives.push(`${parkAmenity.label || parkAmenity.name} inside layout`);
+      }
+
+      const considerations: string[] = proj.specifications?.slice(0, 2).map(s => `${s.title}: ${s.detail}`) ?? [];
+      if (!considerations.length) {
+        considerations.push(`Total layout extent: ${proj.totalAreaAcres} acres (${proj.plots.length} plots)`);
+      }
+
+      const transit: { icon: string; name: string; category: string }[] = [];
+      if (highwayPoi) transit.push({ icon: 'add_road', name: `${highwayPoi.name} (${highwayPoi.driveMins} min)`, category: 'Highway Access' });
+      if (transitPoi) transit.push({ icon: 'train', name: `${transitPoi.name} (${transitPoi.driveMins} min)`, category: 'Transit Hub' });
+      if (workPoi) transit.push({ icon: 'factory', name: `${workPoi.name} (${workPoi.driveMins} min)`, category: 'Employment Hub' });
+      if (!transit.length) {
+        for (const p of proj.pois.slice(0, 3)) {
+          transit.push({ icon: p.icon || 'place', name: `${p.name} (${p.driveMins} min)`, category: p.category });
+        }
+      }
+
+      const shortLoc = (proj.location || proj.name).split(',')[0].trim();
+
+      return {
+        key: proj.id,
+        projectId: proj.id,
+        name: shortLoc,
+        fullName: proj.location || proj.name,
+        projectName: proj.name,
+        sub: state === 'below'
+          ? `${absPct}% lower than nearby sellers`
+          : state === 'demand'
+            ? `${absPct}% above nearby avg`
+            : 'Matches nearby avg',
+        state,
+        absPct,
+        diffPerSqft,
+        rate: projRate,
+        rateLabel: projRate > 0 ? `₹ ${projRate.toLocaleString('en-IN')} / sq.ft` : 'On Request',
+        areaAvg,
+        areaAvgLabel: areaAvg > 0 ? `₹ ${areaAvg.toLocaleString('en-IN')} / sq.ft` : 'On Request',
+        layouts: layoutsCount,
+        barPct: Math.min(100, Math.max(20, Math.round((projRate / scaleMax) * 100))),
+        avgBarPct: Math.min(100, Math.max(20, Math.round((areaAvg / scaleMax) * 100))),
+        stripText,
+        employment,
+        highway,
+        green,
+        appreciation,
+        positives,
+        considerations,
+        transit
+      };
+    });
+  });
+
+  activeLocalityIntel = computed(() => {
+    const list = this.localityCorridors();
+    if (!list.length) return null;
+    const key = this.selectedLocalityKey();
+    return list.find(c => c.key === key) ?? list[0];
+  });
+
+  selectLocalityCorridor(key: string): void {
+    this.selectedLocalityKey.set(key);
+    const entry = this.localityCorridors().find(c => c.key === key);
+    if (entry?.projectId && this.liveMapBooted()) {
+      this.selectProject(entry.projectId, true);
+    }
+  }
 
   filteredProjectCards = computed(() => {
     const q = this.projectSearch().trim().toLowerCase();
@@ -658,6 +870,8 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       this.phaseFilter() !== 'all' ||
       this.cornerOnly() ||
       this.parkOnly() ||
+      this.commercialOnly() ||
+      this.ewsOnly() ||
       !!this.previewBudget()
   );
 
@@ -872,9 +1086,212 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   shortlistPlots = computed(() => [...this.shortlist()].map(id => this.plotsById.get(id)!).filter(Boolean));
 
   priceRange = computed(() => {
-    const prices = this.project.plots.map(p => p.price);
+    const prices = this.activeProject().plots.map(p => p.price);
+    if (!prices.length) return [0, 0];
     return [Math.min(...prices), Math.max(...prices)];
   });
+
+  baseRatePerFt2 = computed(() => {
+    const proj = this.activeProject();
+    const rates = proj.plots.map(p => p.ratePerFt2).filter(r => r > 0);
+    if (rates.length) return Math.min(...rates);
+    const zRates = proj.zones.map(z => z.ratePerFt2).filter(r => r > 0);
+    return zRates.length ? Math.min(...zRates) : 0;
+  });
+
+  layoutFeatureChips = computed(() => {
+    const proj = this.activeProject();
+    const chips: string[] = [];
+    if (proj.amenities.some(a => a.kind === 'park')) chips.push('Park & OSR');
+    if (proj.amenities.some(a => a.kind === 'gate')) chips.push('Gated Entrance');
+    const widths = [...new Set(proj.roads.map(r => r.width).filter(w => w > 0))].sort((a, b) => a - b);
+    if (widths.length) chips.push(`${widths.join('m, ')}m Roads`);
+    return chips;
+  });
+
+  readonly reraDocumentsTitle = computed(() => {
+    const id = this.activeProject().id;
+    if (id === 'SKH-WONDER-GRAND') return 'TNRERA/35/LO/3257/2026';
+    if (id === 'UT-SAPPHIRE-GARDENS') return 'TNRERA/35/LO/0101/2026 (Phase 4)';
+    return this.activeProject().rera || 'TNRERA Documents';
+  });
+
+  readonly reraDocuments = computed(() => {
+    const id = this.activeProject().id;
+    if (id === 'SKH-WONDER-GRAND') {
+      const base = 'assets/rera-docs/SKH-WONDER-GRAND/TNRERA_35_LO_3257_2026';
+      return [
+        { title: 'Form C — TNRERA Registration Certificate', filename: '00_Form_C.pdf', size: '342 KB', url: `${base}/00_Form_C.pdf` },
+        { title: 'Form 5 — TNRERA Application / Filing', filename: '01_View_Form_5.pdf', size: '131 KB', url: `${base}/01_View_Form_5.pdf` },
+        { title: 'TNRERA Filing Document 02', filename: '02_View_Document.pdf', size: '1.79 MB', url: `${base}/02_View_Document.pdf` },
+        { title: 'TNRERA Filing Document 03', filename: '03_View_Document.pdf', size: '122 KB', url: `${base}/03_View_Document.pdf` },
+        { title: 'TNRERA Filing Document 04', filename: '04_View_Document.pdf', size: '229 KB', url: `${base}/04_View_Document.pdf` },
+        { title: 'TNRERA Filing Document 05', filename: '05_View_Document.pdf', size: '266 KB', url: `${base}/05_View_Document.pdf` },
+        { title: 'TNRERA Filing Attachment 06', filename: '06_View_Attachment.pdf', size: 'PDF', url: `${base}/06_View_Attachment.pdf` },
+        { title: 'TNRERA Filing Document 07', filename: '07_View_Document.pdf', size: 'PDF', url: `${base}/07_View_Document.pdf` },
+        { title: 'TNRERA Filing Document 08', filename: '08_View_Document.pdf', size: 'PDF', url: `${base}/08_View_Document.pdf` },
+        { title: 'TNRERA Filing Document 09', filename: '09_View_Document.pdf', size: 'PDF', url: `${base}/09_View_Document.pdf` },
+        { title: 'TNRERA Filing Document 10', filename: '10_View_Document.pdf', size: 'PDF', url: `${base}/10_View_Document.pdf` },
+        { title: 'TNRERA Filing Document 11', filename: '11_View_Document.pdf', size: 'PDF', url: `${base}/11_View_Document.pdf` },
+        { title: 'TNRERA Filing Document 12', filename: '12_View_Document.pdf', size: 'PDF', url: `${base}/12_View_Document.pdf` }
+      ];
+    }
+    if (id !== 'UT-SAPPHIRE-GARDENS') return [];
+    const base = 'assets/rera-docs/UT-SAPPHIRE-GARDENS/TNRERA_35_LO_0101_2026';
+    return [
+      { title: 'Form C — TNRERA Registration Certificate', filename: '00_Form_C.pdf', size: '341 KB', url: `${base}/00_Form_C.pdf` },
+      { title: 'TNRERA Filing Document 01', filename: '01_View_Document.pdf', size: '1.14 MB', url: `${base}/01_View_Document.pdf` },
+      { title: 'TNRERA Filing Document 02', filename: '02_View_Document.pdf', size: '99 KB', url: `${base}/02_View_Document.pdf` },
+      { title: 'TNRERA Filing Document 03', filename: '03_View_Document.pdf', size: '639 KB', url: `${base}/03_View_Document.pdf` },
+      { title: 'TNRERA Filing Document 04', filename: '04_View_Document.pdf', size: '93 KB', url: `${base}/04_View_Document.pdf` },
+      { title: 'TNRERA Filing Attachment 05', filename: '05_View_Attachment.pdf', size: '62 KB', url: `${base}/05_View_Attachment.pdf` },
+      { title: 'TNRERA Filing Document 06', filename: '06_View_Document.pdf', size: '284 KB', url: `${base}/06_View_Document.pdf` },
+      { title: 'TNRERA Filing Document 07', filename: '07_View_Document.pdf', size: '441 KB', url: `${base}/07_View_Document.pdf` },
+      { title: 'TNRERA Filing Document 08', filename: '08_View_Document.pdf', size: '397 KB', url: `${base}/08_View_Document.pdf` },
+      { title: 'TNRERA Filing Document 10', filename: '10_View_Document.pdf', size: '841 KB', url: `${base}/10_View_Document.pdf` }
+    ];
+  });
+
+  readonly availablePlotsList = computed(() => {
+    const isMulti = this.hasMultiplePhases();
+    return this.livePlots()
+      .filter(p => p.status === 'available')
+      .map(p => ({
+        plot: p,
+        phase: isMulti ? (p.id.startsWith('P4-') ? 'Phase 4' : 'Phase 3') : 'Phase 1',
+        cents: +(p.areaM2 * M2_TO_CENTS).toFixed(2),
+        widthFt: Math.round(p.width * 3.28084),
+        depthFt: Math.round(p.depth * 3.28084),
+        zoneLabel: this.zoneOf(p.zone).label
+      }))
+      .sort((a, b) => a.phase.localeCompare(b.phase) || a.plot.no - b.plot.no);
+  });
+
+  readonly meetingTimeSlots = [
+    { value: '09:00', label: '9:00 AM' },
+    { value: '10:00', label: '10:00 AM' },
+    { value: '11:00', label: '11:00 AM' },
+    { value: '12:00', label: '12:00 PM' },
+    { value: '13:00', label: '1:00 PM' },
+    { value: '14:00', label: '2:00 PM' },
+    { value: '15:00', label: '3:00 PM' },
+    { value: '16:00', label: '4:00 PM' },
+    { value: '17:00', label: '5:00 PM' },
+    { value: '18:00', label: '6:00 PM' }
+  ];
+
+  meetingType = signal<'visit' | 'zoom'>('zoom');
+  meetingDate = signal<string>(this.tomorrowIsoDate());
+  meetingTime = signal<string>('11:00');
+
+  readonly meetingDayStrip = computed(() => {
+    const base = new Date();
+    const days: { iso: string; dow: string; dom: string }[] = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const dow = d.toLocaleDateString('en-IN', { weekday: 'short' });
+      const dom = String(d.getDate()).padStart(2, '0');
+      days.push({ iso, dow, dom });
+    }
+    return days;
+  });
+
+  readonly meetingSummaryLabel = computed(() => {
+    const [y, m, d] = this.meetingDate().split('-').map(Number);
+    const dateObj = y && m && d ? new Date(y, m - 1, d) : new Date();
+    const dateStr = dateObj.toLocaleDateString('en-IN', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+    const slot = this.meetingTimeSlots.find(s => s.value === this.meetingTime())?.label ?? this.meetingTime();
+    return `${dateStr} · ${slot} IST`;
+  });
+
+  readonly meetingWhatsappUrl = computed(() => {
+    const proj = this.activeProject();
+    const plot = this.selected();
+    const kind = this.meetingType() === 'zoom' ? 'Live Zoom meeting (30 min)' : 'Site visit (60 min)';
+    const plotText = plot ? ` · Plot #${plot.no} (${this.statusOf(plot.status).label})` : '';
+    const msg = `Hi FindAPlot, I'd like to request a ${kind} for ${proj.name} (${proj.location})${plotText} on ${this.meetingSummaryLabel()}.`;
+    return `https://wa.me/${proj.contact.whatsapp}?text=${encodeURIComponent(msg)}`;
+  });
+
+  private tomorrowIsoDate(): string {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  openMeetingModal(type: 'visit' | 'zoom' = 'zoom'): void {
+    this.meetingType.set(type);
+    this.panel.set('meeting');
+  }
+
+  downloadMeetingIcs(): void {
+    const proj = this.activeProject();
+    const plot = this.selected();
+    const kind = this.meetingType() === 'zoom' ? 'Live Zoom Meeting' : 'Site Visit';
+    const [y, m, d] = this.meetingDate().split('-').map(Number);
+    const [hh, mm] = this.meetingTime().split(':').map(Number);
+    const start = new Date(Date.UTC(y, m - 1, d, hh, mm) - 330 * 60000);
+    const durMin = this.meetingType() === 'zoom' ? 30 : 60;
+    const end = new Date(start.getTime() + durMin * 60000);
+    const fmt = (dt: Date) => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    const summary = `${kind}: ${proj.name}${plot ? ' · Plot #' + plot.no : ''}`;
+    const desc = `Tentative appointment request via FindAPlot for ${proj.name} (${proj.location}). Call ${proj.contact.phone} or confirm via WhatsApp.`;
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//FindAPlot//Appointment//EN',
+      'BEGIN:VEVENT',
+      `UID:fap-${Date.now()}@findaplot.in`,
+      `DTSTAMP:${fmt(new Date())}`,
+      `DTSTART:${fmt(start)}`,
+      `DTEND:${fmt(end)}`,
+      `SUMMARY:${summary}`,
+      `LOCATION:${this.meetingType() === 'zoom' ? 'Zoom (link shared upon confirmation)' : proj.location}`,
+      `DESCRIPTION:${desc}`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `FindAPlot_${this.meetingType()}_${this.meetingDate()}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async downloadAvailabilityExcel(): Promise<void> {
+    const rows = this.availablePlotsList().map(item => ({
+      'Plot No': item.plot.no,
+      'Phase': item.phase,
+      'Area (sq.ft)': Math.round(item.plot.areaFt2),
+      'Area (cents)': item.cents,
+      'Dimensions (ft)': `${item.widthFt} x ${item.depthFt}`,
+      'Facing': item.plot.facing,
+      'Category': item.zoneLabel,
+      'Corner': item.plot.corner ? 'Yes' : 'No',
+      'Park Facing': item.plot.parkFacing ? 'Yes' : 'No',
+      'Rate / sq.ft (INR)': item.plot.ratePerFt2,
+      'Total Price (INR)': item.plot.price,
+      'Status': 'Available'
+    }));
+    const XLSX = await import('xlsx');
+    const ws = XLSX.utils.json_to_sheet(rows);
+    ws['!cols'] = [
+      { wch: 9 }, { wch: 10 }, { wch: 13 }, { wch: 12 }, { wch: 16 }, { wch: 14 },
+      { wch: 20 }, { wch: 8 }, { wch: 12 }, { wch: 16 }, { wch: 16 }, { wch: 11 }
+    ];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Available Plots');
+    const slug = (this.activeProject().name || 'Project').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+    XLSX.writeFile(wb, `${slug}_Available_Plots.xlsx`);
+  }
 
   nearby = computed(() => {
     const proj = this.activeProject();
@@ -1111,16 +1528,16 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     };
   }
 
-  computePlotDistances(p: Plot): { label: string; meters: number }[] {
+  computePlotDistances(p: Plot, proj: SiteProject = this.project): { label: string; meters: number }[] {
     const out: { label: string; meters: number }[] = [];
-    const ent = this.project.entrance;
+    const ent = proj.entrance;
     if (ent) {
       out.push({
         label: 'Main Entrance',
         meters: Math.round(Math.hypot(p.center.x - ent.x, p.center.y - ent.y))
       });
     }
-    for (const am of this.project.amenities) {
+    for (const am of proj.amenities ?? []) {
       if (am.kind !== 'park' && am.kind !== 'clubhouse') continue;
       let ax = (am.rect.x0 + am.rect.x1) / 2;
       let ay = (am.rect.y0 + am.rect.y1) / 2;
@@ -1149,6 +1566,8 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   comparePlotsData = computed(() => {
     const ids = this.comparePlotIds();
     const states = this.bookingService.plotStates();
+    const activeId = this.activeProject().id;
+    const index = this.allPlotsIndex();
     this.extraPlcPerFt2();
     this.guidelineValue();
     this.otherCharges();
@@ -1158,14 +1577,19 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
     return ids
       .map(id => {
-        const base = this.plotsById.get(id);
-        if (!base) return null;
-        const plot = { ...base, status: states[id]?.status ?? base.status };
-        const phaseLabel = plot.id.startsWith('P4-') ? 'Phase 4' : 'Phase 3';
+        const entry = index.get(id);
+        if (!entry) return null;
+        const { plot: base, project: ownerProject } = entry;
+        const status = ownerProject.id === activeId ? (states[id]?.status ?? base.status) : base.status;
+        const plot = { ...base, status };
+        const hasPh4 = plot.id.startsWith('P4-');
+        const hasPh3 = plot.id.startsWith('P3-');
+        const phaseSuffix = hasPh4 ? ' · Ph 4' : hasPh3 ? ' · Ph 3' : '';
+        const phaseLabel = `${ownerProject.name}${phaseSuffix}`;
         const costing = this.computePlotCosting(plot);
-        const distances = this.computePlotDistances(plot);
+        const distances = this.computePlotDistances(plot, ownerProject);
         const checksReviewed = this.reviewedChecksCount(plot.id);
-        return { plot, phaseLabel, costing, distances, checksReviewed };
+        return { plot, projectName: ownerProject.name, phaseLabel, costing, distances, checksReviewed };
       })
       .filter((x): x is NonNullable<typeof x> => !!x);
   });
@@ -1221,6 +1645,23 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       const url = this.shareUrl();
       if (this.panel() === 'share') this.renderQr(url);
     });
+    if (typeof window !== 'undefined') {
+      this.startReelTimer();
+    }
+  }
+
+  private startReelTimer(): void {
+    clearInterval(this.reelTimer);
+    this.reelTimer = setInterval(() => {
+      if (this.homeGuideOpen() && !this.liveMapBooted()) {
+        this.reelStep.set(((this.reelStep() + 1) % 3) as 0 | 1 | 2);
+      }
+    }, 2800);
+  }
+
+  setReelStep(step: 0 | 1 | 2): void {
+    this.reelStep.set(step);
+    this.startReelTimer();
   }
 
   // ───────────────────────────── lifecycle ─────────────────────────────
@@ -1241,8 +1682,11 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       const target = this.projects.find(p => p.id === projectId);
       if (target) {
         this.activeProject.set(target);
-        this.expandedProjectId.set(target.id);
+        this.projectExplicitlySelected.set(true);
+        this.selectedLocalityKey.set(target.id);
       }
+    } else {
+      this.projectExplicitlySelected.set(false);
     }
     if (!this.project.id) {
       await this.loadLayoutsFromApi();
@@ -1253,7 +1697,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     }
     this.liveMapBooted.set(true);
     await this.bookingService.init(this.project.id, this.project.plots);
-    await this.startEngine();
+    await this.startEngine(Boolean(projectId));
     if (startDropPin) {
       this.dropPinMode.set(true);
       this.engine?.setDropPinMode(true);
@@ -1299,7 +1743,6 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
           const loaded = projects as SiteProject[];
           this.projectsList.set(loaded);
           this.activeProject.set(loaded[0]);
-          this.expandedProjectId.set(loaded[0].id);
           if (loaded[0].plots.length > 0) {
             this.areaMin.set(Math.floor(Math.min(...loaded[0].plots.map(p => p.areaFt2))));
             this.areaMax.set(Math.ceil(Math.max(...loaded[0].plots.map(p => p.areaFt2))));
@@ -1315,6 +1758,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.engine?.dispose();
     clearTimeout(this.toastTimer);
+    clearInterval(this.reelTimer);
   }
 
   private resolveKeys(): { key: string; mapId: string } {
@@ -1329,7 +1773,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     };
   }
 
-  private async startEngine(): Promise<void> {
+  private async startEngine(zoomToProject = false): Promise<void> {
     this.loading.set(true);
     this.engine?.dispose();
     const { key, mapId } = this.resolveKeys();
@@ -1398,10 +1842,14 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     this.prefetchPoiDistances();
 
     const params = new URLSearchParams(window.location.search);
+    const plotNo = params.get('plot');
+    const urlProject = params.get('project');
+    if (!zoomToProject && !plotNo && !urlProject) {
+      engine.setRadiusKm(this.radiusKm(), true, 0);
+    }
     setTimeout(() => {
       this.loading.set(false);
       if (params.get('view') === '3d') engine.set3D(true);
-      const plotNo = params.get('plot');
       const plot = plotNo ? this.project.plots.find(p => String(p.no) === plotNo) : null;
       if (plot) setTimeout(() => this.selectPlot(plot.id, true), 900);
     }, 350);
@@ -1414,7 +1862,6 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
       const found = this.projects.find(p => p.id === projectId);
       if (found) {
         this.activeProject.set(found);
-        this.expandedProjectId.set(found.id);
       }
     }
     const color = params.get('color') as ColorMode | null;
@@ -1440,9 +1887,14 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
         bottom: this.selectedId() ? Math.min(380, Math.round(h * 0.48)) : 98
       });
     } else {
+      const rightInset = this.selectedId()
+        ? 408
+        : (this.liveMapBooted() && this.projectExplicitlySelected() && !this.localityCardCollapsed())
+          ? (w <= 1366 || h <= 780 ? 110 : 380)
+          : 68;
       this.engine.setViewInsets({
         left: this.projectsOpen() ? 416 : 80,
-        right: this.selectedId() ? 408 : 68,
+        right: rightInset,
         top: 68,
         bottom: 72
       });
@@ -1462,11 +1914,18 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
   onPreviewPageClick(event: MouseEvent): void {
     const target = event.target as HTMLElement | null;
+    if (this.projectsOpen() && !target?.closest('.sx-left-drawer, .sx-opt1-rail')) {
+      this.setProjectsOpen(false);
+      return;
+    }
     if (this.openFilterDropdown() && !target?.closest('.sx-opt1-dd')) {
       this.openFilterDropdown.set(null);
     }
     if (this.mobileFilterSheetOpen() && !target?.closest('.sx-mob-filter-sheet, .sx-mob-filter-btn')) {
       this.mobileFilterSheetOpen.set(false);
+    }
+    if (this.desktopToolsOpen() && !target?.closest('.sx-tools-wrap')) {
+      this.desktopToolsOpen.set(false);
     }
     if (this.liveMapBooted()) return;
     if (target?.closest('.sx-top-search-wrap, .sx-opt1-search-float, .sx-opt1-filters, .sx-opt1-rail, .sx-left-drawer, .sx-compare-backdrop')) return;
@@ -1480,7 +1939,6 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     }
     const target = this.projects.find(p => p.id === projectId);
     if (!target) return;
-    this.expandedProjectId.set(projectId);
     this.plotSearch.set('');
     this.nearbyDismissed.set(false);
     this.onEngineProjectActivated(projectId);
@@ -1540,6 +1998,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   }
 
   showAllProjects(): void {
+    this.projectExplicitlySelected.set(false);
     this.selectedId.set(null);
     this.hover.set(null);
     this.syncMapInsets();
@@ -1554,9 +2013,18 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     this.panel.set('info');
   }
 
+  openFullPropertyPage(projectId?: string): void {
+    const id = projectId || this.activeProject().id;
+    if (!id) return;
+    const url = this.router.serializeUrl(this.router.createUrlTree(['/property', id]));
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
   private onEngineProjectActivated(projectId: string): void {
     const target = this.projects.find(p => p.id === projectId);
     if (!target) return;
+    this.projectExplicitlySelected.set(true);
+    this.selectedLocalityKey.set(projectId);
     this.expandedProjectId.set(projectId);
     if (target.id !== this.activeProject().id) {
       this.activeProject.set(target);
@@ -1600,6 +2068,16 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   }
 
   togglePanel(p: Panel): void {
+    if (p === 'brochure' && this.activeProject().id === 'UT-SAPPHIRE-GARDENS') {
+      const a = document.createElement('a');
+      a.href = 'assets/brochures/Sapphire_Gardens_Phase_3_4_Brochure.pdf';
+      a.download = 'Sapphire_Gardens_Phase_3_4_Brochure.pdf';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      return;
+    }
     this.panel.set(this.panel() === p ? null : p);
     if (p === 'brochure') this.brochurePage.set(0);
   }
@@ -1706,6 +2184,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
   }
 
   home(): void {
+    this.projectExplicitlySelected.set(false);
     this.engine?.home();
   }
 
@@ -1786,6 +2265,8 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     this.facingFilter.set(new Set());
     this.cornerOnly.set(false);
     this.parkOnly.set(false);
+    this.commercialOnly.set(false);
+    this.ewsOnly.set(false);
   }
 
   onSearch(value: string): void {
@@ -1831,7 +2312,7 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
 
   jumpToComparedPlot(plotId: string): void {
     this.compareModalOpen.set(false);
-    this.selectPlot(plotId, true);
+    this.selectPlotFromCompare(plotId);
   }
 
   getLandCheck(plotId: string, key: string): { status: 'pending' | 'reviewed' | 'flagged'; note: string } {
@@ -2249,13 +2730,39 @@ export class SiteExplorerPageComponent implements AfterViewInit, OnDestroy {
     this.bookingError.set(null);
     this.confirmedBooking.set(null);
     this.bookingPlot.set(plot);
-    const active = this.bookingService.activeHold();
-    if (active && active.plotId === plot.id && active.holdExpiresAt > Date.now()) {
-      this.bookingStep.set('razorpay');
-    } else {
-      this.bookingStep.set('form');
-    }
+    this.bookingStep.set('form');
     this.panel.set('book');
+  }
+
+  reserveViaWhatsapp(): void {
+    const plot = this.bookingPlot();
+    if (!plot) return;
+    const name = this.buyerName().trim();
+    const phone = this.buyerPhone().trim();
+    const email = this.buyerEmail().trim();
+    if (!name) {
+      this.bookingError.set('Please enter your full name.');
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 10) {
+      this.bookingError.set('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+    this.bookingError.set(null);
+    const proj = this.activeProject();
+    const phase = plot.id.startsWith('P4-') ? 'Phase 4' : 'Phase 3';
+    const lines = [
+      `Hi FindAPlot, I would like to *reserve Plot #${plot.no}* (${phase}).`,
+      `• Project: ${proj.name} (${proj.location})`,
+      `• Area: ${Math.round(plot.areaFt2)} sq.ft · ${plot.facing} facing`,
+      `• Price: ${this.formatINR(plot.price)}`,
+      `• Buyer: ${name}`,
+      `• Mobile: ${phone}`,
+      ...(email ? [`• Email: ${email}`] : [])
+    ];
+    const url = `https://wa.me/${proj.contact.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    this.panel.set(null);
   }
 
   async lockAndProceedToRazorpay(): Promise<void> {

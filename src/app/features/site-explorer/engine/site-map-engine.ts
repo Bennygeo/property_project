@@ -285,14 +285,30 @@ export class SiteMapEngine {
     }
   }
 
-  setRadiusKm(km: number, zoomToFit = true): void {
+  setRadiusKm(km: number, zoomToFit = true, durationMs = 950): void {
     this.radiusKm = km;
     this.content.setRadiusKm(km);
     if (this.driver) {
-      this.syncRadiusLabel(this.driver.getCamera().zoom);
       if (zoomToFit) {
         const off = this.latLngToWorld(this.activeProject.origin.lat, this.activeProject.origin.lng);
-        this.flyTo({ x: off.x, y: off.y, zoom: this.zoomForSpan(km * 2350), tilt: 0, heading: 0 }, 950);
+        const target: CameraTarget = {
+          x: off.x,
+          y: off.y,
+          zoom: this.zoomForSpan(km * 2350),
+          tilt: 0,
+          heading: 0
+        };
+        if (durationMs <= 0) {
+          this.driver.setCamera(target);
+          this.syncRadiusLabel(target.zoom);
+          this.syncProjectPins(this.content.isLayoutVisible());
+          this.emitView();
+        } else {
+          this.syncRadiusLabel(this.driver.getCamera().zoom);
+          this.flyTo(target, durationMs);
+        }
+      } else {
+        this.syncRadiusLabel(this.driver.getCamera().zoom);
       }
       this.driver.requestRender();
     }

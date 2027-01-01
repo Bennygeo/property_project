@@ -148,7 +148,7 @@ if ($method === 'POST') {
     if ($action === 'test_agent_reply') {
         $result = FreeAgentReply::generate([
             'name'       => $input['name'] ?? 'Investor Preview',
-            'phone'      => $input['phone'] ?? '9486140936',
+            'phone'      => $input['phone'] ?? '9841744956',
             'message'    => $input['message'] ?? 'Can you share the DTCP approval and road width for this plot?',
             'propertyId' => $input['propertyId'] ?? 'PRJ-0059',
             'persona'    => $input['persona'] ?? Settings::get('whatsapp_auto_reply_agent', 'cadastral_concierge'),
@@ -236,7 +236,7 @@ if ($method === 'POST') {
 
     // 5. TEST META WHATSAPP OUTBOUND MESSAGE
     if ($action === 'test_meta_api') {
-        $testPhone = trim((string)($input['testPhone'] ?? '9486140936'));
+        $testPhone = trim((string)($input['testPhone'] ?? '9841744956'));
         $testMsg   = trim((string)($input['message'] ?? 'Find a Plot: Meta WhatsApp Cloud API connection test successful! ✅'));
 
         if (!MetaWhatsApp::isConfigured()) {

@@ -236,7 +236,7 @@ if ($method === 'GET') {
         $plotProjectsCount = (int)($propsRow['plot_projects_count'] ?? 0);
     } catch (\Throwable $e) {}
 
-    $businessWhatsAppNumber = '919486140936';
+    $businessWhatsAppNumber = '919841744956';
     $whatsappSettings = [];
     try {
         $businessWhatsAppNumber = Settings::getWhatsAppFullNumber();
@@ -286,7 +286,7 @@ if ($method === 'POST') {
 
     if ($action === 'create_test_whatsapp') {
         $name = trim((string)($input['name'] ?? 'Test Buyer Inquiry'));
-        $phone = trim((string)($input['phone'] ?? '9486140936'));
+        $phone = trim((string)($input['phone'] ?? '9841744956'));
         $message = trim((string)($input['message'] ?? 'Hi Find a Plot, I am interested in viewing the verified legal Patta & TNRERA dossier on WhatsApp.'));
         $prop = $db->query("SELECT project_id AS id, project_name AS title FROM projects LIMIT 1")->fetch(PDO::FETCH_ASSOC);
         $propId = $prop['id'] ?? 'PRJ-0059';

@@ -290,7 +290,7 @@ function formatShortlistApiToProperty(raw: any): Property {
     freePhotos: ensureMinFourPhotos(raw.freePhotos, img),
     totalPhotoCount: Math.max(4, Number(raw.totalPhotoCount) || 0),
     premiumMedia: raw.premiumMedia || [],
-    whatsappUrl: `https://wa.me/919486140936?text=${encodeURIComponent('Hi Find a Plot, I am inquiring about ' + (raw.title || pId))}`
+    whatsappUrl: `https://wa.me/919841744956?text=${encodeURIComponent('Hi Find a Plot, I am inquiring about ' + (raw.title || pId))}`
   };
 }
 
@@ -306,7 +306,7 @@ export class PropertyService {
   public readonly isSqlLoaded = signal<boolean>(false);
   public readonly totalApiProperties = signal<number>(0);
   public readonly hasAgriculturalProperties = signal<boolean>(false);
-  public readonly businessWhatsAppNumber = signal<string>('919486140936');
+  public readonly businessWhatsAppNumber = signal<string>('919841744956');
   public readonly showImmediateOffers = signal<boolean>(false);
   private publicSettingsLoaded = false;
 

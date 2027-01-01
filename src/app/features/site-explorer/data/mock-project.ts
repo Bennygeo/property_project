@@ -409,8 +409,8 @@ const SAPPHIRE_GARDENS_PHASE_3: SiteProject = {
   zones: ZONES,
   statuses: STATUSES,
   contact: {
-    phone: '+91 98400 00000',
-    whatsapp: '919840000000',
+    phone: '+91 98417 44956',
+    whatsapp: '919841744956',
     email: 'concierge@findaplot.in',
     website: 'https://findaplot.in'
   },

@@ -12,6 +12,8 @@ require_once __DIR__ . '/../../helpers/interactive_layout_helper.php';
 use Mannidam\Helpers\InteractiveLayoutHelper;
 
 sendCorsAndHeaders();
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     jsonResponse(['success' => false, 'message' => 'Method not allowed'], 405);

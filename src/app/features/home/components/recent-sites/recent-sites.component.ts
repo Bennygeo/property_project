@@ -92,7 +92,7 @@ import { formatPriceIndian } from '../../../../core/utils/price-helper';
               <div class="top-right-actions">
                 <a 
                   class="btn-action-icon btn-action-wa" 
-                  [href]="prop.whatsappUrl || 'https://wa.me/919486140936'" 
+                  [href]="prop.whatsappUrl || 'https://wa.me/919841744956'" 
                   target="_blank" 
                   rel="noopener"
                   (click)="$event.stopPropagation()"

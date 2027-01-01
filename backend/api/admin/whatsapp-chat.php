@@ -121,7 +121,7 @@ if ($method === 'POST') {
         $propertyId   = trim((string)($input['propertyId'] ?? ''));
         $messageText  = trim((string)($input['messageText'] ?? ''));
         $senderType   = trim((string)($input['senderType'] ?? 'admin')); // 'admin' or 'ai_agent'
-        $senderName   = trim((string)($input['senderName'] ?? 'Admin (9486140936)'));
+        $senderName   = trim((string)($input['senderName'] ?? 'Admin (9841744956)'));
         $isAutoReply  = !empty($input['isAutoReply']) ? 1 : 0;
 
         if (empty($userPhone) || empty($messageText)) {
@@ -232,7 +232,7 @@ if ($method === 'POST') {
         ], 'User message logged successfully');
     }
 
-    // 3. SEED THE USER'S REQUESTED CONVERSATION (9498400967 <-> 9486140936)
+    // 3. SEED THE USER'S REQUESTED CONVERSATION (9498400967 <-> 9841744956)
     if ($action === 'seed_sample_thread') {
         $userPhone = '9498400967';
         $userName  = 'Kavitha M. (Buyer)';
@@ -257,25 +257,25 @@ if ($method === 'POST') {
         $db->prepare("
             INSERT INTO whatsapp_chat_messages (lead_id, property_id, user_phone, business_phone, sender_type, sender_name, message_text, is_auto_reply, created_at)
             VALUES (?, ?, ?, ?, 'user', ?, 'Hi Find a Plot, I am interested in Verified Cadastral Layout - Plot 1 (PRJ-0059). Can you share the verified legal Patta & TNRERA dossier?', 0, DATE_SUB(NOW(), INTERVAL 110 MINUTE))
-        ")->execute([$leadId, $propId, $userPhone, '9486140936', $userName]);
+        ")->execute([$leadId, $propId, $userPhone, '9841744956', $userName]);
 
         // Turn 2: Admin / Free AI Concierge replies
         $db->prepare("
             INSERT INTO whatsapp_chat_messages (lead_id, property_id, user_phone, business_phone, sender_type, sender_name, message_text, is_auto_reply, created_at)
             VALUES (?, ?, ?, ?, 'ai_agent', 'Find a Plot Cadastral & Legal AI', 'Hello *Kavitha*! 🏛️ *Find a Plot Legal Concierge* here.\n\nThank you for reaching out regarding *Verified Cadastral Layout - Plot 1* (Dharmapuri).\n✅ *Title & Approvals*: Clear title verified, DTCP approved & registered under TNRERA/9/LO/0108/2026.\n✅ *Cadastral Audit*: 0% encumbrance, verified FMB sketch boundaries.\n\nWould you like our advocate team to send you the verified Patta & FMB sketch PDF directly on this chat? 📄', 1, DATE_SUB(NOW(), INTERVAL 105 MINUTE))
-        ")->execute([$leadId, $propId, $userPhone, '9486140936']);
+        ")->execute([$leadId, $propId, $userPhone, '9841744956']);
 
         // Turn 3: User requests additional info
         $db->prepare("
             INSERT INTO whatsapp_chat_messages (lead_id, property_id, user_phone, business_phone, sender_type, sender_name, message_text, is_auto_reply, created_at)
             VALUES (?, ?, ?, ?, 'user', ?, 'Thank you! What is the exact road width facing this plot and are bank loans pre-approved with SBI or HDFC?', 0, DATE_SUB(NOW(), INTERVAL 45 MINUTE))
-        ")->execute([$leadId, $propId, $userPhone, '9486140936', $userName]);
+        ")->execute([$leadId, $propId, $userPhone, '9841744956', $userName]);
 
         // Turn 4: Admin replies with specifics
         $db->prepare("
             INSERT INTO whatsapp_chat_messages (lead_id, property_id, user_phone, business_phone, sender_type, sender_name, message_text, is_auto_reply, created_at)
-            VALUES (?, ?, ?, ?, 'admin', 'Admin Benny (9486140936)', 'The layout features a 40-foot wide blacktop approach road with avenue plantation and LED street lighting. Yes, pre-approved bank loans up to 75% are available with both SBI and HDFC with immediate doorstep sanction assistance. Would you like to schedule an on-site visit this Saturday?', 0, DATE_SUB(NOW(), INTERVAL 20 MINUTE))
-        ")->execute([$leadId, $propId, $userPhone, '9486140936']);
+            VALUES (?, ?, ?, ?, 'admin', 'Admin Benny (9841744956)', 'The layout features a 40-foot wide blacktop approach road with avenue plantation and LED street lighting. Yes, pre-approved bank loans up to 75% are available with both SBI and HDFC with immediate doorstep sanction assistance. Would you like to schedule an on-site visit this Saturday?', 0, DATE_SUB(NOW(), INTERVAL 20 MINUTE))
+        ")->execute([$leadId, $propId, $userPhone, '9841744956']);
 
         Response::success([
             'leadId'    => $leadId,

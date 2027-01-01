@@ -624,7 +624,7 @@ return [
         ['id' => 'reserved', 'label' => 'Reserved', 'color' => '#8b5cf6'],
         ['id' => 'sold', 'label' => 'Sold', 'color' => '#a34949'],
     ],
-    'contact'        => ['phone' => '+91 98400 00000', 'whatsapp' => '919840000000', 'email' => 'concierge@findaplot.in', 'website' => 'https://findaplot.in'],
+    'contact'        => ['phone' => '+91 98417 44956', 'whatsapp' => '919841744956', 'email' => 'concierge@findaplot.in', 'website' => 'https://findaplot.in'],
     'highlights'     => [
         "OMR's first sports-themed plotted development across 5.5 acres (60 Villa Plots in Phase 3)",
         '8,000 sq.ft clubhouse (14,000 sq.ft built-up) with swimming pool, gym, mini theater & futsal court',

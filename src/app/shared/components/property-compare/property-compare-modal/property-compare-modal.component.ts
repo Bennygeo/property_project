@@ -2108,7 +2108,7 @@ export class PropertyCompareModalComponent {
     const listText = selected.length > 0
       ? '\n\nComparing: ' + selected.map((p, i) => `${i + 1}) ${p.projectName || p.title} (${p.locality || p.city}, REF: ${p.id})`).join(' | ')
       : '';
-    window.open(`https://wa.me/919486140936?text=${encodeURIComponent(draft + listText)}`, '_blank', 'noopener');
+    window.open(`https://wa.me/919841744956?text=${encodeURIComponent(draft + listText)}`, '_blank', 'noopener');
   }
 
   private get comparedProjectsSummary(): string {
@@ -2182,17 +2182,17 @@ export class PropertyCompareModalComponent {
 
   get siteVisitWhatsAppUrl(): string {
     const msg = `Hi Find a Plot Concierge, I am comparing ${this.comparedProjectsSummary} and would like to schedule a coordinated site visit in one go. Please share available slots.`;
-    return `https://wa.me/919486140936?text=${encodeURIComponent(msg)}`;
+    return `https://wa.me/919841744956?text=${encodeURIComponent(msg)}`;
   }
 
   get reportWhatsAppUrl(): string {
     const msg = `Hi Find a Plot, please share the detailed PDF comparison report for: ${this.comparedProjectsSummary}.`;
-    return `https://wa.me/919486140936?text=${encodeURIComponent(msg)}`;
+    return `https://wa.me/919841744956?text=${encodeURIComponent(msg)}`;
   }
 
   get oneEnquiryWhatsAppUrl(): string {
     const msg = `Hi Find a Plot, I have questions regarding pricing, availability, and offers for all compared projects: ${this.comparedProjectsSummary}.`;
-    return `https://wa.me/919486140936?text=${encodeURIComponent(msg)}`;
+    return `https://wa.me/919841744956?text=${encodeURIComponent(msg)}`;
   }
 
   onBackdropClick(event: MouseEvent): void {

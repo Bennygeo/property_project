@@ -308,7 +308,7 @@ try {
             if (strlen($cleanPhone) === 10) {
                 $cleanPhone = '91' . $cleanPhone;
             }
-            $whatsappNumber = (!empty($cleanPhone) && strlen($cleanPhone) >= 10) ? $cleanPhone : '9486140936';
+            $whatsappNumber = (!empty($cleanPhone) && strlen($cleanPhone) >= 10) ? $cleanPhone : '9841744956';
 
             $rawCoverImage = trim((string)($item['coverImage'] ?? $item['cover_image'] ?? $item['Cover Image URL'] ?? ''));
             if (empty($rawCoverImage)) {

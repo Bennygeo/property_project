@@ -478,7 +478,7 @@ export class BuilderShowcasePageComponent implements OnInit {
     const devName = this.builderDossier()?.name || this.builderName();
     const targetProject = projectName || this.projectsList()[0]?.name || devName;
     const text = encodeURIComponent(`Hi Find a Plot, I want to download the Sanctioned Cadastral Master Layout Plan & Brochure for ${targetProject} by ${devName}.`);
-    window.open(`https://wa.me/919486140936?text=${text}`, '_blank');
+    window.open(`https://wa.me/919841744956?text=${text}`, '_blank');
     this.notificationService.show({
       type: 'success',
       title: 'Master Plan Requested',

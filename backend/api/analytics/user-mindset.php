@@ -2,7 +2,7 @@
 /**
  * GET /api/analytics/user-mindset.php
  * Retrieve synthesized user mindset brief & browsing statistics from MySQL database.
- * Query params: ?phone=9486140936 (or ?phone=all for admin CRM lead list)
+ * Query params: ?phone=9841744956 (or ?phone=all for admin CRM lead list)
  */
 
 declare(strict_types=1);
@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     Response::error('Method not allowed', 405);
 }
 
-$phoneParam = trim($_GET['phone'] ?? '9486140936');
+$phoneParam = trim($_GET['phone'] ?? '9841744956');
 
 $db = (new Database())->getConnection();
 
@@ -168,7 +168,7 @@ if ($phoneParam === 'all') {
 
 $userData = computeMindsetForPhone($db, $phoneParam);
 
-// If no views recorded yet for this phone, return an initial template for 9486140936
+// If no views recorded yet for this phone, return an initial template for 9841744956
 if (!$userData) {
     $userData = [
         'userPhone'        => $phoneParam,

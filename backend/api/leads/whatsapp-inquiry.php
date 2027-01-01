@@ -28,7 +28,7 @@ if ($method === 'POST') {
 
     $propertyId   = trim((string)($input['propertyId'] ?? ''));
     $contactName  = trim((string)($input['contactName'] ?? 'Verified Buyer'));
-    $contactPhone = trim((string)($input['contactPhone'] ?? '9486140936'));
+    $contactPhone = trim((string)($input['contactPhone'] ?? '9841744956'));
     $contactEmail = trim((string)($input['contactEmail'] ?? ''));
     $message      = trim((string)($input['message'] ?? 'Inquiry initiated via website WhatsApp button'));
     $userId       = !empty($input['userId']) ? (int)$input['userId'] : null;

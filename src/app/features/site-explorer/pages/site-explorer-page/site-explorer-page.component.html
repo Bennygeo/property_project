@@ -1,121 +1,149 @@
 <div class="sx-root" [class.sx-drawer-open]="projectsOpen()" [class.sx-plot-open]="!!selected()"
   [class.sx-theme-dark]="hudTheme() === 'dark'" (click)="onPreviewPageClick($event)">
-  <!-- Persistent Left Vertical Icon Rail (Radius, Projects, Compare, OMR guide, Sources) -->
+  <!-- Persistent Left Vertical Icon Rail (Top Nav + Bottom Utilities) -->
   <aside class="sx-opt1-rail" aria-label="Explorer navigation" (click)="$event.stopPropagation()">
-    <button type="button" class="sx-opt1-logo" (click)="onRailLogoClick()" title="Find a Plot Home">
-      <img src="logo.svg" alt="Find a Plot" width="36" height="25" />
-    </button>
+    <div class="sx-rail-top-group">
+      <button type="button" class="sx-opt1-logo" (click)="onRailLogoClick()" title="Find a Plot Home">
+        <img src="logo.svg" alt="Find a Plot" width="36" height="25" />
+      </button>
+      <div class="sx-rail-div" aria-hidden="true"></div>
 
-    <button type="button" class="sx-opt1-rail-item" [class.is-active]="projectsOpen() && railSection() === 'radius'"
-      (click)="openRailSection('radius')">
-      <span class="material-symbols-outlined">adjust</span>
-      <span>Radius</span>
-    </button>
+      <button type="button" class="sx-opt1-rail-item" [class.is-active]="projectsOpen() && railSection() === 'radius'"
+        (click)="openRailSection('radius')">
+        <span class="material-symbols-outlined">adjust</span>
+        <span>Radius</span>
+      </button>
 
-    <button type="button" class="sx-opt1-rail-item" [class.is-active]="projectsOpen() && railSection() === 'projects'"
-      (click)="openRailSection('projects')">
-      <span class="material-symbols-outlined">grid_view</span>
-      <span>Projects</span>
-      @if (projectCards().length > 0) {
-      <em class="sx-rail-badge">{{ projectCards().length }}</em>
-      }
-    </button>
+      <button type="button" class="sx-opt1-rail-item" [class.is-active]="projectsOpen() && railSection() === 'projects'"
+        (click)="openRailSection('projects')">
+        <span class="material-symbols-outlined">grid_view</span>
+        <span>Projects</span>
+        @if (projectCards().length > 0) {
+        <em class="sx-rail-badge">{{ projectCards().length }}</em>
+        }
+      </button>
 
-    <button type="button" class="sx-opt1-rail-item" [class.is-active]="projectsOpen() && railSection() === 'compare'"
-      (click)="openRailSection('compare')">
-      <span class="material-symbols-outlined">compare</span>
-      <span>Compare</span>
-      @if (comparePlotIds().length > 0) {
-      <em class="sx-rail-badge is-accent">{{ comparePlotIds().length }}</em>
-      }
-    </button>
+      <button type="button" class="sx-opt1-rail-item" [class.is-active]="projectsOpen() && railSection() === 'compare'"
+        (click)="openRailSection('compare')">
+        <span class="material-symbols-outlined">compare</span>
+        <span>Compare</span>
+        @if (comparePlotIds().length > 0) {
+        <em class="sx-rail-badge is-accent">{{ comparePlotIds().length }}</em>
+        }
+      </button>
 
-    <button type="button" class="sx-opt1-rail-item" [class.is-active]="projectsOpen() && railSection() === 'guide'"
-      (click)="openRailSection('guide')">
-      <span class="material-symbols-outlined">map</span>
-      <span>OMR guide</span>
-    </button>
+      <button type="button" class="sx-opt1-rail-item" [class.is-active]="projectsOpen() && railSection() === 'guide'"
+        (click)="openRailSection('guide')">
+        <span class="material-symbols-outlined">map</span>
+        <span>OMR guide</span>
+      </button>
 
-    <button type="button" class="sx-opt1-rail-item" [class.is-active]="projectsOpen() && railSection() === 'sources'"
-      (click)="openRailSection('sources')">
-      <span class="material-symbols-outlined">verified_user</span>
-      <span>Sources</span>
-    </button>
+      <button type="button" class="sx-opt1-rail-item" [class.is-active]="projectsOpen() && railSection() === 'sources'"
+        (click)="openRailSection('sources')">
+        <span class="material-symbols-outlined">verified_user</span>
+        <span>Sources</span>
+      </button>
+    </div>
+
+    <div class="sx-rail-bot-group">
+      <div class="sx-rail-div" aria-hidden="true"></div>
+
+      <button type="button" class="sx-opt1-rail-item" [class.is-active]="dropPinMode()" (click)="toggleDropPin()"
+        title="Drop a Pin">
+        <span class="material-symbols-outlined">add_location_alt</span>
+        <span>Pin</span>
+      </button>
+
+      <button type="button" class="sx-opt1-rail-item" (click)="toggleHudTheme()"
+        [title]="hudTheme() === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'">
+        <span class="material-symbols-outlined">{{ hudTheme() === 'dark' ? 'light_mode' : 'dark_mode' }}</span>
+        <span>Theme</span>
+      </button>
+
+      <button type="button" class="sx-opt1-rail-item" [class.is-active]="!liveMapBooted() && homeGuideOpen()"
+        (click)="liveMapBooted() ? openRailSection('guide') : homeGuideOpen.set(!homeGuideOpen())" title="How to use">
+        <span class="material-symbols-outlined">help</span>
+        <span>Guide</span>
+      </button>
+    </div>
   </aside>
 
   <!-- Floating Search Bar + Filter Pills (top-left next to rail / drawer) -->
   <div class="sx-opt1-search-float" (click)="$event.stopPropagation()">
     <div class="sx-opt1-search-bar-row">
       <div class="sx-top-search-wrap sx-opt1-search-wrap">
-      <div class="sx-opt1-search-row">
-        <span class="material-symbols-outlined sx-ts-ico">search</span>
-        <input type="search" class="sx-ts-input" placeholder="Search area, project or developer"
-          [value]="topSearchQuery()" (input)="topSearchQuery.set($any($event.target).value); topSearchFocused.set(true)"
-          (focus)="onTopSearchFocus()" (blur)="topSearchFocused.set(false)" (keydown.enter)="submitTopSearch()"
-          aria-label="Search area, project or developer" />
-        @if (topSearchQuery()) {
-        <button type="button" class="sx-ts-clr" (mousedown)="$event.preventDefault(); topSearchQuery.set('')"
-          aria-label="Clear search">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-        }
-        <button type="button" class="sx-opt1-search-btn" (click)="submitTopSearch()">Search</button>
-      </div>
-
-      @if (topSearchFocused() && (topSearchResults().projects.length > 0 || topSearchResults().localities.length > 0 ||
-      topSearchResults().developers.length > 0)) {
-      <div class="sx-top-dropdown" role="listbox" aria-label="Search results">
-        @if (topSearchResults().projects.length > 0) {
-        <div class="sx-td-group">Projects</div>
-        @for (proj of topSearchResults().projects; track proj.id) {
-        <button type="button" class="sx-td-row" (mousedown)="onSelectSearchProject(proj)">
-          <span class="material-symbols-outlined sx-td-ico">location_city</span>
-          <span class="sx-td-main">
-            <strong>{{ proj.name }}</strong>
-            <small>{{ proj.location }}{{ proj.developer ? ' · ' + proj.developer : '' }}</small>
-          </span>
-          @if (proj.interactive) {
-          <span class="sx-td-tag">Interactive Map</span>
-          } @else {
-          <span class="sx-td-tag">Details →</span>
+        <div class="sx-opt1-search-row">
+          <span class="material-symbols-outlined sx-ts-ico">search</span>
+          <input type="search" class="sx-ts-input" placeholder="Search area, project or developer"
+            [value]="topSearchQuery()"
+            (input)="topSearchQuery.set($any($event.target).value); topSearchFocused.set(true)"
+            (focus)="onTopSearchFocus()" (blur)="topSearchFocused.set(false)" (keydown.enter)="submitTopSearch()"
+            aria-label="Search area, project or developer" />
+          @if (topSearchQuery()) {
+          <button type="button" class="sx-ts-clr" (mousedown)="$event.preventDefault(); topSearchQuery.set('')"
+            aria-label="Clear search">
+            <span class="material-symbols-outlined">close</span>
+          </button>
           }
-        </button>
-        }
-        }
+          <button type="button" class="sx-opt1-search-btn" (click)="submitTopSearch()">Search</button>
+        </div>
 
-        @if (topSearchResults().localities.length > 0) {
-        <div class="sx-td-group">Localities</div>
-        @for (loc of topSearchResults().localities; track loc.name) {
-        <button type="button" class="sx-td-row" (mousedown)="onSelectSearchLocality(loc)">
-          <span class="material-symbols-outlined sx-td-ico">location_on</span>
-          <span class="sx-td-main">
-            <strong>{{ loc.name }}</strong>
-            <small>{{ loc.city }}</small>
-          </span>
-          <span class="sx-td-tag">{{ loc.count }} {{ loc.count === 1 ? 'project' : 'projects' }}</span>
-        </button>
-        }
-        }
+        @if (topSearchFocused() && (topSearchResults().projects.length > 0 || topSearchResults().localities.length > 0
+        ||
+        topSearchResults().developers.length > 0)) {
+        <div class="sx-top-dropdown" role="listbox" aria-label="Search results">
+          @if (topSearchResults().projects.length > 0) {
+          <div class="sx-td-group">Projects</div>
+          @for (proj of topSearchResults().projects; track proj.id) {
+          <button type="button" class="sx-td-row" (mousedown)="onSelectSearchProject(proj)">
+            <span class="material-symbols-outlined sx-td-ico">location_city</span>
+            <span class="sx-td-main">
+              <strong>{{ proj.name }}</strong>
+              <small>{{ proj.location }}{{ proj.developer ? ' · ' + proj.developer : '' }}</small>
+            </span>
+            @if (proj.interactive) {
+            <span class="sx-td-tag">Interactive Map</span>
+            } @else {
+            <span class="sx-td-tag">Details →</span>
+            }
+          </button>
+          }
+          }
 
-        @if (topSearchResults().developers.length > 0) {
-        <div class="sx-td-group">Developers</div>
-        @for (dev of topSearchResults().developers; track dev.name) {
-        <button type="button" class="sx-td-row" (mousedown)="onSelectSearchDeveloper(dev)">
-          <span class="material-symbols-outlined sx-td-ico">apartment</span>
-          <span class="sx-td-main">
-            <strong>{{ dev.name }}</strong>
-            <small>View developer profile &amp; projects</small>
-          </span>
-          <span class="sx-td-tag">Developer →</span>
-        </button>
+          @if (topSearchResults().localities.length > 0) {
+          <div class="sx-td-group">Localities</div>
+          @for (loc of topSearchResults().localities; track loc.name) {
+          <button type="button" class="sx-td-row" (mousedown)="onSelectSearchLocality(loc)">
+            <span class="material-symbols-outlined sx-td-ico">location_on</span>
+            <span class="sx-td-main">
+              <strong>{{ loc.name }}</strong>
+              <small>{{ loc.city }}</small>
+            </span>
+            <span class="sx-td-tag">{{ loc.count }} {{ loc.count === 1 ? 'project' : 'projects' }}</span>
+          </button>
+          }
+          }
+
+          @if (topSearchResults().developers.length > 0) {
+          <div class="sx-td-group">Developers</div>
+          @for (dev of topSearchResults().developers; track dev.name) {
+          <button type="button" class="sx-td-row" (mousedown)="onSelectSearchDeveloper(dev)">
+            <span class="material-symbols-outlined sx-td-ico">apartment</span>
+            <span class="sx-td-main">
+              <strong>{{ dev.name }}</strong>
+              <small>View developer profile &amp; projects</small>
+            </span>
+            <span class="sx-td-tag">Developer →</span>
+          </button>
+          }
+          }
+        </div>
         }
-        }
-      </div>
-      }
       </div>
 
       <!-- Mobile-only Icon-Only Filter Button right after Search Bar -->
-      <button type="button" class="sx-mob-filter-btn" [class.is-active]="mobileFilterSheetOpen() || activeFilterCount() > 0"
+      <button type="button" class="sx-mob-filter-btn"
+        [class.is-active]="mobileFilterSheetOpen() || activeFilterCount() > 0"
         (click)="mobileFilterSheetOpen.set(!mobileFilterSheetOpen())" aria-label="Open filters" title="Filters"
         [attr.aria-expanded]="mobileFilterSheetOpen()">
         <span class="material-symbols-outlined">tune</span>
@@ -134,7 +162,8 @@
           @if (hasTopBarFilter()) {
           <button type="button" class="sx-details-link-btn" (click)="resetPreviewFilters()">Reset all</button>
           }
-          <button type="button" class="sx-drawer-close" (click)="mobileFilterSheetOpen.set(false)" aria-label="Close filters">
+          <button type="button" class="sx-drawer-close" (click)="mobileFilterSheetOpen.set(false)"
+            aria-label="Close filters">
             <span class="material-symbols-outlined">close</span>
           </button>
         </div>
@@ -172,11 +201,25 @@
       </div>
 
       <div class="sx-mfs-group">
+        <span class="sx-mfs-label">Plot Type &amp; Highlights</span>
+        <div class="sx-mfs-chips">
+          <button type="button" class="sx-mfs-chip" [class.is-selected]="cornerOnly()"
+            (click)="cornerOnly.set(!cornerOnly())">Corner plots only</button>
+          <button type="button" class="sx-mfs-chip" [class.is-selected]="parkOnly()"
+            (click)="parkOnly.set(!parkOnly())">Park facing only</button>
+          <button type="button" class="sx-mfs-chip" [class.is-selected]="commercialOnly()"
+            (click)="commercialOnly.set(!commercialOnly())">Commercial only</button>
+          <button type="button" class="sx-mfs-chip" [class.is-selected]="ewsOnly()"
+            (click)="ewsOnly.set(!ewsOnly())">EWS only</button>
+        </div>
+      </div>
+
+      <div class="sx-mfs-group">
         <span class="sx-mfs-label">Search Radius</span>
         <div class="sx-mfs-chips">
           @for (km of radiusOptions; track km) {
-          <button type="button" class="sx-mfs-chip" [class.is-selected]="radiusKm() === km"
-            (click)="setRadiusKm(km)">{{ km }} km</button>
+          <button type="button" class="sx-mfs-chip" [class.is-selected]="radiusKm() === km" (click)="setRadiusKm(km)">{{
+            km }} km</button>
           }
         </div>
       </div>
@@ -242,7 +285,8 @@
             [class.is-selected]="(opt.value === '' && facingFilter().size === 0) || (opt.value !== '' && facingFilter().has(opt.value))"
             (click)="pickFacingFilter(opt.value)">
             <span>{{ opt.label }}</span>
-            @if ((opt.value === '' && facingFilter().size === 0) || (opt.value !== '' && facingFilter().has(opt.value))) {
+            @if ((opt.value === '' && facingFilter().size === 0) || (opt.value !== '' && facingFilter().has(opt.value)))
+            {
             <span class="material-symbols-outlined">check</span>
             }
           </button>
@@ -252,8 +296,8 @@
       </div>
 
       <div class="sx-opt1-dd sx-opt1-dd-radius" [class.is-open]="openFilterDropdown() === 'radius'">
-        <button type="button" class="sx-opt1-dd-trigger has-val"
-          (click)="toggleFilterDropdown('radius', $event)" [attr.aria-expanded]="openFilterDropdown() === 'radius'">
+        <button type="button" class="sx-opt1-dd-trigger has-val" (click)="toggleFilterDropdown('radius', $event)"
+          [attr.aria-expanded]="openFilterDropdown() === 'radius'">
           <span>{{ radiusKm() }} km</span>
           <span class="material-symbols-outlined">expand_more</span>
         </button>
@@ -281,56 +325,262 @@
   <!-- Full-bleed Map + Three.js Canvas Host -->
   <div #mapHost class="sx-map-host"></div>
 
-  <!-- Initial Fast Satellite Radius Preview -->
+  <!-- Initial Fast Satellite Home Screen -->
   @if (!liveMapBooted()) {
-  <div class="sx-fast-preview sx-opt1-preview" aria-label="Chennai 3D radius preview">
-    <div class="sx-fp-bg-3d" style="background-image: url('assets/chennai-earth-3d-bg.jpg')" aria-hidden="true"></div>
-    <div class="sx-fp-horizon" aria-hidden="true"></div>
+  <div class="sx-fast-preview sx-opt1-preview" aria-label="Chennai 3D satellite home">
+    <div class="sx-fp-bg-3d" style="background-image: url('assets/chennai-earth-3d-bg.webp')" aria-hidden="true"></div>
 
-    <!-- Interactive Satellite Radius Circle & Project Pills -->
-    <div class="sx-fp-canvas sx-opt1-canvas" (click)="bootLiveMap()" title="Click to open live interactive map">
-      <div class="sx-opt1-ring" [style.transform]="'scale(' + previewRingScale() + ')'">
-        <div class="sx-opt1-center-pin" title="Radius Center">
-          <span class="material-symbols-outlined">location_on</span>
-        </div>
+    <!-- Clickable Map Canvas -->
+    <div class="sx-fp-canvas sx-opt1-canvas" (click)="bootLiveMap()" title="Click to open live interactive map"></div>
 
-        @for (pin of chennaiPreviewPins; track pin.id) {
-        <button type="button" class="sx-opt1-proj-pill" [style.left.%]="pin.px" [style.top.%]="pin.py"
-          (click)="$event.stopPropagation(); bootLiveMap()">
-          <span class="sx-opt1-pin-txt">
-            <strong>{{ pin.corridor }}</strong>
-            <small>{{ pin.meta }}</small>
-          </span>
+    <!-- Centered "How to use?" Mini-Reel Card -->
+    @if (homeGuideOpen()) {
+    <div class="sx-home-guide" (click)="$event.stopPropagation()" aria-label="How to use?">
+      <div class="sx-reel-bars">
+        @for (s of [0, 1, 2]; track s) {
+        <button type="button" class="sx-reel-bar" [class.done]="reelStep() > s" [class.active]="reelStep() === s"
+          (click)="setReelStep($any(s))" [attr.aria-label]="'Step ' + (s + 1)">
+          <span class="sx-reel-fill"></span>
         </button>
         }
-
-        <span class="sx-opt1-ring-badge">{{ radiusKm() }} km</span>
       </div>
+
+      <div class="sx-hg-head">
+        <div class="sx-hg-title">
+          <span class="material-symbols-outlined">play_circle</span>
+          <strong>See how it works (8s)</strong>
+        </div>
+        <div class="sx-reel-head-right">
+          <span class="sx-reel-step-chip">{{ reelStep() + 1 }} / 3</span>
+          <button type="button" class="sx-hg-close" (click)="homeGuideOpen.set(false)" aria-label="Dismiss guide"
+            title="Dismiss">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sx-reel-stage">
+        <div class="sx-reel-scene" [class.active]="reelStep() === 0">
+          <div class="sx-reel-ring"></div>
+          <span class="material-symbols-outlined sx-reel-pin">location_on</span>
+          <div class="sx-reel-mini-proj" style="top:30px; left:36px;">P1 · 16 Open</div>
+          <div class="sx-reel-mini-proj" style="bottom:28px; right:32px;">P2 · 50 Open</div>
+        </div>
+
+        <div class="sx-reel-scene" [class.active]="reelStep() === 1">
+          <div class="sx-reel-filters">
+            <span class="sx-reel-fchip lit">≤ ₹40L</span>
+            <span class="sx-reel-fchip lit">North Facing</span>
+            <span class="sx-reel-fchip">5 km</span>
+          </div>
+          <div class="sx-reel-grid">
+            <div class="sx-reel-box">1</div>
+            <div class="sx-reel-box match">6</div>
+            <div class="sx-reel-box">8</div>
+            <div class="sx-reel-box match">10</div>
+            <div class="sx-reel-box match">22</div>
+            <div class="sx-reel-box">25</div>
+            <div class="sx-reel-box match">29</div>
+            <div class="sx-reel-box">31</div>
+          </div>
+        </div>
+
+        <div class="sx-reel-scene" [class.active]="reelStep() === 2">
+          <div class="sx-reel-cap">Side-by-Side Plot Compare</div>
+          <div class="sx-reel-cmp-row">
+            <div class="sx-reel-cmp-card">
+              <span class="sx-reel-cmp-name">Plot #6</span>
+              <small>1,200 ft² · North</small>
+              <strong>₹42.7L</strong>
+            </div>
+            <span class="material-symbols-outlined sx-reel-cmp-vs">compare_arrows</span>
+            <div class="sx-reel-cmp-card is-best">
+              <span class="sx-reel-cmp-tag">✓ Best Value</span>
+              <span class="sx-reel-cmp-name">Plot #10</span>
+              <small>1,350 ft² · Corner</small>
+              <strong>₹40.2L</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sx-reel-pills">
+        <button type="button" class="sx-reel-pill" [class.active]="reelStep() === 0" (click)="setReelStep(0)">1. Drop Pin</button>
+        <button type="button" class="sx-reel-pill" [class.active]="reelStep() === 1" (click)="setReelStep(1)">2. Filter</button>
+        <button type="button" class="sx-reel-pill" [class.active]="reelStep() === 2" (click)="setReelStep(2)">3. Compare</button>
+      </div>
+
+      <button type="button" class="sx-hg-pin-btn" (click)="toggleDropPin()">
+        <span class="material-symbols-outlined">add_location_alt</span>
+        <span>Drop a Pin to see Projects</span>
+      </button>
+    </div>
+    }
+
+    <!-- Option 4: Multi-Location Floating Benchmark Card (Zero Drop Shadow) -->
+    @if (!selected() && activeLocalityIntel(); as intel) {
+    <div class="sx-opt4-bench-float" [class.is-collapsed]="localityCardCollapsed()" (click)="$event.stopPropagation(); localityModalOpen.set(true)">
+      <div class="sx-opt4-loc-pills">
+        @for (loc of localityCorridors(); track loc.key) {
+        <button type="button" class="sx-opt4-loc-pill" [class.active]="intel.key === loc.key"
+          (click)="selectLocalityCorridor(loc.key)">
+          {{ loc.name }}
+        </button>
+        }
+        <button type="button" class="sx-opt4-collapse-btn" (click)="localityCardCollapsed.set(!localityCardCollapsed())"
+          [attr.aria-label]="localityCardCollapsed() ? 'Expand locality benchmark' : 'Minimize locality benchmark'">
+          <span class="material-symbols-outlined">{{ localityCardCollapsed() ? 'expand_more' : 'expand_less' }}</span>
+        </button>
+      </div>
+
+      @if (!localityCardCollapsed()) {
+      <div class="sx-opt4-bench-head">
+        <div class="sx-opt4-bench-title">
+          <strong>{{ intel.name }}</strong>
+          <small>{{ intel.sub }}</small>
+        </div>
+
+        @if (intel.state === 'below') {
+        <div class="sx-badge-below">
+          <span class="sx-badge-below-black">BELOW AVG</span>
+          <div class="sx-badge-below-white sx-swap-badge">
+            <span class="sx-swap-a">{{ intel.absPct }}% LESS</span>
+            <span class="sx-swap-b">₹{{ intel.diffPerSqft | number:'1.0-0' }}/ft² LESS</span>
+          </div>
+        </div>
+        } @else if (intel.state === 'par') {
+        <div class="sx-badge-par">
+          <div class="sx-par-top">= MARKET PAR</div>
+          <div class="sx-par-scale"><span class="sx-par-tick"></span></div>
+        </div>
+        } @else {
+        <div class="sx-badge-demand">
+          <div class="sx-demand-bars"><span></span><span></span><span></span></div>
+          <div class="sx-demand-txt">
+            <small>HIGH DEMAND</small>
+            <strong>+{{ intel.absPct }}%</strong>
+          </div>
+        </div>
+        }
+      </div>
+
+      <div class="sx-opt4-bar-row">
+        <div class="sx-opt4-bar-lbl"><span>Our Rate</span><strong>{{ intel.rateLabel }}</strong></div>
+        <div class="sx-opt4-bar-track">
+          <div class="sx-opt4-bar-gold" [style.width.%]="intel.barPct"></div>
+        </div>
+      </div>
+      <div class="sx-opt4-bar-row" style="margin-bottom:0;">
+        <div class="sx-opt4-bar-lbl"><span>Nearby Sellers ({{ intel.layouts }} layouts)</span><strong>{{
+            intel.areaAvgLabel }}</strong></div>
+        <div class="sx-opt4-bar-track">
+          <div class="sx-opt4-bar-dark" [style.width.%]="intel.avgBarPct"></div>
+        </div>
+      </div>
+
+      <div class="sx-opt4-savings-strip" [class.is-par]="intel.state === 'par'"
+        [class.is-demand]="intel.state === 'demand'">
+        <span>{{ intel.stripText }}</span>
+      </div>
+      }
     </div>
 
-    <!-- Bottom-Left Map Mode & Location Pills -->
-    <div class="sx-opt1-bottom-left">
-      <button type="button" class="sx-opt1-pill-btn" (click)="bootLiveMap()">
-        <span class="material-symbols-outlined">layers</span> Interactive map
+    <!-- Option 4: Bottom Highlight Micro-Chips -->
+    <div class="sx-opt4-bottom-bar" (click)="$event.stopPropagation()">
+      <div class="sx-opt4-chips-row">
+        <div class="sx-opt4-chip"><span class="material-symbols-outlined">factory</span>
+          <div><strong>Employment</strong><small>{{ intel.employment }}</small></div>
+        </div>
+        <div class="sx-opt4-chip"><span class="material-symbols-outlined">add_road</span>
+          <div><strong>Highway</strong><small>{{ intel.highway }}</small></div>
+        </div>
+        <div class="sx-opt4-chip"><span class="material-symbols-outlined sx-ico-green">park</span>
+          <div><strong>Green Belt</strong><small>{{ intel.green }}</small></div>
+        </div>
+        <div class="sx-opt4-chip"><span class="material-symbols-outlined sx-ico-gold">trending_up</span>
+          <div><strong>Appreciation</strong><small>{{ intel.appreciation }}</small></div>
+        </div>
+      </div>
+      <button type="button" class="sx-opt4-more-btn" (click)="localityModalOpen.set(true)"
+        title="Positives &amp; Compare All" aria-label="Positives &amp; Compare All"><span
+          class="material-symbols-outlined">arrow_outward</span></button>
+    </div>
+    }
+  </div>
+  }
+
+  <!-- Project View: Locality Benchmark & Bottom Chips (Shown only when user selects a project) -->
+  @if (liveMapBooted() && projectExplicitlySelected() && !selected() && activeLocalityIntel(); as intel) {
+  <div class="sx-opt4-bench-float is-live" [class.is-collapsed]="localityCardCollapsed()" (click)="$event.stopPropagation(); localityModalOpen.set(true)">
+    <div class="sx-opt4-loc-pills">
+      @for (loc of localityCorridors(); track loc.key) {
+      <button type="button" class="sx-opt4-loc-pill" [class.active]="intel.key === loc.key"
+        (click)="selectLocalityCorridor(loc.key)">
+        {{ loc.name }}
       </button>
-      <button type="button" class="sx-opt1-pill-btn" (click)="$event.stopPropagation(); openRailSection('radius')">
-        <span class="sx-opt1-loc-dot"></span> OMR · {{ radiusKm() }} km
+      }
+      <button type="button" class="sx-opt4-collapse-btn" (click)="localityCardCollapsed.set(!localityCardCollapsed())"
+        [attr.aria-label]="localityCardCollapsed() ? 'Expand locality benchmark' : 'Minimize locality benchmark'">
+        <span class="material-symbols-outlined">{{ localityCardCollapsed() ? 'expand_more' : 'expand_less' }}</span>
       </button>
     </div>
 
-    <!-- Bottom-Center Summary Pill -->
-    <button type="button" class="sx-opt1-bottom-center" (click)="bootLiveMap()">
-      {{ chennaiPreviewPins.length }} projects · 80 available plots ↓
-    </button>
+    @if (!localityCardCollapsed()) {
+    <div class="sx-opt4-bench-head">
+      <div class="sx-opt4-bench-title">
+        <strong>{{ intel.name }}</strong>
+        <small>{{ intel.sub }}</small>
+      </div>
 
-    <!-- Right Zoom Stack -->
-    <div class="sx-opt1-zoom-stack">
-      <button type="button" (click)="bootLiveMap()" aria-label="Zoom in">+</button>
-      <button type="button" (click)="bootLiveMap()" aria-label="Zoom out">−</button>
-      <button type="button" (click)="$event.stopPropagation(); toggleDropPin()" aria-label="Drop a pin">
-        <span class="material-symbols-outlined">my_location</span>
-      </button>
+      @if (intel.state === 'below') {
+      <div class="sx-badge-below">
+        <span class="sx-badge-below-black">BELOW AVG</span>
+        <div class="sx-badge-below-white sx-swap-badge">
+          <span class="sx-swap-a">{{ intel.absPct }}% LESS</span>
+          <span class="sx-swap-b">₹{{ intel.diffPerSqft | number:'1.0-0' }}/ft² LESS</span>
+        </div>
+      </div>
+      } @else if (intel.state === 'par') {
+      <div class="sx-badge-par">
+        <div class="sx-par-top">= MARKET PAR</div>
+        <div class="sx-par-scale"><span class="sx-par-tick"></span></div>
+      </div>
+      } @else {
+      <div class="sx-badge-demand">
+        <div class="sx-demand-bars"><span></span><span></span><span></span></div>
+        <div class="sx-demand-txt">
+          <small>HIGH DEMAND</small>
+          <strong>+{{ intel.absPct }}%</strong>
+        </div>
+      </div>
+      }
     </div>
+
+    <div class="sx-opt4-bar-row">
+      <div class="sx-opt4-bar-lbl"><span>Our Rate</span><strong>{{ intel.rateLabel }}</strong></div>
+      <div class="sx-opt4-bar-track"><div class="sx-opt4-bar-gold" [style.width.%]="intel.barPct"></div></div>
+    </div>
+    <div class="sx-opt4-bar-row" style="margin-bottom:0;">
+      <div class="sx-opt4-bar-lbl"><span>Nearby Sellers ({{ intel.layouts }} layouts)</span><strong>{{ intel.areaAvgLabel }}</strong></div>
+      <div class="sx-opt4-bar-track"><div class="sx-opt4-bar-dark" [style.width.%]="intel.avgBarPct"></div></div>
+    </div>
+
+    <div class="sx-opt4-savings-strip" [class.is-par]="intel.state === 'par'" [class.is-demand]="intel.state === 'demand'">
+      <span>{{ intel.stripText }}</span>
+    </div>
+    }
+  </div>
+
+  <div class="sx-opt4-bottom-bar is-live" (click)="$event.stopPropagation()">
+    <div class="sx-opt4-chips-row">
+      <div class="sx-opt4-chip"><span class="material-symbols-outlined">factory</span><div><strong>Employment</strong><small>{{ intel.employment }}</small></div></div>
+      <div class="sx-opt4-chip"><span class="material-symbols-outlined">add_road</span><div><strong>Highway</strong><small>{{ intel.highway }}</small></div></div>
+      <div class="sx-opt4-chip"><span class="material-symbols-outlined sx-ico-green">park</span><div><strong>Green Belt</strong><small>{{ intel.green }}</small></div></div>
+      <div class="sx-opt4-chip"><span class="material-symbols-outlined sx-ico-gold">trending_up</span><div><strong>Appreciation</strong><small>{{ intel.appreciation }}</small></div></div>
+    </div>
+    <button type="button" class="sx-opt4-more-btn" (click)="localityModalOpen.set(true)"
+      title="Positives &amp; Compare All" aria-label="Positives &amp; Compare All"><span
+        class="material-symbols-outlined">arrow_outward</span></button>
   </div>
   }
 
@@ -402,7 +652,7 @@
 
       <div class="sx-rp-summary-card">
         <div>
-          <strong>{{ projectCards().length || chennaiPreviewPins.length }} Plotted Projects</strong>
+          <strong>{{ projectCards().length }} Plotted Projects</strong>
           <span>Within {{ radiusKm() }} km search radius</span>
         </div>
         @if (!liveMapBooted()) {
@@ -477,21 +727,31 @@
       }
 
       <div class="sx-rp-block">
-        <div class="sx-rp-label">Quick-Add Available Plots · {{ project.name || 'Active Layout' }}</div>
+        <div class="sx-cmp-quick-head">
+          <div class="sx-rp-label" style="margin:0;">Quick-Add Plots · All Projects</div>
+          <select class="sx-cmp-filter-select" [value]="compareProjectFilter()"
+            (change)="compareProjectFilter.set($any($event.target).value)" aria-label="Filter compare plots by project">
+            <option value="all">All Projects ({{ projectsList().length }})</option>
+            @for (proj of projectsList(); track proj.id) {
+            <option [value]="proj.id">{{ proj.name }}</option>
+            }
+          </select>
+        </div>
         <div class="sx-rp-quick-list">
-          @for (pl of availablePlotsForCompare(); track pl.id) {
+          @for (item of availablePlotsForCompare(); track item.plot.id) {
           <div class="sx-rp-plot-row">
             <div class="sx-rp-plot-info">
-              <strong>Plot #{{ pl.no }}</strong>
-              <span>{{ pl.areaFt2 | number:'1.0-0' }} ft² · {{ pl.facing }} · {{ formatINR(pl.price) }}</span>
+              <strong>Plot #{{ item.plot.no }} <small>· {{ item.project.name }}</small></strong>
+              <span>{{ item.plot.areaFt2 | number:'1.0-0' }} ft² · {{ item.plot.facing }} · {{
+                formatINR(item.plot.price) }}</span>
             </div>
-            <button type="button" class="sx-rp-add-btn" [class.is-added]="isComparing(pl.id)"
-              (click)="toggleComparePlot(pl.id)">
-              {{ isComparing(pl.id) ? '✓ Added' : '+ Compare' }}
+            <button type="button" class="sx-rp-add-btn" [class.is-added]="isComparing(item.plot.id)"
+              (click)="toggleComparePlot(item.plot.id)">
+              {{ isComparing(item.plot.id) ? '✓ Added' : '+ Compare' }}
             </button>
           </div>
           } @empty {
-          <div class="sx-pl-empty">Open a project to pick plots for comparison.</div>
+          <div class="sx-pl-empty">No available plots found for this selection.</div>
           }
         </div>
       </div>
@@ -587,6 +847,24 @@
           }
         </div>
       </div>
+
+      @if (reraDocuments().length > 0) {
+      <div class="sx-rp-block">
+        <div class="sx-rp-label">TNRERA Documents · {{ reraDocumentsTitle() }}</div>
+        <div class="sx-rera-doc-list">
+          @for (rdoc of reraDocuments(); track rdoc.filename) {
+          <a class="sx-rera-doc-row" [href]="rdoc.url" [download]="rdoc.filename" target="_blank" rel="noopener">
+            <span class="material-symbols-outlined">picture_as_pdf</span>
+            <span class="sx-rera-doc-meta">
+              <strong>{{ rdoc.title }}</strong>
+              <small>{{ rdoc.filename }} · {{ rdoc.size }}</small>
+            </span>
+            <span class="material-symbols-outlined sx-rera-dl-ico">download</span>
+          </a>
+          }
+        </div>
+      </div>
+      }
     </div>
     }
 
@@ -676,7 +954,7 @@
         <div class="sx-seat-panel">
           <div class="sx-seat-panel-head">
             <span>Select Plot Number</span>
-            <button type="button" class="sx-details-link-btn" (click)="openProjectDetails(item.id)">Project Details
+            <button type="button" class="sx-about-pill" (click)="openProjectDetails(item.id)">About Project
               →</button>
           </div>
           <div class="sx-seat-grid" role="grid" aria-label="Plot numbers for {{ item.name }}">
@@ -752,7 +1030,7 @@
         </div>
         <div class="sx-plots-ctx-actions">
           <button type="button" class="sx-details-link-btn" (click)="drawerTab.set('projects')">Change</button>
-          <button type="button" class="sx-details-link-btn" (click)="openProjectDetails(item.id)">Details →</button>
+          <button type="button" class="sx-about-pill" (click)="openProjectDetails(item.id)">About Project →</button>
         </div>
       </div>
 
@@ -782,6 +1060,16 @@
             <button type="button" class="sx-df-chip" [class.is-active]="cornerOnly()"
               (click)="cornerOnly.set(!cornerOnly())">
               Corner
+            </button>
+            <button type="button" class="sx-df-chip" [class.is-active]="parkOnly()" (click)="parkOnly.set(!parkOnly())">
+              Park facing
+            </button>
+            <button type="button" class="sx-df-chip" [class.is-active]="commercialOnly()"
+              (click)="commercialOnly.set(!commercialOnly())">
+              Commercial
+            </button>
+            <button type="button" class="sx-df-chip" [class.is-active]="ewsOnly()" (click)="ewsOnly.set(!ewsOnly())">
+              EWS
             </button>
           </div>
         </div>
@@ -938,32 +1226,6 @@
 
   <!-- Top-Right: Unified Utility Toolbar + Compass -->
   <div class="sx-top-right-col">
-    <div class="sx-top-toolbar">
-      <button type="button" class="sx-tb-icon sx-tb-heart" [class.sx-active]="panel() === 'shortlist'"
-        (click)="togglePanel('shortlist')" title="Saved Shortlist" aria-label="Saved Shortlist">
-        <span class="material-symbols-outlined">favorite</span>
-        @if (shortlist().size > 0) {
-        <span class="sx-badge-count">{{ shortlist().size }}</span>
-        }
-      </button>
-
-      <button type="button" class="sx-tb-icon" [class.sx-active]="panel() === 'settings'"
-        (click)="togglePanel('settings')" title="Google Maps Settings" aria-label="Google Maps Settings">
-        <span class="material-symbols-outlined">settings</span>
-      </button>
-
-      <div class="sx-theme-toggle" role="group" aria-label="HUD theme">
-        <button type="button" [class.sx-active]="hudTheme() === 'light'" (click)="toggleHudTheme('light')"
-          title="Warm Cream Light HUD">
-          <span class="material-symbols-outlined">light_mode</span>
-        </button>
-        <button type="button" [class.sx-active]="hudTheme() === 'dark'" (click)="toggleHudTheme('dark')"
-          title="Pro Analytics Dark HUD">
-          <span class="material-symbols-outlined">dark_mode</span>
-        </button>
-      </div>
-    </div>
-
     <div class="sx-compass-wrap">
       <button type="button" class="sx-compass-btn" (click)="resetNorth()"
         title="Reset North ({{ compassBearing().cardinal }} · {{ compassBearing().deg }}°)"
@@ -1019,6 +1281,13 @@
     </div>
 
     <div class="sx-rail-group">
+      <button type="button" class="sx-rail-btn sx-tb-heart" [class.sx-active]="panel() === 'shortlist'"
+        (click)="togglePanel('shortlist')" title="Saved Shortlist" aria-label="Saved Shortlist">
+        <span class="material-symbols-outlined">favorite</span>
+        @if (shortlist().size > 0) {
+        <span class="sx-badge-count">{{ shortlist().size }}</span>
+        }
+      </button>
       <button type="button" class="sx-rail-btn" [class.sx-active]="panel() === 'info'" (click)="togglePanel('info')"
         title="Project Info">
         <span class="material-symbols-outlined">info</span>
@@ -1168,12 +1437,12 @@
       }
     </div>
 
-    <!-- 3-Tab Buyer Switcher: Papers (Primary) | Cost & EMI | Checks -->
+    <!-- 3-Tab Buyer Switcher: Cost & EMI (Primary) | Papers | Checks -->
     <div class="sx-pc-tabs" role="tablist" aria-label="Plot details tabs">
-      <button type="button" role="tab" class="sx-pc-tab" [class.is-active]="plotCardTab() === 'papers'"
-        (click)="plotCardTab.set('papers')">Papers</button>
       <button type="button" role="tab" class="sx-pc-tab" [class.is-active]="plotCardTab() === 'cost'"
         (click)="plotCardTab.set('cost')">Cost &amp; EMI</button>
+      <button type="button" role="tab" class="sx-pc-tab" [class.is-active]="plotCardTab() === 'papers'"
+        (click)="plotCardTab.set('papers')">Papers</button>
       <button type="button" role="tab" class="sx-pc-tab" [class.is-active]="plotCardTab() === 'checks'"
         (click)="plotCardTab.set('checks')">Checks ({{ reviewedChecksCount(p.id) }}/13)</button>
     </div>
@@ -1314,6 +1583,21 @@
         <span class="material-symbols-outlined">description</span>
         <span>Open Approved Layout Plan / Brochure</span>
       </button>
+      @if (reraDocuments().length > 0) {
+      <div class="sx-rera-doc-list sx-rera-doc-compact">
+        <div class="sx-rera-doc-subhead">{{ reraDocumentsTitle() }} Downloads ({{ reraDocuments().length }} PDFs)</div>
+        @for (rdoc of reraDocuments(); track rdoc.filename) {
+        <a class="sx-rera-doc-row" [href]="rdoc.url" [download]="rdoc.filename" target="_blank" rel="noopener">
+          <span class="material-symbols-outlined">picture_as_pdf</span>
+          <span class="sx-rera-doc-meta">
+            <strong>{{ rdoc.title }}</strong>
+            <small>{{ rdoc.size }}</small>
+          </span>
+          <span class="material-symbols-outlined sx-rera-dl-ico">download</span>
+        </a>
+        }
+      </div>
+      }
       }
 
       @if (p.note) {
@@ -1324,10 +1608,31 @@
       }
     </div>
 
+    @if (comparePlotIds().length >= 2) {
+    <div class="sx-pc-compare-bar">
+      <button type="button" class="sx-btn-view-compare" (click)="compareModalOpen.set(true)">
+        <span class="material-symbols-outlined">table_chart</span>
+        <span>View Compare ({{ comparePlotIds().length }})</span>
+      </button>
+    </div>
+    }
+
+    @if (p.status === 'available') {
+    <div class="sx-pc-book-bar">
+      <button type="button" class="sx-btn-book" (click)="openBooking(p)">
+        <span class="material-symbols-outlined">lock</span>
+        <span>Reserve Plot #{{ p.no }}</span>
+      </button>
+    </div>
+    }
+
     <div class="sx-pc-actions">
-      <a class="sx-btn-wa" [href]="whatsappLink()" target="_blank" rel="noopener">
-        <span class="material-symbols-outlined">chat</span>
-        <span>WhatsApp</span>
+      <a class="sx-btn-wa" [href]="whatsappLink()" target="_blank" rel="noopener" aria-label="WhatsApp"
+        title="WhatsApp">
+        <svg class="sx-wa-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor"
+            d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42ZM12.07 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+        </svg>
       </a>
       <button type="button" class="sx-btn-sec" (click)="toggleComparePlot(p.id)">
         <span class="material-symbols-outlined">compare_arrows</span>
@@ -1345,13 +1650,6 @@
   @if (liveMapBooted()) {
   <footer class="sx-bottom-bar">
     <div class="sx-bb-mid">
-      <div class="sx-seg" role="group" aria-label="Color coding mode">
-        <button type="button" [class.sx-active]="colorMode() === 'status'"
-          (click)="setColorMode('status')">Status</button>
-        <button type="button" [class.sx-active]="colorMode() === 'zone'" (click)="setColorMode('zone')">Zones</button>
-        <button type="button" [class.sx-active]="colorMode() === 'price'" (click)="setColorMode('price')">Price</button>
-      </div>
-
       <button type="button" class="sx-mobile-shortlist-btn" [class.is-active]="panel() === 'shortlist'"
         (click)="togglePanel('shortlist'); mobileToolsOpen.set(false)" aria-label="Saved Shortlist" title="Shortlist">
         <span class="material-symbols-outlined">favorite</span>
@@ -1366,23 +1664,36 @@
         <span class="material-symbols-outlined">more_horiz</span>
       </button>
 
-      <a class="sx-dock-wa sx-mobile-inquire-btn" [href]="whatsappLink()" target="_blank" rel="noopener">
-        <span class="material-symbols-outlined">chat</span>
-        <span>{{ selected() ? 'Plot ' + selected()!.no : 'Inquire' }}</span>
+      <a class="sx-dock-wa sx-mobile-inquire-btn" [href]="whatsappLink()" target="_blank" rel="noopener"
+        aria-label="WhatsApp" title="WhatsApp">
+        <svg class="sx-wa-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor"
+            d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42ZM12.07 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+        </svg>
       </a>
+
+      <button type="button" class="sx-mobile-meeting-btn sx-meeting-pill" [class.sx-active]="panel() === 'meeting'"
+        (click)="openMeetingModal('zoom'); mobileToolsOpen.set(false)" aria-label="Schedule a Meeting">
+        <span class="material-symbols-outlined">event_available</span>
+        <span>Meeting</span>
+      </button>
     </div>
 
     @if (mobileToolsOpen()) {
-    <div class="sx-mobile-tools-pop" role="dialog" aria-label="Map tools and color mode">
-      <div class="sx-mobile-seg" role="group" aria-label="Color coding mode">
-        <button type="button" [class.sx-active]="colorMode() === 'status'"
-          (click)="setColorMode('status'); mobileToolsOpen.set(false)">Status</button>
-        <button type="button" [class.sx-active]="colorMode() === 'zone'"
-          (click)="setColorMode('zone'); mobileToolsOpen.set(false)">Zones</button>
-        <button type="button" [class.sx-active]="colorMode() === 'price'"
-          (click)="setColorMode('price'); mobileToolsOpen.set(false)">Price</button>
-      </div>
+    <div class="sx-mobile-tools-pop" role="dialog" aria-label="Map tools">
       <div class="sx-mobile-pop-links">
+        <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'info'"
+          (click)="togglePanel('info'); mobileToolsOpen.set(false)">
+          <span class="material-symbols-outlined">info</span><span>About Project</span>
+        </button>
+        <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'availability'"
+          (click)="togglePanel('availability'); mobileToolsOpen.set(false)">
+          <span class="material-symbols-outlined">fact_check</span><span>Availability</span>
+        </button>
+        <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'meeting'"
+          (click)="openMeetingModal('zoom'); mobileToolsOpen.set(false)">
+          <span class="material-symbols-outlined">event_available</span><span>Meeting</span>
+        </button>
         <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'gallery'"
           (click)="togglePanel('gallery'); mobileToolsOpen.set(false)">
           <span class="material-symbols-outlined">photo_library</span><span>Gallery</span>
@@ -1417,34 +1728,63 @@
     </div>
     }
 
-    <div class="sx-bb-actions">
-      <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'gallery'"
-        (click)="togglePanel('gallery')">
-        <span class="material-symbols-outlined">photo_library</span>
-        <span>Gallery</span>
+    <div class="sx-bb-actions sx-bb-dock">
+      <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'availability'"
+        (click)="togglePanel('availability'); desktopToolsOpen.set(false)">
+        <span class="material-symbols-outlined">fact_check</span>
+        <span>Availability</span>
       </button>
-      <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'brochure'"
-        (click)="togglePanel('brochure')">
-        <span class="material-symbols-outlined">menu_book</span>
-        <span>Brochure</span>
+      <span class="sx-bb-sep" aria-hidden="true"></span>
+      <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'info'"
+        (click)="togglePanel('info'); desktopToolsOpen.set(false)">
+        <span class="material-symbols-outlined">info</span>
+        <span>About</span>
       </button>
-      <button type="button" class="sx-dock-btn" [class.sx-active]="panel() === 'nearby'"
-        (click)="togglePanel('nearby')">
-        <span class="material-symbols-outlined">near_me</span>
-        <span>Nearby</span>
-      </button>
-      <a class="sx-dock-btn" [href]="directionsUrl()" target="_blank" rel="noopener" title="Google Maps Directions">
-        <span class="material-symbols-outlined">directions</span>
-        <span>Route</span>
+      <span class="sx-bb-sep" aria-hidden="true"></span>
+      <div class="sx-tools-wrap">
+        <button type="button" class="sx-dock-btn"
+          [class.sx-active]="desktopToolsOpen() || panel() === 'gallery' || panel() === 'brochure' || panel() === 'nearby'"
+          (click)="desktopToolsOpen.set(!desktopToolsOpen())">
+          <span class="material-symbols-outlined">apps</span>
+          <span>Tools ▾</span>
+        </button>
+        @if (desktopToolsOpen()) {
+        <div class="sx-tools-menu" role="menu" aria-label="Project tools">
+          <button type="button" class="sx-tools-item" [class.sx-active]="panel() === 'gallery'"
+            (click)="togglePanel('gallery'); desktopToolsOpen.set(false)">
+            <span class="material-symbols-outlined">photo_library</span><span>Gallery</span>
+          </button>
+          <button type="button" class="sx-tools-item" [class.sx-active]="panel() === 'brochure'"
+            (click)="togglePanel('brochure'); desktopToolsOpen.set(false)">
+            <span class="material-symbols-outlined">menu_book</span><span>Brochure</span>
+          </button>
+          <button type="button" class="sx-tools-item" [class.sx-active]="panel() === 'nearby'"
+            (click)="togglePanel('nearby'); desktopToolsOpen.set(false)">
+            <span class="material-symbols-outlined">near_me</span><span>Nearby</span>
+          </button>
+          <a class="sx-tools-item" [href]="directionsUrl()" target="_blank" rel="noopener"
+            (click)="desktopToolsOpen.set(false)">
+            <span class="material-symbols-outlined">directions</span><span>Route</span>
+          </a>
+          <button type="button" class="sx-tools-item" (click)="locateMe(); desktopToolsOpen.set(false)">
+            <span class="material-symbols-outlined">my_location</span><span>GPS</span>
+          </button>
+        </div>
+        }
+      </div>
+      <span class="sx-bb-sep" aria-hidden="true"></span>
+      <a class="sx-dock-wa sx-bb-wa" [href]="whatsappLink()" target="_blank" rel="noopener" aria-label="WhatsApp"
+        title="WhatsApp">
+        <svg class="sx-wa-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor"
+            d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42ZM12.07 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+        </svg>
       </a>
-      <button type="button" class="sx-dock-btn" (click)="locateMe()" title="My GPS Location">
-        <span class="material-symbols-outlined">my_location</span>
-        <span>GPS</span>
+      <button type="button" class="sx-dock-btn sx-bb-cta" [class.sx-active]="panel() === 'meeting'"
+        (click)="openMeetingModal('zoom'); desktopToolsOpen.set(false)">
+        <span class="material-symbols-outlined">event_available</span>
+        <span>Meeting</span>
       </button>
-      <a class="sx-dock-wa" [href]="whatsappLink()" target="_blank" rel="noopener">
-        <span class="material-symbols-outlined">chat</span>
-        <span>WhatsApp</span>
-      </a>
     </div>
   </footer>
   }
@@ -1532,10 +1872,17 @@
         <div class="sx-filter-lbl"><span>Highlights</span></div>
         <div class="sx-chips">
           <button type="button" class="sx-chip" [class.sx-on]="cornerOnly()" (click)="cornerOnly.set(!cornerOnly())">
-            Corner Plots Only
+            Corner plots only
           </button>
           <button type="button" class="sx-chip" [class.sx-on]="parkOnly()" (click)="parkOnly.set(!parkOnly())">
-            Park Facing Only
+            Park facing only
+          </button>
+          <button type="button" class="sx-chip" [class.sx-on]="commercialOnly()"
+            (click)="commercialOnly.set(!commercialOnly())">
+            Commercial only
+          </button>
+          <button type="button" class="sx-chip" [class.sx-on]="ewsOnly()" (click)="ewsOnly.set(!ewsOnly())">
+            EWS only
           </button>
         </div>
       </div>
@@ -1942,9 +2289,9 @@
 
       @if (bookingStep() === 'form') {
       <div class="sx-lock-notice">
-        <span class="material-symbols-outlined">timer</span>
-        <span>Proceeding immediately blocks Plot {{ bp.no }} for <strong>15:00 minutes</strong> to prevent duplicate
-          bookings.</span>
+        <span class="material-symbols-outlined">chat</span>
+        <span>Submit your details to send a reservation request for <strong>Plot #{{ bp.no }}</strong> directly on
+          WhatsApp. No online payment required now.</span>
       </div>
 
       <div class="sx-form-grid">
@@ -1959,37 +2306,15 @@
             placeholder="10-digit mobile" />
         </label>
         <label class="sx-field sx-field-full">
-          <span>Email Address</span>
+          <span>Email Address (optional)</span>
           <input type="email" [value]="buyerEmail()" (input)="buyerEmail.set($any($event.target).value)"
             placeholder="buyer@example.com" />
         </label>
       </div>
 
-      <div class="sx-filter-sec">
-        <div class="sx-filter-lbl">
-          <span>Payment Method (Razorpay)</span>
-          <span class="sx-muted">Fee applies on cancellation</span>
-        </div>
-        <div class="sx-pay-grid">
-          @for (pm of paymentMethods; track pm.id) {
-          <button type="button" class="sx-pay-opt" [class.sx-on]="paymentMethod() === pm.id"
-            (click)="paymentMethod.set(pm.id)">
-            <strong>{{ pm.label }}</strong>
-            <span>{{ pm.feePct | number: '1.2-2' }}% gateway fee</span>
-          </button>
-          }
-        </div>
-      </div>
-
-      <p class="sx-fee-note">
-        Cancellation Policy: Razorpay gateway fee (based on method above) + 18% GST on gateway fee + ₹500 + 1.5%
-        platform service charge will be deducted from the refund.
-      </p>
-
       <div class="sx-share-btns">
-        <button type="button" class="sx-btn-book" [disabled]="bookingBusy()" (click)="lockAndProceedToRazorpay()">
-          <span class="material-symbols-outlined">lock</span>
-          <span>{{ bookingBusy() ? 'Locking Plot…' : 'Lock Plot (15 min) & Proceed to Razorpay' }}</span>
+        <button type="button" class="sx-meeting-wa-cta" (click)="reserveViaWhatsapp()">
+          <span>Reserve via WhatsApp ↗</span>
         </button>
       </div>
       }
@@ -2190,6 +2515,146 @@
   </section>
   }
 
+  <!-- APPOINTMENT / MEETING SCHEDULER MODAL -->
+  @if (panel() === 'meeting') {
+  <section class="sx-modal sx-meeting-modal" aria-label="Schedule a Meeting">
+    <div class="sx-meeting-head">
+      <div>
+        <div class="sx-meeting-eyebrow">FINDAPLOT · APPOINTMENT REQUEST</div>
+        <h3 class="sx-meeting-title">Choose a time</h3>
+      </div>
+      <button type="button" class="sx-meeting-close" (click)="togglePanel(null)">Close</button>
+    </div>
+
+    <div class="sx-meeting-context">
+      {{ project.name }} · {{ project.location }}
+      @if (selected(); as sp) {
+      · Plot #{{ sp.no }} · {{ statusOf(sp.status).label }}
+      }
+    </div>
+
+    <div class="sx-meeting-type-row" role="group" aria-label="Appointment type">
+      <button type="button" class="sx-meeting-type-btn" [class.is-active]="meetingType() === 'visit'"
+        (click)="meetingType.set('visit')">Site visit · 60 min</button>
+      <button type="button" class="sx-meeting-type-btn" [class.is-active]="meetingType() === 'zoom'"
+        (click)="meetingType.set('zoom')">Live Zoom · 30 min</button>
+    </div>
+
+    <div class="sx-meeting-label-row">
+      <strong>Preferred date</strong>
+      <input type="date" class="sx-meeting-date-input" [value]="meetingDate()"
+        (change)="meetingDate.set($any($event.target).value)" aria-label="Preferred date" />
+    </div>
+
+    <div class="sx-meeting-day-strip">
+      @for (d of meetingDayStrip(); track d.iso) {
+      <button type="button" class="sx-meeting-day-btn" [class.is-active]="meetingDate() === d.iso"
+        (click)="meetingDate.set(d.iso)">
+        <span>{{ d.dow }}</span>
+        <strong>{{ d.dom }}</strong>
+      </button>
+      }
+    </div>
+
+    <div class="sx-meeting-label-row">
+      <strong>Preferred time</strong>
+      <span class="sx-meeting-tz">India time (IST)</span>
+    </div>
+
+    <div class="sx-meeting-time-grid">
+      @for (slot of meetingTimeSlots; track slot.value) {
+      <button type="button" class="sx-meeting-time-btn" [class.is-active]="meetingTime() === slot.value"
+        (click)="meetingTime.set(slot.value)">{{ slot.label }}</button>
+      }
+    </div>
+
+    <div class="sx-meeting-summary">
+      <strong>{{ meetingSummaryLabel() }}</strong>
+      <p>{{ meetingType() === 'zoom' ? 'Suggested times only. FindAPlot will confirm availability and share the Zoom
+        link.' : 'Suggested times only. FindAPlot will confirm availability and share site visit directions.' }}</p>
+    </div>
+
+    <a class="sx-meeting-wa-cta" [href]="meetingWhatsappUrl()" target="_blank" rel="noopener">
+      <span>Request on WhatsApp ↗</span>
+    </a>
+
+    <div class="sx-meeting-sec-row">
+      <button type="button" class="sx-meeting-sec-btn" (click)="downloadMeetingIcs()">
+        Save tentative event (.ics)
+      </button>
+      <a class="sx-meeting-sec-btn" [href]="'tel:' + project.contact.phone">
+        Call FindAPlot
+      </a>
+    </div>
+
+    <p class="sx-meeting-footnote">
+      WhatsApp opens a draft to {{ project.contact.phone }}. Tap Send there to submit. Saving a reminder does not send a
+      request.
+    </p>
+  </section>
+  }
+
+  <!-- AVAILABILITY LIST MODAL -->
+  @if (panel() === 'availability') {
+  <section class="sx-modal sx-modal-lg" aria-label="Availability List">
+    <div class="sx-modal-head">
+      <div>
+        <h3>Availability List — {{ project.name }}</h3>
+        <span class="sx-modal-sub">{{ availablePlotsList().length }} available {{ availablePlotsList().length === 1 ?
+          'plot' : 'plots' }} ready for booking</span>
+      </div>
+      <div class="sx-pd-head-actions">
+        <button type="button" class="sx-avail-dl-btn" [disabled]="availablePlotsList().length === 0"
+          (click)="downloadAvailabilityExcel()">
+          <span class="material-symbols-outlined">download</span>
+          <span>Download Excel (.xlsx)</span>
+        </button>
+        <button type="button" class="sx-mini-icon" (click)="togglePanel(null)" title="Close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sx-modal-body">
+      @if (availablePlotsList().length > 0) {
+      <div class="sx-avail-table-wrap">
+        <table class="sx-pd-table sx-avail-table">
+          <thead>
+            <tr>
+              <th>Plot #</th>
+              <th>Phase</th>
+              <th>Area</th>
+              <th>Facing</th>
+              <th>Rate / ft²</th>
+              <th>Total Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of availablePlotsList(); track row.plot.id) {
+            <tr>
+              <td><strong>#{{ row.plot.no }}</strong></td>
+              <td>{{ row.phase }}</td>
+              <td>{{ row.plot.areaFt2 | number: '1.0-0' }} ft² <small>({{ row.cents }}¢)</small></td>
+              <td>{{ row.plot.facing }}</td>
+              <td>₹{{ row.plot.ratePerFt2 | number: '1.0-0' }}</td>
+              <td><strong>{{ formatINR(row.plot.price) }}</strong></td>
+              <td>
+                <button type="button" class="sx-about-pill"
+                  (click)="pickSeatPlot(project.id, row.plot, true); togglePanel(null)">View</button>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      } @else {
+      <div class="sx-pl-empty">No plots are currently available in this project.</div>
+      }
+    </div>
+  </section>
+  }
+
   <!-- PROJECT DETAILS PANEL (Light Editorial — Property Details Reference) -->
   @if (panel() === 'info') {
   <section class="sx-modal sx-modal-lg sx-project-details-modal" aria-label="Project Details">
@@ -2205,9 +2670,16 @@
           <span>{{ project.totalAreaAcres }} Acres</span>
         </div>
       </div>
-      <button type="button" class="sx-mini-icon" (click)="togglePanel(null)" title="Close">
-        <span class="material-symbols-outlined">close</span>
-      </button>
+      <div class="sx-pd-head-actions">
+        <button type="button" class="sx-about-direct-btn" (click)="openFullPropertyPage(project.id)"
+          title="Open full project page in new tab">
+          <span>Full Project Page</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button type="button" class="sx-mini-icon" (click)="togglePanel(null)" title="Close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
     </div>
 
     <div class="sx-modal-body sx-pd-body">
@@ -2235,6 +2707,10 @@
               ft²</strong>
           </div>
           <div class="sx-pd-spec-cell">
+            <span class="sx-pd-spec-lbl">Base Rate</span>
+            <strong class="sx-pd-spec-val">₹{{ baseRatePerFt2() | number: '1.0-0' }}/ft²</strong>
+          </div>
+          <div class="sx-pd-spec-cell">
             <span class="sx-pd-spec-lbl">Total Extent</span>
             <strong class="sx-pd-spec-val">{{ project.totalAreaAcres }} Acres</strong>
           </div>
@@ -2246,6 +2722,14 @@
       </div>
 
       <p class="sx-pd-tagline">{{ project.tagline }}</p>
+
+      @if (layoutFeatureChips().length > 0) {
+      <div class="sx-pd-features" aria-label="Layout features">
+        @for (feat of layoutFeatureChips(); track feat) {
+        <span class="sx-pd-feature-chip">{{ feat }}</span>
+        }
+      </div>
+      }
 
       <!-- Gallery Strip -->
       @if (project.gallery.length > 0) {
@@ -2329,6 +2813,24 @@
       </div>
       }
 
+      @if (reraDocuments().length > 0) {
+      <div class="sx-pd-section">
+        <div class="sx-pd-sec-eyebrow">TNRERA PUBLIC PORTAL DOCUMENTS · {{ reraDocumentsTitle() }}</div>
+        <div class="sx-rera-doc-grid">
+          @for (rdoc of reraDocuments(); track rdoc.filename) {
+          <a class="sx-rera-doc-row" [href]="rdoc.url" [download]="rdoc.filename" target="_blank" rel="noopener">
+            <span class="material-symbols-outlined">picture_as_pdf</span>
+            <span class="sx-rera-doc-meta">
+              <strong>{{ rdoc.title }}</strong>
+              <small>{{ rdoc.filename }} · {{ rdoc.size }}</small>
+            </span>
+            <span class="material-symbols-outlined sx-rera-dl-ico">download</span>
+          </a>
+          }
+        </div>
+      </div>
+      }
+
       <!-- Editorial Concierge Footer -->
       <div class="sx-pd-footer">
         <div class="sx-pd-footer-sig">
@@ -2336,9 +2838,12 @@
           <strong>{{ project.name }}</strong>
         </div>
         <div class="sx-pd-footer-actions">
-          <a [href]="whatsappLink()" target="_blank" rel="noopener" class="sx-pd-btn-wa">
-            <span class="material-symbols-outlined">chat</span>
-            <span>WhatsApp</span>
+          <a [href]="whatsappLink()" target="_blank" rel="noopener" class="sx-pd-btn-wa" aria-label="WhatsApp"
+            title="WhatsApp">
+            <svg class="sx-wa-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor"
+                d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42ZM12.07 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+            </svg>
           </a>
           <a [href]="'tel:' + project.contact.phone" class="sx-pd-btn-outline">
             <span class="material-symbols-outlined">call</span>
@@ -2348,6 +2853,10 @@
             <span class="material-symbols-outlined">directions</span>
             <span>Route</span>
           </a>
+          <button type="button" class="sx-pd-btn-outline" (click)="togglePanel('brochure')">
+            <span class="material-symbols-outlined">picture_as_pdf</span>
+            <span>Layout PDF</span>
+          </button>
           <button type="button" class="sx-pd-btn-book" (click)="togglePanel(null)">
             <span>Explore &amp; Book Plots →</span>
           </button>
@@ -2471,6 +2980,10 @@
           </thead>
           <tbody>
             <tr>
+              <td>Project</td>@for (c of comparePlotsData(); track c.plot.id) { <td><strong>{{ c.projectName }}</strong>
+              </td> }
+            </tr>
+            <tr>
               <td>Status</td>@for (c of comparePlotsData(); track c.plot.id) { <td>{{ statusOf(c.plot.status).label }}
               </td> }
             </tr>
@@ -2522,8 +3035,76 @@
   </div>
   }
 
+  <!-- Locality Intelligence Full Modal (Positives, Keep in Mind, Transit & Compare All) -->
+  @if (localityModalOpen() && activeLocalityIntel(); as intel) {
+  <div class="sx-compare-backdrop" (click)="localityModalOpen.set(false)">
+    <div class="sx-compare-modal sx-loc-modal" role="dialog" aria-modal="true" aria-label="Locality Intelligence"
+      (click)="$event.stopPropagation()">
+      <div class="sx-compare-head">
+        <div>
+          <h3>Locality Intelligence — {{ intel.name }}</h3>
+          <p>{{ intel.sub }} · {{ intel.rateLabel }} vs {{ intel.areaAvgLabel }} area average.</p>
+        </div>
+        <button type="button" class="sx-mini-icon" (click)="localityModalOpen.set(false)"
+          aria-label="Close locality modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="sx-opt4-loc-pills" style="margin-bottom:14px;">
+        @for (loc of localityCorridors(); track loc.key) {
+        <button type="button" class="sx-opt4-loc-pill" [class.active]="intel.key === loc.key"
+          (click)="selectLocalityCorridor(loc.key)">
+          {{ loc.name }} ({{ loc.state === 'below' ? '-' + loc.absPct + '%' : loc.state === 'demand' ? '+' + loc.absPct
+          + '%' : 'At Avg' }})
+        </button>
+        }
+      </div>
+
+      <div class="sx-loc-modal-grid">
+        <div class="sx-loc-box">
+          <strong>Key Positives</strong>
+          <ul>
+            @for (pos of intel.positives; track pos) {
+            <li>{{ pos }}</li>
+            }
+          </ul>
+        </div>
+        <div class="sx-loc-box">
+          <strong>Things to Keep in Mind</strong>
+          <ul>
+            @for (con of intel.considerations; track con) {
+            <li>{{ con }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="sx-loc-box" style="margin-top:12px;">
+        <strong>Transit &amp; Hubs</strong>
+        <div class="sx-loc-transit-grid">
+          @for (tr of intel.transit; track tr.name) {
+          <div class="sx-loc-transit-item">
+            <span class="material-symbols-outlined">{{ tr.icon }}</span>
+            <div>
+              <strong>{{ tr.name }}</strong>
+              <small>{{ tr.category }}</small>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
   <!-- Toast -->
   @if (toast()) {
-  <div class="sx-toast" role="status">{{ toast() }}</div>
+  <div class="sx-toast" role="status">
+    <span>{{ toast() }}</span>
+    @if (comparePlotIds().length >= 2) {
+    <button type="button" class="sx-toast-btn" (click)="compareModalOpen.set(true)">View Compare</button>
+    }
+  </div>
   }
 </div>
